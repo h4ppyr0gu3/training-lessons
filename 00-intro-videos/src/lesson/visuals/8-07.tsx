@@ -103,7 +103,7 @@ const StaticDynamic: Visual = ({beat, beatFrame: f, beats}) => {
 				return (
 					<React.Fragment key={n}>
 						<Phone x={PX[i]} y={70} w={370} h={490}>
-							{!got ? <div style={{textAlign: 'center', fontSize: 74, marginTop: 130, color: colors.muted}}>{'•'.repeat(1 + (Math.floor(f / 10) % 3))}</div> : null}
+							{!got ? <div style={{textAlign: 'center', fontSize: 74, marginTop: 130, color: colors.muted}}>{'•'.repeat(1 + (Math.floor(Math.max(0, f) / 10) % 3))}</div> : null}
 							{got && st ? (
 								f > calc ? (
 									<div style={{textAlign: 'center', padding: '10px 18px'}}>

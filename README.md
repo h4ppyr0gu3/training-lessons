@@ -152,10 +152,10 @@ Keep records that many people can use, with no repeats and no mess.
 | 2 | ▶ [4.2 Tables, rows and columns](04-databases/videos/4-02-tables-rows-and-columns.mp4) (2:59) | [Tables and keys](04-databases/lesson-plans/session-02-tables-keys-and-types.md) |
 | 3 | ▶ [4.4 Asking questions with SELECT](04-databases/videos/4-04-asking-questions-with-select.mp4) (2:48)<br>▶ [4.5 Finding text: =, LIKE, ILIKE](04-databases/videos/4-05-finding-text-like-ilike.mp4) (2:55) | [Asking questions](04-databases/lesson-plans/session-03-asking-questions-select.md) |
 | 4 | ▶ [4.6 Counting and totals](04-databases/videos/4-06-counting-and-totals.mp4) (2:49) | [Counting and totals](04-databases/lesson-plans/session-04-counting-and-totals.md) |
-| 5 | 4.10 Why duplication hurts *(coming soon)*<br>4.11 Normalisation: one fact, one place *(coming soon)* | [One fact, one place](04-databases/lesson-plans/session-05-normalisation-one-fact-one-place.md) |
-| 6 | 4.12 The normal forms in plain words *(coming soon)* | [The normal forms](04-databases/lesson-plans/session-06-normalisation-2nf-3nf-and-build.md) |
+| 5 | ▶ [4.10 Why duplication hurts](04-databases/videos/4-10-why-duplication-hurts.mp4) (2:48)<br>▶ [4.11 Normalisation: one fact, one place](04-databases/videos/4-11-normalisation-one-fact-one-place.mp4) (2:52) | [One fact, one place](04-databases/lesson-plans/session-05-normalisation-one-fact-one-place.md) |
+| 6 | ▶ [4.12 The normal forms in plain words](04-databases/videos/4-12-the-normal-forms-in-plain-words.mp4) (2:53) | [The normal forms](04-databases/lesson-plans/session-06-normalisation-2nf-3nf-and-build.md) |
 | 7 | ▶ [4.3 Keys and links](04-databases/videos/4-03-keys-and-links.mp4) (2:26)<br>▶ [4.7 Joining tables](04-databases/videos/4-07-joining-tables.mp4) (2:43) | [Joining tables](04-databases/lesson-plans/session-07-links-between-tables-join.md) |
-| 8 | 4.8 Changing data safely *(coming soon)*<br>4.9 Rules that protect data *(coming soon)* | [Rules, changes and backups](04-databases/lesson-plans/session-08-rules-changes-and-backups.md) |
+| 8 | ▶ [4.8 Changing data safely](04-databases/videos/4-08-changing-data-safely.mp4) (2:58)<br>▶ [4.9 Rules that protect data](04-databases/videos/4-09-rules-that-protect-data.mp4) (2:43) | [Rules, changes and backups](04-databases/lesson-plans/session-08-rules-changes-and-backups.md) |
 | 9 | — | [From spreadsheet to database](04-databases/lesson-plans/session-09-import-csv-and-python.md) |
 | 10 | — | [PostgreSQL and project](04-databases/lesson-plans/session-10-postgresql-and-project.md) |
 
@@ -171,12 +171,12 @@ Where photos and files live, and how to keep them safe.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 5.1 Where do photos live? *(coming soon)* | [Where do files live?](05-storage-buckets/lesson-plans/session-01-where-files-live.md) |
-| 2 | 5.2 Buckets, objects and keys *(coming soon)* | [Buckets, objects and keys](05-storage-buckets/lesson-plans/session-02-buckets-objects-keys.md) |
-| 3 | 5.4 RustFS, hands on *(coming soon)* | [Run your own storage](05-storage-buckets/lesson-plans/session-03-run-rustfs-and-console.md) |
-| 4 | 5.5 Private, public and share links *(coming soon)* | [Private, public and share links](05-storage-buckets/lesson-plans/session-04-private-public-links-versions.md) |
-| 5 | 5.6 Keeping files safe *(coming soon)* | [Copies and backups](05-storage-buckets/lesson-plans/session-05-rclone-and-backups.md) |
-| 6 | 5.3 The database and the bucket together *(coming soon)* | [Photo in the bucket, key in the database](05-storage-buckets/lesson-plans/session-06-photo-key-database.md) |
+| 1 | ▶ [5.1 Where do photos live?](05-storage-buckets/videos/5-01-where-do-photos-live.mp4) (2:17) | [Where do files live?](05-storage-buckets/lesson-plans/session-01-where-files-live.md) |
+| 2 | ▶ [5.2 Buckets, objects and keys](05-storage-buckets/videos/5-02-buckets-objects-and-keys.mp4) (3:15) | [Buckets, objects and keys](05-storage-buckets/lesson-plans/session-02-buckets-objects-keys.md) |
+| 3 | ▶ [5.4 RustFS, hands on](05-storage-buckets/videos/5-04-rustfs-hands-on.mp4) (3:13) | [Run your own storage](05-storage-buckets/lesson-plans/session-03-run-rustfs-and-console.md) |
+| 4 | ▶ [5.5 Private, public and share links](05-storage-buckets/videos/5-05-private-public-and-share-links.mp4) (2:31) | [Private, public and share links](05-storage-buckets/lesson-plans/session-04-private-public-links-versions.md) |
+| 5 | ▶ [5.6 Keeping files safe](05-storage-buckets/videos/5-06-keeping-files-safe.mp4) (2:26) | [Copies and backups](05-storage-buckets/lesson-plans/session-05-rclone-and-backups.md) |
+| 6 | ▶ [5.3 The database and the bucket together](05-storage-buckets/videos/5-03-the-database-and-the-bucket-together.mp4) (2:41) | [Photo in the bucket, key in the database](05-storage-buckets/lesson-plans/session-06-photo-key-database.md) |
 | 7 | — | [Project and check](05-storage-buckets/lesson-plans/session-07-project-cloud-privacy-assessment.md) |
 
 **Keep beside you:** [Object storage words and key naming](05-storage-buckets/handouts/object-storage-words-and-key-naming.md) · [Rustfs and rclone step by step](05-storage-buckets/handouts/rustfs-and-rclone-step-by-step.md) · [Practice with answers](05-storage-buckets/handouts/practice-with-answers.md)
@@ -191,14 +191,14 @@ Build a phone app that keeps records.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 6.1 What is an app? *(coming soon)* | [What is an app?](06-apps/lesson-plans/session-01-what-is-an-app.md) |
-| 2 | 6.2 Draw it first *(coming soon)* | [Draw it first](06-apps/lesson-plans/session-02-paper-prototypes.md) |
-| 3 | 6.3 App Inventor tour *(coming soon)*<br>6.4 First app: say hello *(coming soon)* | [Your first app](06-apps/lesson-plans/session-03-app-inventor-setup-and-greeting-app.md) |
-| 4 | 6.5 Records app *(coming soon)* | [Livestock register, part 1](06-apps/lesson-plans/session-04-livestock-register-part-1.md) |
+| 1 | ▶ [6.1 What is an app?](06-apps/videos/6-01-what-is-an-app.mp4) (2:27) | [What is an app?](06-apps/lesson-plans/session-01-what-is-an-app.md) |
+| 2 | ▶ [6.2 Draw it first](06-apps/videos/6-02-draw-it-first.mp4) (2:31) | [Draw it first](06-apps/lesson-plans/session-02-paper-prototypes.md) |
+| 3 | ▶ [6.3 App Inventor tour](06-apps/videos/6-03-app-inventor-tour.mp4) (2:33)<br>▶ [6.4 First app: say hello](06-apps/videos/6-04-first-app-say-hello.mp4) (2:33) | [Your first app](06-apps/lesson-plans/session-03-app-inventor-setup-and-greeting-app.md) |
+| 4 | ▶ [6.5 Records app](06-apps/videos/6-05-records-app.mp4) (2:39) | [Livestock register, part 1](06-apps/lesson-plans/session-04-livestock-register-part-1.md) |
 | 5 | — | [Livestock register: keep the data](06-apps/lesson-plans/session-05-livestock-register-tinydb.md) |
 | 6 | — | [Water-point log](06-apps/lesson-plans/session-06-water-point-log-app.md) |
-| 7 | 6.6 Test and share *(coming soon)* | [Test and share](06-apps/lesson-plans/session-07-testing-and-sharing-apk.md) |
-| 8 | 6.7 Apps for everyone *(coming soon)* | [Apps for everyone](06-apps/lesson-plans/session-08-designing-for-low-literacy.md) |
+| 7 | ▶ [6.6 Test and share](06-apps/videos/6-06-test-and-share.mp4) (2:42) | [Test and share](06-apps/lesson-plans/session-07-testing-and-sharing-apk.md) |
+| 8 | ▶ [6.7 Apps for everyone](06-apps/videos/6-07-apps-for-everyone.mp4) (2:36) | [Apps for everyone](06-apps/lesson-plans/session-08-designing-for-low-literacy.md) |
 
 **Keep beside you:** [App inventor quick guide](06-apps/handouts/app-inventor-quick-guide.md) · [Paper prototype templates](06-apps/handouts/paper-prototype-templates.md) · [Water point log build card](06-apps/handouts/water-point-log-build-card.md)
 
@@ -212,12 +212,12 @@ What really happens when a phone goes online.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 7.1 What is a network? *(coming soon)* | [What is a network?](07-internet/lesson-plans/session-01-what-is-a-network.md) |
-| 2 | 7.2 Addresses *(coming soon)* | [Addresses](07-internet/lesson-plans/session-02-ip-addresses.md) |
-| 3 | 7.3 Packets *(coming soon)*<br>7.4 Routers *(coming soon)* | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
-| 4 | 7.5 DNS: the phonebook *(coming soon)* | [DNS: the phonebook](07-internet/lesson-plans/session-04-dns-the-phonebook.md) |
-| 5 | 7.6 Ports *(coming soon)* | [Clients, servers and ports](07-internet/lesson-plans/session-05-clients-servers-and-ports.md) |
-| 6 | 7.7 Speed: bandwidth vs latency *(coming soon)* | [Speed and data](07-internet/lesson-plans/session-06-protocols-speed-and-data.md) |
+| 1 | ▶ [7.1 What is a network?](07-internet/videos/7-01-what-is-a-network.mp4) (2:34) | [What is a network?](07-internet/lesson-plans/session-01-what-is-a-network.md) |
+| 2 | ▶ [7.2 Addresses](07-internet/videos/7-02-addresses.mp4) (2:37) | [Addresses](07-internet/lesson-plans/session-02-ip-addresses.md) |
+| 3 | ▶ [7.3 Packets](07-internet/videos/7-03-packets.mp4) (2:13)<br>▶ [7.4 Routers](07-internet/videos/7-04-routers.mp4) (2:27) | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
+| 4 | ▶ [7.5 DNS: the phonebook](07-internet/videos/7-05-dns-the-phonebook.mp4) (2:19) | [DNS: the phonebook](07-internet/lesson-plans/session-04-dns-the-phonebook.md) |
+| 5 | ▶ [7.6 Ports](07-internet/videos/7-06-ports.mp4) (2:44) | [Clients, servers and ports](07-internet/lesson-plans/session-05-clients-servers-and-ports.md) |
+| 6 | ▶ [7.7 Speed: bandwidth vs latency](07-internet/videos/7-07-speed-bandwidth-vs-latency.mp4) (2:39) | [Speed and data](07-internet/lesson-plans/session-06-protocols-speed-and-data.md) |
 | 7 | — | [Wi-Fi, mobile data and safety](07-internet/lesson-plans/session-07-wifi-mobile-data-and-staying-safe.md) |
 
 **Keep beside you:** [Internet words and pictures](07-internet/handouts/internet-words-and-pictures.md) · [Network commands cheat sheet](07-internet/handouts/network-commands-cheat-sheet.md) · [Role play cards](07-internet/handouts/role-play-cards.md)
@@ -232,15 +232,15 @@ Build a page for the co-op, and learn what makes it easy to use.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 8.1 From address to page *(coming soon)*<br>8.2 Reading a URL *(coming soon)* | [From address to page](08-websites/lesson-plans/session-01-what-happens-when-you-type-an-address.md) |
-| 2 | 8.3 HTML: the walls *(coming soon)* | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
-| 3 | 8.9 Links *(coming soon)* | [Lists, pictures, links, tables](08-websites/lesson-plans/session-03-lists-images-links-tables.md) |
-| 4 | 8.4 CSS: the paint *(coming soon)* | [CSS: the paint](08-websites/lesson-plans/session-04-css-paint-and-decoration.md) |
-| 5 | 8.5 JavaScript: the electricity *(coming soon)*<br>8.6 Look inside any page *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
-| 6 | 8.10 Hover, focus, active, disabled *(coming soon)*<br>8.11 Why the cursor changes *(coming soon)* | [Hover, focus and cursors](08-websites/lesson-plans/session-06-states-cursors-and-links.md) |
+| 1 | ▶ [8.1 From address to page](08-websites/videos/8-01-from-address-to-page.mp4) (2:46)<br>▶ [8.2 Reading a URL](08-websites/videos/8-02-reading-a-url.mp4) (2:45) | [From address to page](08-websites/lesson-plans/session-01-what-happens-when-you-type-an-address.md) |
+| 2 | ▶ [8.3 HTML: the walls](08-websites/videos/8-03-html-the-walls.mp4) (3:07) | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
+| 3 | ▶ [8.9 Links](08-websites/videos/8-09-links.mp4) (3:14) | [Lists, pictures, links, tables](08-websites/lesson-plans/session-03-lists-images-links-tables.md) |
+| 4 | ▶ [8.4 CSS: the paint](08-websites/videos/8-04-css-the-paint.mp4) (2:59) | [CSS: the paint](08-websites/lesson-plans/session-04-css-paint-and-decoration.md) |
+| 5 | ▶ [8.5 JavaScript: the electricity](08-websites/videos/8-05-javascript-the-electricity.mp4) (2:42)<br>8.6 Look inside any page *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
+| 6 | ▶ [8.10 Hover, focus, active, disabled](08-websites/videos/8-10-hover-focus-active-disabled.mp4) (3:15)<br>▶ [8.11 Why the cursor changes](08-websites/videos/8-11-why-the-cursor-changes.mp4) (2:58) | [Hover, focus and cursors](08-websites/lesson-plans/session-06-states-cursors-and-links.md) |
 | 7 | 8.7 Front end and back end *(coming soon)* | [Front end and back end](08-websites/lesson-plans/session-07-static-and-dynamic-sites.md) |
 | 8 | — | [A small back end](08-websites/lesson-plans/session-08-flask-back-end-forms.md) |
-| 9 | 8.8 Putting it online *(coming soon)* | [Going online](08-websites/lesson-plans/session-09-going-online-fast-and-for-everyone.md) |
+| 9 | ▶ [8.8 Putting it online](08-websites/videos/8-08-putting-it-online.mp4) (3:03) | [Going online](08-websites/lesson-plans/session-09-going-online-fast-and-for-everyone.md) |
 
 **Keep beside you:** [Web page cheat sheet](08-websites/handouts/web-page-cheat-sheet.md) · [Farm site build card](08-websites/handouts/farm-site-build-card.md) · [Flask coop app build card](08-websites/handouts/flask-coop-app-build-card.md)
 
@@ -254,10 +254,10 @@ Pack your whole system so it runs the same everywhere.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 9.1 "It works on my computer" *(coming soon)*<br>9.2 Images and containers *(coming soon)* | [Why containers?](09-docker/lesson-plans/session-01-why-containers.md) |
-| 2 | 9.3 First commands *(coming soon)* | [First commands](09-docker/lesson-plans/session-02-installing-docker-and-hello-world.md) |
+| 1 | ▶ [9.1 "It works on my computer"](09-docker/videos/9-01-it-works-on-my-computer.mp4) (2:42)<br>▶ [9.2 Images and containers](09-docker/videos/9-02-images-and-containers.mp4) (2:23) | [Why containers?](09-docker/lesson-plans/session-01-why-containers.md) |
+| 2 | ▶ [9.3 First commands](09-docker/videos/9-03-first-commands.mp4) (2:55) | [First commands](09-docker/lesson-plans/session-02-installing-docker-and-hello-world.md) |
 | 3 | — | [Images and containers](09-docker/lesson-plans/session-03-images-and-containers.md) |
-| 4 | 9.4 Ports *(coming soon)* | [Ports](09-docker/lesson-plans/session-04-ports-and-serving-your-website.md) |
+| 4 | ▶ [9.4 Ports](09-docker/videos/9-04-ports.mp4) (2:47) | [Ports](09-docker/lesson-plans/session-04-ports-and-serving-your-website.md) |
 | 5 | 9.5 Volumes: keeping data *(coming soon)* | [Volumes: keeping data](09-docker/lesson-plans/session-05-volumes-and-environment-variables.md) |
 | 6 | 9.6 Your own image *(coming soon)* | [Your own image](09-docker/lesson-plans/session-06-writing-a-dockerfile.md) |
 | 7 | 9.7 Compose: the whole system *(coming soon)* | [Compose: the whole system](09-docker/lesson-plans/session-07-compose-the-whole-course.md) |
@@ -275,9 +275,9 @@ How machines learn from examples, and when not to trust them.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 10.1 What is an algorithm? *(coming soon)* | [What is an algorithm?](10-ai/lesson-plans/session-01-what-is-an-algorithm.md) |
-| 2 | 10.2 Rules vs learning *(coming soon)*<br>10.3 What is AI? *(coming soon)* | [Rules or learning?](10-ai/lesson-plans/session-02-rules-vs-learning.md) |
-| 3 | 10.4 How a machine learns *(coming soon)* | [How a machine learns](10-ai/lesson-plans/session-03-how-a-machine-learns.md) |
+| 1 | ▶ [10.1 What is an algorithm?](10-ai/videos/10-01-what-is-an-algorithm.mp4) (2:35) | [What is an algorithm?](10-ai/lesson-plans/session-01-what-is-an-algorithm.md) |
+| 2 | ▶ [10.2 Rules vs learning](10-ai/videos/10-02-rules-vs-learning.mp4) (2:49)<br>▶ [10.3 What is AI?](10-ai/videos/10-03-what-is-ai.mp4) (2:22) | [Rules or learning?](10-ai/lesson-plans/session-02-rules-vs-learning.md) |
+| 3 | ▶ [10.4 How a machine learns](10-ai/videos/10-04-how-a-machine-learns.mp4) (2:53) | [How a machine learns](10-ai/lesson-plans/session-03-how-a-machine-learns.md) |
 | 4 | 10.4b Predict from examples *(coming soon)* | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
 | 5 | 10.6 Teachable Machine *(coming soon)* | [Train your first model](10-ai/lesson-plans/session-05-teachable-machine-first-model.md) |
 | 6 | — | [Leaf health project](10-ai/lesson-plans/session-06-leaf-health-project.md) |
@@ -300,12 +300,12 @@ Why some programs crawl when the data grows, and how to fix them.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 11.1 Why speed changes with size *(coming soon)*<br>11.2 Counting steps *(coming soon)* | [Counting steps](11-advanced-programming/lesson-plans/session-01-why-speed-and-counting-steps.md) |
-| 2 | 11.3 Big O in plain words *(coming soon)* | [Big O in plain words](11-advanced-programming/lesson-plans/session-02-big-o-in-plain-words.md) |
-| 3 | 11.4 Loops inside loops *(coming soon)*<br>11.5 Hidden loops *(coming soon)* | [Loops inside loops](11-advanced-programming/lesson-plans/session-03-nested-and-hidden-loops.md) |
-| 4 | 11.6 Binary search *(coming soon)* | [Binary search](11-advanced-programming/lesson-plans/session-04-linear-and-binary-search.md) |
-| 5 | 11.7 Sorting race *(coming soon)* | [Sorting race](11-advanced-programming/lesson-plans/session-05-sorting-race.md) |
-| 6 | 11.8 Dictionaries and sets *(coming soon)* | [Dictionaries and sets](11-advanced-programming/lesson-plans/session-06-dictionaries-and-sets.md) |
+| 1 | ▶ [11.1 Why speed changes with size](11-advanced-programming/videos/11-01-why-speed-changes-with-size.mp4) (2:53)<br>▶ [11.2 Counting steps](11-advanced-programming/videos/11-02-counting-steps.mp4) (2:41) | [Counting steps](11-advanced-programming/lesson-plans/session-01-why-speed-and-counting-steps.md) |
+| 2 | ▶ [11.3 Big O in plain words](11-advanced-programming/videos/11-03-big-o-in-plain-words.mp4) (2:58) | [Big O in plain words](11-advanced-programming/lesson-plans/session-02-big-o-in-plain-words.md) |
+| 3 | ▶ [11.4 Loops inside loops](11-advanced-programming/videos/11-04-loops-inside-loops.mp4) (2:18)<br>▶ [11.5 Hidden loops](11-advanced-programming/videos/11-05-hidden-loops.mp4) (2:56) | [Loops inside loops](11-advanced-programming/lesson-plans/session-03-nested-and-hidden-loops.md) |
+| 4 | ▶ [11.6 Binary search](11-advanced-programming/videos/11-06-binary-search.mp4) (2:52) | [Binary search](11-advanced-programming/lesson-plans/session-04-linear-and-binary-search.md) |
+| 5 | ▶ [11.7 Sorting race](11-advanced-programming/videos/11-07-sorting-race.mp4) (3:04) | [Sorting race](11-advanced-programming/lesson-plans/session-05-sorting-race.md) |
+| 6 | ▶ [11.8 Dictionaries and sets](11-advanced-programming/videos/11-08-dictionaries-and-sets.mp4) (3:05) | [Dictionaries and sets](11-advanced-programming/lesson-plans/session-06-dictionaries-and-sets.md) |
 | 7 | 11.9 Database indexes *(coming soon)* | [Database indexes](11-advanced-programming/lesson-plans/session-07-database-indexes-and-n-plus-one.md) |
 | 8 | 11.10 The exponential trap *(coming soon)* | [The exponential trap](11-advanced-programming/lesson-plans/session-08-recursion-and-memoisation.md) |
 | 9 | 11.11 Measure first *(coming soon)* | [Measure first: final project](11-advanced-programming/lesson-plans/session-09-measure-first-capstone.md) |

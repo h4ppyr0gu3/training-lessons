@@ -80,7 +80,7 @@ const PageSource: Visual = ({beatFrame, beats}) => {
 	const at = cues1(beats);
 	const press = at(0, 'Press', 6);
 	const tab = at(0, 'A new tab');
-	const sent = at(0, 'That text');
+	const sent = at(0, 'That is');
 	const turn = at(0, 'Your browser');
 	const src = g >= tab - 6;
 	const split = interpolate(g, [turn, turn + 24], [0, 1], clamp);
