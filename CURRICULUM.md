@@ -32,7 +32,7 @@ The course runs in four stages. Each stage ends with a practical check, and lear
 
 \* Hours are approximate: 60-minute sessions for maths and 75–90 minutes for hands-on computer work. Add time for repeats; that is normal, not failure.
 
-**Order:** teach in number order. Topics 0 and 1 can run side by side (maths in the morning, computer in the afternoon). Topic 12 (Drones) only needs Programming, so it can also run earlier as a motivating break.
+**Order:** teach in number order. Topics 0 and 1 can run side by side (maths in the morning, computer in the afternoon). Topic 12 (Drones) comes last on purpose: it drops the everyday comparisons and uses the technical words, numbers and code learned earlier.
 
 ```
 Stage 1  Foundations      0 Maths ─┬─ 1 Computer Basics ── 2 Programming

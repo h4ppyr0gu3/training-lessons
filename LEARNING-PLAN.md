@@ -785,7 +785,7 @@ Every answer must update when the trainer changes one number.
 
 ### 12 · Drones
 
-**Objective:** Learners fly safely and legally, understand how a drone flies, program one, and can build and maintain a basic quadcopter for farm work.
+**Objective:** Learners fly safely and legally, explain how a quadcopter flies and is controlled, program one in Python, and can build, test and maintain a basic quadcopter for real work.
 
 **Before this:** Programming (PR3–PR7 for the Python sessions); everything else is optional.
 
@@ -802,7 +802,7 @@ Every answer must update when the trainer changes one number.
 | DR5 | Complete a pre-flight checklist and keep a logbook every flight |
 | DR6 | Program a trainer drone (e.g. Tello) with blocks and with Python |
 | DR7 | Name the parts and build a quad from a kit, with props-off testing |
-| DR8 | Describe farm uses (crop checks, surveying, mapping), and know that spraying needs special licensing |
+| DR8 | Plan a drone mission for real work (mapping, inspection, agriculture, search and rescue), and know that spraying needs special licensing |
 
 **Key words:** quadcopter, propeller (CW/CCW), throttle, yaw, pitch, roll, flight controller, ESC, LiPo, line of sight, no-fly zone.
 
@@ -820,7 +820,7 @@ Every answer must update when the trainer changes one number.
 | 12.6 | Parts of a drone | `DroneParts`, then an exploded view |
 | 12.7 | Building and setting up | Step-by-step assembly; a "PROPS OFF!" warning before every power-on |
 | 12.8 | Programming a drone | Python code types itself while a top-down drone flies the same path |
-| 12.9 | Drones on the farm | Crop-health map overlay; survey grid; spraying lanes (licensed operators only) |
+| 12.9 | Drones at work | Survey grid with overlapping photos; inspection; mission plan with battery reserve; spraying lanes (licensed operators only) |
 
 ---
 

@@ -39,5 +39,5 @@ export const course = [
 		['Counting steps', ['11.1', '11.2'], 1], ['Big O in plain words', ['11.3'], 2], ['Loops inside loops', ['11.4', '11.5'], 3], ['Binary search', ['11.6'], 4], ['Sorting race', ['11.7'], 5],
 		['Dictionaries and sets', ['11.8'], 6], ['Database indexes', ['11.9'], 7], ['The exponential trap', ['11.10'], 8], ['Measure first: final project', ['11.11'], 9]]},
 	{n: 12, name: 'Drones', why: 'Fly safely, program a flight, and know the parts.', need: 'A small trainer drone, with an experienced adult beside you for batteries, building and flying', sheets: ['controls-and-safety-card', 'lipo-battery-safety', 'preflight-checklist-and-logbook'], steps: [
-		['Safety and the law', ['12.1'], 1], ['Battery safety', ['12.2'], 2], ['How a drone flies', ['12.3', '12.6'], 3], ['The controls', ['12.4'], 4], ['First flights', ['12.5'], 5], ['Program a flight', ['12.8'], 6], ['Building a kit', ['12.7'], 7], ['Drones on the farm', ['12.9'], 8]]},
+		['Safety and the law', ['12.1'], 1], ['Battery safety', ['12.2'], 2], ['How a drone flies', ['12.3', '12.6'], 3], ['The controls', ['12.4'], 4], ['First flights', ['12.5'], 5], ['Program a flight', ['12.8'], 6], ['Building a kit', ['12.7'], 7], ['Drones at work', ['12.9'], 8]]},
 ];

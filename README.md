@@ -97,11 +97,11 @@ Make a game, then the same calculator in blocks and in Python.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 2.1 What is a program? *(coming soon)* | [What is a program?](02-programming/lesson-plans/session-01-robot-game.md) |
-| 2 | 2.2 Steps in order *(coming soon)* | [Steps in order](02-programming/lesson-plans/session-02-algorithms-recipes.md) |
-| 3 | 2.3 Loops *(coming soon)*<br>2.4 Decisions *(coming soon)* | [Loops and decisions](02-programming/lesson-plans/session-03-loops-and-decisions-unplugged.md) |
+| 1 | ▶ [2.1 What is a program?](02-programming/videos/2-01-what-is-a-program.mp4) (2:46) | [What is a program?](02-programming/lesson-plans/session-01-robot-game.md) |
+| 2 | ▶ [2.2 Steps in order](02-programming/videos/2-02-steps-in-order.mp4) (2:41) | [Steps in order](02-programming/lesson-plans/session-02-algorithms-recipes.md) |
+| 3 | ▶ [2.3 Loops](02-programming/videos/2-03-loops.mp4) (2:27)<br>▶ [2.4 Decisions](02-programming/videos/2-04-decisions.mp4) (2:35) | [Loops and decisions](02-programming/lesson-plans/session-03-loops-and-decisions-unplugged.md) |
 | 4 | ▶ [2.5 Scratch tour](02-programming/videos/2-05-scratch-tour.mp4) (2:17) | [First steps in Scratch](02-programming/lesson-plans/session-04-scratch-first-steps.md) |
-| 5 | ▶ [2.6 Build: Catch the Mangoes](02-programming/videos/2-06-build-catch-the-mangoes.mp4) (2:32)<br>2.7 Build: market calculator in Scratch *(coming soon)* | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
+| 5 | ▶ [2.6 Build: Catch the Mangoes](02-programming/videos/2-06-build-catch-the-mangoes.mp4) (2:32)<br>▶ [2.7 Build: market calculator in Scratch](02-programming/videos/2-07-build-market-calculator-in-scratch.mp4) (2:16) | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
 | 6 | ▶ [2.8 Meet the terminal](02-programming/videos/2-08-meet-the-terminal.mp4) (2:54) | [The terminal](02-programming/lesson-plans/session-06-the-terminal.md) |
 | 7 | ▶ [2.9 Same program, two ways](02-programming/videos/2-09-same-program-two-ways.mp4) (2:23)<br>▶ [2.10 Variables and types](02-programming/videos/2-10-variables-and-types.mp4) (2:38)<br>▶ [2.11 Text vs numbers in code](02-programming/videos/2-11-text-vs-numbers-in-code.mp4) (2:29) | [First steps in Python](02-programming/lesson-plans/session-07-python-first-steps.md) |
 | 8 | ▶ [2.12 Common errors and how to fix them](02-programming/videos/2-12-common-errors-and-how-to-fix-them.mp4) (2:38)<br>▶ [2.13 Python: if, loops, lists](02-programming/videos/2-13-python-if-loops-lists.mp4) (2:38) | [If, loops and lists](02-programming/lesson-plans/session-08-python-decisions-loops-lists.md) |
@@ -122,7 +122,7 @@ Let formulas do the work of the record book.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 3.1 From exercise book to spreadsheet *(coming soon)*<br>3.2 Text, numbers and dates *(coming soon)* | [Cells, rows and columns](03-spreadsheets/lesson-plans/session-01-cells-rows-columns.md) |
+| 1 | ▶ [3.1 From exercise book to spreadsheet](03-spreadsheets/videos/3-01-from-exercise-book-to-spreadsheet.mp4) (2:09)<br>▶ [3.2 Text, numbers and dates](03-spreadsheets/videos/3-02-text-numbers-and-dates.mp4) (2:25) | [Cells, rows and columns](03-spreadsheets/lesson-plans/session-01-cells-rows-columns.md) |
 | 2 | 3.3 Your first formula *(coming soon)* | [Your first formulas](03-spreadsheets/lesson-plans/session-02-first-formulas-and-formatting.md) |
 | 3 | 3.4 SUM and friends *(coming soon)*<br>3.5 Copying formulas and $ *(coming soon)* | [SUM, copying and $](03-spreadsheets/lesson-plans/session-03-functions-fill-handle-references.md) |
 | 4 | — | [Sort, filter and charts](03-spreadsheets/lesson-plans/session-04-sort-filter-freeze-charts.md) |
@@ -329,7 +329,7 @@ Fly safely, program a flight, and know the parts.
 | 5 | 12.5 Pre-flight checklist *(coming soon)* | [First flights](12-drones/lesson-plans/session-05-programming-tello-blocks.md) |
 | 6 | 12.8 Programming a drone *(coming soon)* | [Program a flight](12-drones/lesson-plans/session-06-programming-tello-python.md) |
 | 7 | 12.7 Building and setting up *(coming soon)* | [Building a kit](12-drones/lesson-plans/session-07-building-a-quad-kit.md) |
-| 8 | 12.9 Drones on the farm *(coming soon)* | [Drones on the farm](12-drones/lesson-plans/session-08-uses-maintenance-logbook.md) |
+| 8 | 12.9 Drones on the farm *(coming soon)* | [Drones at work](12-drones/lesson-plans/session-08-uses-maintenance-logbook.md) |
 
 **Keep beside you:** [Controls and safety card](12-drones/handouts/controls-and-safety-card.md) · [Lipo battery safety](12-drones/handouts/lipo-battery-safety.md) · [Preflight checklist and logbook](12-drones/handouts/preflight-checklist-and-logbook.md)
 
