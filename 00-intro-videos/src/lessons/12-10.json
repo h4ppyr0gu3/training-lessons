@@ -1,0 +1,111 @@
+{
+  "id": "12.10",
+  "topic": 12,
+  "title": "FPV and other drones",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥽",
+      "picture": {"visual": "12-10/LateVideo"},
+      "lines": ["You timed code in milliseconds", "Drone: 20 metres per second", "Its video: 30 ms late"],
+      "takeaway": "How far does it fly in 30 ms?",
+      "narration": "You have timed code in milliseconds. Now a drone flies at twenty metres per second, and its video arrives thirty milliseconds late. How far does it fly in that time?"
+    },
+    {
+      "kind": "show",
+      "heading": "Five kinds of drone",
+      "visual": "12-10/Kinds",
+      "beats": [
+        {"text": "Camera drone", "narration": "A camera drone uses GPS. It holds its position by itself, but it is not made for racing."},
+        {"text": "FPV quad", "narration": "An FPV quad is fast and turns quickly. But most cannot hold their position, so the pilot corrects all the time."},
+        {"text": "Fixed wing", "narration": "A fixed-wing drone is a small aeroplane. Its wing makes the lift, so it can fly for longer. But it cannot hover."},
+        {"text": "VTOL", "narration": "{VTOL|V T O L} means vertical take-off and landing. It takes off like a quad, and cruises like a plane. But it costs more."},
+        {"text": "Trainer drone", "narration": "A trainer drone is small and light, with propeller guards. It is good indoors, but not in wind."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "FPV: two separate links",
+      "visual": "12-10/TwoLinks",
+      "beats": [
+        {"text": "Video link", "narration": "FPV means first person view. The pilot flies by the drone's own live camera. The camera feeds the video transmitter, or {VTX|V T X}. Its antenna sends the picture to goggles, or a screen."},
+        {"text": "Control link", "narration": "The control link is separate: radio, receiver, flight controller. One link can fail while the other still works."},
+        {"text": "Analog or digital", "narration": "Analog video has lower quality, and fades to noise. Digital video is sharper, but it costs more, and it can freeze."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Latency: delay becomes distance",
+      "visual": "12-10/LatencySum",
+      "beats": [
+        {"text": "speed × time", "narration": "This delay is called latency. Distance is speed times time. Thirty milliseconds is zero point zero three seconds. Twenty times zero point zero three is zero point six metres. The pilot sees where the drone was, not where it is."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Angle mode and Acro mode",
+      "visual": "12-10/AngleAcro",
+      "beats": [
+        {"text": "Angle: stick sets the tilt", "narration": "In Angle mode, the stick sets a tilt angle. Centre the stick, and the drone goes level."},
+        {"text": "Acro: stick sets the turn speed", "narration": "In Acro mode, or rate mode, the stick sets a rotation speed. Centre the stick, and it stops rotating, but it keeps its tilt."},
+        {"text": "Same stick, both modes", "narration": "The same stick, then centred. Angle goes level. Acro stays tilted, until the pilot pushes the other way."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Common FPV sizes",
+      "visual": "12-10/Sizes",
+      "beats": [
+        {"text": "Whoop · 3-inch · 5-inch", "narration": "A whoop is tiny, with a duct round each propeller. It flies indoors. A three-inch is bigger. A five-inch is the common size for racing and freestyle. It is fast, and it can injure badly."},
+        {"text": "What FPV is used for", "narration": "FPV is used for racing, for film, and to inspect roofs, bridges and tanks."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Rules and failsafe",
+      "visual": "12-10/Rules",
+      "beats": [
+        {"text": "An observer beside you", "narration": "Goggles hide the sky. So many authorities require an observer beside the pilot. The observer watches the drone directly, and can always talk to the pilot. FPV is not permission to fly out of sight."},
+        {"text": "Video uses radio power", "narration": "The video uses radio power. Some countries need a radio licence, or limit the power and the channels. Check your own authority."},
+        {"text": "Failsafe: test, props off", "narration": "Failsafe is what the drone does when the control link is lost. For example, it stops the motors and drops. Test it, propellers off: switch off the radio, and check what the motors do."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Which kind of drone?",
+      "steps": ["Learn to hover, in a classroom", "Photograph a roof, holding still", "Map a very large area in one flight"],
+      "seconds": 10,
+      "narration": "Pause the video. Choose a drone for each job. Hover in a classroom. Photograph a roof, holding still. Map a very large area in one flight."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: match the job",
+      "visual": "12-10/JobMatch",
+      "beats": [
+        {"text": "Job first, then drone", "narration": "One, a trainer drone. Two, a camera drone: it holds its position. Three, a fixed wing or a {VTOL|V T O L}: they fly for longer."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "picture": {"visual": "12-10/TiltQuiz"},
+      "question": "Acro mode. The drone is tilted right. You centre the stick. What happens?",
+      "options": ["It goes level", "It keeps its tilt"],
+      "correct": 1,
+      "why": "In Acro, a centred stick means rotation speed 0.",
+      "narration": "You are in Acro mode, tilted to the right. You centre the stick. Does the drone go level, or keep its tilt?",
+      "reveal": "It keeps its tilt. A centred stick means a rotation speed of zero."
+    },
+    {
+      "kind": "recap",
+      "points": ["Choose the drone for the job", "Angle goes level. Acro keeps its tilt", "FPV: observer beside you, check your rules"],
+      "narration": "Remember. Choose the drone for the job. Angle goes level. Acro keeps its tilt. For FPV, have an observer beside you, and check your rules."
+    },
+    {
+      "kind": "next",
+      "title": "Drones at work",
+      "narration": "Next video: drones at work. Maps, inspection and mission plans."
+    }
+  ]
+}

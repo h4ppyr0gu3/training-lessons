@@ -40,7 +40,7 @@ The practice pages are written for a trainer with a group. If you are learning a
 | 9 | [Docker](#topic-9-docker) | Pack your whole system so it runs the same everywhere. | 7 |
 | 10 | [AI and Algorithms](#topic-10-ai-and-algorithms) | How machines learn from examples, and when not to trust them. | 11 |
 | 11 | [Speed and Big O](#topic-11-speed-and-big-o) | Why some programs crawl when the data grows, and how to fix them. | 11 |
-| 12 | [Drones](#topic-12-drones) | Fly safely, program a flight, and know the parts. | 9 |
+| 12 | [Drones](#topic-12-drones) | Fly safely, program a flight, and know the parts. | 11 |
 
 Topics 0 and 1 are for everyone, and you can do them side by side. After Topic 2 you may skip ahead to Drones for fun.
 
@@ -123,17 +123,17 @@ Let formulas do the work of the record book.
 | Step | Watch | Then practise |
 |---|---|---|
 | 1 | ▶ [3.1 From exercise book to spreadsheet](03-spreadsheets/videos/3-01-from-exercise-book-to-spreadsheet.mp4) (2:09)<br>▶ [3.2 Text, numbers and dates](03-spreadsheets/videos/3-02-text-numbers-and-dates.mp4) (2:25) | [Cells, rows and columns](03-spreadsheets/lesson-plans/session-01-cells-rows-columns.md) |
-| 2 | 3.3 Your first formula *(coming soon)* | [Your first formulas](03-spreadsheets/lesson-plans/session-02-first-formulas-and-formatting.md) |
-| 3 | 3.4 SUM and friends *(coming soon)*<br>3.5 Copying formulas and $ *(coming soon)* | [SUM, copying and $](03-spreadsheets/lesson-plans/session-03-functions-fill-handle-references.md) |
+| 2 | ▶ [3.3 Your first formula](03-spreadsheets/videos/3-03-your-first-formula.mp4) (2:15) | [Your first formulas](03-spreadsheets/lesson-plans/session-02-first-formulas-and-formatting.md) |
+| 3 | ▶ [3.4 SUM and friends](03-spreadsheets/videos/3-04-sum-and-friends.mp4) (2:08)<br>▶ [3.5 Copying formulas and $](03-spreadsheets/videos/3-05-copying-formulas-and.mp4) (2:19) | [SUM, copying and $](03-spreadsheets/lesson-plans/session-03-functions-fill-handle-references.md) |
 | 4 | — | [Sort, filter and charts](03-spreadsheets/lesson-plans/session-04-sort-filter-freeze-charts.md) |
 | 5 | 3.16 Sheet tabs *(coming soon)*<br>3.17 Links in a workbook *(coming soon)* | [Sheet tabs and links](03-spreadsheets/lesson-plans/session-05-sheet-tabs-and-links.md) |
-| 6 | 3.6 Making decisions with IF *(coming soon)*<br>3.14 When formulas break *(coming soon)* | [IF, and error messages](03-spreadsheets/lesson-plans/session-06-logic-if-and-errors.md) |
-| 7 | 3.7 Totals with conditions *(coming soon)* | [Totals with conditions](03-spreadsheets/lesson-plans/session-07-conditional-totals.md) |
-| 8 | 3.8 Lookups *(coming soon)* | [Lookups](03-spreadsheets/lesson-plans/session-08-lookups.md) |
-| 9 | 3.9 Cleaning messy text *(coming soon)* | [Cleaning messy text](03-spreadsheets/lesson-plans/session-09-cleaning-text.md) |
-| 10 | 3.10 Dates and money *(coming soon)* | [Dates and money](03-spreadsheets/lesson-plans/session-10-dates-and-money.md) |
-| 11 | 3.11 Live lists: UNIQUE, SORT, FILTER *(coming soon)*<br>3.12 Pivot tables *(coming soon)* | [Live lists and pivot tables](03-spreadsheets/lesson-plans/session-11-dynamic-arrays-and-pivot-tables.md) |
-| 12 | 3.13 Protecting the sheet *(coming soon)* | [Protecting the sheet](03-spreadsheets/lesson-plans/session-12-validation-and-conditional-formatting.md) |
+| 6 | ▶ [3.6 Making decisions with IF](03-spreadsheets/videos/3-06-making-decisions-with-if.mp4) (2:22)<br>▶ [3.14 When formulas break](03-spreadsheets/videos/3-14-when-formulas-break.mp4) (2:14) | [IF, and error messages](03-spreadsheets/lesson-plans/session-06-logic-if-and-errors.md) |
+| 7 | ▶ [3.7 Totals with conditions](03-spreadsheets/videos/3-07-totals-with-conditions.mp4) (2:32) | [Totals with conditions](03-spreadsheets/lesson-plans/session-07-conditional-totals.md) |
+| 8 | ▶ [3.8 Lookups](03-spreadsheets/videos/3-08-lookups.mp4) (2:33) | [Lookups](03-spreadsheets/lesson-plans/session-08-lookups.md) |
+| 9 | ▶ [3.9 Cleaning messy text](03-spreadsheets/videos/3-09-cleaning-messy-text.mp4) (2:07) | [Cleaning messy text](03-spreadsheets/lesson-plans/session-09-cleaning-text.md) |
+| 10 | ▶ [3.10 Dates and money](03-spreadsheets/videos/3-10-dates-and-money.mp4) (2:16) | [Dates and money](03-spreadsheets/lesson-plans/session-10-dates-and-money.md) |
+| 11 | ▶ [3.11 Live lists: UNIQUE, SORT, FILTER](03-spreadsheets/videos/3-11-live-lists-unique-sort-filter.mp4) (2:15)<br>▶ [3.12 Pivot tables](03-spreadsheets/videos/3-12-pivot-tables.mp4) (2:11) | [Live lists and pivot tables](03-spreadsheets/lesson-plans/session-11-dynamic-arrays-and-pivot-tables.md) |
+| 12 | ▶ [3.13 Protecting the sheet](03-spreadsheets/videos/3-13-protecting-the-sheet.mp4) (2:16) | [Protecting the sheet](03-spreadsheets/lesson-plans/session-12-validation-and-conditional-formatting.md) |
 | 13 | 3.15 When a spreadsheet isn't enough *(coming soon)* | [Project: the co-op ledger](03-spreadsheets/lesson-plans/session-13-capstone-coop-ledger-and-csv.md) |
 
 **Keep beside you:** [Spreadsheet basics step by step](03-spreadsheets/handouts/spreadsheet-basics-step-by-step.md) · [Formula cheat sheet](03-spreadsheets/handouts/formula-cheat-sheet.md) · [Practice exercises with answers](03-spreadsheets/handouts/practice-exercises-with-answers.md)
@@ -325,13 +325,14 @@ Fly safely, program a flight, and know the parts.
 | 1 | 12.1 Safety and the law *(coming soon)* | [Safety and the law](12-drones/lesson-plans/session-01-safety-and-the-law.md) |
 | 2 | 12.2 Battery safety *(coming soon)* | [Battery safety](12-drones/lesson-plans/session-02-lipo-battery-safety.md) |
 | 3 | 12.3 How a drone flies *(coming soon)*<br>12.6 Parts of a drone *(coming soon)* | [How a drone flies](12-drones/lesson-plans/session-03-how-a-quadcopter-flies.md) |
-| 4 | 12.4 The controls *(coming soon)* | [The controls](12-drones/lesson-plans/session-04-controls-and-simulator.md) |
+| 4 | 12.4 The controls *(coming soon)*<br>12.11 Simulators to try *(coming soon)* | [The controls](12-drones/lesson-plans/session-04-controls-and-simulator.md) |
 | 5 | 12.5 Pre-flight checklist *(coming soon)* | [First flights](12-drones/lesson-plans/session-05-programming-tello-blocks.md) |
 | 6 | 12.8 Programming a drone *(coming soon)* | [Program a flight](12-drones/lesson-plans/session-06-programming-tello-python.md) |
 | 7 | 12.7 Building and setting up *(coming soon)* | [Building a kit](12-drones/lesson-plans/session-07-building-a-quad-kit.md) |
-| 8 | 12.9 Drones on the farm *(coming soon)* | [Drones at work](12-drones/lesson-plans/session-08-uses-maintenance-logbook.md) |
+| 8 | 12.10 FPV and other drones *(coming soon)* | [FPV and other drones](12-drones/lesson-plans/session-08-fpv-and-other-drones.md) |
+| 9 | 12.9 Drones at work *(coming soon)* | [Drones at work](12-drones/lesson-plans/session-09-uses-maintenance-logbook.md) |
 
-**Keep beside you:** [Controls and safety card](12-drones/handouts/controls-and-safety-card.md) · [Lipo battery safety](12-drones/handouts/lipo-battery-safety.md) · [Preflight checklist and logbook](12-drones/handouts/preflight-checklist-and-logbook.md)
+**Keep beside you:** [Controls and safety card](12-drones/handouts/controls-and-safety-card.md) · [Lipo battery safety](12-drones/handouts/lipo-battery-safety.md) · [Preflight checklist and logbook](12-drones/handouts/preflight-checklist-and-logbook.md) · [Simulators to try](12-drones/handouts/simulators-to-try.md)
 
 [Back to the topics](#the-topics)
 

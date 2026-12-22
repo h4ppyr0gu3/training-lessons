@@ -7,219 +7,87 @@
   "scenes": [
     {
       "kind": "hook",
-      "emoji": "🚁",
-      "picture": {
-        "visual": "12-04/BikeAndDrone",
-        "props": {
-          "cues": [
-            [
-              0.151,
-              0.3443,
-              0.5551,
-              0.6688
-            ]
-          ]
-        }
-      },
-      "lines": [
-        "A bicycle goes four ways.",
-        "A drone does that too.",
-        "And it goes up and down."
-      ],
-      "takeaway": "Up, down, and turn on the spot",
-      "narration": "A bicycle goes forward, back, left and right. A drone does that too. But it also goes up and down, and it can turn on the spot. So it needs two sticks."
+      "emoji": "🎮",
+      "picture": {"visual": "12-04/TransmitHook"},
+      "lines": ["A client sends.", "A server does", "the work.", "Here: 4 numbers."],
+      "takeaway": "Four controls, two sticks",
+      "narration": "In the Internet topic, a client sent a request, and a server did the work. The transmitter in your hands sends four numbers to the drone, many times a second. The flight controller does the work. So what are the four numbers?"
     },
     {
       "kind": "show",
       "heading": "Four words, with your body",
       "visual": "12-04/FourWords",
-      "props": {
-        "cues": [
-          [
-            0.2794,
-            0.6403
-          ],
-          [
-            0.0375,
-            0.369,
-            0.5337
-          ],
-          [
-            0.0462,
-            0.5803
-          ],
-          [
-            0.0441,
-            0.5085
-          ]
-        ]
-      },
       "beats": [
-        {
-          "text": "Throttle",
-          "narration": "Four controls. Throttle: up and down. Lift your arms up."
-        },
-        {
-          "text": "Yaw",
-          "narration": "Yaw: turn on the spot. Turn your head, like a herder looking for a lost goat."
-        },
-        {
-          "text": "Pitch",
-          "narration": "Pitch: forward and back. Nod your head forward."
-        },
-        {
-          "text": "Roll",
-          "narration": "Roll: slide sideways. Lean your body to one side."
-        }
+        {"text": "Throttle", "narration": "Four controls. Throttle: up and down. Lift your arms up."},
+        {"text": "Yaw", "narration": "Yaw: turn on the spot. Turn your head left and right."},
+        {"text": "Pitch", "narration": "Pitch: tilt forward or back. Nod your head forward."},
+        {"text": "Roll", "narration": "Roll: tilt left or right. Lean your body to one side."}
       ]
     },
     {
       "kind": "show",
       "heading": "Mode 2: two sticks",
       "visual": "12-04/SticksDemo",
-      "props": {
-        "shows": [
-          "left",
-          "right"
-        ],
-        "cues": [
-          [
-            0.2038,
-            0.4245,
-            0.6629
-          ],
-          [
-            0.0194,
-            0.2338,
-            0.4128,
-            0.5804
-          ]
-        ]
-      },
+      "props": {"shows": ["left", "right"]},
       "beats": [
-        {
-          "text": "Left stick: throttle + yaw",
-          "narration": "In Mode 2, the most common mode, the left stick does height and turning. Push it up: throttle up, the drone climbs. Push it left or right: yaw, the drone turns on the spot."
-        },
-        {
-          "text": "Right stick: pitch + roll",
-          "narration": "The right stick does where it goes. Push it up: pitch forward. Pull it down: back. Push it left or right: roll, the drone slides sideways."
-        }
+        {"text": "Left stick: throttle + yaw", "narration": "In Mode 2, the most common mode, the left stick does height and turning. Push it up: throttle up, the drone climbs. Push it left or right: yaw, the drone turns on the spot."},
+        {"text": "Right stick: pitch + roll", "narration": "The right stick does where it goes. Push it up: pitch forward. Pull it down: back. Push it left or right: roll, the drone slides sideways."}
       ]
     },
     {
       "kind": "show",
       "heading": "Another way: Mode 1",
       "visual": "12-04/SticksDemo",
-      "props": {
-        "shows": [
-          "mode1"
-        ],
-        "cues": [
-          [
-            0.174,
-            0.286,
-            0.5595,
-            0.6963
-          ]
-        ]
-      },
+      "props": {"shows": ["mode1"]},
       "beats": [
-        {
-          "text": "Mode 1: throttle on the right",
-          "narration": "Some pilots use Mode 1. There, throttle and roll are on the right stick. Pick one mode. In our class we use Mode 2."
-        }
+        {"text": "Mode 1: throttle on the right", "narration": "Some pilots use Mode 1. There, throttle and roll are on the right stick. Choose one mode. In our class we use Mode 2."}
       ]
     },
     {
       "kind": "show",
-      "heading": "When the drone faces you",
-      "visual": "12-04/BackTowards",
-      "props": {
-        "cues": [
-          [
-            0.2993,
-            0.5116,
-            0.7358
-          ],
-          [
-            0.2334,
-            0.2988,
-            0.7204
-          ],
-          []
-        ]
-      },
+      "heading": "Sticks set targets",
+      "visual": "12-04/TargetDemo",
       "beats": [
-        {
-          "text": "Behind or facing?",
-          "narration": "Lead a cow from behind, and its left is your left. If it turns to face you, its left is your right."
-        },
-        {
-          "text": "Back towards you",
-          "narration": "A drone is the same. So beginners always keep the drone's back towards them."
-        },
-        {
-          "text": "Back towards you",
-          "narration": "Small and slow, like pouring milk."
-        }
+        {"text": "Halfway: 15° of 30°", "narration": "The sticks do not set the motor speeds. They set targets. Push the right stick halfway up. If the maximum tilt is thirty degrees, the target is fifteen. The flight controller changes the motors until the drone matches the target."},
+        {"text": "Let go: what happens?", "narration": "Let go of the stick. In self-levelling mode, the target is zero again, so the drone goes level. In rate mode, also called acro, it stays tilted. Beginners use self-levelling mode."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Orientation: where is the nose?",
+      "visual": "12-04/FacingYou",
+      "beats": [
+        {"text": "Its back towards you", "narration": "Orientation means which way the nose points. The drone's back is towards you. Push roll right, and it moves to your right."},
+        {"text": "Facing you: reversed", "narration": "Now it faces you. Its right is on your left. Push roll right. It moves to its own right, so you see it go left."},
+        {"text": "Back towards you", "narration": "Push forward, and it comes towards you. So beginners always keep the drone's back towards them. Small, slow stick movements."}
       ]
     },
     {
       "kind": "try",
       "task": "Thumbs up, like two sticks.",
       "seconds": 12,
-      "narration": "Pause the video. Hold your two thumbs up like sticks. Take off: left thumb slowly up. Turn right: left thumb right. Forward: right thumb up. Land: left thumb slowly down. Ask a friend to call the moves. Then press play.",
-      "picture": {
-        "visual": "12-04/ThumbMoves",
-        "props": {
-          "cues": [
-            [
-              0.1306,
-              0.214,
-              0.2848,
-              0.3445,
-              0.5575
-            ]
-          ]
-        }
-      }
+      "narration": "Pause the video. Hold your two thumbs up like sticks. Take off: left thumb slowly up. Turn right: left thumb right. Forward: right thumb up. Land: left thumb slowly down. Ask someone to call the moves. Then press play.",
+      "picture": {"visual": "12-04/ThumbMoves"}
     },
     {
       "kind": "quiz",
-      "question": "Mode 2: slide right. Which stick?",
-      "options": [
-        "Left stick, push right",
-        "Right stick, push right"
-      ],
+      "question": "It faces you. Push roll right. You see it go…",
+      "options": ["to your right", "to your left"],
       "correct": 1,
-      "why": "Left stick right is yaw. Sliding sideways is roll.",
-      "narration": "In Mode 2, you want to slide sideways to the right. Which stick, which way? Choose.",
-      "reveal": "The right stick, pushed right. That is roll.",
-      "picture": {
-        "visual": "12-04/SlideQuiz",
-        "props": {
-          "cues": [
-            [
-              0.7246
-            ]
-          ]
-        }
-      }
+      "why": "Its right side is on your left.",
+      "narration": "The drone faces you. You push roll right. Which way do you see it go? Choose.",
+      "reveal": "To your left. The drone uses its own left and right, and its right side is on your left.",
+      "picture": {"visual": "12-04/FacingQuiz"}
     },
     {
       "kind": "recap",
-      "points": [
-        "Left stick: throttle + yaw",
-        "Right stick: pitch + roll",
-        "Keep its back towards you"
-      ],
-      "narration": "Remember. In Mode 2, the left stick is throttle and yaw. The right stick is pitch and roll. And keep the drone's back towards you."
+      "points": ["Left: throttle + yaw. Right: pitch + roll", "Sticks set targets", "Keep its back towards you"],
+      "narration": "Remember. In Mode 2, the left stick is throttle and yaw. The right stick is pitch and roll. The sticks set targets, and the flight controller does the rest. And keep the drone's back towards you."
     },
     {
       "kind": "next",
-      "title": "Pre-flight checklist",
-      "narration": "Next video: the checklist we do before every flight."
+      "title": "Simulators to try",
+      "narration": "Next video: simulators you can try."
     }
   ]
 }

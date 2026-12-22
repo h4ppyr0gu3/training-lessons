@@ -1,0 +1,100 @@
+{
+  "id": "12.11",
+  "topic": 12,
+  "title": "Simulators to try",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🎮",
+      "picture": {"visual": "12-11/ErrorIsFree"},
+      "lines": ["Python error: costs nothing", "Real crash: parts, or an injury", "Simulator crash: costs nothing"],
+      "takeaway": "Make your mistakes in the simulator",
+      "narration": "In Python, you ran a program, read the error, and ran it again. The mistake cost nothing. A real drone crash can break a propeller or a motor, or injure someone. In a simulator, you press one key and fly again."
+    },
+    {
+      "kind": "show",
+      "heading": "Start here: fpv0",
+      "visual": "12-11/Fpv0",
+      "beats": [
+        {"text": "Free, in the browser", "narration": "Start with {fpv0|F P V zero}. It is free, and it needs no account. Open {fpv0.com|F P V zero dot com} in the browser, on a phone or a PC. The device needs at least four gigabytes of memory."},
+        {"text": "Press ANGLE first", "narration": "There are two modes. Acro is the harder mode. So press ANGLE first. Now push the right stick, and let go. The drone goes level by itself."},
+        {"text": "Mode 2 sticks, or keys", "narration": "The two sticks on the screen use Mode 2. On a keyboard, W and S are throttle. A and D are yaw. The arrow keys are pitch and roll. R puts you back at the start."},
+        {"text": "Then it works offline", "narration": "Install it from the browser. It is only about one point four megabytes. After that, it works without internet."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two programs to install",
+      "visual": "12-11/TwoPrograms",
+      "beats": [
+        {"text": "Static Horizon", "narration": "Static Horizon is made for weak laptops. Four gigabytes of memory is enough, and it needs no separate graphics card. It is free for personal use. A paid training centre should ask the author first."},
+        {"text": "FPV.SkyDive", "narration": "{FPV.SkyDive|F P V Sky Dive} is free on Steam. It wants eight gigabytes of memory and a graphics card. On a weak computer, use one of the other two."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Test your drone code",
+      "visual": "12-11/TelloSim",
+      "beats": [
+        {"text": "Change one line", "narration": "Soon you will fly a small Tello drone with Python. This library lets you test that code without a drone. Install it with pip. Then change the import line, from {djitellopy|D J I tello pie}, to {djitellopySim|D J I tello pie sim}."},
+        {"text": "Same code, no drone", "narration": "The rest stays the same. Connect. Take off. Move forward one hundred centimetres. Turn ninety degrees. Land. The drone flies in a window on your screen."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Real flight code, pretend drone",
+      "visual": "12-11/Sitl",
+      "beats": [
+        {"text": "SITL", "narration": "Mission Planner is a free Windows program for planning flights. It has a simulator called {SITL|sittle}: software in the loop. The real flight code runs on your computer, and controls a pretend drone."},
+        {"text": "Model first, then click", "narration": "Open the Simulation tab. Choose the frame under Model first. Then click the multirotor. Put waypoints on the map, and watch the drone fly them. It needs a stronger computer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your practice plan",
+      "visual": "12-11/PracticePlan",
+      "beats": [
+        {"text": "3 times each, no crash", "narration": "Practise in this order, in Angle mode. One, hover for thirty seconds. Two, fly a square. Three, fly a figure of eight. Four, land on a mark. Do each one three times without a crash. Then go to the next."},
+        {"text": "Nose-in, then Acro", "narration": "Five, nose-in. The drone faces you, so left and right look reversed. Six, only now, try Acro."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Closer to real flying",
+      "visual": "12-11/RealSticks",
+      "beats": [
+        {"text": "Sticks are better than keys", "narration": "A key is only on or off. A stick can move a little. So a USB controller, or a radio in joystick mode, is better than keys."},
+        {"text": "Skill is not permission", "narration": "But simulator skill is not permission to fly outside. The law, and your trainer's rules, still apply."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Hover for 30 seconds.",
+      "steps": ["Open fpv0.com", "Press ANGLE", "Take off, and hold still"],
+      "hint": "No internet? Write down which simulator fits your computer, and why.",
+      "seconds": 10,
+      "narration": "Pause the video. Open {fpv0.com|F P V zero dot com}, and press ANGLE. Take off, and hover for thirty seconds. No internet? Then write down which simulator fits your computer, and why."
+    },
+    {
+      "kind": "quiz",
+      "question": "4 GB of memory, no graphics card. Which one can you use to practise hovering?",
+      "options": ["FPV.SkyDive", "Static Horizon", "Neither"],
+      "correct": 1,
+      "why": "It is made for weak laptops. SkyDive wants 8 GB and a graphics card.",
+      "narration": "Your laptop has four gigabytes of memory, and no graphics card. Which one can you use to practise hovering? {FPV.SkyDive|F P V Sky Dive}, Static Horizon, or neither?",
+      "reveal": "Static Horizon. It is made for weak laptops. {FPV.SkyDive|F P V Sky Dive} wants eight gigabytes and a graphics card."
+    },
+    {
+      "kind": "recap",
+      "points": ["Start with fpv0, in ANGLE mode", "Test Python code with djitellopy-sim", "3 times without a crash, then the next step"],
+      "narration": "Remember. Start with {fpv0|F P V zero}, in Angle mode. Test your Python code in a simulator before a real flight. And do each step three times without a crash, before the next."
+    },
+    {
+      "kind": "next",
+      "title": "Pre-flight checklist",
+      "narration": "Next video: the pre-flight checklist, before every real flight."
+    }
+  ]
+}

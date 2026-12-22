@@ -9,20 +9,20 @@
       "kind": "hook",
       "emoji": "🛠️",
       "picture": {"visual": "12-07/PropsOffHook"},
-      "lines": ["A fast propeller", "can cut a finger.", "On the bench:", "propellers off."],
+      "lines": ["You test code", "one part at a time.", "Test a drone", "the same way."],
       "takeaway": "Props off on the bench.",
-      "narration": "A propeller spinning fast can cut a finger badly. So on the bench, while we build and test, the propellers are always off. Say it with me: props off on the bench."
+      "narration": "You test a Python program one small part at a time. We build a drone the same way. But here, a mistake can cut a hand. The tip of a five-inch propeller, at twenty thousand turns a minute, moves at about {480 km/h.|four hundred and eighty kilometres an hour.} So, on the bench, always: propellers off."
     },
     {
       "kind": "show",
       "heading": "Build it, step by step",
       "visual": "12-07/BuildSteps",
       "beats": [
-        {"text": "1. Frame", "narration": "Follow your kit's own instructions. The general order: screw the frame together and mark the front with tape."},
-        {"text": "2. Motors", "narration": "Then screw one motor on each arm, with the screws the kit gives. Screws that are too long can damage the motor."},
-        {"text": "3. ESCs", "narration": "Connect the motors to the {ESCs|E S seas}."},
-        {"text": "Red = +  ·  Black = −", "narration": "The trainer solders the battery lead if needed. Red to plus, black to minus. Check twice. Soldering is trainer-led, with safety glasses, and never with a battery plugged in."},
-        {"text": "4. Arrow to the FRONT", "narration": "Mount the flight controller with its arrow pointing to the front. Otherwise it corrects the wrong way, and the drone crashes."},
+        {"text": "1. Frame", "narration": "Follow your kit's own instructions. The general order: screw the frame together and mark the front with tape. Every later step depends on the front."},
+        {"text": "2. Motors", "narration": "Then screw one motor on each arm, with the screws the kit gives. Screws that are too long can touch the wire inside the motor and cause a short circuit."},
+        {"text": "3. ESCs", "narration": "Connect the motors to the {ESCs|E S seas}. Each motor has three wires."},
+        {"text": "Red = +  ·  Black = −", "narration": "The trainer solders the battery lead if needed. Red to plus, black to minus. Check twice, because reversed wires can destroy the electronics. Soldering is trainer-led, with safety glasses, and never with a battery plugged in."},
+        {"text": "4. Arrow to the FRONT", "narration": "Mount the flight controller with its arrow pointing to the front. The arrow tells the sensors which way is forward. Otherwise it corrects the wrong way, and the drone crashes."},
         {"text": "5. Receiver · tidy wires", "narration": "Then connect the receiver, and tie the wires so nothing can touch a propeller."}
       ]
     },
@@ -31,8 +31,8 @@
       "heading": "Test before power",
       "visual": "12-07/PowerTest",
       "beats": [
-        {"text": "No long beep = no short", "narration": "With a multimeter, test the battery lead. A beep that keeps going means a short. Stop and find it."},
-        {"text": "Smoke stopper first", "narration": "For the very first power-up, plug the battery in through a smoke stopper. If something is wrong, it limits the power, so parts do not burn."}
+        {"text": "No long beep = no short", "narration": "With a multimeter, test the battery lead for a short circuit: a direct path from plus to minus. A beep that keeps going means a short. Stop and find it."},
+        {"text": "Smoke stopper first", "narration": "A LiPo can push one hundred amps or more through a short. So for the very first power-up, plug the battery in through a smoke stopper. If something is wrong, it limits the current, so parts do not burn."}
       ]
     },
     {
@@ -41,8 +41,8 @@
       "visual": "12-07/LaptopSetup",
       "beats": [
         {"text": "USB + a free program", "narration": "Connect the flight controller to the laptop with {USB.|U S B.} Open a free program, like Betaflight Configurator, or Mission Planner or {QGroundControl|Q Ground Control} for ArduPilot."},
-        {"text": "Tilts the same way?", "narration": "Tilt the drone. The picture on the screen should tilt the same way."},
-        {"text": "Correct bar moves?", "narration": "Move each stick. The right bar should move."}
+        {"text": "Tilts the same way?", "narration": "Tilt the drone. The picture on the screen should tilt the same way. This proves that the arrow is right."},
+        {"text": "Correct bar moves?", "narration": "Move each stick. The matching bar should move."}
       ]
     },
     {
@@ -52,7 +52,7 @@
       "beats": [
         {"text": "One motor at a time", "narration": "Now the motor test. Props off! Spin one motor at a time, slowly."},
         {"text": "Right motor? Right way?", "narration": "Is it the right motor? Is it turning the right way? A small piece of tape on the motor shows it."},
-        {"text": "Wrong way? Two fixes", "narration": "Wrong way? Change it in the {ESC|E S C} settings, or swap any two of its three wires."}
+        {"text": "Wrong way? Two fixes", "narration": "Wrong way? Change it in the {ESC|E S C} settings, or unplug the battery and swap any two of its three wires. This reverses the order of the power, so the motor turns the other way."}
       ]
     },
     {
@@ -83,12 +83,12 @@
     {
       "kind": "recap",
       "points": ["Props off on the bench", "Arrow to the front", "Smoke stopper first"],
-      "narration": "Remember. Props off on the bench. Flight controller arrow to the front. And the first power-up goes through a smoke stopper."
+      "narration": "Remember. Props off on the bench. Flight controller arrow to the front, so it corrects the right way. And the first power-up goes through a smoke stopper."
     },
     {
       "kind": "next",
-      "title": "Drones on the farm",
-      "narration": "Next video: how drones help on the farm, and what they cannot do."
+      "title": "FPV and other drones",
+      "narration": "Next video: {FPV|F P V} and other kinds of drones."
     }
   ]
 }

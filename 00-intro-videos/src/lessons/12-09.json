@@ -1,82 +1,154 @@
 {
   "id": "12.9",
   "topic": 12,
-  "title": "Drones on the farm",
+  "title": "Drones at work",
   "accent": "#1F6FB2",
   "soft": "#D7E8F6",
   "scenes": [
     {
       "kind": "hook",
-      "emoji": "⛰️",
-      "picture": {"visual": "12-09/HillYouCarry"},
-      "lines": ["Climb a hill:", "you see far.", "A drone: a hill", "you can carry."],
-      "takeaway": "It is a tool. You are the farmer.",
-      "narration": "When cattle wander off, a herder climbs a hill to see far. A drone is a hill you can carry. It lets you see a whole field from above. But it is a tool, like binoculars. It does not replace the farmer."
+      "emoji": "🔋",
+      "picture": {
+        "visual": "12-09/RoundUp"
+      },
+      "lines": [
+        "Job: 14.2 minutes.",
+        "Battery: 14 safe minutes.",
+        "How many batteries?"
+      ],
+      "takeaway": "Drones at work need a plan with numbers",
+      "narration": "You know how to round up. A job needs {14.2|fourteen point two} minutes in the air. One battery gives {14|fourteen} safe minutes. How many batteries do you take? One is not enough. Work with drones needs a plan with numbers."
     },
     {
       "kind": "show",
-      "heading": "Crop checks",
-      "visual": "12-09/CropCheck",
-      "beats": [
-        {"text": "Fly over, take photos", "narration": "Fly over the field and take photos."},
-        {"text": "Spot the bad patch", "narration": "You can see patches where plants are yellow, dry, waterlogged or eaten."},
-        {"text": "Then walk there", "narration": "Then walk to that patch and check with your own eyes."}
-      ]
-    },
-    {
-      "kind": "show",
-      "heading": "Look, and count",
-      "visual": "12-09/LookAndCount",
-      "beats": [
-        {"text": "Fences · Water", "narration": "Look along fences, water troughs, dams and irrigation lines."},
-        {"text": "Animals", "narration": "Count animals."},
-        {"text": "After a storm", "narration": "After a storm, see which fields, roads and bridges are damaged without walking into danger."}
-      ]
-    },
-    {
-      "kind": "show",
-      "heading": "Make a map",
+      "heading": "Mapping",
       "visual": "12-09/MapSurvey",
       "beats": [
-        {"text": "Many photos → one map", "narration": "Special software can join many photos into one map of the farm."},
-        {"text": "Measure and plan", "narration": "You can measure a field or plan drainage."},
-        {"text": "Bigger drone, more training", "narration": "This needs bigger drones and more training."}
+        {
+          "text": "Many photos → one map",
+          "narration": "Mapping: the drone flies in rows, and takes photos that overlap. Software finds the same points in many photos, and joins them into one map."
+        },
+        {
+          "text": "Measure distance and area",
+          "narration": "On the map you can measure distance and area. This usually needs a bigger drone and more training."
+        }
       ]
     },
     {
       "kind": "show",
-      "heading": "Spraying is special",
+      "heading": "More jobs for drones",
+      "visual": "12-09/Jobs",
+      "beats": [
+        {
+          "text": "Inspection",
+          "narration": "Inspection: look closely at a roof, a bridge or a power line, without climbing. Near power lines, get the owner's written permission."
+        },
+        {
+          "text": "Agriculture",
+          "narration": "Agriculture: a photo shows where the crop is weak. Then a person checks that place on the ground."
+        },
+        {
+          "text": "Search and rescue",
+          "narration": "Search and rescue: a thermal camera shows heat, so it helps to find a person. The rescue team is in command."
+        },
+        {
+          "text": "Film",
+          "narration": "Film: the pilot flies, and a second person controls the camera."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Spraying needs a licence",
       "visual": "12-09/Spraying",
       "beats": [
-        {"text": "Not for beginners", "narration": "Some big drones spray pesticide or fertiliser. This is not for beginners."},
-        {"text": "Licensed operators only", "narration": "In many countries it needs special licences, training and permissions, for flying and for the chemicals."},
-        {"text": "Chemicals can harm", "narration": "Chemicals can harm people, animals, water and bees."},
-        {"text": "Ask both authorities", "narration": "Check with your civil aviation authority and agriculture authority."}
+        {
+          "text": "Not for beginners",
+          "narration": "Some big drones spray pesticide or fertiliser. This is not for beginners."
+        },
+        {
+          "text": "Licensed operators only",
+          "narration": "In many countries it needs special licences, training and permissions, for flying and for the chemicals."
+        },
+        {
+          "text": "Chemicals can harm",
+          "narration": "Chemicals can harm people, animals, water and bees."
+        },
+        {
+          "text": "Ask both authorities",
+          "narration": "Check with your civil aviation authority and agriculture authority."
+        }
       ]
     },
     {
       "kind": "show",
-      "heading": "A helper, not magic",
+      "heading": "Plan a mission with numbers",
+      "visual": "12-09/MissionPlan",
+      "beats": [
+        {
+          "text": "The area",
+          "narration": "Now plan a mapping job. The site is {400|four hundred} metres by {300|three hundred} metres. That is {12|twelve} hectares."
+        },
+        {
+          "text": "The rows",
+          "narration": "Each photo is {100|one hundred} metres wide. With seventy percent overlap, the rows are {30|thirty} metres apart. That makes {10|ten} rows, about {4.3|four point three} kilometres."
+        },
+        {
+          "text": "The time",
+          "narration": "At five metres per second, that is {14.2|fourteen point two} minutes."
+        },
+        {
+          "text": "The reserve",
+          "narration": "This battery lasts {20|twenty} minutes in the air. We land at thirty percent, so we use only {14|fourteen} minutes."
+        },
+        {
+          "text": "The batteries",
+          "narration": "{14.2|Fourteen point two} divided by {14|fourteen} is just over one. Round up: two batteries. Take one more as a spare."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Know the limits",
       "visual": "12-09/Limits",
       "beats": [
-        {"text": "Strong wind ✗ · Rain ✗", "narration": "Drones do not fly well in strong wind or rain."},
-        {"text": "Short battery life", "narration": "Batteries last a short time."},
-        {"text": "Special permission", "narration": "Night flying and flying out of sight usually need special permission."},
-        {"text": "Is a drone the best tool?", "narration": "And sometimes walking, binoculars or a ladder is cheaper and safer."}
+        {
+          "text": "Strong wind ✗ · Rain ✗",
+          "narration": "Drones do not fly well in strong wind or rain."
+        },
+        {
+          "text": "Short battery life",
+          "narration": "Batteries last a short time."
+        },
+        {
+          "text": "Special permission",
+          "narration": "Night flying and flying out of sight usually need special permission."
+        },
+        {
+          "text": "Is a drone the best tool?",
+          "narration": "And sometimes walking, binoculars or a ladder is cheaper and safer."
+        }
       ]
     },
     {
       "kind": "try",
-      "task": "Plan a farm job.",
-      "picture": {"visual": "12-09/ThreeQuestions"},
+      "task": "Plan one job near you.",
+      "picture": {
+        "visual": "12-09/ThreeQuestions"
+      },
       "seconds": 12,
-      "narration": "Pause the video. Think of one job on a farm you know. Answer three questions. What is the job? Is a drone really the best tool? What could go wrong? Tell a friend. Then press play."
+      "narration": "Pause the video. Think of one job near you. Answer three questions. What is the job? Is a drone really the best tool? What could go wrong? Write your answers. Then press play."
     },
     {
       "kind": "quiz",
       "question": "“Spray my tomatoes with your small drone!”",
-      "picture": {"visual": "12-09/TomatoQuiz"},
-      "options": ["Yes, if the field is small", "No: refer him to a licensed operator"],
+      "picture": {
+        "visual": "12-09/TomatoQuiz"
+      },
+      "options": [
+        "Yes, if the field is small",
+        "No: refer him to a licensed operator"
+      ],
       "correct": 1,
       "why": "It can harm people, animals, water and bees.",
       "narration": "A farmer asks you to spray his tomatoes with your small drone. What do you say? A: yes, if the field is small. B: no, refer him to a licensed operator.",
@@ -84,14 +156,19 @@
     },
     {
       "kind": "recap",
-      "points": ["Look, count, map", "Spraying = licence", "A helper, not magic"],
-      "narration": "Remember. Drones help you look, count and map. Spraying needs a special licence. And a drone is a helper, not magic."
+      "points": [
+        "Overlapping photos make one map",
+        "Plan: area, time, reserve, batteries",
+        "Spraying = licence",
+        "Limits: wind, rain, battery, law"
+      ],
+      "narration": "Remember. Overlapping photos make one map. Plan the area, the time, the reserve and the batteries. Spraying needs a special licence. And check the limits: wind, rain, battery and law."
     },
     {
       "kind": "next",
-      "title": "Practise safely",
+      "title": "Now build something useful",
       "end": true,
-      "narration": "That is the end of the drone series, and of the whole course. Well done! Keep practising on the simulator, keep your logbook, and always check the rules first."
+      "narration": "This is the end of the whole course. Well done! You can write Python, design a database, publish a website, and plan and program a safe flight. Choose one real problem near you, and build something for it. When you fly, always check the rules first."
     }
   ]
 }

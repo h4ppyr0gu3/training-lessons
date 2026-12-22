@@ -2,15 +2,15 @@
 
 > **Safety first, flying second.** Nobody touches a real drone until they have passed Session 1 (law and safety) and Session 2 (battery safety).
 
-**Topic 12 of the course** · **8 sessions** (as in the learning plan) · about **11 hours** of class time (3 × 75 min + 5 × 90 min), plus practice sessions · **Videos:** 12.1–12.9
+**Topic 12 of the course** · **9 sessions** · about **12.5 hours** of class time (3 × 75 min + 6 × 90 min), plus practice sessions · **Videos:** 12.1–12.11
 
 ## Objective
 
-Learners fly safely and legally, understand how a drone flies, program one, and can build and maintain a basic quadcopter for farm work.
+Learners fly safely and legally, explain how a quadcopter flies and is controlled, program one in Python, and can build, test and maintain a basic quadcopter for real work.
 
 ## Who this is for
 
-Adults who have finished **Programming** (Topic 2). They can run a Python file from Thonny and from the terminal. Most have an Android phone. Many come from farming families. The other topics (spreadsheets, apps, Docker and so on) are useful but not needed, so this topic can also run earlier as a motivating break.
+Adults who have finished **Programming** (Topic 2). They can run a Python file from Thonny and from the terminal. Most have an Android phone. This is the last topic of the course, so it uses technical words, numbers and code, not the everyday comparisons of the early topics. Only Programming is required, but learners get more from it at the end.
 
 ## Prerequisites (before this)
 
@@ -26,29 +26,31 @@ Adults who have finished **Programming** (Topic 2). They can run a Python file f
 
 | Code | Outcome | Taught in | Checked in |
 |---|---|---|---|
-| DR1 | Follow safety and the law: registration with the national civil aviation authority, no-fly zones, line of sight, privacy | S1 (S5, S8 again) | S8 station 1; S1 check |
-| DR2 | Charge, store and inspect LiPo batteries safely, and act on a puffed or burning battery | S2 (S5–S8 again) | S8 station 2; S2 check |
-| DR3 | Explain how changing four motor speeds makes a quadcopter climb, turn, tilt and move | S3 | S8 station 3; S3 check |
-| DR4 | Use throttle, yaw, pitch and roll in a simulator, then on a trainer drone | S4 (simulator), S5 (trainer drone) | S8 station 4; S4 and S5 checks |
-| DR5 | Complete a pre-flight checklist and keep a logbook every flight | S5, S6, S8 | S8 stations 4 and 6 |
-| DR6 | Program a trainer drone (e.g. Tello) with blocks and with Python | S5 (blocks), S6 (Python) | S8 station 5; S5 and S6 checks |
-| DR7 | Name the parts and build a quad from a kit, with props-off testing | S3 (parts), S7 (build) | S7 check; S8 station 7 |
-| DR8 | Describe farm uses (crop checks, surveying, mapping), and know that spraying needs special licensing | S8 | S8 mission plan (spraying trick card); S8 check |
+| DR1 | Follow safety and the law: registration with the national civil aviation authority, no-fly zones, line of sight, privacy | S1 (S5, S9 again) | S9 station 1; S1 check |
+| DR2 | Charge, store and inspect LiPo batteries safely, and act on a puffed or burning battery | S2 (S5–S9 again) | S9 station 2; S2 check |
+| DR3 | Explain how changing four motor speeds makes a quadcopter climb, turn, tilt and move | S3 | S9 station 3; S3 check |
+| DR4 | Use throttle, yaw, pitch and roll in a simulator, then on a trainer drone | S4 (simulator), S5 (trainer drone) | S9 station 4; S4 and S5 checks |
+| DR5 | Complete a pre-flight checklist and keep a logbook every flight | S5, S6, S9 | S9 stations 4 and 6 |
+| DR6 | Program a trainer drone (e.g. Tello) with blocks and with Python | S5 (blocks), S6 (Python) | S9 station 5; S5 and S6 checks |
+| DR7 | Name the parts and build a quad from a kit, with props-off testing | S3 (parts), S7 (build) | S7 check; S9 station 7 |
+| DR8 | Plan a drone mission for real work (mapping, inspection, agriculture, search and rescue), and know that spraying needs special licensing | S9 | S9 mission plan (spraying trick card); S9 check |
+| DR9 | Explain what FPV is, choose the right kind of drone for a job, and practise in a simulator | S8 (S4 simulator) | S8 check |
 
 **Key words:** quadcopter, propeller (CW/CCW), throttle, yaw, pitch, roll, flight controller, ESC, LiPo, line of sight, no-fly zone.
 
-## Sessions (8 × 75–90 minutes)
+## Sessions (9 × 75–90 minutes)
 
 | # | Session | Outcomes | Main activity | Real drone? | Videos |
 |---|---|---|---|---|---|
 | 1 | [Safety and the law](session-01-safety-and-the-law.md) | DR1 | Map game: where can we fly? | No | 12.1 |
 | 2 | [LiPo battery safety](session-02-lipo-battery-safety.md) | DR2 | Battery inspection station | Batteries only | 12.2 |
 | 3 | [How a quadcopter flies](session-03-how-a-quadcopter-flies.md) | DR3, DR7 (parts) | Human quadcopter + paper propellers | No | 12.3, 12.6 |
-| 4 | [Controls and simulator](session-04-controls-and-simulator.md) | DR4 | Simulator or "stick drill" practice | No | 12.4 |
+| 4 | [Controls and simulator](session-04-controls-and-simulator.md) | DR4 | Simulator or "stick drill" practice | No | 12.4, 12.11 |
 | 5 | [First flights and block coding (Tello)](session-05-programming-tello-blocks.md) | DR4, DR5, DR6 | Pre-flight check, hover, block mission | Yes (small, indoor) | 12.5, 12.8 |
 | 6 | [Programming the Tello with Python](session-06-programming-tello-python.md) | DR6, DR5 | Square mission in Python, run from the terminal | Yes | 12.8 |
 | 7 | [Building a quad from a kit](session-07-building-a-quad-kit.md) | DR7 | Assemble, solder (trainer-led), props-off test | Kit, props off | 12.6, 12.7 |
-| 8 | [Uses, maintenance and the logbook](session-08-uses-maintenance-logbook.md) | DR8, DR5 + final check of all | Plan a farm mission; final practical | Yes (optional) | 12.9 |
+| 8 | [FPV and other drones](session-08-fpv-and-other-drones.md) | DR9 | Compare drone types; Angle and Acro in a simulator | No | 12.10 |
+| 9 | [Uses, maintenance and the logbook](session-09-uses-maintenance-logbook.md) | DR8, DR5 + final check of all | Plan a real mission; final practical | Yes (optional) | 12.9 |
 
 If time is short: Sessions 1–6 are the core. Session 7 can be a trainer demonstration only (DR7 is then checked with the card game and parts naming).
 
@@ -94,12 +96,12 @@ Prices change and differ by country. **Check local prices and what is legal to i
   - in the terminal: `pip install djitellopy` (Windows: `py -m pip install djitellopy`; Linux: `python3 -m pip install djitellopy`).
   - It also installs helper libraries for the drone's camera (NumPy, OpenCV, PyAV, Pillow), so it is a large download. Do it once per laptop, or copy the installers on the offline USB stick.
 - **Tello app** or **Tello EDU app** (block coding) on Android; **DroneBlocks** is another block-coding option. Check current availability in your app store.
-- **Simulator**: free and low-cost drone simulators exist for PC and phone. Search for "drone flight simulator" or "FPV simulator"; check current cost, system needs and offline use before choosing. If none works on your laptops, use the stick-drill fallback in Session 4.
+- **Simulator**: start with fpv0 (fpv0.com), which is free and runs in the browser. The full list, with computer needs and a practice plan, is in [Simulators to Try](../handouts/simulators-to-try.md). If none works on your laptops, use the stick-drill fallback in Session 4.
 - **Betaflight Configurator** or **ArduPilot Mission Planner / QGroundControl** (free) for the kit build.
 
 ## Assessment (from "How we check")
 
-**The main check** is a supervised practical, done at the end of Session 8:
+**The main check** is a supervised practical, done at the end of Session 9:
 
 1. the **pre-flight checklist**, out loud;
 2. a **short flight pattern**: take off, a small square, land. Either flown with the sticks (Tello app) or the same pattern run as a **Python program**;
@@ -123,7 +125,7 @@ The trainer can say "LAND!" and take over at any time. The stations below cover 
 
 Tick only when the learner **showed** it. Write the date.
 
-| Learner | DR1 law | DR2 battery | DR3 how it flies | DR4 controls | DR5 checklist + logbook | DR6 code (blocks / Python) | DR7 parts + build | DR8 farm uses |
+| Learner | DR1 law | DR2 battery | DR3 how it flies | DR4 controls | DR5 checklist + logbook | DR6 code (blocks / Python) | DR7 parts + build | DR8 missions | DR9 FPV |
 |---|---|---|---|---|---|---|---|---|
 | | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ / ☐ | ☐ | ☐ |
 | | ☐ | ☐ | ☐ | ☐ | ☐ | ☐ / ☐ | ☐ | ☐ |
@@ -136,7 +138,7 @@ Tick only when the learner **showed** it. Write the date.
 
 | Difficulty | What helps |
 |---|---|
-| Fear of breaking the drone | Say: "Propellers are like sandals: they wear out and we replace them." Start with prop guards and low height |
+| Fear of breaking the drone | Say: "Propellers are consumable parts: they wear out and we replace them." Start with prop guards and low height |
 | Mixing up yaw and roll | Hands-on: yaw = turning your head; roll = leaning your body sideways. Repeat often |
 | Left/right confusion when drone faces the learner | Always start with the drone's back facing the pilot. Practise "nose-in" only much later |
 | Laptop has no internet after joining drone Wi-Fi | Normal. Install everything first. Explain the drone *is* the Wi-Fi |

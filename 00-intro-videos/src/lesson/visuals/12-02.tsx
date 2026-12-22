@@ -2,7 +2,8 @@ import React from 'react';
 import {useVideoConfig} from 'remotion';
 import {appear, colors, pop, useTopic} from '../../theme';
 import type {Visual} from '../registry';
-import {Arr, BLUE, Battery, Bubble, DroneTop, Em, Mark, Person, Pill, Stage, TickList, Txt, YEL, cueAt, during, linear, mix, tween} from './12-01';
+import lessonJson from '../../lessons/12-02.json';
+import {Arr, BLUE, Battery, Bubble, DroneSide, DroneTop, Em, Mark, Person, Pill, PyPanel, Stage, TickList, Txt, YEL, cueAt, during, linear, mix, says, tween} from './12-01';
 
 /* Battery safety. Reusable: SandBucket, LipoBag, Charger, Flame, Smoke. */
 
@@ -49,112 +50,192 @@ export const Charger: React.FC<{x: number; y: number; s?: number; on?: boolean; 
 		<circle cx={-36} cy={-22} r={11} fill={on && Math.floor(f / 15) % 2 ? '#7FE08A' : '#577063'} /><circle cx={36} cy={-22} r={11} fill="#577063" />
 	</g>
 );
-const Lamp: React.FC<{f: number; lit?: number; x: number; y: number; r?: number; s?: number}> = ({f, lit = 1, x, y, r = 0, s = 1}) => (
-	<g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-		<circle cy={-150} r={118 + Math.sin(f / 6) * 7} fill="#FFD76A" opacity={0.32 * lit} />
-		<path d="M -62 0 Q -74 -62 -30 -78 H 30 Q 74 -62 62 0 Z" fill="#C4552D" stroke="#7D3118" strokeWidth={6} />
-		<rect x={-26} y={-100} width={52} height={24} rx={5} fill="#D9B36A" stroke="#8A6A2A" strokeWidth={4} />
-		{lit ? <Flame x={0} y={-102} s={0.62 * lit} f={f} /> : null}
-		<path d="M -30 -100 Q -62 -160 -26 -214 V -246 H 26 V -214 Q 62 -160 30 -100 Z" fill="#DFF1FB" opacity={0.5} stroke="#8FB4C6" strokeWidth={5} />
-		<path d="M -30 -100 Q -108 -190 0 -274 Q 108 -190 30 -100" fill="none" stroke="#7D3118" strokeWidth={5} />
-	</g>
-);
-
-/* hook */
-export const LampAndBattery: Visual = ({beatFrame: f, beats, cues}) => {
+/* hook: the energy on the label, worked out in Python */
+export const LabelEnergy: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const at = cueAt(cues, 0, beats[0].dur);
-	const tip = tween(f, at(1), at(1) + 16);
-	const fire = pop(f, fps, at(2));
-	const same = tween(f, at(3) - 4, at(3) + 14);
+	const cue = says(lessonJson, '12-02/LabelEnergy', 0, beats);
+	const slow = cue('Used slowly');
+	const fast = cue('Released');
+	const fire = f >= fast ? pop(f, fps, fast) : 0;
 	return (
 		<Stage w={760} h={460}>
-			<rect y={400} width={760} height={18} rx={9} fill="#8B5E34" />
-			<Lamp x={150 + tip * 20} y={400 - tip * 46} f={f} r={tip * 82} lit={f > 4 ? 1 : 0} s={1.05} />
-			{fire > 0.02 ? <><Flame x={330} y={402} s={1.35 * fire} f={f} /><Flame x={258} y={402} s={0.8 * fire} f={f + 9} /><Flame x={396} y={402} s={0.75 * fire} f={f + 17} /></> : null}
-			<g opacity={same} transform={`translate(0 ${(1 - same) * 40})`}>
-				<circle cx={600} cy={330} r={125 + Math.sin(f / 6) * 8} fill="#FFD76A" opacity={0.35} />
-				<Battery x={588} y={366} s={0.6} />
-				<Txt x={600} y={456} size={40}>small packet</Txt>
-				<g transform={`translate(600 235) scale(${pop(f, fps, at(4))})`}><path d="M 18 -72 L -34 10 L -4 10 L -18 72 L 38 -14 L 6 -14 Z" fill={YEL} stroke="#8A5F00" strokeWidth={6} strokeLinejoin="round" /></g>
-			</g>
+			<Battery x={160} y={70} s={1.05} wires={false} />
+			<Txt x={160} y={168} size={44} color={BLUE} o={appear(f, cue('eleven'))}>11.1 V</Txt>
+			<Txt x={160} y={218} size={44} color={BLUE} o={appear(f, cue('two thousand'))}>2200 mAh</Txt>
+			<PyPanel x={340} y={0} w={420} h={156} size={29} f={f} lines={[
+				['11.1 * 2200 / 1000', cue('Multiply') - 4, 'in'],
+				['24.42', cue('twenty-four'), 'out'],
+			]} />
+			<Txt x={550} y={212} size={46} color={BLUE} o={appear(f, cue('twenty-four'))}>about 24 Wh</Txt>
+			<g opacity={appear(f, slow)}><rect y={236} width={365} height={220} rx={24} fill="#D9EDF9" /><DroneSide x={182} y={320 + Math.sin(f / 10) * 6} s={0.62} f={f} /><Txt x={182} y={432} size={40} color={colors.good}>slowly: a flight</Txt></g>
+			<g opacity={appear(f, fast)}><rect x={395} y={236} width={365} height={220} rx={24} fill="#FBE4DA" /><Battery x={578} y={342} s={0.46} puff={0.8} wires={false} />{fire > 0.02 ? <><Flame x={578} y={334} s={0.9 * fire} f={f} /><Flame x={528} y={342} s={0.55 * fire} f={f + 9} /><Flame x={628} y={342} s={0.55 * fire} f={f + 15} /></> : null}<Txt x={578} y={432} size={40} color={colors.bad}>all at once: a fire</Txt></g>
 		</Stage>
 	);
 };
 
-/* what is a LiPo */
-export const LipoLayers: Visual = ({beat, beatFrame: f, beats, cues}) => {
+/** One LiPo cell, 200 x 260, with a charge level 0..1 */
+const Cell: React.FC<{x: number; y: number; level: number; v?: string; s?: number; o?: number}> = ({x, y, level, v, s = 1, o = 1}) => (
+	<g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+		<rect x={-62} y={-158} width={30} height={34} fill="#D23B2E" /><rect x={32} y={-158} width={30} height={34} fill="#33413B" />
+		<rect x={-100} y={-126} width={200} height={252} rx={18} fill="#EAF4FF" stroke="#24446F" strokeWidth={7} />
+		<rect x={-90} y={116 - 232 * level} width={180} height={232 * level} rx={12} fill="#6FA6E3" />
+		<Txt x={-47} y={-86} size={40} color="#24446F">+</Txt><Txt x={47} y={-86} size={44} color="#24446F">−</Txt>
+		{v ? <Txt x={0} y={24} size={56} color="#10294A">{v}</Txt> : null}
+	</g>
+);
+/* cells and voltage */
+export const CellVoltage: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const at = cueAt(cues, beat, beats[beat].dur);
-	const name = tween(f, at(0), at(0) + 22);
-	const x = tween(f, at(1), at(1) + 26);
-	const book = pop(f, fps, at(2) - 6);
-	const bad = tween(f, at(3), at(3) + 18);
-	const puff = tween(f, at(4), at(4) + 40);
-	const burn = pop(f, fps, at(5));
-	const shake = bad ? Math.sin(f * 1.3) * 2.5 * bad : 0;
+	const cue = says(lessonJson, '12-02/CellVoltage', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	if (beat === 0) {
+		const open = tween(f, cue('Inside'), cue('Inside') + 26);
+		const name = tween(f, cue('lithium'), cue('lithium') + 18);
+		return (
+			<Stage>
+				<g fontWeight={800} textAnchor="middle" fontSize={76}>
+					<text x={560} y={84} fill={topic.accent}>Li</text><text x={646} y={84} fill="#B4530A">Po</text>
+					<g opacity={name}><text x={750} y={84} fill={colors.muted}>=</text><text x={925} y={84} fill={topic.accent}>Lithium</text><text x={1230} y={84} fill="#B4530A">Polymer</text></g>
+				</g>
+				<g transform={`translate(${mix(850, 420, open)} 350)`}><Battery x={0} y={0} s={mix(2, 1.4, open)} /></g>
+				<Arr x1={740} y1={350} x2={870} y2={350} p={open} color={topic.accent} w={16} />
+				{[0, 1, 2].map((i) => <Cell key={i} x={1020 + i * 240} y={360} level={0.75} s={p(cue('Inside') + 16 + i * 6)} />)}
+				<Txt x={1260} y={570} size={50} color={topic.accent} o={appear(f, cue('A cell'))}>3 cells</Txt>
+			</Stage>
+		);
+	}
+	if (beat === 1) {
+		const c = [cue('three point seven'), cue('four point two'), cue('three point eight')];
+		const lv = mix(mix(0.5, 1, tween(f, c[1] - 14, c[1] + 10)), 0.6, tween(f, c[2] - 14, c[2] + 10));
+		const v = f < c[1] - 4 ? '3.7 V' : f < c[2] - 4 ? '4.2 V' : '3.8 V';
+		const rows: [string, string, string][] = [['Nominal', '3.7 V', 'the value on the label'], ['Full', '4.2 V', 'never charge above this'], ['Storage', 'about 3.8 V', 'for more than a few days']];
+		return (
+			<Stage>
+				<Cell x={330} y={330} level={lv} v={f >= c[0] - 4 ? v : undefined} s={1.75} />
+				{rows.map(([a, b, n], i) => <g key={a} transform={`translate(1130 ${125 + i * 200}) scale(${p(c[i] - 6)})`}><rect x={-480} y={-84} width={960} height={168} rx={26} fill="white" stroke={topic.accent} strokeWidth={f >= c[i] && (i === 2 || f < c[i + 1]) ? 10 : 5} /><Txt x={-440} y={-6} size={56} anchor="start">{a}</Txt><Txt x={440} y={-6} size={66} anchor="end" color={BLUE}>{b}</Txt><Txt x={-440} y={54} size={40} anchor="start" w={600} color={colors.muted}>{n}</Txt></g>)}
+			</Stage>
+		);
+	}
+	const nom = cue('eleven');
+	const full = cue('twelve');
+	const isFull = f >= full - 6;
 	return (
 		<Stage>
-			<g fontWeight={800} textAnchor="middle" fontSize={76}>
-				<text x={560} y={84} fill={topic.accent}>Li</text><text x={646} y={84} fill="#B4530A">Po</text>
-				<g opacity={name}>
-					<text x={750} y={84} fill={colors.muted}>=</text>
-					<text x={925} y={84} fill={topic.accent}>Lithium</text><text x={1230} y={84} fill="#B4530A">Polymer</text>
-				</g>
-			</g>
-			<Battery x={mix(800, 570, book) + shake} y={350} s={mix(2.1, 2.3, x)} xray={x} bad={bad} puff={puff * 0.45} />
-			{burn > 0.02 ? <><Flame x={570} y={222} s={1.1 * burn} f={f} /><Smoke x={650} y={240} f={f} s={0.9} /></> : null}
-			<g transform={`translate(1430 380) scale(${book})`}>
-				<path d="M -190 90 L -190 -70 Q -95 -110 0 -70 Q 95 -110 190 -70 L 190 90 Q 95 50 0 90 Q -95 50 -190 90 Z" fill="#FFFDF6" stroke="#8B5E34" strokeWidth={8} strokeLinejoin="round" />
-				{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M -190 ${96 + i * 9} Q -95 ${56 + i * 9} 0 ${96 + i * 9} Q 95 ${56 + i * 9} 190 ${96 + i * 9}`} fill="none" stroke={i % 2 ? '#CFC4AE' : '#9C8F74'} strokeWidth={5} />)}
-				{(() => { const t = (f % 60) / 60; return <path d={`M 0 -70 Q ${Math.cos(t * Math.PI) * 95} ${-110 - Math.sin(t * Math.PI) * 50} ${Math.cos(t * Math.PI) * 190} ${-70 - Math.sin(t * Math.PI) * 60} L ${Math.cos(t * Math.PI) * 190} ${90 - Math.sin(t * Math.PI) * 60} Q ${Math.cos(t * Math.PI) * 95} ${50 - Math.sin(t * Math.PI) * 50} 0 90 Z`} fill="white" stroke="#CFC4AE" strokeWidth={4} />; })()}
-				<Txt x={0} y={206} size={42} color={colors.muted}>like book pages</Txt>
-			</g>
-			<Txt x={570} y={600} size={50} color={colors.bad} o={tween(f, at(3), at(3) + 12) * (1 - tween(f, at(4) - 6, at(4)))}>A damaged layer</Txt>
-			<Txt x={570} y={600} size={50} color={colors.bad} o={tween(f, at(4) - 4, at(4) + 6)}>{f < at(5) ? 'Hot → it swells' : 'Hot → it swells → it burns'}</Txt>
+			{[0, 1, 2].map((i) => <g key={i}><Cell x={390 + i * 460} y={260} level={mix(0.5, 1, tween(f, full - 14, full + 8))} v={isFull ? '4.2 V' : '3.7 V'} s={1.25 * Math.min(1.05, p(4 + i * 8))} />
+				{i < 2 ? <><path d={`M ${390 + i * 460 + 59} 66 V 30 H ${390 + (i + 1) * 460 - 59} V 66`} fill="none" stroke="#33413B" strokeWidth={12} strokeLinejoin="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - tween(f, 20 + i * 8, 44 + i * 8)} opacity={f > 20 ? 1 : 0} /><Txt x={390 + i * 460 + 230} y={290} size={90} color={BLUE} o={appear(f, cue('Add'))}>+</Txt></> : null}</g>)}
+			<g transform={`translate(150 90) scale(${p(cue('three S'))})`}><circle r={78} fill={topic.accent} /><Txt x={0} y={26} size={76} color="white">3S</Txt></g>
+			<g transform={`translate(480 545) scale(${p(nom)})`}><rect x={-370} y={-66} width={740} height={132} rx={26} fill="white" stroke={topic.accent} strokeWidth={6} /><Txt x={0} y={20} size={56}>3 × 3.7 = <tspan fill={BLUE}>11.1 V</tspan> nominal</Txt></g>
+			<g transform={`translate(1240 545) scale(${p(full)})`}><rect x={-340} y={-66} width={680} height={132} rx={26} fill="white" stroke={colors.good} strokeWidth={6} /><Txt x={0} y={20} size={56}>3 × 4.2 = <tspan fill={BLUE}>12.6 V</tspan> full</Txt></g>
+		</Stage>
+	);
+};
+
+/* capacity and energy */
+export const EnergyWh: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-02/EnergyWh', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const box = (x: number, y: number, w: number, big: string, small: string, s: number, col: string = BLUE) => <g transform={`translate(${x} ${y}) scale(${s})`}><rect x={-w / 2} y={-105} width={w} height={210} rx={30} fill="white" stroke={topic.accent} strokeWidth={6} /><Txt x={0} y={14} size={76} color={col}>{big}</Txt><Txt x={0} y={74} size={42} w={600} color={colors.muted}>{small}</Txt></g>;
+	if (beat === 0) {
+		const a = cue('Two thousand');
+		const b = cue('two point two');
+		return (
+			<Stage>
+				<Battery x={820} y={130} s={1.6} />
+				{box(480, 430, 600, '2200 mAh', 'milliamp hours', p(a))}
+				<Arr x1={800} y1={430} x2={930} y2={430} p={tween(f, b - 16, b - 2)} color={topic.accent} w={16} /><Txt x={862} y={394} size={42} o={appear(f, b - 12)}>÷ 1000</Txt>
+				{box(1250, 430, 560, '2.2 Ah', 'amp hours', p(b))}
+				<Txt x={850} y={606} size={48} color={topic.accent} o={appear(f, 8)}>Capacity: how much charge it holds</Txt>
+			</Stage>
+		);
+	}
+	const e = cue('twenty-four');
+	const m = [cue('more flight'), cue('more weight'), cue('a bigger')];
+	const t: [string, string][] = [['⏱️', 'more flight time'], ['⚖️', 'more weight'], ['🔥', 'a bigger fire']];
+	return (
+		<Stage>
+			{box(260, 150, 400, '11.1 V', 'voltage', p(cue('eleven')))}<Txt x={510} y={170} size={90} o={appear(f, cue('times two'))}>×</Txt>
+			{box(760, 150, 400, '2.2 Ah', 'capacity', p(cue('times two')))}<Txt x={1015} y={170} size={90} o={appear(f, e - 4)}>=</Txt>
+			{box(1360, 150, 580, '24.4 Wh', 'energy, watt hours', p(e), colors.good)}
+			{t.map(([em, tx], i) => <g key={tx} transform={`translate(${300 + i * 550} 450) scale(${p(m[i])})`}><rect x={-245} y={-120} width={490} height={260} rx={30} fill={i === 2 ? '#FBE4DA' : topic.soft} /><Em x={0} y={-26} size={130}>{em}</Em><Txt x={0} y={108} size={48} color={i === 2 ? colors.bad : colors.ink}>{tx}</Txt></g>)}
+		</Stage>
+	);
+};
+
+/* inside a cell: damage and thermal runaway */
+export const ThermalRunaway: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-02/ThermalRunaway', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	if (beat === 0) {
+		const sep = cue('A separator');
+		const c = [cue('A fall'), cue('a nail'), cue('overcharging'), cue('or running')];
+		const t: [string, string][] = [['💥', 'a fall'], ['🔩', 'a nail'], ['🔌', 'too full'], ['🪫', 'too low']];
+		const layer = (y: number, fill: string, label: string, a: number) => <g key={y} opacity={appear(f, a)}><rect x={120} y={y} width={920} height={62} rx={8} fill={fill} stroke="#24446F" strokeWidth={4} /><Txt x={1080} y={y + 46} size={44} anchor="start">{label}</Txt></g>;
+		const hurt = tween(f, c[0], c[0] + 12);
+		return (
+			<Stage>
+				<Txt x={580} y={52} size={46} color={topic.accent}>One cell, cut open</Txt>
+				{layer(86, '#C98B4E', 'positive layer', 6)}{layer(160, '#F7F2E8', 'separator', sep)}{layer(234, '#6D7B84', 'negative layer', 12)}
+				{hurt > 0 ? <path d="M 560 92 l 34 48 l -40 34 l 44 44 l -26 66" fill="none" stroke={colors.bad} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - hurt} /> : null}
+				{t.map(([e, x], i) => <g key={x} transform={`translate(${230 + i * 413} 460) scale(${p(c[i])})`}><rect x={-185} y={-115} width={370} height={240} rx={28} fill="white" stroke={colors.bad} strokeWidth={6} /><Em x={0} y={-26} size={110}>{e}</Em><Txt x={0} y={96} size={48}>{x}</Txt></g>)}
+			</Stage>
+		);
+	}
+	const short = cue('short-circuits');
+	const heat = cue('It heats');
+	const fast = cue('and the heat');
+	const name = cue('thermal runaway');
+	const gas = cue('releases gas');
+	const burn = cue('burns');
+	const steps: [string, number][] = [['Short circuit inside', short], ['The cell heats up', heat], ['Reaction gets faster', fast]];
+	const spin = f >= fast ? tween(f, fast + 10, fast + 40) : 0;
+	const hot = tween(f, heat, burn);
+	const fl = p(burn);
+	return (
+		<Stage>
+			{steps.map(([t, a], i) => <g key={t} transform={`translate(330 ${90 + i * 180}) scale(${p(a)})`}><rect x={-300} y={-56} width={600} height={112} rx={24} fill="white" stroke={colors.bad} strokeWidth={6} /><Txt x={0} y={17} size={50}>{t}</Txt></g>)}
+			<Arr x1={330} y1={150} x2={330} y2={210} p={tween(f, heat - 10, heat)} color={colors.bad} w={12} /><Arr x1={330} y1={330} x2={330} y2={390} p={tween(f, fast - 10, fast)} color={colors.bad} w={12} />
+			{spin > 0 ? <><path d="M 634 450 H 740 V 270 H 660" fill="none" stroke={colors.bad} strokeWidth={12} strokeLinejoin="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - spin} />{spin > 0.95 ? <path d="M 664 248 L 632 270 L 664 292 Z" fill={colors.bad} /> : null}<Txt x={850} y={372} size={40} color={colors.bad} o={spin}>more heat</Txt></> : null}
+			<circle cx={1230} cy={330} r={210 + Math.sin(f / 5) * 8} fill="#F2541B" opacity={0.28 * hot} />
+			<Battery x={1230} y={340} s={1.7} xray={1} bad={tween(f, short, short + 14)} puff={0.6 * tween(f, gas - 10, gas + 24)} wires={false} />
+			{f >= gas ? <Smoke x={1230} y={240} f={f} s={1.2} /> : null}
+			{fl > 0.02 ? <><Flame x={1230} y={290} s={1.7 * fl} f={f} /><Flame x={1120} y={300} s={1.1 * fl} f={f + 8} /><Flame x={1340} y={300} s={1.1 * fl} f={f + 15} /></> : null}
+			<Pill x={1230} y={590} text="Thermal runaway" size={66} bg={colors.bad} color="white" stroke="white" s={p(name)} />
 		</Stage>
 	);
 };
 
 /* good or puffed */
-export const GoodPuffed: Visual = ({beat, beatFrame: f, beats, cues}) => {
+export const GoodPuffed: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const at = cueAt(cues, beat, beats[beat].dur);
-	const milk = tween(f, at(0), at(0) + 50);
-	const puff = tween(f, at(1) - 10, at(1) + 40);
-	const no = (i: number) => pop(f, fps, at(i));
-	const away = tween(f, at(5) + 8, at(5) + 40);
-	const b = milk * 42;
-	const gone = tween(f, at(3) - 14, at(3) - 2);
+	const cue = says(lessonJson, '12-02/GoodPuffed', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const inside = cue('gas inside');
+	const puff = tween(f, 4, inside);
+	const fin = cue('A puffed battery');
+	const put = cue('Put it');
+	const away = tween(f, put + 8, put + 40);
+	const gone = tween(f, fin - 6, fin + 10);
+	const x = 0.8 * tween(f, inside - 4, inside + 12) * (1 - gone);
+	const px = mix(mix(1180, 700, gone), 1390, away);
 	return (
 		<Stage>
-			{/* milk packet */}
-			<g transform="translate(250 330)" opacity={1 - gone}>
-				<path d={`M -92 -150 L 92 -150 Q ${92 + b} -20 92 130 L -92 130 Q ${-92 - b} -20 -92 -150 Z`} fill="white" stroke="#7FA9C9" strokeWidth={7} strokeLinejoin="round" />
-				<path d="M -92 -150 L 92 -150 L 92 -120 L -92 -120 Z" fill="#BFDDF1" stroke="#7FA9C9" strokeWidth={5} /><path d="M -92 104 H 92 V 130 H -92 Z" fill="#BFDDF1" stroke="#7FA9C9" strokeWidth={5} />
-				<Em x={0} y={-36} size={92}>🥛</Em><Txt x={0} y={66} size={46} color={BLUE}>MILK</Txt>
-				<Txt x={0} y={208} size={42} color={colors.bad} o={milk}>gone bad: swollen</Txt>
-				{milk > 0.9 ? <><Arr x1={145} y1={-20} x2={190} y2={-20} color={colors.bad} w={9} /><Arr x1={-145} y1={-20} x2={-190} y2={-20} color={colors.bad} w={9} /></> : null}
+			<g opacity={1 - gone}><Battery x={390} y={320} s={1.35} /><Txt x={390} y={500} size={50} color={colors.good}>Flat and firm</Txt><Mark x={390} y={150} ok s={p(8)} r={52} /></g>
+			<g opacity={1 - tween(f, put + 38, put + 44)}>
+				<Battery x={px} y={mix(320, 344, away) - Math.sin(away * Math.PI) * 120} s={mix(1.45, 0.52, away)} puff={puff} xray={x} bad={x > 0.1 ? 0.7 : 0} rot={away * 70} wires={away < 0.3} />
+				{x > 0.05 ? Array.from({length: 12}).map((_, k) => { const t = (f / 50 + k * 0.17) % 1; return <circle key={k} cx={1180 + Math.cos(k * 2.4) * t * 130} cy={320 + Math.sin(k * 2.4) * t * 90} r={13} fill="#FFF3B0" stroke="#B07A06" strokeWidth={4} opacity={(1 - t) * x} />; }) : null}
 			</g>
-			{/* good battery */}
-			<g transform={`translate(${mix(0, -520, gone)} 0)`}>
-				<Battery x={770} y={330} s={1.05} />
-				<Txt x={770} y={466} size={46} color={colors.good}>Flat and firm</Txt>
-				<Mark x={770} y={190} ok s={pop(f, fps, 14)} r={52} />
-			</g>
-			{/* puffed battery */}
-			<g opacity={1 - tween(f, at(5) + 38, at(5) + 44)}>
-				<Battery x={mix(mix(1330, 900, gone), 1420, away)} y={mix(330, 344, away) - Math.sin(away * Math.PI) * 120} s={mix(1.15, 0.52, away)} puff={puff} rot={away * 70} wires={away < 0.3} />
-			</g>
-			<g opacity={1 - gone}><Txt x={1330} y={540} size={46} color={colors.bad} o={puff}>Swollen</Txt></g>
-			<g transform={`translate(${mix(1330, 900, gone)} 110) scale(${pop(f, fps, at(2))})`}><rect x={-150} y={-46} width={300} height={92} rx={24} fill={colors.bad} /><text y={20} fontSize={58} fontWeight={800} fill="white" textAnchor="middle">PUFFED</text></g>
-			<Txt x={900} y={540} size={56} color={colors.bad} o={tween(f, at(3), at(3) + 10)}>Puffed = finished</Txt>
-			{/* three signs */}
-			<g transform={`translate(1370 170) scale(${no(3)})`}><Em x={-60} y={0} size={110}>🔌</Em><Mark x={-22} y={38} ok={false} r={32} s={1} /><Txt x={35} y={15} size={42} anchor="start">Do not charge</Txt></g>
-			<g transform={`translate(1370 310) scale(${no(4) * (1 - tween(f, at(5) - 8, at(5)))})`}><DroneTop x={-60} y={0} s={0.27} f={f} /><Mark x={-22} y={38} ok={false} r={32} s={1} /><Txt x={35} y={15} size={42} anchor="start">Do not fly</Txt></g>
-			<g transform={`translate(1420 590) scale(${pop(f, fps, at(5))})`}><SandBucket x={0} y={0} s={1.25} /></g>
-			<Mark x={1575} y={400} ok r={48} s={pop(f, fps, at(5) + 46)} />
+			<Txt x={1180} y={540} size={50} color={colors.bad} o={appear(f, inside) * (1 - gone)}>gas from damaged cells</Txt>
+			<g transform={`translate(${mix(1180, 700, gone)} 90) scale(${p(cue('We call'))})`}><rect x={-160} y={-48} width={320} height={96} rx={24} fill={colors.bad} /><text y={22} fontSize={62} fontWeight={800} fill="white" textAnchor="middle">PUFFED</text></g>
+			<Txt x={600} y={570} size={64} color={colors.bad} o={gone}>Puffed = finished</Txt>
+			<g transform={`translate(1230 130) scale(${p(cue('Do not charge'))})`}><Em x={-60} y={0} size={110}>🔌</Em><Mark x={-22} y={38} ok={false} r={32} s={1} /><Txt x={35} y={15} size={48} anchor="start">Do not charge</Txt></g>
+			<g transform={`translate(1230 290) scale(${p(cue('Do not fly')) * (1 - tween(f, put - 8, put))})`}><DroneTop x={-60} y={0} s={0.27} f={f} /><Mark x={-22} y={38} ok={false} r={32} s={1} /><Txt x={35} y={15} size={48} anchor="start">Do not fly</Txt></g>
+			<g transform={`translate(1390 590) scale(${p(put)})`}><SandBucket x={0} y={0} s={1.25} /></g>
+			<Mark x={1560} y={400} ok r={48} s={p(put + 46)} />
 		</Stage>
 	);
 };
@@ -319,7 +400,7 @@ export const PhoneEdge: Visual = ({beatFrame: f, beats, cues}) => {
 			<path d={`M -190 132 Q 0 ${132 - p * 92} 190 132 Z`} fill="#3E6FB8" />
 			<path d={`M -200 134 Q 0 ${134 - p * 100} 200 134`} fill="none" stroke="#5A6A72" strokeWidth={12} strokeLinecap="round" />
 			<rect x={-205} y={134} width={410} height={36} rx={14} fill="#222B27" /><rect x={-190} y={160} width={380} height={10} rx={5} fill="#9FD3EE" />
-			<g transform={`translate(0 ${mix(-30, p ? 82 : 128, tween(f, at(0), at(0) + 24)) - 34}) rotate(${p * 5})`}><rect x={-220} y={-2} width={440} height={34} rx={4} fill="#F3D27A" stroke="#A97F1E" strokeWidth={4} />{Array.from({length: 20}).map((_, i) => <path key={i} d={`M ${-205 + i * 21.5} 30 v ${i % 5 ? -10 : -18}`} stroke="#7A5A10" strokeWidth={4} />)}</g>
+			<g transform={`translate(0 ${mix(60, p ? 82 : 128, tween(f, at(0), at(0) + 24)) - 34}) rotate(${p * 5})`}><rect x={-220} y={-2} width={440} height={34} rx={4} fill="#F3D27A" stroke="#A97F1E" strokeWidth={4} />{Array.from({length: 20}).map((_, i) => <path key={i} d={`M ${-205 + i * 21.5} 30 v ${i % 5 ? -10 : -18}`} stroke="#7A5A10" strokeWidth={4} />)}</g>
 			<Txt x={18} y={250} size={46} color={ok ? colors.good : colors.bad}>{ok ? 'Flat' : 'Swollen: stop'}</Txt>
 			<Mark x={ok ? -72 : -165} y={235} ok={ok} r={30} />
 		</g>
@@ -328,7 +409,7 @@ export const PhoneEdge: Visual = ({beatFrame: f, beats, cues}) => {
 };
 
 /* quiz */
-export const PillowBattery: Visual = ({beatFrame: f, beats, cues}) => {
+export const SwollenBattery: Visual = ({beatFrame: f, beats, cues}) => {
 	const {fps} = useVideoConfig();
 	const at = cueAt(cues, 0, beats[0].dur);
 	const go = tween(f, at(1), at(1) + 34);
@@ -343,4 +424,4 @@ export const PillowBattery: Visual = ({beatFrame: f, beats, cues}) => {
 	);
 };
 
-export const visuals = {LampAndBattery, LipoLayers, GoodPuffed, FiveChecks, ChargeStation, BatteryFire, PhoneEdge, PillowBattery};
+export const visuals = {LabelEnergy, CellVoltage, EnergyWh, ThermalRunaway, GoodPuffed, FiveChecks, ChargeStation, BatteryFire, PhoneEdge, SwollenBattery};

@@ -7,49 +7,65 @@
   "scenes": [
     {
       "kind": "hook",
-      "emoji": "🚁",
+      "emoji": "🔋",
       "picture": {
-        "visual": "12-02/LampAndBattery",
-        "props": {
-          "cues": [
-            [
-              0.2428,
-              0.3948,
-              0.5044,
-              0.5712,
-              0.7169
-            ]
-          ]
-        }
+        "visual": "12-02/LabelEnergy"
       },
       "lines": [
-        "A lamp gives light and heat.",
-        "Knock it over: fire.",
-        "A drone battery is the same."
+        "Volts × amp hours",
+        "= watt hours (Wh)",
+        "You can do this",
+        "in Python."
       ],
-      "takeaway": "Power in a small packet",
-      "narration": "A paraffin lamp or a gas cylinder gives light and heat. Very useful. But knock it over, and there is fire. A drone battery is the same: a lot of power in a small packet."
+      "takeaway": "A small pack holds a lot of energy",
+      "narration": "You can do this in Python. This battery label says {11.1 V|eleven point one volts} and {2200 mAh|two thousand two hundred milliamp hours}. Multiply them, and divide by one thousand. The energy is about {24|twenty-four} watt hours. Used slowly, it flies a drone. Released all at once, it is a fire."
     },
     {
       "kind": "show",
-      "heading": "What is a LiPo battery?",
-      "visual": "12-02/LipoLayers",
-      "props": {
-        "cues": [
-          [
-            0.2603,
-            0.3515,
-            0.4755,
-            0.6976,
-            0.873,
-            0.9401
-          ]
-        ]
-      },
+      "heading": "Cells and voltage",
+      "visual": "12-02/CellVoltage",
       "beats": [
         {
           "text": "LiPo = Lithium Polymer",
-          "narration": "Drone batteries are called {LiPo|lie poh}. That means lithium polymer. Inside are thin layers, like the pages of a book. If the layers are damaged, the battery can get hot, swell up and burn."
+          "narration": "Drone batteries are called {LiPo|lie poh}. That means lithium polymer. Inside are one or more cells. A cell is the smallest unit of a battery."
+        },
+        {
+          "text": "One cell",
+          "narration": "One cell is {3.7|three point seven} volts nominal. Nominal means the normal value on the label. Full is {4.2|four point two} volts. For storage, use about {3.8|three point eight}."
+        },
+        {
+          "text": "3S = 3 cells in series",
+          "narration": "Three cells in series are called {3S|three S}. Add the voltages: {11.1|eleven point one} volts nominal, and {12.6|twelve point six} volts when full."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Capacity and energy",
+      "visual": "12-02/EnergyWh",
+      "beats": [
+        {
+          "text": "Capacity: mAh",
+          "narration": "Capacity is how much charge the battery holds. {2200|Two thousand two hundred} milliamp hours is {2.2|two point two} amp hours."
+        },
+        {
+          "text": "Energy: Wh = V × Ah",
+          "narration": "Energy is volts times amp hours. {11.1|eleven point one} times {2.2|two point two} is about {24.4|twenty-four point four} watt hours. More energy means more flight time, more weight, and a bigger fire."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why a LiPo can burn",
+      "visual": "12-02/ThermalRunaway",
+      "beats": [
+        {
+          "text": "Inside one cell",
+          "narration": "Inside a cell are thin layers. A separator keeps them apart. A fall, a nail, overcharging, or running too low can damage them."
+        },
+        {
+          "text": "Thermal runaway",
+          "narration": "Then the cell short-circuits inside. It heats up, and the heat makes the reaction faster. This is called thermal runaway. The cell releases gas, and burns."
         }
       ]
     },
@@ -57,22 +73,10 @@
       "kind": "show",
       "heading": "Good or puffed?",
       "visual": "12-02/GoodPuffed",
-      "props": {
-        "cues": [
-          [
-            0.0675,
-            0.3095,
-            0.5207,
-            0.6987,
-            0.7804,
-            0.8584
-          ]
-        ]
-      },
       "beats": [
         {
           "text": "Puffed = finished",
-          "narration": "When milk goes bad in a closed packet, the packet swells. A swollen battery is the same. We call it puffed. A puffed battery is finished. Do not charge it. Do not fly it. Put it away safely."
+          "narration": "A swollen battery has gas inside, from damaged cells. We call it puffed. A puffed battery is finished. Do not charge it. Do not fly it. Put it away safely."
         }
       ]
     },
@@ -175,17 +179,17 @@
     },
     {
       "kind": "quiz",
-      "question": "It looks like a small pillow. Charge it?",
+      "question": "Swollen, but it still works. Charge it?",
       "options": [
         "Yes, slowly",
         "No, it is puffed"
       ],
       "correct": 1,
-      "why": "Something bad is inside. Charging could start a fire.",
-      "narration": "A battery looks like a small pillow. Can you charge it? Choose.",
-      "reveal": "No. It is puffed. Set it aside in sand or a {LiPo|lie poh} bag, away from people, and dispose of it properly.",
+      "why": "The cells are damaged. Charging could start a fire.",
+      "narration": "A battery is swollen, but it still works. Can you charge it? Choose.",
+      "reveal": "No. It is puffed: the cells are damaged. Set it aside in sand or a {LiPo|lie poh} bag, away from people, and dispose of it properly.",
       "picture": {
-        "visual": "12-02/PillowBattery",
+        "visual": "12-02/SwollenBattery",
         "props": {
           "cues": [
             [
@@ -199,11 +203,12 @@
     {
       "kind": "recap",
       "points": [
+        "Energy: Wh = V × Ah",
         "Check before use",
         "Puffed = finished",
         "Never charge it and leave it"
       ],
-      "narration": "Remember. Check every battery before you use it. Puffed means finished. And never charge it and leave it."
+      "narration": "Remember. Energy is volts times amp hours. Check every battery before you use it. Puffed means finished. And never charge it and leave it."
     },
     {
       "kind": "next",

@@ -8,10 +8,10 @@
 
 By the end, learners can:
 
-1. **(DR5)** Do the **pre-flight check** with the printed checklist.
+1. **(DR5)** Do the **pre-flight check** with the printed checklist, and decide go or no-go with numbers.
 2. **(DR4)** Connect a phone to the drone's Wi-Fi and fly: take off, hover, turn, land.
 3. **(DR6)** Use a **block coding** app to make the drone take off, move, turn and land by itself.
-4. **(DR5)** Fill in one logbook entry.
+4. **(DR5)** Fill in one logbook entry that a computer can read later.
 
 ## Materials
 
@@ -25,8 +25,8 @@ By the end, learners can:
 
 | Time | Activity |
 |---|---|
-| 0–10 min | Recap: safety rules, four controls (body drill) |
-| 10–20 min | Set up the flying area; roles |
+| 0–10 min | Recap: safety rules, four controls. Why crews use a checklist |
+| 10–20 min | Set up the flying area; roles; go or no-go numbers |
 | 20–40 min | **Hands-on 1:** Pre-flight check + first manual hover (each learner) |
 | 40–75 min | **Hands-on 2:** Block coding mission |
 | 75–90 min | Logbook; check for understanding; pack up batteries safely |
@@ -34,10 +34,18 @@ By the end, learners can:
 ## Trainer script
 
 **Opening:**
-> "Today the drone leaves the ground. A farmer does not drive a tractor into the field without checking oil, tyres and fuel. A pilot does not fly without checking the drone. We use a checklist every single time, even if we flew it five minutes ago."
+> "Today the drone leaves the ground. In 1935 a new Boeing aircraft, the Model 299, crashed on a test flight. The pilots were experts, but they forgot to release one lock on the controls. After that, pilots made a written checklist. Memory fails under pressure. A list does not. We use ours every single time, even if we flew five minutes ago."
+
+**Challenge and response:**
+> "One person reads each line out loud. That is the challenge. The pilot does it, then answers 'Check!' That is the response. If the pilot cannot say 'Check!', we stop and fix it."
+
+**Go or no-go:**
+> "We decide with numbers, not feelings. Battery: start at 50 percent or more, and be on the ground by 30 percent. The last 30 percent is the reserve, for a problem we did not plan. Outdoors, compare the wind and the gusts with the limit in the drone's manual. If the limit is 10 metres per second, and gusts reach 12, it is no-go."
+
+Quick drill (2 minutes, thumbs up or down): battery 62%, no wind (**go**) · battery 45% (**no-go**: below 50) · limit 10 m/s, wind 7, gusts 12 (**no-go**) · battery 90%, one cracked propeller (**no-go**).
 
 **Why the floor matters:**
-> "This small drone has a camera looking down. It watches the floor to stay in one place, like you keep your balance by looking at the ground. On a plain, shiny floor it cannot see anything to hold on to, so it drifts. That is why we put down a mat or newspaper."
+> "This small drone has a camera looking down. Software compares each picture with the one before. If the pattern moves, the drone has drifted, and the flight controller corrects it. A plain, shiny floor gives no pattern to compare, so the drone drifts. That is why we put down a mat or newspaper."
 
 **Block coding:**
 > "In Programming you joined Scratch blocks to make a cat move. Today we join blocks to make a **real** drone move. Same idea: sequence, wait, repeat. The difference: if your code is wrong, a real thing hits a real wall. So we check the code with our eyes and fingers before we press Run."
@@ -58,7 +66,7 @@ Rotate after every battery.
 1. Checklist reader reads the **pre-flight checklist** from the handout. Pilot does each step and says "check".
 2. Turn on the drone (short press of the power button). Wait for the light to flash.
 3. On the phone: **Settings → Wi-Fi → join the network named `TELLO-xxxxxx`**. The phone may say "no internet": that is normal. The drone *is* the Wi-Fi.
-4. Open the Tello app. Check **battery level** on screen. If it is low, change the battery.
+4. Open the Tello app. Check **battery level** on screen. Below 50%, change the battery. In the air, land by 30%.
 5. Put the drone in the centre of the landing square, **back towards the pilot**. Everyone stands behind the pilot, at least 2 big steps away.
 6. Spotter says "Area clear." Pilot presses **Take off**. The drone climbs a little and hovers.
 7. Pilot: small, slow stick moves only (the Tello app shows two sticks on the phone screen; check in its settings that it uses Mode 2, like our class). **Left stick right**: turn (yaw) 90° right, then back. **Right stick up** a little: forward, then **right stick down**: back.
@@ -87,8 +95,8 @@ repeat 4 times:
 land
 ```
 
-**Mission 3 (farm): Check the four corners of the "field"**
-Tape a square "field" on the floor (about 1 m each side). Write a program that takes off, flies to each corner, turns, and lands back at the start. Add a wait of 2 seconds at each corner ("take a photo").
+**Mission 3: Inspect the four corners of a site**
+Tape a square "site" on the floor (about 1 m each side). Write a program that takes off, flies to each corner, turns, and lands back at the start. Add a wait of 2 seconds at each corner ("take a photo").
 
 Before pressing Run, the group does a **finger test**: one learner moves a finger (or a paper drone) along the path on the floor while another reads each block. If the finger hits a wall or a person, fix the code first.
 
@@ -100,7 +108,13 @@ Then: spotter says "Area clear", pilot presses Run. Everyone watches. Was it a p
 
 1. Turn off the drone. Remove the battery when the drone is cool.
 2. Put used batteries in the LiPo bag to cool before charging.
-3. Logbook keeper completes the entry (date, pilot, battery number, flight time, notes, problems).
+3. Logbook keeper completes one line in the handout. The columns are:
+
+| date | pilot | spotter | drone | battery | place | start_time | minutes | task | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-03-12 | Amina | Joseph | Tello 1 | B2 | Classroom | 10:15 | 4 | Square 50 cm | Drifted; added mat |
+
+> "The logbook is data. Next session we type these lines into a CSV file, and Python reads them. So `minutes` holds a number only, and `task` uses the same words every time."
 
 ## Unplugged fallback
 
@@ -117,6 +131,7 @@ Then: spotter says "Area clear", pilot presses Run. Everyone watches. Was it a p
 | Your square program drifted and nearly hit a wall. What do you do? | Land, move the start point further from the wall, maybe shorten distances, try again |
 | How many times do you repeat "forward, turn right 90" to make a square? | 4 |
 | On the phone sticks (Mode 2), which stick turns the drone on the spot? | Left stick, left or right (yaw) |
+| The battery shows 45%. Go or no-go? | No-go. Our class rule is 50% or more to start, and land by 30% |
 | You fly again five minutes later. Do you do the checklist again? | Yes. Every flight, every time |
 
 ## Practice / homework
@@ -126,7 +141,9 @@ Then: spotter says "Area clear", pilot presses Run. Everyone watches. Was it a p
 
 ## Trainer tips
 
-- Charge all batteries before class. Have a "charging corner" that the Battery Officer watches.
+- Charge all batteries before class. 50% and 30% are class rules with a safe margin, not numbers from the manufacturer. You may set them higher, never lower.
+- Number every battery with a sticker (B1, B2, ...). Without numbers the logbook cannot show which battery is weak.
+- Have a "charging corner" that the Battery Officer watches.
 - Keep the first flights very short and low. Confidence first.
 - Small drones can be pushed around by a ceiling fan or an open window. Turn fans off, close windows.
 - If a block app will not connect, check: is the phone on the drone's Wi-Fi? Is mobile data off (some phones switch back to data)? Restart the drone.

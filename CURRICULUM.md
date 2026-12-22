@@ -27,8 +27,8 @@ The course runs in four stages. Each stage ends with a practical check, and lear
 | | [9 · Docker & Containers](09-docker/lesson-plans/00-overview.md) | 8 | 11 | The whole system from one `docker compose up` |
 | **4 · Advanced & applied** | [10 · AI and Algorithms](10-ai/lesson-plans/00-overview.md) | 12 | 17 | Rule or learn? A model that works in sun and shade; checking AI code |
 | | [11 · Advanced Programming: Speed and Big O](11-advanced-programming/lesson-plans/00-overview.md) | 9 | 13 | The 50,000-record duplicate finder |
-| | [12 · Drones](12-drones/lesson-plans/00-overview.md) | 8 | 11 | Pre-flight checklist and a supervised flight or Python mission |
-| | **Total** | **≈ 123** | **≈ 159** | |
+| | [12 · Drones](12-drones/lesson-plans/00-overview.md) | 9 | 12.5 | Pre-flight checklist and a supervised flight or Python mission |
+| | **Total** | **≈ 124** | **≈ 160** | |
 
 \* Hours are approximate: 60-minute sessions for maths and 75–90 minutes for hands-on computer work. Add time for repeats; that is normal, not failure.
 

@@ -3,7 +3,7 @@ import {useVideoConfig} from 'remotion';
 import {colors, mono, pop, useTopic} from '../../theme';
 import type {Visual} from '../registry';
 import lessonJson from '../../lessons/12-08.json';
-import {Arr, BLUE, Bubble, DroneSide, DroneTop, Em, Mark, Person, Stage, Turn, Txt, YEL, during, linear, mix, tween} from './12-01';
+import {Arr, BLUE, Bubble, DroneSide, DroneTop, Em, Mark, Person, Stage, TickList, Turn, Txt, YEL, during, linear, mix, tween} from './12-01';
 import {Waves, cuesFor, quizReveal} from './12-06';
 import {Term} from './2-08';
 import type {TermItem} from './2-08';
@@ -19,9 +19,9 @@ import type {TermItem} from './2-08';
 const KW = '#B5520A';
 const STR = '#2E7D4F';
 const tokens = (t: string): [string, string][] =>
-	(t.match(/#.*|"[^"]*"|\b(?:from|import|if|else|for|in|try|finally)\b|\b\d+\b|\w+|[^\w"#]+/g) ?? []).map((w) => [
+	(t.match(/#.*|"[^"]*"|\b(?:from|import|if|else|for|in|try|finally|def|with|as)\b|\b\d+\b|\w+|[^\w"#]+/g) ?? []).map((w) => [
 		w,
-		w[0] === '#' ? colors.muted : w[0] === '"' ? STR : /^(from|import|if|else|for|in|try|finally)$/.test(w) ? KW : /^\d+$/.test(w) ? BLUE : colors.ink,
+		w[0] === '#' ? colors.muted : w[0] === '"' ? STR : /^(from|import|if|else|for|in|try|finally|def|with|as)$/.test(w) ? KW : /^\d+$/.test(w) ? BLUE : colors.ink,
 	]);
 
 export const CodeText: React.FC<{x: number; y: number; t: string; size: number; shown?: number; o?: number}> = ({x, y, t, size, shown = t.length, o = 1}) => {
@@ -215,19 +215,19 @@ const FIRST = [
 	'battery = tello.get_battery()',
 	'print("Battery:", battery, "%")',
 	'',
-	'if battery < 30:',
-	'    print("Battery too low. Change the battery. Not flying.")',
+	'if battery < 50:',
+	'    print("Below 50 %. Not flying.")',
 ];
 const Gauge: React.FC<{x: number; y: number; v: number; s?: number}> = ({x, y, v, s = 1}) => {
-	const c = v < 30 ? colors.bad : colors.good;
+	const c = v < 50 ? colors.bad : colors.good;
 	return (
 		<g transform={`translate(${x} ${y}) scale(${s})`}>
 			<rect x={-50} y={-158} width={100} height={26} rx={8} fill="#5F6E67" />
 			<rect x={-95} y={-135} width={190} height={290} rx={24} fill="white" stroke="#5F6E67" strokeWidth={9} />
 			<rect x={-80} y={-120 + 260 * (1 - v / 100)} width={160} height={260 * (v / 100)} rx={12} fill={c} />
-			<line x1={-112} x2={112} y1={-120 + 260 * 0.7} y2={-120 + 260 * 0.7} stroke={colors.ink} strokeWidth={6} strokeDasharray="12 9" />
-			<text x={124} y={-120 + 260 * 0.7 + 13} fontSize={38} fontWeight={800} fill={colors.ink}>30</text>
-			<text y={26} fontSize={62} fontWeight={800} textAnchor="middle" fill={v > 45 ? 'white' : colors.ink}>{Math.round(v)}%</text>
+			<line x1={-112} x2={112} y1={10} y2={10} stroke={colors.ink} strokeWidth={6} strokeDasharray="12 9" />
+			<text x={124} y={23} fontSize={42} fontWeight={800} fill={colors.ink}>50%</text>
+			<text y={-28} fontSize={62} fontWeight={800} textAnchor="middle" fill={v > 72 ? 'white' : colors.ink}>{Math.round(v)}%</text>
 		</g>
 	);
 };
@@ -236,7 +236,7 @@ export const FirstLines: Visual = ({beat, beatFrame: f, beats}) => {
 	const topic = useTopic();
 	const cue = cuesFor(lessonJson, '12-08/FirstLines', beat, beats);
 	const p = (at: number) => (f >= at ? pop(f, fps, at) : 0);
-	const start: Record<number, [number, number]> = {0: [0, beat === 0 ? cue('The first line') : 0], 2: [1, beat === 1 ? 8 : 0], 3: [1, beat === 1 ? cue('and connect') : 0], 5: [2, beat === 2 ? cue('we ask') : 0], 6: [2, beat === 2 ? cue('We print') : 0], 8: [2, beat === 2 ? cue('If it is') : 0], 9: [2, beat === 2 ? cue('our class') : 0]};
+	const start: Record<number, [number, number]> = {0: [0, beat === 0 ? cue('The first line') : 0], 2: [1, beat === 1 ? 8 : 0], 3: [1, beat === 1 ? cue('and connect') : 0], 5: [2, beat === 2 ? cue('We read') : 0], 6: [2, beat === 2 ? cue('and print') : 0], 8: [3, beat === 3 ? cue('Below fifty') : 0], 9: [3, beat === 3 ? cue('our class') : 0]};
 	const shown = (i: number) => {
 		const st = start[i];
 		if (!st) return 0;
@@ -254,18 +254,15 @@ export const FirstLines: Visual = ({beat, beatFrame: f, beats}) => {
 	let side: React.ReactNode;
 	if (beat === 0) {
 		const line = cue('The first line');
-		const call = cue('It is called');
-		const open = tween(f, line, line + 20);
+		const lib = cue('A library is');
 		side = (
 			<>
-				<Em x={CX} y={85} size={150} s={p(4)}>🚲</Em>
-				<g transform={`translate(${CX} 425) scale(${p(cue('you borrow'))})`}>
-					<g transform={`rotate(${-open * 22} -150 -60)`}><rect x={-160} y={-105} width={320} height={54} rx={14} fill="#B3362A" /><path d="M -50 -105 V -140 H 50 V -105" fill="none" stroke="#5F6E67" strokeWidth={13} /></g>
-					<rect x={-160} y={-50} width={320} height={160} rx={16} fill="#D9472F" /><rect x={-24} y={-62} width={48} height={34} rx={6} fill="#F2B632" />
-					{open > 0.4 ? <><Em x={-20} y={-88 - open * 6} size={84} o={open}>🔧</Em><Em x={90} y={-100 - open * 12} size={84} o={open}>🪛</Em></> : null}
-					<text y={52} fontSize={43} fontWeight={800} fontFamily={mono} textAnchor="middle" fill="white" opacity={linear(f, call, call + 8)}>djitellopy</text>
+				<g transform={`translate(${CX} 0) scale(${p(line)})`}>
+					<rect x={-205} y={36} width={410} height={96} rx={20} fill={topic.accent} /><text y={100} fontSize={50} fontWeight={800} fontFamily={mono} textAnchor="middle" fill="white">djitellopy</text>
 				</g>
-				<Txt x={CX} y={600} size={44} color={topic.accent} o={linear(f, line, line + 10)}>Tello toolbox</Txt>
+				<rect x={CX - 205} y={150} width={410} height={400} rx={20} fill="white" stroke={topic.accent} strokeWidth={6} opacity={linear(f, lib - 8, lib)} />
+				{['connect()', 'get_battery()', 'get_height()', 'takeoff()', 'land()'].map((t, i) => <g key={t} opacity={linear(f, lib + i * 9, lib + i * 9 + 8)}><rect x={CX - 185} y={168 + i * 74} width={370} height={62} rx={12} fill={topic.soft} /><text x={CX} y={211 + i * 74} fontSize={40} fontWeight={700} fontFamily={mono} textAnchor="middle" fill={colors.ink}>{t}</text></g>)}
+				<Txt x={CX} y={608} size={42} color={topic.accent} o={linear(f, lib + 20, lib + 30)}>code others wrote</Txt>
 			</>
 		);
 	} else if (beat === 1) {
@@ -282,21 +279,29 @@ export const FirstLines: Visual = ({beat, beatFrame: f, beats}) => {
 			</>
 		);
 	} else {
-		const ask = cue('how full');
-		const low = cue('If it is');
-		const no = cue('do not fly');
-		const v = f < low ? 87 * tween(f, ask, ask + 22) : mix(87, 20, tween(f, low, low + 24));
-		side = (
+		// drone sends its data; then the 50 % rule
+		const read = beat === 2 ? cue('We read') : 0;
+		const no = beat === 3 ? cue('do not fly') : 0;
+		const v = beat === 2 ? 87 * tween(f, read, read + 22) : mix(87, 20, tween(f, 4, 30));
+		side = beat === 2 ? (
 			<>
-				<Gauge x={CX - 25} y={210} v={v} s={p(ask - 6)} />
-				{f < low ? <Mark x={CX - 25} y={440} ok s={p(cue('We print'))} r={52} /> : <Mark x={CX - 25} y={440} ok={false} s={p(no)} r={52} />}
-				<Txt x={CX - 25} y={560} size={48} color={f < low ? colors.good : colors.bad} o={f < low ? linear(f, cue('We print'), cue('We print') + 8) : linear(f, no, no + 8)}>{f < low ? '87: go on' : 'Do not fly!'}</Txt>
+				<DroneSide x={CX} y={90 + Math.sin(f / 10) * 3} s={0.62} still guards />
+				<Waves x={CX} y={120} dir={90} f={f} reach={70} n={2} />
+				<Txt x={CX - 135} y={196} size={38} color={topic.accent}>telemetry</Txt>
+				<Gauge x={CX - 25} y={390} v={v} s={0.95} />
+				<Txt x={CX - 25} y={604} size={48} color={colors.good} o={linear(f, read + 20, read + 30)}>87: go on</Txt>
+			</>
+		) : (
+			<>
+				<Gauge x={CX - 25} y={210} v={v} s={1} />
+				<Mark x={CX - 25} y={440} ok={false} s={p(no)} r={52} />
+				<Txt x={CX - 25} y={560} size={48} color={colors.bad} o={linear(f, no, no + 8)}>Do not fly!</Txt>
 			</>
 		);
 	}
 	return (
 		<Stage>
-			<CodeBox x={0} y={16} w={1240} h={604} lines={FIRST} size={34} lh={51} shown={shown} hot={hot} />
+			<CodeBox x={0} y={16} w={1240} h={604} lines={FIRST} size={44} lh={51} shown={shown} hot={hot} />
 			{side}
 		</Stage>
 	);
@@ -304,73 +309,90 @@ export const FirstLines: Visual = ({beat, beatFrame: f, beats}) => {
 
 /* ================================ fly the square ================================ */
 
-const FLY = ['else:', '    tello.takeoff()', '', '    for side in range(4):', '        tello.move_forward(50)', '        tello.rotate_clockwise(90)', '', '    tello.land()'];
-export const TopDownPath: Visual = ({beat, beatFrame: f, beats}) => {
+const FN = ['def fly_square(side_cm):', '    for side in range(4):', '        tello.move_forward(side_cm)', '        tello.rotate_clockwise(90)', '        print("Height:", tello.get_height(), "cm")'];
+const FNC = [...FN, '', 'fly_square(50)'];
+/** fly_square(side_cm): name, loop, limits, call. */
+export const FlySquare: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-08/TopDownPath', beat, beats);
+	const cue = cuesFor(lessonJson, '12-08/FlySquare', beat, beats);
 	const D = beats[beat].dur;
-	let step = beat * 2;
-	let hover = 1;
-	let line = 3;
+	let step = 0;
+	let hover = beat === 0 ? 0 : 1;
+	let hot: number[] = [];
 	let foot: React.ReactNode = null;
 	if (beat === 0) {
-		const fw = cue('move forward');
-		const tr = cue('and rotate');
-		hover = tween(f, 8, 30);
-		step = tween(f, fw, tr - 4) + tween(f, tr, tr + 40);
-		line = f < cue('Then, four') ? 1 : f < fw ? 3 : f < tr ? 4 : 5;
-		foot = <Txt x={410} y={600} size={46} color={topic.accent} o={linear(f, cue('four times'), cue('four times') + 8)}>Round the loop 4 times</Txt>;
-	} else if (beat === 1) {
-		const go = cue('fifty centi');
-		const el = cue('about from');
-		step = 2 + tween(f, 8, go + 20) + tween(f, D - 34, D - 8);
-		line = f < D - 34 ? 4 : 5;
-		const a = tween(f, el, el + 14);
+		const nm = cue('a name');
+		const val = cue('is a value');
+		hot = [0];
 		foot = (
-			<g transform="translate(60 0)" opacity={linear(f, go, go + 8)}>
-				<path d="M 30 556 L 420 556" stroke="#6B4226" strokeWidth={48} strokeLinecap="round" opacity={a} /><g opacity={a}><circle cx={30} cy={556} r={29} fill="#6B4226" /><path d="M 430 556 L 560 545 M 430 556 L 570 562 M 430 564 L 556 577 M 420 545 L 480 524" stroke="#6B4226" strokeWidth={17} strokeLinecap="round" /><path d="M 30 530 L 30 582 M 200 531 V 581" stroke="#4A2C16" strokeWidth={4} opacity={0} /></g>
-				<path d="M 4 614 H 570 M 4 598 V 630 M 570 598 V 630" stroke={BLUE} strokeWidth={8} strokeLinecap="round" />
-				<rect x={222} y={588} width={140} height={50} rx={12} fill="#F7F2E8" /><Txt x={292} y={630} size={46} color={BLUE}>50 cm</Txt>
-			</g>
+			<>
+				<g transform={`translate(245 555) scale(${f >= nm ? pop(f, fps, nm) : 0})`}><rect x={-225} y={-56} width={450} height={112} rx={24} fill={topic.soft} stroke={topic.accent} strokeWidth={5} /><text y={-6} fontSize={42} fontWeight={700} fontFamily={mono} textAnchor="middle" fill={colors.ink}>fly_square</text><Txt x={0} y={40} size={38}>the name</Txt></g>
+				<g transform={`translate(735 555) scale(${f >= val ? pop(f, fps, val) : 0})`}><rect x={-225} y={-56} width={450} height={112} rx={24} fill="#FCE9A8" stroke="#B07A06" strokeWidth={5} /><text y={-6} fontSize={42} fontWeight={700} fontFamily={mono} textAnchor="middle" fill={colors.ink}>side_cm</text><Txt x={0} y={40} size={38}>a value we pass in</Txt></g>
+			</>
+		);
+	} else if (beat === 1) {
+		const fw = cue('move forward');
+		const tr = cue('turn ninety');
+		const hd = cue('and print');
+		step = tween(f, fw, tr - 4) + tween(f, tr, hd - 4) + 6 * linear(f, hd + 24, D - 4);
+		const sub = f < fw ? 1 : f < tr ? 2 : f < hd ? 3 : 4;
+		hot = [1, sub];
+		foot = (
+			<g transform={`translate(490 555) scale(${f >= hd ? pop(f, fps, hd) : 0})`}><rect x={-380} y={-52} width={760} height={104} rx={20} fill="#1E2420" /><text y={16} fontSize={48} fontWeight={700} fontFamily={mono} textAnchor="middle" fill="#FFE27A">Height: 80 cm</text></g>
 		);
 	} else if (beat === 2) {
 		const lo = cue('from twenty');
 		const hi = cue('to five');
-		step = 4 + tween(f, 8, D * 0.55) + tween(f, D * 0.62, D - 10);
-		line = f < D * 0.6 ? 4 : 5;
-		const X = (cm: number) => 60 + cm * 1.36;
+		step = 0;
+		hot = [2];
+		const X = (cm: number) => 60 + cm * 1.6;
 		foot = (
 			<g>
-				<rect x={60} y={560} width={700} height={24} rx={12} fill="#F3C9C2" />
-				<rect x={X(20)} y={560} width={(X(500) - X(20)) * tween(f, lo, hi + 10)} height={24} rx={12} fill={colors.good} />
-				<Txt x={X(20) + 6} y={632} size={44} color={BLUE} o={linear(f, lo, lo + 8)}>20</Txt><Txt x={X(500)} y={632} size={44} color={BLUE} o={linear(f, hi, hi + 8)}>500 cm</Txt>
-				<g opacity={linear(f, lo + 8, lo + 18)}><circle cx={X(50)} cy={572} r={17} fill={BLUE} stroke="white" strokeWidth={5} /><Txt x={X(50) + 30} y={544} size={40}>our 50 ✓</Txt></g>
+				<rect x={60} y={540} width={850} height={26} rx={13} fill="#F3C9C2" />
+				<rect x={X(20)} y={540} width={(X(500) - X(20)) * tween(f, lo, hi + 10)} height={26} rx={13} fill={colors.good} />
+				<Txt x={X(20) + 6} y={614} size={48} color={BLUE} o={linear(f, lo, lo + 8)}>20</Txt><Txt x={X(500)} y={614} size={48} color={BLUE} o={linear(f, hi, hi + 8)}>500 cm</Txt>
+				<g opacity={linear(f, hi + 4, hi + 14)}><circle cx={X(50)} cy={553} r={18} fill={BLUE} stroke="white" strokeWidth={5} /><Txt x={X(50) + 10} y={522} size={42} anchor="start">our 50 ✓</Txt></g>
 			</g>
 		);
 	} else {
-		const qt = cue('is a quarter');
-		const ld = cue('Then land');
-		step = 6 + tween(f, 4, 22) + tween(f, qt - 10, qt + 24);
-		hover = 1 - tween(f, ld + 4, ld + 26);
-		line = f < 22 ? 4 : f < ld ? 5 : 7;
-		const t = tween(f, qt - 10, qt + 24) * 90;
-		foot = f < ld ? (
-			<g transform="translate(150 622)">
-				<path d="M 0 0 V -110 M 0 0 H 110" stroke={colors.line} strokeWidth={9} strokeLinecap="round" />
-				<line x1={0} y1={0} x2={110 * Math.sin((t * Math.PI) / 180)} y2={-110 * Math.cos((t * Math.PI) / 180)} stroke={colors.good} strokeWidth={13} strokeLinecap="round" />
-				<Turn x={0} y={0} r={66} from={-90} sweep={t} color={colors.good} w={9} />
-				<Txt x={170} y={-40} size={50} anchor="start"><tspan fill={BLUE}>90°</tspan> = quarter turn</Txt>
-			</g>
-		) : <Txt x={410} y={600} size={50} color={colors.good}>The square is closed ✓</Txt>;
+		const call = cue('we call');
+		hover = tween(f, call, call + 14);
+		step = 8 * linear(f, call + 14, D - 14);
+		hot = f >= call ? [6] : [];
+		foot = <Txt x={490} y={590} size={46} color={topic.accent} o={linear(f, call, call + 10)}>50 → side_cm: every side is 50 cm</Txt>;
 	}
-	const s = squareAt(step);
-	const lap = step >= 8 ? 4 : s.side + 1;
+	const lap = step >= 8 ? 4 : squareAt(step).side + 1;
+	const lines = beat === 3 ? FNC : FN;
 	return (
 		<Stage>
-			<CodeBox x={0} y={6} w={820} h={492} lines={FLY} size={40} lh={50} hot={(i) => (i === line ? 1 : i === 3 && (line === 4 || line === 5) ? 0.35 : 0)} />
+			<CodeBox x={0} y={6} w={1090} h={beat === 3 ? 500 : 450} lines={lines} size={37} lh={beat === 3 ? 57 : 66} hot={(i) => (hot.includes(i) ? (i === 1 && hot.length > 1 && hot[1] !== 1 ? 0.35 : 1) : 0)} shown={beat === 3 ? (i) => (i === 6 ? Math.floor(Math.max(0, f - cue('we call')) / 1.2) : lines[i].length) : beat === 0 ? (i) => Math.floor(Math.max(0, f - 6 - i * 22) / 0.9) : undefined} />
 			{foot}
-			<FloorPath x={870} y={6} w={830} h={630} cell={250} ox={280} oy={185} step={step} hover={hover} f={f} clip="floor" ds={0.48} />
-			<g transform="translate(1590 78)"><rect x={-90} y={-46} width={180} height={92} rx={22} fill="white" stroke={topic.accent} strokeWidth={5} /><Txt x={0} y={16} size={48}><tspan fill={BLUE}>{lap}</tspan> of 4</Txt></g>
+			<FloorPath x={1110} y={6} w={590} h={630} cell={250} ox={170} oy={185} step={step} hover={hover} f={f} clip="floor" ds={0.48} />
+			{beat === 1 || beat === 3 ? <g transform="translate(1590 78)"><rect x={-90} y={-46} width={180} height={92} rx={22} fill="white" stroke={topic.accent} strokeWidth={5} /><Txt x={0} y={16} size={48}><tspan fill={BLUE}>{lap}</tspan> of 4</Txt></g> : null}
+		</Stage>
+	);
+};
+
+/** try / finally: the normal run. */
+export const AlwaysLand: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const cue = cuesFor(lessonJson, '12-08/AlwaysLand', beat, beats);
+	const to = beat === 0 ? cue('takes off') : 0;
+	const sq = beat === 0 ? cue('flies the square') : 0;
+	const er = beat === 1 ? cue('even after') : 0;
+	const ld = beat === 1 ? cue('So the') : 0;
+	const line = beat === 0 ? (f < to ? 1 : f < sq ? 2 : 3) : f < ld ? 4 : 5;
+	const y = beat === 0 ? mix(494, 190, tween(f, to, to + 26)) : mix(190, 494, tween(f, ld + 8, ld + 44));
+	const x = beat === 0 ? 1350 + Math.sin(linear(f, sq, beats[0].dur) * Math.PI * 2) * 130 : 1350;
+	const flying = beat === 0 ? f > to : f < ld + 44;
+	return (
+		<Stage>
+			<CodeBox x={0} y={10} w={985} h={604} lines={SAFE} size={44} lh={62} hot={(i) => (i === line ? 1 : 0)} hotColor={beat === 1 ? '#CDEBD9' : '#FCE9A8'} />
+			{beat === 1 ? <g transform={`translate(640 ${10 + 78 + 3.5 * 62}) scale(${f >= er ? pop(f, fps, er) : 0})`}><rect x={-20} y={-34} width={270} height={68} rx={16} fill="white" stroke={colors.bad} strokeWidth={5} /><Txt x={115} y={14} size={40} color={colors.bad}>an error</Txt></g> : null}
+			<rect x={1020} y={560} width={660} height={14} rx={7} fill="#C9B88F" /><rect x={1200} y={546} width={300} height={16} fill="#F2B632" />
+			<DroneSide x={x} y={y + (flying ? Math.sin(f / 9) * 5 : 0)} s={1.05} f={f} still={!flying} />
+			{beat === 1 ? <><Txt x={1350} y={80} size={50} color={colors.good} o={linear(f, ld, ld + 10)}>finally → land</Txt><Mark x={1610} y={480} ok s={f >= ld + 46 ? pop(f, fps, ld + 46) : 0} r={46} /></> : null}
 		</Stage>
 	);
 };
@@ -389,7 +411,7 @@ export const RunIt: Visual = ({beat, beatFrame: f, beats}) => {
 	const p = (at: number) => (f >= at ? pop(f, fps, at) : 0);
 	const D = beats[beat].dur;
 	const own = (t: string) => ({t: <b style={{fontSize: 46, color: '#FFE27A'}}>{t}</b>});
-	const out = [I("438 - Send command: 'command'"), I("462 - Response command: 'ok'"), own('Battery: 87 %'), I("438 - Send command: 'takeoff'"), I("462 - Response takeoff: 'ok'"), {t: '…', c: GREY}, own('Mission complete')];
+	const out = [I("438 - Send command: 'command'"), I("462 - Response command: 'ok'"), own('Battery: 87 %'), I("438 - Send command: 'takeoff'"), {t: '…', c: GREY}, own('Height: 80 cm'), own('Landed')];
 	const last = beat === 3 ? cue('Our own') : 0;
 	const n = beat < 3 ? 0 : f >= last ? 7 : Math.min(6, 1 + Math.floor(f / Math.max(5, (last * 0.6) / 6)));
 	const items: TermItem[] = [];
@@ -415,6 +437,7 @@ export const RunIt: Visual = ({beat, beatFrame: f, beats}) => {
 					<Mark x={420} y={127} ok s={wifi ? p(26) : 1} r={27} />
 					<g opacity={0.45}><Txt x={42} y={226} size={38} anchor="start" w={600}>home Wi-Fi</Txt></g>
 				</g>
+				{beat === 0 && f < op + 6 ? <g opacity={1 - linear(f, op - 6, op + 6)}><TickList x={190} y={60} w={760} title="Pre-flight checklist" rows={['Area clear', 'Spotter chosen', 'Propellers', 'Battery']} at={[8, 18, 28, 38]} f={f} rowH={98} size={52} /></g> : null}
 				{beat === 0 ? <><DroneSide x={1457} y={450} s={0.85} still guards /><Waves x={1457} y={395} dir={-90} f={f} reach={60} spread={90} n={2} o={linear(f, 26, 36)} /><Txt x={1457} y={590} size={40} o={linear(f, 26, 36)}>The drone is the Wi-Fi</Txt></> : null}
 				{beat === 1 ? (
 					<g>
@@ -434,8 +457,8 @@ export const RunIt: Visual = ({beat, beatFrame: f, beats}) => {
 				) : null}
 				{beat === 3 ? (
 					<>
-						<g transform={`translate(1215 300) scale(${p(cue('the toolbox talking'))})`}><rect width={485} height={150} rx={24} fill="#E9EDEB" stroke={GREY} strokeWidth={5} /><text x={26} y={62} fontSize={42} fontWeight={700} fontFamily={mono} fill="#5B6660">[INFO]</text><Txt x={186} y={62} size={40} anchor="start" color={colors.muted}>= toolbox</Txt><Txt x={26} y={122} size={42} anchor="start" color={colors.good}>Normal ✓</Txt></g>
-						<g transform={`translate(1215 474) scale(${p(last)})`}><rect width={485} height={150} rx={24} fill="#FFF3C9" stroke="#B07A06" strokeWidth={5} /><Txt x={26} y={62} size={42} anchor="start">Our own print()</Txt><Txt x={26} y={122} size={40} anchor="start" w={600}>comes last</Txt></g>
+						<g transform={`translate(1215 300) scale(${p(cue('the library talking'))})`}><rect width={485} height={150} rx={24} fill="#E9EDEB" stroke={GREY} strokeWidth={5} /><text x={26} y={62} fontSize={42} fontWeight={700} fontFamily={mono} fill="#5B6660">[INFO]</text><Txt x={186} y={62} size={40} anchor="start" color={colors.muted}>= library</Txt><Txt x={26} y={122} size={42} anchor="start" color={colors.good}>Normal ✓</Txt></g>
+						<g transform={`translate(1215 474) scale(${p(last)})`}><rect width={485} height={150} rx={24} fill="#FFF3C9" stroke="#B07A06" strokeWidth={5} /><Txt x={26} y={62} size={42} anchor="start">Our own print()</Txt><Txt x={26} y={122} size={40} anchor="start" w={600}>Landed comes last</Txt></g>
 						<Arr x1={1205} y1={575} x2={640} y2={575} p={tween(f, last + 8, last + 24)} color="#F2B632" w={13} />
 					</>
 				) : null}
@@ -446,7 +469,7 @@ export const RunIt: Visual = ({beat, beatFrame: f, beats}) => {
 
 /* ================================ stop ================================ */
 
-const SAFE = ['tello.takeoff()', 'try:', '    for side in range(4):', '        tello.move_forward(50)', '        tello.rotate_clockwise(90)', 'finally:', '    tello.land()', '    print("Landed")'];
+const SAFE = ['else:', '    try:', '        tello.takeoff()', '        fly_square(50)', '    finally:', '        tello.land()', '        print("Landed")'];
 export const StopButton: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
@@ -465,7 +488,7 @@ export const StopButton: Visual = ({beat, beatFrame: f, beats}) => {
 				<Bubble x={270} y={90} w={270} h={110} text="LAND!" size={62} s={p(cue('Land') - 4)} tail={[165, 215]} color={colors.bad} />
 				<rect x={960} y={120} width={40} height={470} fill="#A5552F" />
 				<DroneSide x={mix(470, 730, fly / Math.max(1, pr + 12))} y={330 + Math.sin(f / 9) * 6} s={0.9} f={f} tilt={f < pr + 12 ? 7 : 0} />
-				<Txt x={650} y={520} size={42} color={colors.ink} o={linear(f, st, st + 10)}>Program stopped: it hovers</Txt>
+				<Txt x={650} y={520} size={42} color={colors.ink} o={linear(f, st, st + 10)}>The square stops: it hovers</Txt>
 				<Txt x={210} y={632} size={38} color={colors.muted}>spotter</Txt>
 				<Key x={1230} y={270} t="Ctrl" w={210} down={k} s={1.15} /><Txt x={1390} y={292} size={76}>+</Txt><Key x={1520} y={270} t="C" w={150} down={k} s={1.15} />
 				<Em x={mix(1560, 1545, k)} y={mix(430, 372, Math.max(linear(f, 10, 24) * 0.5, k))} size={160}>👆🏾</Em>
@@ -475,22 +498,21 @@ export const StopButton: Visual = ({beat, beatFrame: f, beats}) => {
 		);
 	}
 	if (beat === 1) {
-		const tr = cue('with try');
-		const jump = cue('the program then');
+		const jump = cue('sends');
 		const j = tween(f, jump - 6, jump + 14);
 		const land = tween(f, jump + 14, jump + 44);
 		const Y = (i: number) => 10 + 78 + (i + 0.5) * 62;
 		return (
 			<Stage>
-				<CodeBox x={0} y={10} w={985} h={604} title="square.py, safer version" lines={SAFE} size={44} lh={62} hot={(i) => (i === 1 ? during(f, tr, jump - 10) : i === 5 ? Math.max(during(f, cue('finally'), jump - 6), 0) : i === 3 ? 1 - j : i === 6 ? j : 0)} hotColor={f > jump ? '#CDEBD9' : '#FCE9A8'} />
-				<g><Mark x={800} y={Y(3)} ok={false} r={26} s={p(8)} /><Txt x={834} y={Y(3) + 13} size={36} anchor="start" color={colors.bad}>Ctrl + C</Txt></g>
-				<path d={`M 850 ${Y(3) + 36} C 920 ${Y(4)} 900 ${Y(6)} 480 ${Y(6)}`} fill="none" stroke={colors.good} strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray="1 1.2" strokeDashoffset={1 - j} opacity={j > 0 ? 1 : 0} />
-				{j > 0.95 ? <path d={`M 476 ${Y(6)} l 34 -20 v 40 Z`} fill={colors.good} /> : null}
+				<CodeBox x={0} y={10} w={985} h={604} lines={SAFE} size={44} lh={62} hot={(i) => (i === 3 ? 1 - j : i === 4 ? during(f, 6, jump - 6) : i === 5 ? j : 0)} hotColor={f > jump ? '#CDEBD9' : '#FCE9A8'} />
+				<g><Mark x={690} y={Y(3)} ok={false} r={26} s={p(8)} /><Txt x={726} y={Y(3) + 13} size={38} anchor="start" color={colors.bad}>Ctrl + C</Txt></g>
+				<path d={`M 800 ${Y(3) + 32} C 860 ${Y(4)} 840 ${Y(5)} 640 ${Y(5)}`} fill="none" stroke={colors.good} strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray="1 1.2" strokeDashoffset={1 - j} opacity={j > 0 ? 1 : 0} />
+				{j > 0.95 ? <path d={`M 606 ${Y(5)} l 34 -20 v 40 Z`} fill={colors.good} /> : null}
 				<rect x={1020} y={560} width={660} height={14} rx={7} fill="#C9B88F" /><rect x={1200} y={546} width={300} height={16} fill="#F2B632" />
 				<DroneSide x={1350} y={mix(190 + Math.sin(f / 9) * 6, 494, land)} s={1.05} f={f} still={land > 0.99} />
 				<Txt x={1350} y={80} size={50} color={colors.good} o={linear(f, jump + 8, jump + 18)}>finally → land</Txt>
 				<Mark x={1610} y={480} ok s={p(jump + 46)} r={46} />
-				<Txt x={1350} y={626} size={42} o={land}>It lands, even after Ctrl + C</Txt>
+				<Txt x={1350} y={626} size={42} o={land}>Landing starts, even after Ctrl + C</Txt>
 			</Stage>
 		);
 	}
@@ -509,7 +531,7 @@ export const StopButton: Visual = ({beat, beatFrame: f, beats}) => {
 
 /* ================================ try, answer, quiz ================================ */
 
-const TRY_CODE = ['for side in range(4):', '    tello.move_forward(50)', '    tello.rotate_clockwise(90)'];
+const TRY_CODE = ['for side in range(4):', '    tello.move_forward(side_cm)', '    tello.rotate_clockwise(90)'];
 export const FingerTrace: Visual = ({beatFrame: f, beats}) => {
 	const cue = cuesFor(lessonJson, '12-08/FingerTrace', 0, beats);
 	const a = cue('move your finger');
@@ -518,8 +540,8 @@ export const FingerTrace: Visual = ({beatFrame: f, beats}) => {
 	const line = f < a || step >= 8 ? -1 : s.turn > 0 ? 2 : 1;
 	return (
 		<svg width="100%" height="100%" viewBox="0 0 1000 300" style={{overflow: 'visible'}}>
-			<CodeBox x={0} y={0} w={610} h={264} lines={TRY_CODE} size={33} lh={56} hot={(i) => (i === line ? 1 : 0)} />
-			<FloorPath x={630} y={0} w={360} h={300} cell={140} ox={105} oy={72} step={Math.min(8, step)} f={f} clip="try" icon="finger" labels={false}>
+			<CodeBox x={0} y={0} w={642} h={264} lines={TRY_CODE} size={34} lh={56} hot={(i) => (i === line ? 1 : 0)} />
+			<FloorPath x={656} y={0} w={344} h={300} cell={140} ox={105} oy={72} step={Math.min(8, step)} f={f} clip="try" icon="finger" labels={false}>
 				<g transform={`translate(${105 + s.x * 140} ${72 + s.y * 140}) rotate(${s.rot})`}><path d="M 0 -52 L 16 -26 L -16 -26 Z" fill={YEL} stroke="#8A5F00" strokeWidth={4} /></g>
 			</FloorPath>
 		</svg>
@@ -563,7 +585,7 @@ export const TooSmall: Visual = ({beatFrame: f, beats}) => {
 					<text x={36} y={132} fontSize={43} fontWeight={700} fontFamily={mono} fill="#FF8A80">Command &apos;forward 5&apos; was unsuccessful</text>
 					<text x={36} y={192} fontSize={36} fontFamily={mono} fill="#E8EDE9">The program stops.</text>
 				</>
-			) : <><CodeText x={50} y={140} t="tello.move_forward(5)" size={66} shown={Math.floor(Math.max(0, f - 16) / 2)} /></>}
+			) : <><CodeText x={50} y={140} t="fly_square(5)" size={76} shown={Math.floor(Math.max(0, f - 16) / 2)} /></>}
 			<rect x={X(0)} y={120} width={500} height={26} rx={13} fill="#F3C9C2" /><rect x={X(20)} y={120} width={480} height={26} rx={6} fill={e ? colors.good : '#C9D1CD'} />
 			<Txt x={X(5) - 2} y={78} size={44} color={colors.bad}>5</Txt><path d={`M ${X(5)} 88 V 116`} stroke={colors.bad} strokeWidth={9} />
 			<Txt x={X(20) + 14} y={200} size={44} color={BLUE} o={e ? 1 : 0}>20</Txt><Txt x={X(500)} y={200} size={44} anchor="end" color={BLUE} o={e ? 1 : 0}>500 cm</Txt>
@@ -572,4 +594,4 @@ export const TooSmall: Visual = ({beatFrame: f, beats}) => {
 	);
 };
 
-export const visuals: Record<string, Visual> = {CatAndDrone, BlocksToPython, FirstLines, TopDownPath, RunIt, StopButton, FingerTrace, PathAnswer, TooSmall};
+export const visuals: Record<string, Visual> = {CatAndDrone, BlocksToPython, FirstLines, FlySquare, AlwaysLand, RunIt, StopButton, FingerTrace, PathAnswer, TooSmall};

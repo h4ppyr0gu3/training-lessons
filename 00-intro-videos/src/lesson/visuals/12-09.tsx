@@ -1,14 +1,13 @@
 import React from 'react';
 import {useVideoConfig} from 'remotion';
-import {colors, pop, useTopic} from '../../theme';
+import {appear, colors, pop, useTopic} from '../../theme';
 import type {Visual} from '../registry';
 import lessonJson from '../../lessons/12-09.json';
-import {Arr, BLUE, Bubble, DroneSide, DroneTop, Em, HOLD_ARMS, HeldController, Maize, Mark, Person, Pill, Sky, Stage, Tree, Txt, linear, mix, tween} from './12-01';
-import {cuesFor, quizReveal} from './12-06';
+import {Arr, BLUE, Battery, Building, Bubble, DroneSide, DroneTop, Em, HOLD_ARMS, HeldController, Mark, Person, Pill, PyPanel, Sky, Stage, Tree, Txt, YEL, answerAt, linear, mix, says, tween} from './12-01';
 
 /*
- * 12.9 Drones on the farm. Reusable: CropField (rows of plants from above with
- * bad patches), FarmMap (a small farm from above, 960 x 600), Binoculars, Cow row.
+ * 12.9 Drones at work. Reusable: CropField (rows of plants from above with bad
+ * patches), SiteMap (a town edge from above, 960 x 600), Binoculars.
  */
 
 const RIVER = '#5AA9D6';
@@ -66,213 +65,43 @@ export const Binoculars: React.FC<{x: number; y: number; s?: number}> = ({x, y, 
 
 /* ================================ hook ================================ */
 
-export const HillYouCarry: Visual = ({beatFrame: f, beats}) => {
+export const RoundUp: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const cue = cuesFor(lessonJson, '12-09/HillYouCarry', 0, beats);
-	const climb = tween(f, cue('a herder') - 10, cue('to see'));
-	const see = tween(f, cue('to see'), cue('to see') + 20);
-	const dr = cue('A drone is');
-	const from = tween(f, cue('It lets'), cue('It lets') + 22);
-	const tool = cue('like bino');
-	const up = tween(f, dr, dr + 24);
+	const cue = says(lessonJson, '12-09/RoundUp', 0, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const job = cue('A job needs');
+	const bat = cue('One battery');
+	const no = cue('One is not');
+	const U = 47; // units per minute
 	return (
 		<Stage w={760} h={460}>
-			<clipPath id="hill"><rect width={760} height={460} rx={26} /></clipPath>
-			<g clipPath="url(#hill)">
-				<rect width={760} height={460} fill="#D9EDF9" />
-				<path d="M -20 400 Q 60 380 120 250 Q 165 160 230 240 Q 300 350 400 372 H 760 V 460 H -20 Z" fill="#8DB56A" />
-				<rect y={372} width={760} height={90} fill="#BFD99A" />
-				<path d={`M 172 128 L ${172 + 560 * see} ${128 + 235 * see} L ${172 + 230 * see} ${128 + 280 * see} Z`} fill="#FFE27A" opacity={0.5 * (1 - up)} />
-				<path d={`M 540 120 L ${540 - 200 * from} ${120 + 290 * from} L ${540 + 200 * from} ${120 + 290 * from} Z`} fill="#FFE27A" opacity={0.6} />
-				{[[430, 398, 0], [520, 424, 1], [610, 396, 0], [690, 430, 1]].map(([x, y, fl], i) => <Em key={i} x={x + Math.sin(f / 30 + i) * 8} y={y} size={62} flip={!!fl}>🐄</Em>)}
-				<Person x={mix(40, 172, climb)} y={mix(404, 206, climb) + (climb > 0 && climb < 1 ? Math.sin(f / 3) * 2 : 0)} s={0.36} view="side" hat walk={climb > 0 && climb < 1 ? f / 3 : 0} shirt="#D9771A" armL={see > 0.5 ? [120, 40] : [14, 0]} armR={[14, 0]} />
-				{up > 0 ? <DroneSide x={540} y={mix(330, 95, up) + Math.sin(f / 10) * 5} s={0.6} f={f} /> : null}
-				{f > tool ? <g transform={`translate(330 90) scale(${pop(f, fps, tool)})`}><circle r={76} fill="white" stroke={BLUE} strokeWidth={6} /><Binoculars x={0} y={6} s={0.72} /></g> : null}
-			</g>
-			<rect width={760} height={460} rx={26} fill="none" stroke="#9BB9CC" strokeWidth={6} />
+			<Txt x={10} y={50} size={40} anchor="start" o={appear(f, job)}>The job: <tspan fill={BLUE}>14.2 min</tspan></Txt>
+			<rect x={10} y={70} width={14.2 * U * tween(f, job, job + 40)} height={74} rx={12} fill="#1F6FB2" />
+			<Txt x={10} y={204} size={40} anchor="start" o={appear(f, bat)}>One battery: <tspan fill={BLUE}>14 safe min</tspan></Txt>
+			<rect x={10} y={224} width={14 * U * tween(f, bat, bat + 40)} height={74} rx={12} fill={colors.good} />
+			<path d={`M ${10 + 14 * U} 60 V 316`} stroke={colors.bad} strokeWidth={6} strokeDasharray="12 9" opacity={appear(f, bat + 36)} />
+			<g opacity={appear(f, no)}><rect x={12 + 14 * U} y={224} width={0.2 * U} height={74} fill={colors.bad} /><Txt x={750} y={346} size={38} anchor="end" color={colors.bad}>0.2 min short</Txt></g>
+			{[0, 1].map((i) => <Battery key={i} x={130 + i * 250} y={412} s={0.62} wires={false} label={`${i + 1}`} puff={0} />).map((b, i) => <g key={i} opacity={appear(f, no + 10 + i * 12)}>{b}</g>)}
+			<g transform={`translate(590 412) scale(${p(no + 34)})`}><Txt x={0} y={16} size={46} color={colors.good}>take 2</Txt></g>
 		</Stage>
 	);
 };
 
-/* ================================ crop checks ================================ */
+/* ================================ mapping ================================ */
 
-export const CropCheck: Visual = ({beat, beatFrame: f, beats}) => {
-	const {fps} = useVideoConfig();
-	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/CropCheck', beat, beats);
-	const D = beats[beat].dur;
-	const FW = 1160;
-	const PX = 1205;
-	let over: React.ReactNode;
-	let side: React.ReactNode;
-	let bad = 1;
-	if (beat === 0) {
-		bad = 1;
-		const t = linear(f, 4, D - 6) * 3;
-		const lane = Math.min(2, Math.floor(t));
-		const u = t - lane;
-		const x = lane % 2 ? mix(FW - 110, 110, u) : mix(110, FW - 110, u);
-		const y = 115 + lane * 205;
-		const shots = Math.floor(t * 3 + 0.01);
-		const flash = (t * 3) % 1;
-		over = (
-			<>
-				{f > 8 && shots > 0 ? <rect x={x - 125} y={y - 95} width={250} height={190} fill="white" opacity={0.75 * Math.max(0, 1 - flash * 4)} stroke="white" strokeWidth={8} /> : null}
-				<DroneTop x={x} y={y} s={0.46} rot={lane % 2 ? -90 : 90} f={f} />
-			</>
-		);
-		side = (
-			<>
-				<Em x={PX + 245} y={70} size={110}>📷</Em>
-				{Array.from({length: Math.min(9, shots)}).map((_, i) => {
-					const a = 4 + ((i + 1) / 9) * (D - 10);
-					const kinds = ['yellow', '', 'dry', '', '', '', 'waterlogged', '', 'eaten'];
-					return (
-						<g key={i} transform={`translate(${PX + 85 + (i % 3) * 160} ${220 + Math.floor(i / 3) * 150}) scale(${pop(f, fps, a)}) rotate(${((i * 5) % 9) - 4})`}>
-							<rect x={-70} y={-62} width={140} height={124} rx={8} fill="white" stroke="#CFC4AE" strokeWidth={4} /><rect x={-58} y={-50} width={116} height={92} fill="#B98B55" />
-							{[0, 1, 2, 3, 4, 5].map((k) => <Tuft key={k} x={-36 + (k % 3) * 36} y={-26 + Math.floor(k / 3) * 44} s={0.8} kind={kinds[i] || undefined} k={k} />)}
-						</g>
-					);
-				})}
-			</>
-		);
-	} else if (beat === 1) {
-		const at = PATCHES.map((q) => cue(q.id));
-		let cur = -1;
-		at.forEach((a, i) => { if (f >= a - 3) cur = i; });
-		over = PATCHES.map((q, i) => {
-			const s = f >= at[i] - 3 ? pop(f, fps, at[i] - 3) : 0;
-			return s > 0 ? <g key={q.id}><ellipse cx={q.cx} cy={q.cy} rx={q.r * 1.3} ry={q.r * 1.05} fill="none" stroke={colors.bad} strokeWidth={cur === i ? 12 : 7} strokeDasharray="22 13" opacity={Math.min(1, s)} /><Pill x={q.cx} y={q.cy + q.r - 4} text={q.label} size={44} color={colors.bad} s={s} /></g> : null;
-		});
-		const q = cur >= 0 ? PATCHES[cur] : undefined;
-		side = (
-			<g>
-				<Txt x={PX + 245} y={52} size={44} color={topic.accent}>Look closer</Txt>
-				<clipPath id="zoomc"><circle cx={PX + 245} cy={310} r={215} /></clipPath>
-				<g clipPath="url(#zoomc)">
-					<rect x={PX} y={90} width={490} height={450} fill="#B98B55" />
-					{q?.id === 'waterlogged' ? <rect x={PX} y={90} width={490} height={450} fill={RIVER} opacity={0.8} /> : null}
-					{Array.from({length: 12}).map((_, k) => <Tuft key={k} x={PX + 60 + (k % 4) * 125} y={175 + Math.floor(k / 4) * 135} s={2.7} kind={q?.id} k={k} />)}
-				</g>
-				<circle cx={PX + 245} cy={310} r={215} fill="none" stroke="#33413B" strokeWidth={14} />
-				<Txt x={PX + 245} y={602} size={56} color={colors.bad} o={q ? 1 : 0}>{q?.label ?? ''}</Txt>
-			</g>
-		);
-	} else {
-		const own = cue('check with');
-		const pin = pop(f, fps, 4);
-		const t = tween(f, 14, own + 4);
-		const wx = mix(1080, 420, t);
-		const wy = mix(600, 270, t);
-		over = (
-			<>
-				<path d={`M 1080 600 L ${wx} ${wy}`} stroke="white" strokeWidth={10} strokeDasharray="4 22" strokeLinecap="round" />
-				<ellipse cx={260} cy={175} rx={156} ry={126} fill="none" stroke={colors.bad} strokeWidth={8} strokeDasharray="22 13" />
-				<Em x={260} y={130 - (1 - pin) * 150} size={130} s={Math.min(1, pin + 0.2)}>📍</Em>
-				<Person x={wx} y={wy} s={0.62} view="side" flip hat walk={t < 1 ? f / 3 : 0} shirt="#D9771A" />
-			</>
-		);
-		side = (
-			<g transform={`translate(${PX + 245} 330) scale(${f >= own - 6 ? pop(f, fps, own - 6) : 0})`}>
-				<circle r={215} fill="#EAF3FB" stroke="#33413B" strokeWidth={14} />
-				<g transform="translate(0 150)"><g style={{filter: 'hue-rotate(-28deg) saturate(1.4) brightness(1.2)'}}><Maize x={0} y={0} s={2.1} /></g></g>
-				<Em x={0} y={-262} size={110}>👀</Em>
-				<Txt x={0} y={278} size={46} color={colors.good}>Your own eyes ✓</Txt>
-			</g>
-		);
-	}
-	return <Stage><CropField w={FW} h={632} bad={bad} clip="crop">{over}</CropField>{side}</Stage>;
-};
-
-/* ================================ look and count ================================ */
-
-const FenceLine: React.FC<{x: number; y: number; w: number; gap?: [number, number]}> = ({x, y, w, gap}) => (
+/** A town edge from above, 960 x 600: roads, buildings, a building site, a river. */
+export const SiteMap: React.FC = () => (
 	<g>
-		{Array.from({length: Math.floor(w / 56) + 1}).map((_, i) => { const px = x + i * 56; return gap && px > gap[0] && px < gap[1] ? null : <rect key={i} x={px - 7} y={y - 44} width={14} height={88} rx={5} fill="#7A5230" />; })}
-		{[-20, 16].map((d) => gap ? <path key={d} d={`M ${x} ${y + d} H ${gap[0]} M ${gap[1]} ${y + d} H ${x + w}`} stroke="#8A9891" strokeWidth={6} /> : <path key={d} d={`M ${x} ${y + d} H ${x + w}`} stroke="#8A9891" strokeWidth={6} />)}
-	</g>
-);
-const GOATS: [number, number, number][] = [[230, 250, 0], [470, 200, 1], [390, 430, 0], [700, 300, 1], [640, 500, 0], [940, 210, 0], [1010, 440, 1], [1230, 310, 0], [1370, 500, 1], [1470, 210, 0]];
-export const LookAndCount: Visual = ({beat, beatFrame: f, beats}) => {
-	const {fps} = useVideoConfig();
-	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/LookAndCount', beat, beats);
-	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
-	const D = beats[beat].dur;
-	const frame = (id: string, fill: string, kids: React.ReactNode) => (
-		<Stage><clipPath id={id}><rect width={1700} height={636} rx={30} /></clipPath><g clipPath={`url(#${id})`}><rect width={1700} height={636} fill={fill} />{kids}</g><rect width={1700} height={636} rx={30} fill="none" stroke="#7E9A5C" strokeWidth={7} /></Stage>
-	);
-	if (beat === 0) {
-		const at = [cue('fences'), cue('water troughs'), cue('dams'), cue('irrigation')];
-		const X = [212, 637, 1062, 1487];
-		let x = X[0] - 330;
-		x = mix(x, X[0], tween(f, 2, at[0] + 4));
-		for (let i = 1; i < 4; i++) x = mix(x, X[i], tween(f, at[i] - 14, at[i] + 6));
-		const tag = (i: number, t: string, ok: boolean, note: string) => (
-			<g transform={`translate(${X[i]} 0)`}>
-				<Pill x={0} y={478} text={t} size={42} color={topic.accent} s={p(at[i])} />
-				<g transform={`translate(0 565) scale(${p(at[i] + 8)})`}><Mark x={-note.length * 11 - 34} y={0} ok={ok} r={26} /><Txt x={12} y={14} size={42} color={ok ? '#1C5E3A' : colors.bad}>{note}</Txt></g>
-			</g>
-		);
-		return frame('look0', '#C7DC9F', (
-			<>
-				{[425, 850, 1275].map((v) => <line key={v} x1={v} x2={v} y1={0} y2={636} stroke="#AFC684" strokeWidth={6} strokeDasharray="20 16" />)}
-				<FenceLine x={20} y={320} w={390} gap={[190, 300]} />
-				{f > at[0] + 6 ? <ellipse cx={245} cy={320} rx={84} ry={74} fill="none" stroke={colors.bad} strokeWidth={11} /> : null}
-				<rect x={527} y={270} width={220} height={106} rx={16} fill="#8A9891" stroke="#5F6E67" strokeWidth={7} /><rect x={545} y={287} width={184} height={72} rx={9} fill={RIVER} /><Em x={500} y={400} size={64}>🐄</Em><Em x={770} y={245} size={64} flip>🐄</Em>
-				<path d="M 930 250 Q 1060 180 1190 262 Q 1230 350 1130 395 Q 1000 420 935 350 Z" fill={RIVER} stroke="#3F83AE" strokeWidth={8} /><path d="M 925 390 Q 1060 446 1190 384" fill="none" stroke="#8C6A3A" strokeWidth={26} strokeLinecap="round" />
-				{[230, 310, 390].map((y) => <g key={y}><path d={`M 1310 ${y} H 1670`} stroke="#33413B" strokeWidth={11} strokeLinecap="round" />{[0, 1, 2, 3, 4].map((k) => <Tuft key={k} x={1345 + k * 75} y={y + 32} s={1.2} k={k} />)}</g>)}
-				{f > at[3] ? [0, 1, 2, 3].map((k) => <circle key={k} cx={1310 + (((f * 5 + k * 90) % 360))} cy={310} r={9} fill={RIVER} stroke="white" strokeWidth={3} />) : null}
-				<ellipse cx={x + 24} cy={330} rx={100} ry={90} fill="#000" opacity={0.08} />
-				<DroneTop x={x} y={120} s={0.5} rot={90} f={f} /><path d={`M ${x - 40} 165 L ${x - 150} 420 H ${x + 150} L ${x + 40} 165 Z`} fill="#FFF3B0" opacity={0.35} />
-				{tag(0, 'Fences', false, 'a gap!')}{tag(1, 'Troughs', true, 'has water')}{tag(2, 'Dams', true, 'full')}{tag(3, 'Irrigation', true, 'flowing')}
-			</>
-		));
-	}
-	if (beat === 1) {
-		const n = Math.min(GOATS.length, Math.max(0, Math.floor((f - 6) / ((D - 30) / GOATS.length)) + 1));
-		return frame('look1', '#C7DC9F', (
-			<>
-				<FenceLine x={20} y={600} w={1660} />
-				{GOATS.map(([x, y, fl], i) => <g key={i}><Em x={x} y={y} size={118} flip={!!fl}>🐐</Em>{i < n ? <g transform={`translate(${x + 62} ${y - 62})`}><circle r={33} fill={BLUE} stroke="white" strokeWidth={5} /><text y={15} fontSize={40} fontWeight={800} textAnchor="middle" fill="white">{i + 1}</text></g> : null}</g>)}
-				<DroneTop x={mix(-120, 1580, linear(f, 0, D - 12))} y={72} s={0.42} rot={90} f={f} />
-				<g transform="translate(850 78)"><rect x={-150} y={-58} width={300} height={116} rx={28} fill="white" stroke={topic.accent} strokeWidth={6} /><Txt x={0} y={20} size={62}><tspan fill={BLUE}>{n}</tspan> goats</Txt></g>
-			</>
-		));
-	}
-	const at = [cue('fields'), cue('roads'), cue('bridges')];
-	const dang = cue('without');
-	const x = mix(mix(mix(230, 640, tween(f, 4, at[0] + 4)), 960, tween(f, at[1] - 10, at[1] + 6)), 1330, tween(f, at[2] - 8, at[2] + 8));
-	return frame('look2', '#B9D192', (
-		<>
-			<path d="M 1190 -20 Q 1290 160 1240 330 Q 1200 480 1300 660 H 1480 Q 1390 480 1430 330 Q 1470 160 1370 -20 Z" fill="#8A7A52" /><path d="M 1210 -20 Q 1310 160 1262 330 Q 1222 480 1322 660 H 1458 Q 1370 480 1410 330 Q 1450 160 1350 -20 Z" fill="#9C8B5E" opacity={0.7} />
-			<rect x={400} y={270} width={1300} height={78} fill="#D9BE8C" />
-			<path d="M 1190 262 h 250 v 92 h -250 Z" fill="#9C8B5E" />
-			<path d="M 1186 262 l 60 0 l -12 24 l 18 22 l -22 20 l 8 26 l -52 0 Z M 1450 262 l -40 0 l 14 28 l -20 20 l 20 44 l 26 0 Z" fill="#8C5A2B" stroke="#5A3716" strokeWidth={5} />
-			<rect x={500} y={40} width={300} height={196} rx={14} fill="#A97B47" />{Array.from({length: 12}).map((_, k) => <Tuft key={k} x={540 + (k % 4) * 72} y={80 + Math.floor(k / 4) * 58} k={k} />)}<ellipse cx={650} cy={160} rx={130} ry={66} fill={RIVER} opacity={0.8} />
-			<g transform="translate(960 310) rotate(72)"><Tree x={0} y={110} s={0.62} /></g>
-			{[[650, 140, 175, 118], [960, 310, 130, 100], [1318, 308, 150, 100]].map(([cx, cy, rx, ry], i) => f > at[i] ? <g key={i}><ellipse cx={cx} cy={cy} rx={rx * Math.min(1.05, p(at[i]))} ry={ry * Math.min(1.05, p(at[i]))} fill="none" stroke={colors.bad} strokeWidth={12} /></g> : null)}
-			<Pill x={650} y={470} text="flooded field" size={42} color={colors.bad} s={p(at[0])} /><Pill x={985} y={556} text="blocked road" size={42} color={colors.bad} s={p(at[1])} /><Pill x={1470} y={470} text="broken bridge" size={42} color={colors.bad} s={p(at[2])} />
-			<DroneTop x={x} y={310 + Math.sin(f / 9) * 6 - (x < 800 ? 90 : 0)} s={0.42} rot={90} f={f} />
-			<Person x={180} y={560} s={1.05} view="front" shirt="#D9771A" {...HOLD_ARMS} hold={<HeldController />} />
-			<g transform={`translate(190 96) scale(${p(dang)})`}><rect x={-160} y={-58} width={320} height={116} rx={26} fill="#E3F3EA" stroke={colors.good} strokeWidth={6} /><Txt x={0} y={19} size={52} color={colors.good}>You are safe</Txt></g>
-		</>
-	));
-};
-
-/* ================================ map ================================ */
-
-/** A small farm from above, 960 x 600. */
-export const FarmMap: React.FC = () => (
-	<g>
-		<rect width={960} height={600} fill="#B9D192" />
+		<rect width={960} height={600} fill="#C6D3A6" />
 		<path d="M 760 -10 Q 700 150 790 300 Q 860 440 800 610 H 890 Q 950 440 880 300 Q 800 150 850 -10 Z" fill={RIVER} />
-		<path d="M 0 330 H 730" stroke="#D9BE8C" strokeWidth={36} /><path d="M 420 330 V 610" stroke="#D9BE8C" strokeWidth={30} />
-		<rect x={60} y={50} width={330} height={230} fill="#A97B47" />{Array.from({length: 35}).map((_, k) => <Tuft key={k} x={88 + (k % 7) * 46} y={78 + Math.floor(k / 7) * 44} k={k} />)}
-		<rect x={440} y={50} width={220} height={230} fill="#C9A64B" />{Array.from({length: 7}).map((_, k) => <path key={k} d={`M ${460 + k * 30} 60 V 270`} stroke="#A9862F" strokeWidth={9} />)}
-		<rect x={60} y={390} width={320} height={170} fill="#7FB05A" /><Em x={150} y={450} size={54}>🐄</Em><Em x={280} y={500} size={54} flip>🐄</Em>
-		<rect x={500} y={410} width={110} height={90} fill="#A5552F" stroke="#7D3E20" strokeWidth={6} /><path d="M 500 455 H 610" stroke="#7D3E20" strokeWidth={6} />
-		{[[660, 400], [690, 530], [480, 560], [930, 80], [930, 520]].map(([x, y]) => <g key={`${x}${y}`}><circle cx={x} cy={y} r={34} fill="#3F8547" /><circle cx={x - 9} cy={y - 8} r={17} fill="#5FA34A" /></g>)}
+		<path d="M 0 330 H 960 M 420 330 V 610" stroke="#8D9293" strokeWidth={36} fill="none" /><path d="M 0 330 H 960 M 420 350 V 610" stroke="white" strokeWidth={4} strokeDasharray="20 16" fill="none" />
+		<rect x={60} y={50} width={330} height={230} fill="#D9C39A" stroke="#A98F5F" strokeWidth={5} />
+		{[[90, 80, 110, 70], [240, 80, 110, 60], [90, 190, 150, 60]].map(([x, y, w, h]) => <rect key={`${x}${y}`} x={x} y={y} width={w} height={h} fill="#B9BEC0" stroke="#7D8588" strokeWidth={5} />)}
+		<path d="M 310 165 V 265 M 275 235 H 370" stroke="#E0A512" strokeWidth={11} strokeLinecap="round" />
+		{[[450, 60, 90, 80], [570, 60, 100, 80], [450, 180, 90, 90], [570, 180, 100, 90]].map(([x, y, w, h]) => <g key={`${x}${y}`}><rect x={x} y={y} width={w} height={h} fill="#A5552F" stroke="#7D3E20" strokeWidth={5} /><path d={`M ${x} ${y + h / 2} h ${w}`} stroke="#7D3E20" strokeWidth={5} /></g>)}
+		<rect x={60} y={390} width={320} height={170} fill="#6C7376" />{Array.from({length: 12}).map((_, i) => <rect key={i} x={78 + (i % 6) * 49} y={402 + Math.floor(i / 6) * 90} width={30} height={54} rx={7} fill={['#E0402F', '#F4F7F5', '#2C82C9', '#D8DFDB'][i % 4]} />)}
+		<rect x={470} y={400} width={230} height={150} fill="#8E9A9F" stroke="#5F6E67" strokeWidth={6} />{[0, 1, 2, 3].map((k) => <rect key={k} x={490 + k * 52} y={420} width={38} height={110} fill="#23497D" stroke="#C9D6E2" strokeWidth={3} />)}
+		{[[730, 400], [725, 540], [930, 80], [930, 520], [930, 220]].map(([x, y]) => <g key={`${x}${y}`}><circle cx={x} cy={y} r={30} fill="#3F8547" /><circle cx={x - 9} cy={y - 8} r={15} fill="#5FA34A" /></g>)}
 	</g>
 );
 const COLS = 6;
@@ -280,83 +109,202 @@ const ROWS = 4;
 export const MapSurvey: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/MapSurvey', beat, beats);
+	const cue = says(lessonJson, '12-09/MapSurvey', beat, beats);
 	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
 	const TW = 960 / COLS;
 	const TH = 600 / ROWS;
 	if (beat === 0) {
-		const join = cue('into one');
-		const end = join - 4;
+		const join = cue('joins them');
+		const same = cue('the same points');
+		const end = same - 20;
 		const t = linear(f, 0, end) * ROWS;
 		const row = Math.min(ROWS - 1, Math.floor(t));
 		const u = t - row;
 		const snap = tween(f, join, join + 24);
 		const x = row % 2 ? mix(930, 30, u) : mix(30, 930, u);
+		const M = 24; // each photo is wider than its tile: that is the overlap
 		return (
 			<Stage>
 				<g transform="translate(60 20)">
 					<rect x={-14} y={-14} width={988} height={628} rx={18} fill="white" stroke="#CFC4AE" strokeWidth={5} />
-					<g opacity={0.16}><FarmMap /></g>
-					{Array.from({length: ROWS * COLS}).map((_, k) => {
-						const r = Math.floor(k / COLS);
-						const c = k % COLS;
-						const order = r * COLS + (r % 2 ? COLS - 1 - c : c);
-						const at = ((order + 0.7) / (ROWS * COLS)) * end;
-						if (f < at) return null;
-						const s = Math.min(1, pop(f, fps, at));
-						const loose = 1 - snap;
-						const jx = (((k * 37) % 19) - 9) * 1.5 * loose;
-						const jy = (((k * 53) % 17) - 8) * 1.5 * loose;
-						const cx = (c + 0.5) * TW;
-						const cy = (r + 0.5) * TH;
-						const z = mix(0.86, 1, snap) * s;
-						return (
-							<g key={k} transform={`translate(${cx + jx} ${cy + jy}) rotate(${((k * 29) % 13 - 6) * loose}) scale(${z}) translate(${-cx} ${-cy})`}>
-								<clipPath id={`t${k}`}><rect x={c * TW} y={r * TH} width={TW} height={TH} /></clipPath>
-								<g clipPath={`url(#t${k})`}><FarmMap /></g>
-								<rect x={c * TW} y={r * TH} width={TW} height={TH} fill="none" stroke="white" strokeWidth={9 * loose} opacity={loose} />
-							</g>
-						);
-					})}
-					{snap < 0.5 ? <DroneTop x={x} y={(row + 0.5) * TH} s={0.36} rot={row % 2 ? -90 : 90} f={f} /> : null}
+					<clipPath id="mapall"><rect width={960} height={600} /></clipPath>
+					<g clipPath="url(#mapall)">
+						<g opacity={0.16}><SiteMap /></g>
+						{Array.from({length: ROWS * COLS}).map((_, k) => {
+							const r = Math.floor(k / COLS);
+							const c = k % COLS;
+							const order = r * COLS + (r % 2 ? COLS - 1 - c : c);
+							const at = ((order + 0.7) / (ROWS * COLS)) * end;
+							if (f < at) return null;
+							const loose = 1 - snap;
+							return (
+								<g key={k} opacity={Math.min(1, pop(f, fps, at))}>
+									<clipPath id={`t${k}`}><rect x={c * TW - M} y={r * TH - M} width={TW + 2 * M} height={TH + 2 * M} /></clipPath>
+									<g clipPath={`url(#t${k})`} transform={`translate(${(((k * 37) % 9) - 4) * loose} ${(((k * 53) % 9) - 4) * loose})`}><SiteMap /><rect x={c * TW - M} y={r * TH - M} width={TW + 2 * M} height={TH + 2 * M} fill="none" stroke="white" strokeWidth={9} opacity={loose} /></g>
+								</g>
+							);
+						})}
+						{f > same ? [[390, 280], [540, 140], [670, 270], [380, 390], [470, 400], [700, 550], [200, 150], [240, 250]].map(([a, b], i) => <g key={i} transform={`translate(${a} ${b}) scale(${p(same + i * 3)})`} opacity={1 - snap}><circle r={17} fill="none" stroke={colors.bad} strokeWidth={8} /><circle r={5} fill={colors.bad} /></g>) : null}
+						{t < ROWS ? <DroneTop x={x} y={(row + 0.5) * TH} s={0.36} rot={row % 2 ? -90 : 90} f={f} /> : null}
+					</g>
 				</g>
 				<g transform="translate(1370 0)">
-					<Em x={0} y={150} size={170} s={1 - 0.25 * snap}>📷</Em>
-					<Txt x={0} y={290} size={58}><tspan fill={BLUE}>{Math.min(24, Math.floor(t * COLS))}</tspan> photos</Txt>
-					<Arr x1={0} y1={325} x2={0} y2={410} p={snap} color={topic.accent} w={16} />
-					<g opacity={snap}><Em x={0} y={490} size={130}>🗺️</Em><Txt x={0} y={610} size={58} color={colors.good}>one map ✓</Txt></g>
+					<Em x={0} y={120} size={150}>📷</Em>
+					<Txt x={0} y={250} size={56}><tspan fill={BLUE}>{Math.min(24, Math.floor(t * COLS))}</tspan> photos</Txt>
+					<Txt x={0} y={318} size={48} color={colors.bad} o={appear(f, same) * (1 - snap)}>● the same point</Txt>
+					<Txt x={0} y={318} size={48} color={topic.accent} o={appear(f, cue('that overlap')) * (1 - appear(f, same - 8, 8))}>they overlap</Txt>
+					<Arr x1={0} y1={345} x2={0} y2={420} p={snap} color={topic.accent} w={16} />
+					<g opacity={snap}><Em x={0} y={495} size={120}>🗺️</Em><Txt x={0} y={612} size={56} color={colors.good}>one map ✓</Txt></g>
 				</g>
+			</Stage>
+		);
+	}
+	const m = cue('measure');
+	const ar = cue('and area');
+	const big = cue('This usually');
+	const a = tween(f, m, m + 22);
+	return (
+		<Stage>
+			<g transform="translate(60 20)">
+				<rect x={-14} y={-14} width={988} height={628} rx={18} fill="white" stroke="#CFC4AE" strokeWidth={5} /><SiteMap />
+				<rect x={60} y={50} width={330} height={230} fill={BLUE} opacity={0.3 * appear(f, ar)} />
+				<rect x={60} y={50} width={330} height={230} fill="none" stroke={BLUE} strokeWidth={10} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - a} />
+				<Pill x={225} y={50} text="120 m" size={42} color={BLUE} s={p(m + 14)} /><Pill x={390} y={165} text="80 m" size={42} color={BLUE} s={p(m + 20)} />
+			</g>
+			<g transform={`translate(1370 145) scale(${p(ar)})`}><rect x={-300} y={-125} width={600} height={250} rx={30} fill="white" stroke={BLUE} strokeWidth={6} /><Txt x={0} y={-40} size={46}>Area of this site</Txt><Txt x={0} y={28} size={46} w={600}>120 × 80</Txt><Txt x={0} y={90} size={54} color={BLUE}>= 9600 m²</Txt></g>
+			<g transform={`translate(1370 460) scale(${p(big)})`}><rect x={-300} y={-150} width={600} height={300} rx={30} fill="white" stroke={topic.accent} strokeWidth={6} /><DroneSide x={-130} y={-30} s={0.72} f={f} /><Em x={170} y={-40} size={130}>🎓</Em><Txt x={0} y={64} size={44}>bigger drone</Txt><Txt x={0} y={120} size={44}>+ more training</Txt></g>
+		</Stage>
+	);
+};
+
+/* ================================ other jobs ================================ */
+
+const Pylon: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+	<g transform={`translate(${x} ${y}) scale(${s})`} stroke="#5F6E67" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round">
+		<path d="M -80 0 L -24 -300 V -430 L 0 -470 L 24 -430 V -300 L 80 0 M -64 -84 L 54 -150 M 64 -84 L -54 -150 M -44 -190 L 32 -260 M 44 -190 L -32 -260" /><path d="M -130 -400 H 130 M -110 -310 H 110" />
+		{[[-130, -400], [130, -400], [-110, -310], [110, -310]].map(([a, b]) => <path key={`${a}${b}`} d={`M ${a} ${b} v 34`} stroke="#8A5B34" strokeWidth={14} />)}
+	</g>
+);
+export const Jobs: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-09/Jobs', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const D = beats[beat].dur;
+	const lens = (x: number, y: number, r: number, id: string, s: number, kids: React.ReactNode) => <g transform={`translate(${x} ${y}) scale(${s})`}><clipPath id={id}><circle r={r} /></clipPath><g clipPath={`url(#${id})`}>{kids}</g><circle r={r} fill="none" stroke="#33413B" strokeWidth={14} /></g>;
+	if (beat === 0) {
+		const at = [cue('a roof'), cue('a bridge'), cue('or a power')];
+		const x = mix(mix(mix(100, 330, tween(f, 4, at[0])), 700, tween(f, at[1] - 8, at[1] + 10)), 1010, tween(f, at[2] - 8, at[2] + 12));
+		const own = cue('Near power');
+		return (
+			<Stage><Sky ground={90} />
+				<Building x={240} y={560} w={300} h={230} /><path d="M 78 332 L 130 262 H 350 L 402 332 Z" fill="#8E9A9F" stroke="#5F6E67" strokeWidth={6} />
+				<path d="M 480 560 Q 700 470 920 560 V 600 H 480 Z" fill={RIVER} /><path d="M 470 420 H 930" stroke="#7D8588" strokeWidth={30} /><path d="M 560 430 V 560 M 700 430 V 540 M 840 430 V 560" stroke="#7D8588" strokeWidth={24} />
+				<path d="M 1050 160 Q 1130 210 1250 160 M 1510 160 Q 1610 210 1700 170 M 1070 250 Q 1180 296 1270 250 M 1490 250 Q 1600 296 1700 256" stroke="#33413B" strokeWidth={6} fill="none" /><Pylon x={1380} y={560} />
+				<DroneSide x={x} y={(f < at[1] ? 170 : f < at[2] ? 250 : 230) + Math.sin(f / 10) * 5} s={0.5} f={f} />
+				{f >= at[2] + 8 ? lens(770, 220, 130, 'ins', p(at[2] + 8), <><rect x={-130} y={-130} width={260} height={260} fill="#D9EDF9" /><path d="M 0 -130 V 130" stroke="#5F6E67" strokeWidth={14} />{[-60, 0, 60].map((y) => <ellipse key={y} cy={y} rx={56} ry={22} fill="#8A5B34" stroke="#5A3716" strokeWidth={5} />)}<path d="M 10 -20 l 14 20 l -12 8 l 10 14" stroke={colors.bad} strokeWidth={7} fill="none" /></>) : null}
+				{[['Roof', 240, 0], ['Bridge', 700, 1], ['Power line', 1380, 2]].map(([t, a, i]) => <Pill key={t as string} x={a as number} y={600} text={t as string} size={44} color={topic.accent} s={p(at[i as number])} />)}
+				<Pill x={850} y={48} text="Power line: written permission first" size={50} bg={YEL} stroke="#B07A06" s={p(own)} />
 			</Stage>
 		);
 	}
 	if (beat === 1) {
-		const m = cue('measure');
-		const d = cue('plan drain');
-		const a = tween(f, m, m + 22);
-		const b = tween(f, d, d + 26);
+		const go = cue('Then a person');
+		const t = tween(f, go, D - 14);
+		const wx = mix(1080, 420, t);
+		const wy = mix(600, 270, t);
 		return (
 			<Stage>
-				<g transform="translate(60 20)">
-					<rect x={-14} y={-14} width={988} height={628} rx={18} fill="white" stroke="#CFC4AE" strokeWidth={5} /><FarmMap />
-					<rect x={60} y={50} width={330} height={230} fill="none" stroke="white" strokeWidth={13} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - a} />
-					<rect x={60} y={50} width={330} height={230} fill="none" stroke={BLUE} strokeWidth={7} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - a} />
-					<Pill x={225} y={50} text="120 m" size={42} color={BLUE} s={p(m + 14)} /><Pill x={390} y={165} text="80 m" size={42} color={BLUE} s={p(m + 20)} />
-					<ellipse cx={318} cy={534} rx={84} ry={36} fill={RIVER} opacity={0.8 * b} />
-					<path d="M 392 534 C 480 575 640 515 806 560" fill="none" stroke="white" strokeWidth={22} strokeLinecap="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - b} opacity={b > 0 ? 1 : 0} /><path d="M 392 534 C 480 575 640 515 806 560" fill="none" stroke="#1F6FB2" strokeWidth={13} strokeLinecap="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - b} opacity={b > 0 ? 1 : 0} />
-				</g>
-				<g transform={`translate(1370 160) scale(${p(m)})`}><rect x={-290} y={-130} width={580} height={260} rx={30} fill="white" stroke={BLUE} strokeWidth={6} /><Em x={-190} y={0} size={120}>📏</Em><Txt x={-95} y={-12} size={50} anchor="start">Measure</Txt><Txt x={-95} y={52} size={42} anchor="start" w={600}>an example field</Txt></g>
-				<g transform={`translate(1370 470) scale(${p(d)})`}><rect x={-290} y={-130} width={580} height={260} rx={30} fill="white" stroke={topic.accent} strokeWidth={6} /><Em x={-190} y={0} size={120}>💧</Em><Txt x={-95} y={-12} size={50} anchor="start">Plan drainage</Txt><Txt x={-95} y={52} size={42} anchor="start" w={600}>wet land → river</Txt></g>
+				<CropField w={1160} h={632} bad={1} clip="crop">
+					<ellipse cx={260} cy={175} rx={156} ry={126} fill="none" stroke={colors.bad} strokeWidth={10} strokeDasharray="22 13" opacity={appear(f, cue('where the crop'))} />
+					<DroneTop x={mix(1040, 560, tween(f, 0, go))} y={150} s={0.5} rot={-90} f={f} />
+					{f >= go ? <Person x={wx} y={wy} s={0.62} view="side" flip walk={t < 1 ? f / 3 : 0} shirt="#D9771A" /> : null}
+				</CropField>
+				<g transform={`translate(1430 170) scale(${p(cue('a photo'))})`}><rect x={-220} y={-130} width={440} height={250} rx={28} fill="white" stroke={topic.accent} strokeWidth={6} /><Em x={0} y={-40} size={110}>📷</Em><Txt x={0} y={84} size={46}>photo: weak area</Txt></g>
+				<g transform={`translate(1430 460) scale(${p(go)})`}><rect x={-220} y={-130} width={440} height={250} rx={28} fill="white" stroke={colors.good} strokeWidth={6} /><Em x={0} y={-40} size={110}>👀</Em><Txt x={0} y={84} size={46}>person: the cause</Txt></g>
 			</Stage>
 		);
 	}
-	const big = cue('bigger');
-	const tr = cue('more training');
+	if (beat === 2) {
+		const find = cue('helps to find');
+		const cmd = cue('The rescue');
+		const x = mix(120, 800, tween(f, 0, find + 10));
+		return (
+			<Stage>
+				<clipPath id="sar"><rect width={1130} height={632} rx={30} /></clipPath>
+				<g clipPath="url(#sar)">
+					<rect width={1130} height={632} fill="#1B2550" />
+					{Array.from({length: 26}).map((_, i) => <circle key={i} cx={(i * 197) % 1130} cy={(i * 131) % 632} r={44 + (i % 3) * 14} fill="#2C3A78" />)}
+					{[1, 2, 3, 4].map((i) => <path key={i} d={`M ${i * 226} 0 V 632`} stroke="#5468B8" strokeWidth={3} strokeDasharray="10 12" />)}{[1, 2].map((i) => <path key={i} d={`M 0 ${i * 211} H 1130`} stroke="#5468B8" strokeWidth={3} strokeDasharray="10 12" />)}
+					<rect x={x - 160} y={270} width={320} height={240} fill="#FFFFFF" opacity={0.12} stroke="white" strokeWidth={5} />
+					<g transform="translate(830 400) rotate(70)" opacity={linear(x, 640, 760)}><circle r={74} fill="#FF7A3D" opacity={0.35} /><ellipse rx={16} ry={44} fill="#FFE27A" /><circle cy={-56} r={17} fill="#FFF7D0" /><path d="M -14 -26 L -40 6 M 14 -26 L 40 6 M -8 40 L -16 84 M 8 40 L 16 84" stroke="#FFB23D" strokeWidth={12} strokeLinecap="round" /></g>
+					<DroneTop x={x} y={130} s={0.5} rot={90} f={f} />
+				</g>
+				<rect x={690} y={280} width={280} height={240} fill="none" stroke={colors.bad} strokeWidth={10} opacity={appear(f, find + 14)} />
+				<g transform={`translate(1420 160) scale(${p(cue('a thermal'))})`}><rect x={-240} y={-130} width={480} height={260} rx={28} fill="white" stroke={topic.accent} strokeWidth={6} /><Em x={0} y={-36} size={110}>🌡️</Em><Txt x={0} y={88} size={44}>thermal = heat</Txt></g>
+				<g transform={`translate(1420 460) scale(${p(cmd)})`}><rect x={-240} y={-130} width={480} height={260} rx={28} fill="white" stroke={colors.good} strokeWidth={6} /><Em x={0} y={-36} size={110}>⛑️</Em><Txt x={0} y={56} size={42}>the rescue team</Txt><Txt x={0} y={104} size={42}>is in command</Txt></g>
+			</Stage>
+		);
+	}
+	const cam = cue('and a second');
+	return (
+		<Stage><Sky ground={90} />
+			<DroneSide x={900 + Math.sin(f / 24) * 120} y={170} s={0.85} f={f} view="front" /><path d={`M ${900 + Math.sin(f / 24) * 120} 215 L ${800 + Math.sin(f / 24) * 60} 560 H ${1120 + Math.sin(f / 24) * 60} Z`} fill="#FFE27A" opacity={0.4} />
+			<Building x={960} y={560} w={190} h={150} />
+			<Person x={250} y={590} s={1.1} {...HOLD_ARMS} hold={<HeldController />} /><Pill x={250} y={215} text="Pilot: flies" size={46} color={topic.accent} s={p(cue('the pilot'))} />
+			<g opacity={appear(f, cam)}><Person x={1430} y={590} s={1.1} shirt="#8E3FB0" {...HOLD_ARMS} hold={<g transform="translate(0 -168)"><rect x={-36} y={-24} width={72} height={46} rx={6} fill="#222B27" /><rect x={-30} y={-18} width={60} height={34} fill="#9FD3EE" /></g>} /></g><Pill x={1430} y={215} text="Camera operator" size={46} color="#8E3FB0" s={p(cam)} />
+		</Stage>
+	);
+};
+
+/* ================================ mission plan ================================ */
+
+/** The site is 400 x 300 m: 800 x 600 units, so 2 units = 1 m. Rows 30 m apart, 10 rows, 9 turns. */
+const ROWS_N = 10;
+const PATH_M = ROWS_N * 400 + (ROWS_N - 1) * 30; // 4270 m
+const onPath = (m: number): [number, number, number] => {
+	const k = Math.min(ROWS_N - 1, Math.floor(m / 430));
+	const r = m - k * 430;
+	const y = 30 + k * 60;
+	const right = k % 2 === 0;
+	if (r <= 400) return [right ? r * 2 : 800 - r * 2, y, right ? 90 : -90];
+	return [right ? 800 : 0, y + (r - 400) * 2, 180];
+};
+export const MissionPlan: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-09/MissionPlan', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const D = beats[beat].dur;
+	const card = (y: number, s: number, label: string, work: string, res: string) => <g transform={`translate(1310 ${y}) scale(${s})`}><rect x={-370} y={-92} width={740} height={184} rx={26} fill="white" stroke={topic.accent} strokeWidth={6} /><Txt x={-335} y={-34} size={40} w={600} anchor="start" color={colors.muted}>{label}</Txt><Txt x={-335} y={46} size={48} anchor="start">{work} <tspan fill={BLUE}>{res}</tspan></Txt></g>;
+	const rowsAt = beat === 1 ? cue('That makes') : -1;
+	const drawn = beat === 0 ? 0 : beat === 1 ? tween(f, rowsAt, D - 20) : 1;
+	const fly = beat === 2 ? linear(f, 6, D - 8) * PATH_M : beat > 2 ? PATH_M : 0;
+	const [dx, dy, dr] = onPath(fly);
+	const path = Array.from({length: ROWS_N}).map((_, k) => (k % 2 ? `L 800 ${30 + k * 60} L 0 ${30 + k * 60}` : `${k ? 'L' : 'M'} 0 ${30 + k * 60} L 800 ${30 + k * 60}`)).join(' ');
+	const photo = beat === 1 ? appear(f, cue('Each photo')) * (1 - drawn) : 0;
+	const second = beat === 1 ? tween(f, cue('With seventy'), cue('With seventy') + 24) : 0;
 	return (
 		<Stage>
-			<DroneSide x={270} y={330 + Math.sin(f / 9) * 5} s={0.6} f={f} guards /><Txt x={270} y={500} size={44} color={colors.muted}>our small trainer</Txt>
-			<Arr x1={440} y1={330} x2={570} y2={330} p={tween(f, big - 8, big + 6)} color={topic.accent} w={16} />
-			<g transform={`translate(900 ${300 + Math.sin(f / 11) * 6}) scale(${p(big - 4)})`}><DroneSide x={0} y={0} s={1.6} f={f} /></g><Txt x={900} y={500} size={50} color={topic.accent} o={linear(f, big, big + 10)}>bigger drone</Txt>
-			<g transform={`translate(1450 0) scale(1)`}><Txt x={-190} y={345} size={90} o={linear(f, tr, tr + 8)}>+</Txt><Em x={30} y={300} size={220} s={p(tr)}>🎓</Em><Txt x={30} y={500} size={50} color={topic.accent} o={linear(f, tr, tr + 10)}>more training</Txt></g>
+			<g transform="translate(60 30) scale(0.97)">
+				<clipPath id="site"><rect width={800} height={600} /></clipPath><g clipPath="url(#site)" opacity={beat === 0 ? 1 : 0.55}><SiteMap /></g>
+				<rect width={800} height={600} fill="none" stroke={BLUE} strokeWidth={9} />
+				{beat === 0 ? <><Pill x={400} y={42} text="400 m" size={50} color={BLUE} s={p(cue('four hundred'))} /><Pill x={90} y={300} text="300 m" size={50} color={BLUE} s={p(cue('three hundred'))} /></> : null}
+				{photo > 0 ? <g opacity={photo}><rect x={280} y={60} width={266} height={200} fill={BLUE} opacity={0.35} stroke="white" strokeWidth={6} /><g opacity={second}><rect x={280} y={60 + second * 60} width={266} height={200} fill={YEL} opacity={0.4} stroke="white" strokeWidth={6} /></g><Arr x1={620} y1={160} x2={620} y2={62} color={BLUE} w={9} /><Arr x1={620} y1={160} x2={620} y2={258} color={BLUE} w={9} /><Pill x={712} y={160} text="100 m" size={40} color={BLUE} /><g opacity={second}><Arr x1={240} y1={36} x2={240} y2={58} w={6} /><path d="M 200 60 H 270 M 200 120 H 270" stroke={colors.bad} strokeWidth={8} /><Pill x={120} y={90} text="30 m" size={40} color={colors.bad} /></g></g> : null}
+				{drawn > 0 ? <path d={path} fill="none" stroke="white" strokeWidth={9} strokeLinejoin="round" pathLength={1} strokeDasharray="1 1.1" strokeDashoffset={1 - drawn} /> : null}
+				{beat >= 2 ? <><path d={path} fill="none" stroke={colors.good} strokeWidth={11} strokeLinejoin="round" strokeDasharray={`${fly * 2} 99999`} />{beat === 2 ? <DroneTop x={dx} y={dy} s={0.3} rot={dr} f={f} /> : null}</> : null}
+			</g>
+			{beat === 0 ? <>{card(210, p(cue('three hundred') + 14), 'Area in square metres', '400 × 300 =', '120 000 m²')}{card(430, p(cue('twelve')), '1 hectare = 10 000 m²', '120 000 ÷ 10 000 =', '12 ha')}</> : null}
+			{beat === 1 ? <>{card(120, p(cue('With seventy')), 'Row spacing', '100 m × 30% =', '30 m')}{card(330, p(rowsAt), 'Rows', '300 ÷ 30 =', '10 rows')}{card(540, p(cue('about four')), '10 rows + 9 turns', '4000 + 270 =', '4270 m')}</> : null}
+			{beat === 2 ? <>{card(210, p(10), 'Time = distance ÷ speed', '4270 ÷ 5 =', '854 s')}{card(430, p(cue('fourteen')), 'In minutes', '854 ÷ 60 =', '14.2 min')}</> : null}
+			{beat === 3 ? (() => { const r = cue('We land'); const u = cue('so we use'); return <>
+				<g transform="translate(1290 190)"><rect x={-330} y={-100} width={660} height={200} rx={30} fill="white" stroke="#33413B" strokeWidth={13} /><rect x={332} y={-42} width={34} height={84} rx={10} fill="#33413B" /><rect x={-312} y={-82} width={624} height={164} rx={16} fill={colors.good} /><rect x={-312} y={-82} width={187} height={164} rx={16} fill={colors.bad} opacity={appear(f, r)} /><Txt x={-218} y={16} size={44} color="white" o={appear(f, r)}>30%</Txt><Txt x={95} y={18} size={52} color="white">{f < r ? '20 min' : '14 min'}</Txt></g>
+				<Txt x={1070} y={345} size={42} color={colors.bad} o={appear(f, r)}>reserve</Txt>{card(480, p(u), 'Safe time on one battery', '20 × 0.7 =', '14 min')}</>; })() : null}
+			{beat === 4 ? <>
+				<PyPanel x={930} y={30} w={750} h={270} size={42} f={f} lines={[['import math', 4, 'in'], ['math.ceil(14.2 / 14)', 24, 'in'], ['2', cue('two batteries'), 'out']]} />
+				{[0, 1, 2].map((i) => <g key={i} transform={`translate(${1040 + i * 260} 420) scale(${p(i < 2 ? cue('two batteries') + i * 8 : cue('Take one'))})`}><Battery x={0} y={0} s={0.72} wires={false} label={`${i + 1}`} /><Txt x={0} y={96} size={44} color={i < 2 ? colors.good : colors.muted}>{i < 2 ? 'needed' : 'spare'}</Txt></g>)}
+				<Pill x={1305} y={595} text="Round UP" size={50} bg={YEL} stroke="#B07A06" s={p(cue('Round up'))} />
+			</> : null}
 		</Stage>
 	);
 };
@@ -372,7 +320,7 @@ const LicTag: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => s <= 
 export const Spraying: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/Spraying', beat, beats);
+	const cue = says(lessonJson, '12-09/Spraying', beat, beats);
 	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
 	const D = beats[beat].dur;
 	if (beat === 0) {
@@ -405,7 +353,7 @@ export const Spraying: Visual = ({beat, beatFrame: f, beats}) => {
 		);
 	}
 	if (beat === 2) {
-		const it: [string, string, string][] = [['people', '👨🏾‍🌾', 'People'], ['animals', '🐐', 'Animals'], ['water', '🏞️', 'Water'], ['bees', '🐝', 'Bees']];
+		const it: [string, string, string][] = [['people', '🧑🏾', 'People'], ['animals', '🐕', 'Animals'], ['water', '🏞️', 'Water'], ['bees', '🐝', 'Bees']];
 		return (
 			<Stage>
 				<LicTag x={850} y={58} s={0.8} />
@@ -435,7 +383,7 @@ export const Spraying: Visual = ({beat, beatFrame: f, beats}) => {
 export const Limits: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/Limits', beat, beats);
+	const cue = says(lessonJson, '12-09/Limits', beat, beats);
 	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
 	const D = beats[beat].dur;
 	const box = (id: string, x: number, fill: string, kids: React.ReactNode, tone?: string) => <g transform={`translate(${x} 0)`}><clipPath id={id}><rect width={830} height={632} rx={30} /></clipPath><g clipPath={`url(#${id})`}><rect width={830} height={632} fill={fill} />{kids}</g><rect width={830} height={632} rx={30} fill="none" stroke={tone ?? '#9BB9CC'} strokeWidth={8} /></g>;
@@ -498,7 +446,7 @@ export const Limits: Visual = ({beat, beatFrame: f, beats}) => {
 export const ThreeQuestions: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-09/ThreeQuestions', 0, beats);
+	const cue = says(lessonJson, '12-09/ThreeQuestions', 0, beats);
 	const q: [string, string, string[]][] = [['What is the job', '📋', ['What is', 'the job?']], ['Is a drone', '🔭', ['Is a drone', 'the best tool?']], ['What could', '⚠️', ['What could', 'go wrong?']]];
 	const first = cue('Think of');
 	return (
@@ -519,7 +467,7 @@ export const ThreeQuestions: Visual = ({beatFrame: f, beats}) => {
 
 export const TomatoQuiz: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const rev = quizReveal(lessonJson, beats[0].dur);
+	const rev = answerAt(lessonJson, beats[0].dur);
 	const no = f >= rev ? pop(f, fps, rev) : 0;
 	return (
 		<Stage w={1700} h={240}>
@@ -527,7 +475,7 @@ export const TomatoQuiz: Visual = ({beatFrame: f, beats}) => {
 			<g clipPath="url(#tom)">
 				<rect width={1700} height={236} fill="#D9EDF9" /><rect y={176} width={1700} height={62} fill="#B98B55" />
 				{Array.from({length: 9}).map((_, i) => <g key={i} transform={`translate(${520 + i * 125} 184)`}><path d="M 0 0 V -78" stroke="#7A5230" strokeWidth={7} /><circle cy={-52} r={38} fill="#4E9A3F" /><circle cx={-20} cy={-28} r={25} fill="#5FA34A" /><circle cx={20} cy={-30} r={25} fill="#5FA34A" /><circle cx={-14} cy={-52} r={11} fill="#D23B2E" /><circle cx={15} cy={-62} r={11} fill="#D23B2E" /><circle cx={9} cy={-30} r={11} fill="#D23B2E" /></g>)}
-				<Person x={160} y={222} s={0.62} hat shirt="#2E8B57" armR={[110, 20]} />
+				<Person x={160} y={222} s={0.62} shirt="#2E8B57" armR={[110, 20]} />
 				<DroneSide x={mix(700, 860, 0.5 + 0.5 * Math.sin(f / 26))} y={62} s={0.52} f={f} guards />
 			</g>
 			<Mark x={1000} y={64} ok={false} s={no} r={48} />
@@ -537,4 +485,4 @@ export const TomatoQuiz: Visual = ({beatFrame: f, beats}) => {
 	);
 };
 
-export const visuals: Record<string, Visual> = {HillYouCarry, CropCheck, LookAndCount, MapSurvey, Spraying, Limits, ThreeQuestions, TomatoQuiz};
+export const visuals: Record<string, Visual> = {RoundUp, MapSurvey, Jobs, MissionPlan, Spraying, Limits, ThreeQuestions, TomatoQuiz};

@@ -7,46 +7,41 @@
   "scenes": [
     {
       "kind": "hook",
-      "emoji": "🚁",
+      "emoji": "📋",
       "picture": {
-        "visual": "12-05/TractorAndPilot",
-        "props": {
-          "cues": [
-            [
-              0.3967,
-              0.4224,
-              0.4736,
-              0.4993,
-              0.7477
-            ]
-          ]
-        }
+        "visual": "12-05/CheckAndRecord"
       },
       "lines": [
-        "A farmer checks the tractor.",
-        "Oil, tyres and fuel.",
-        "A pilot checks the drone."
+        "Python: check first.",
+        "CSV: keep a record.",
+        "A pilot does both."
       ],
-      "takeaway": "Check before you go",
-      "narration": "A farmer does not drive a tractor into the field without checking oil, tyres and fuel. A pilot does not fly without checking the drone. Every single time."
+      "takeaway": "Check before. Record after.",
+      "narration": "In Python, you checked for zero before you divided. You kept records in {CSV|C S V} files. A pilot does both. Check the drone before every flight. Record the flight after it."
     },
     {
       "kind": "show",
-      "heading": "Two people check",
+      "heading": "Why a written list?",
+      "visual": "12-05/WhyChecklist",
+      "beats": [
+        {
+          "text": "One step forgotten",
+          "narration": "In nineteen thirty-five, a new Boeing aircraft crashed on a test flight. The pilots were experts. They forgot to release one lock on the controls."
+        },
+        {
+          "text": "Memory fails under pressure",
+          "narration": "Memory fails under pressure. After that, pilots made a written checklist. Today, professional crews use one for every flight."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Challenge and response",
       "visual": "12-05/ReadAndCheck",
-      "props": {
-        "cues": [
-          [
-            0.1484,
-            0.5566,
-            0.8496
-          ]
-        ]
-      },
       "beats": [
         {
           "text": "One reads. Pilot: \"Check!\"",
-          "narration": "One person reads the checklist out loud. The pilot does each step and answers, \"Check!\""
+          "narration": "This method is called challenge and response. One person reads each check out loud. The pilot does it, then answers, \"Check!\""
         }
       ]
     },
@@ -113,6 +108,21 @@
     },
     {
       "kind": "show",
+      "heading": "Go or no-go?",
+      "visual": "12-05/GoNoGo",
+      "beats": [
+        {
+          "text": "Start at 50%. Land by 30%.",
+          "narration": "Now decide with numbers. Our class rules for the battery: start at fifty percent or more. Land by thirty percent. That is your reserve."
+        },
+        {
+          "text": "Gusts 12 > limit 10",
+          "narration": "The wind limit is in your drone's manual. Say the manual allows {10 m/s,|ten metres per second,} and the wind is seven, with gusts of twelve. Twelve is more than ten. No-go."
+        }
+      ]
+    },
+    {
+      "kind": "show",
       "heading": "\"Area clear!\" and \"Land!\"",
       "visual": "12-05/AreaClear",
       "props": {
@@ -136,7 +146,7 @@
     },
     {
       "kind": "show",
-      "heading": "The logbook",
+      "heading": "The logbook is data",
       "visual": "12-05/Logbook",
       "props": {
         "cues": [
@@ -151,13 +161,6 @@
             0.68,
             0.7644,
             0.8553
-          ],
-          [
-            0.1969,
-            0.2668,
-            0.3205,
-            0.5645,
-            0.6986
           ]
         ]
       },
@@ -167,8 +170,27 @@
           "narration": "After the flight, write one line in the logbook. Date, pilot, spotter, drone, battery number, place, start time, flight time, what you did, and any problems."
         },
         {
-          "text": "It shows problems early",
-          "narration": "A herder counts the animals that went out and came back. The logbook remembers every flight, and shows problems early, like one battery that always runs out fast."
+          "text": "One flight = one CSV row",
+          "narration": "Type each line into a {CSV|C S V} file. The first line holds the column names, the same as on paper. Then Python can read it."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Is battery B2 getting weak?",
+      "visual": "12-05/BatteryReport",
+      "beats": [
+        {
+          "text": "Same battery, same test",
+          "narration": "This script reads the file. It picks the hover tests of one battery, B two."
+        },
+        {
+          "text": "9.0 → 6.3 minutes",
+          "narration": "Every test is the same: hover from one hundred percent down to thirty. The time falls from nine minutes to six point three."
+        },
+        {
+          "text": "Drop: 30%",
+          "narration": "That is a drop of thirty percent. Our class rule: twenty percent or more, stop using the battery. Tell the trainer."
         }
       ]
     },
@@ -217,11 +239,11 @@
     {
       "kind": "recap",
       "points": [
-        "Read it out loud",
-        "\"Area clear!\" before take-off",
-        "Logbook every flight"
+        "Read it out loud, every flight",
+        "Go or no-go: use numbers",
+        "The logbook is data"
       ],
-      "narration": "Remember. Read the checklist out loud, every flight. Take off only after \"Area clear\". And write the logbook after every flight."
+      "narration": "Remember. Read the checklist out loud, every flight. Decide go or no-go with numbers. And record every flight, because the logbook is data."
     },
     {
       "kind": "next",

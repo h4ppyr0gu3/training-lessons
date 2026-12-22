@@ -1,8 +1,10 @@
 import React from 'react';
 import {useVideoConfig} from 'remotion';
-import {appear, colors, pop, useTopic} from '../../theme';
+import {colors, pop, useTopic} from '../../theme';
 import type {Visual} from '../registry';
-import {Arr, BLUE, CCW, Controller, DroneSide, DroneTop, Em, HOLD_ARMS, HeldController, Mark, Person, Pill, STICK_DX, Sky, Stage, Turn, Txt, YEL, cueAt, during, linear, mix, tween} from './12-01';
+import lessonJson from '../../lessons/12-04.json';
+import {Arr, BLUE, Controller, DroneSide, DroneTop, Em, Mark, Person, Pill, STICK_DX, Sky, Stage, Turn, Txt, YEL, during, linear, mix, tween} from './12-01';
+import {Waves, cuesFor, quizReveal} from './12-06';
 
 /*
  * The controls. Reusable:
@@ -11,46 +13,40 @@ import {Arr, BLUE, CCW, Controller, DroneSide, DroneTop, Em, HOLD_ARMS, HeldCont
  */
 
 type V2 = [number, number];
+/** Frames at which the given phrases of the narration start. */
+const phrases = (visual: string, beat: number, beats: {dur: number}[], words: string[]) => {
+	const cue = cuesFor(lessonJson, `12-04/${visual}`, beat, beats);
+	const all = words.map((w) => cue(w));
+	return (i: number) => all[i] ?? beats[beat].dur;
+};
 
-/* hook */
-export const BikeAndDrone: Visual = ({beatFrame: f, beats, cues}) => {
-	const {fps} = useVideoConfig();
-	const at = cueAt(cues, 0, beats[0].dur);
-	const g = (i: number) => tween(f, at(i), at(i) + 12);
-	const d = tween(f, at(1) - 4, at(1) + 12);
-	const ver = g(2);
-	const turn = tween(f, at(3), at(3) + 22);
-	const hop = Math.sin(f / 9) * 16 * ver;
-	const arrows = (cx: number, cy: number, r: number, p: number, col: string) => (
-		<>
-			<Arr x1={cx - r} y1={cy} x2={cx - r - 62} y2={cy} p={p} color={col} w={12} /><Arr x1={cx + r} y1={cy} x2={cx + r + 62} y2={cy} p={p} color={col} w={12} />
-			<Arr x1={cx + r * 0.62} y1={cy - r * 0.55} x2={cx + r * 0.62 + 44} y2={cy - r * 0.55 - 44} p={p} color={col} w={12} /><Arr x1={cx - r * 0.62} y1={cy + r * 0.55} x2={cx - r * 0.62 - 44} y2={cy + r * 0.55 + 44} p={p} color={col} w={12} />
-		</>
-	);
+/* hook: the transmitter sends four numbers */
+export const TransmitHook: Visual = ({beatFrame: f, beats}) => {
+	const at = phrases('TransmitHook', 0, beats, ['The transmitter', 'four numbers', 'The flight controller']);
+	const on = linear(f, at(0) - 4, at(0) + 8);
+	const n = linear(f, at(1), at(1) + 10);
+	const v = [0.6 * Math.sin(f / 22), 0.7 * Math.sin(f / 15 + 1), 0.6 * Math.sin(f / 18 + 2), 0.5 * Math.sin(f / 13 + 4)];
 	return (
 		<Stage w={760} h={460}>
-			<rect width={360} height={460} rx={26} fill="#E6EFD6" /><rect x={400} width={360} height={460} rx={26} fill="#D9EDF9" opacity={d} />
-			<Em x={180} y={212} size={150} s={pop(f, fps, 4)}>🚲</Em>
-			{arrows(180, 212, 88, g(0), colors.muted)}
-			<Txt x={180} y={428} size={44} o={g(0)}>4 ways</Txt>
-			<g opacity={d}>
-				<DroneTop x={580} y={212 + hop} s={0.33} f={f} rot={turn * 360 * linear(f, at(3), at(3) + 80)} />
-				{arrows(580, 212, 88, d, colors.muted)}
-				<Arr x1={580} y1={118} x2={580} y2={44} p={ver} color={BLUE} w={16} /><Arr x1={580} y1={306} x2={580} y2={380} p={ver} color={BLUE} w={16} />
-				<Turn x={580} y={212} r={92} from={-55} sweep={-250 * turn} color={CCW} w={11} />
-				<Txt x={580} y={428} size={40} o={ver}>+ up, down{turn > 0.5 ? ', turn' : ''}</Txt>
+			<Controller x={170} y={300} s={0.5} left={on > 0.5 ? [v[1], v[0]] : [0, 0]} right={on > 0.5 ? [v[3], v[2]] : [0, 0]} />
+			<Waves x={230} y={190} dir={-20} f={f} reach={210} n={4} spread={40} o={on} />
+			<DroneSide x={600 + (on > 0.5 ? v[3] * 30 : 0)} y={120 - (on > 0.5 ? v[0] * 34 : 0)} s={0.68} f={f} tilt={on > 0.5 ? v[3] * 14 : 0} view="back" />
+			<g opacity={n}>
+				{['throttle', 'yaw', 'pitch', 'roll'].map((w, i) => <g key={w} transform={`translate(${470 + (i % 2) * 190} ${310 + Math.floor(i / 2) * 92})`}><rect x={-88} y={-40} width={176} height={80} rx={14} fill="white" stroke={BLUE} strokeWidth={4} /><Txt x={0} y={-8} size={30} color={colors.muted}>{w}</Txt><Txt x={0} y={28} size={36} color={BLUE}>{Math.round(v[i] * 100)}</Txt></g>)}
 			</g>
+			{f >= at(2) ? <Pill x={600} y={228} text="flight controller" size={30} bg={YEL} stroke="#B07A06" s={linear(f, at(2), at(2) + 8)} /> : null}
 		</Stage>
 	);
 };
 
 /* four words with your body */
 const WORDS = ['Throttle', 'Yaw', 'Pitch', 'Roll'];
-const MEANS = ['up and down', 'turn on the spot', 'forward and back', 'slide sideways'];
-export const FourWords: Visual = ({beat, beatFrame: f, beats, cues}) => {
+const MEANS = ['up and down', 'turn on the spot', 'tilt forward or back', 'tilt left or right'];
+const SAY = [['Throttle', 'Lift your'], ['Yaw', 'Turn your head'], ['Pitch', 'Nod your'], ['Roll', 'Lean your']];
+export const FourWords: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const at = cueAt(cues, beat, beats[beat].dur);
+	const at = phrases('FourWords', beat, beats, SAY[beat]);
 	const D = beats[beat].dur;
 	const said = at(0);
 	const go = at(1);
@@ -69,8 +65,7 @@ export const FourWords: Visual = ({beat, beatFrame: f, beats, cues}) => {
 			})}
 			<rect x={60} y={108} width={680} height={470} rx={30} fill="#F1E6CF" /><path d="M 60 530 H 740 V 548 Q 740 578 710 578 H 90 Q 60 578 60 548 Z" fill="#CDBF9F" />
 			{beat === 0 ? <Person x={400} y={562} s={1.3} view="front" shirt="#D9771A" armL={[mix(14, 165, p * (0.75 + 0.25 * rock)), 0]} armR={[mix(14, 165, p * (0.75 + 0.25 * rock)), 0]} /> : null}
-			{beat === 1 ? <><Person x={400} y={562} s={1.34} view="back" shirt="#D9771A" hat turn={yawP} />
-				<Em x={650} y={490} size={86} o={appear(f, at(2))}>🐐</Em><Txt x={650} y={424} size={52} color={colors.bad} o={appear(f, at(2)) * (1 - appear(f, at(2) + 50))}>?</Txt></> : null}
+				{beat === 1 ? <Person x={400} y={562} s={1.34} view="back" shirt="#D9771A" turn={yawP} /> : null}
 			{beat === 2 ? <Person x={400} y={562} s={1.42} view="side" shirt="#D9771A" nod={34 * pitchP} /> : null}
 			{beat === 3 ? <Person x={400} y={562} s={1.42} view="back" shirt="#D9771A" lean={17 * rollP} armL={[14 + 18 * rollP, 0]} armR={[14 + 18 * rollP, 0]} /> : null}
 			{beat === 1 ? <rect x={800} y={108} width={840} height={470} rx={30} fill="#CFE3AC" /> : <Sky x={800} y={108} w={840} h={470} ground={50} />}
@@ -119,10 +114,18 @@ export const Above: React.FC<{x: number; y: number; w: number; h: number; px?: n
 
 const hold = (f: number, a: number, b: number) => tween(f, a, a + 8) - tween(f, b - 8, b);
 
-export const SticksDemo: Visual = ({beat, beatFrame: f, beats, cues, shows = []}) => {
+const SHOW_CUES: Record<string, [string, string[]]> = {
+	left: ['Mode 2: two sticks', ['the left stick', 'Push it up', 'Push it left']],
+	right: ['Mode 2: two sticks', ['The right stick', 'Push it up', 'Pull it down', 'Push it left']],
+	mode1: ['Another way: Mode 1', ['Mode 1', 'throttle and', 'Choose one', 'In our class']],
+};
+export const SticksDemo: Visual = ({beat, beatFrame: f, beats, shows = []}) => {
 	const {fps} = useVideoConfig();
 	const show = (shows as string[])[beat];
-	const at = cueAt(cues, beat, beats[beat].dur);
+	const [heading, words] = SHOW_CUES[show];
+	// two scenes use this visual, so look only at the right one
+	const cue = cuesFor({...lessonJson, scenes: lessonJson.scenes.filter((x) => x.heading === heading)}, '12-04/SticksDemo', beat, beats);
+	const at = (i: number) => (i < words.length ? cue(words[i]) : beats[beat].dur);
 	const D = beats[beat].dur;
 	let left: V2 = [0, 0];
 	let right: V2 = [0, 0];
@@ -183,7 +186,7 @@ export const SticksDemo: Visual = ({beat, beatFrame: f, beats, cues, shows = []}
 				<Mark x={1440} y={330} ok r={80} s={pop(f, fps, at(3) + 6)} />
 				<Txt x={1440} y={470} size={52} color={colors.good} o={tween(f, at(3) + 6, at(3) + 16)}>our class</Txt>
 				<Txt x={230} y={480} size={44} color={colors.muted} o={during(f, at(0) + 6, at(2), 8)}>some pilots</Txt>
-				<Pill x={1480} y={330} text="Pick one mode" size={48} bg={YEL} stroke="#B07A06" s={during(f, at(2), at(3) - 8, 8)} />
+				<Pill x={1480} y={330} text="Choose one mode" size={48} bg={YEL} stroke="#B07A06" s={during(f, at(2), at(3) - 8, 8)} />
 			</Stage>
 		);
 	}
@@ -204,89 +207,111 @@ export const SticksDemo: Visual = ({beat, beatFrame: f, beats, cues, shows = []}
 	);
 };
 
-/* ------------------------------ facing you ------------------------------ */
+/* ------------------------------ sticks set targets ------------------------------ */
 
-const Cow: React.FC<{x: number; y: number; s?: number; back: boolean; sq?: number; f: number}> = ({x, y, s = 1, back, sq = 1, f}) => (
-	<g transform={`translate(${x} ${y}) scale(${s * sq} ${s})`}>
-		{[-62, 62].map((d) => <g key={d}><rect x={d - 20} y={-90} width={40} height={90} rx={12} fill="#F4F0E8" stroke="#3A332C" strokeWidth={5} /><rect x={d - 21} y={-20} width={42} height={22} rx={6} fill="#3A332C" /></g>)}
-		<ellipse cy={-150} rx={108} ry={92} fill="#F8F4EC" stroke="#3A332C" strokeWidth={6} />
-		<path d="M -100 -178 Q -60 -236 -20 -212 Q -8 -168 -52 -146 Q -92 -140 -100 -178 Z M 42 -98 Q 92 -124 102 -138 Q 98 -84 58 -76 Q 36 -80 42 -98 Z" fill="#3A332C" />
-		{back ? <>
-			<path d={`M 0 -232 Q ${10 + Math.sin(f / 8) * 20} -180 ${Math.sin(f / 8) * 26} -112`} fill="none" stroke="#3A332C" strokeWidth={11} strokeLinecap="round" /><ellipse cx={Math.sin(f / 8) * 27} cy={-100} rx={12} ry={24} fill="#3A332C" />
-			<path d="M -36 -78 Q 0 -44 36 -78 Z" fill="#F0B0A8" stroke="#3A332C" strokeWidth={4} />
-			<path d="M -46 -236 q -14 -20 -34 -14 q 6 24 30 26 Z M 46 -236 q 14 -20 34 -14 q -6 24 -30 26 Z" fill="#3A332C" />
-		</> : <>
-			<path d="M -44 -262 Q -76 -280 -72 -316 Q -44 -304 -28 -278 Z M 44 -262 Q 76 -280 72 -316 Q 44 -304 28 -278 Z" fill="#E8D9B0" stroke="#3A332C" strokeWidth={5} />
-			<path d="M -50 -244 Q -96 -262 -106 -232 Q -78 -212 -48 -222 Z M 50 -244 Q 96 -262 106 -232 Q 78 -212 48 -222 Z" fill="#3A332C" />
-			<path d="M -54 -262 Q 0 -300 54 -262 Q 58 -210 40 -164 L -40 -164 Q -58 -210 -54 -262 Z" fill="#F8F4EC" stroke="#3A332C" strokeWidth={6} /><path d="M -50 -262 Q -30 -284 -10 -280 Q -8 -230 -36 -222 Q -54 -230 -50 -262 Z" fill="#3A332C" />
-			<circle cx={-26} cy={-232} r={8} fill="white" /><circle cx={-26} cy={-232} r={5} fill="#111" /><circle cx={26} cy={-232} r={7} fill="#111" />
-			<ellipse cy={-164} rx={48} ry={30} fill="#F0B0A8" stroke="#3A332C" strokeWidth={5} /><circle cx={-17} cy={-168} r={6} fill="#3A332C" /><circle cx={17} cy={-168} r={6} fill="#3A332C" />
-		</>}
-	</g>
-);
-const LCOL = '#1F6FB2';
-const RCOL = '#C2560C';
-export const BackTowards: Visual = ({beat, beatFrame: f, beats, cues}) => {
+export const TargetDemo: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const at = cueAt(cues, beat, beats[beat].dur);
-	if (beat === 2) {
-		const t = linear(f, 10, beats[beat].dur);
+	if (beat === 0) {
+		const at = phrases('TargetDemo', 0, beats, ['They set targets', 'Push the right', 'halfway', 'fifteen', 'The flight controller']);
+		const st = 0.5 * tween(f, at(1), at(1) + 24);
+		const target = f >= at(3) ? 15 : 0;
+		const t = Math.max(0, f - at(4));
+		const now = f >= at(4) ? 15 * (1 - Math.pow(0.5, t / 14)) : 0;
+		const box = (x: number, name: string, v: string, col: string, o: number) => <g transform={`translate(${x} 510)`} opacity={o}><rect x={-180} y={-80} width={360} height={160} rx={26} fill="white" stroke={col} strokeWidth={6} /><Txt x={0} y={-24} size={44} color={colors.muted}>{name}</Txt><Txt x={0} y={50} size={72} color={col}>{v}</Txt></g>;
 		return (
 			<Stage>
-				<g transform={`translate(430 230) rotate(${tween(f, 4, 26) * 38})`}>
-					<path d="M -80 -110 H 74 L 122 -128 L 88 -70 Q 108 20 84 100 H -84 Q -112 10 -80 -110 Z" fill="#8FB7D3" stroke="#3E6A88" strokeWidth={8} strokeLinejoin="round" /><path d="M -88 -70 Q -178 -60 -166 20 Q -156 74 -92 70" fill="none" stroke="#3E6A88" strokeWidth={20} />
-				</g>
-				<path d={`M 583 200 Q 612 220 612 ${mix(200, 470, tween(f, 20, 40))}`} fill="none" stroke="white" strokeWidth={13} strokeLinecap="round" opacity={f > 20 ? 1 : 0} />
-				<path d={`M 612 230 V ${mix(230, 540 - t * 90, tween(f, 26, 44))}`} fill="none" stroke="#E9E2D2" strokeWidth={4} opacity={f > 26 ? 1 : 0} />
-				<path d="M 520 420 L 536 575 H 688 L 704 420" fill="#EAF6FD" stroke="#7FA9C9" strokeWidth={8} strokeLinejoin="round" />
-				<path d={`M ${524 + (1 - t) * 10} ${560 - t * 90} H ${700 - (1 - t) * 10} L 686 570 H 538 Z`} fill="white" stroke="#D9D2C2" strokeWidth={3} />
-				<Controller x={1010} y={400} s={0.62} left={[0, 0.25 + 0.35 * t]} hi="left" />
-				<Sky x={1270} y={40} w={400} h={540} ground={60} /><DroneSide x={1470} y={mix(480, 220, t)} s={0.68} f={f} view="back" />
-				<Arr x1={1630} y1={440} x2={1630} y2={440 - 200 * t} color={colors.good} w={13} />
-				<Pill x={850} y={110} text="Small and slow" size={70} bg={YEL} stroke="#B07A06" s={pop(f, fps, 4)} />
+				<Controller x={400} y={220} s={0.98} right={[0, st]} hi={f >= at(1) ? 'right' : null} />
+				<Txt x={400} y={470} size={46} o={linear(f, at(2), at(2) + 8)}>stick at 50%</Txt>
+				<Txt x={400} y={530} size={42} color={colors.muted} o={linear(f, at(2), at(2) + 8)}>maximum tilt: 30°</Txt>
+				<Sky x={820} y={0} w={870} h={390} ground={44} />
+				<path d="M 1010 210 H 1500" stroke="#8FB0C8" strokeWidth={5} strokeDasharray="16 12" />
+				{target ? <path d={`M ${1255 - 245 * Math.cos(0.262)} ${210 - 245 * Math.sin(0.262)} L ${1255 + 245 * Math.cos(0.262)} ${210 + 245 * Math.sin(0.262)}`} stroke={colors.good} strokeWidth={7} strokeDasharray="20 12" /> : null}
+				<DroneSide x={1255} y={210} s={1} f={f} tilt={now} view="side" />
+				{box(1050, 'Target', `${target}°`, colors.good, linear(f, at(0), at(0) + 10))}
+				{box(1460, 'Now', `${Math.round(now)}°`, BLUE, linear(f, at(0), at(0) + 10))}
 			</Stage>
 		);
 	}
-	const cow = beat === 0;
-	const t0 = cow ? at(1) - 4 : at(1) - 2;
-	const tp = tween(f, t0, t0 + 30);
-	const isBack = cow ? tp < 0.5 : tp >= 0.5;
-	const sq = Math.max(0.06, Math.abs(Math.cos(tp * Math.PI)));
-	const reach = cow ? 350 : 440;
-	const tagX = (cow ? 1 : -1) * Math.cos(tp * Math.PI) * reach; // where its LEFT is: -tagX
-	const showTags = cow ? tween(f, at(0) - 6, at(0) + 8) : 1;
-	const y = 180;
-	const tag = (x: number, t: string, col: string, o: number) => <g transform={`translate(${x} ${y})`} opacity={o}><rect x={-140} y={-46} width={280} height={92} rx={24} fill={col} /><text y={18} fontSize={52} fontWeight={800} fill="white" textAnchor="middle">{t}</text></g>;
-	const swapped = !isBack;
-	const link = (tp <= 0.02 || tp >= 0.98) ? showTags : 0;
+	const at = phrases('TargetDemo', 1, beats, ['Let go', 'In self-levelling', 'the drone goes level', 'In rate mode', 'Beginners use']);
+	const st = 0.5 * (1 - tween(f, at(0), at(0) + 10));
+	const lev = 15 * (1 - tween(f, at(2) - 10, at(2) + 22));
+	const card = (x: number, name: string, tilt: number, words: string, on: number, good: boolean) => (
+		<g opacity={0.3 + 0.7 * on}>
+			<Sky x={x} y={0} w={560} h={400} ground={44} />
+			<path d={`M ${x + 60} 230 H ${x + 500}`} stroke="#8FB0C8" strokeWidth={5} strokeDasharray="16 12" />
+			<DroneSide x={x + 280} y={230} s={0.95} f={f} tilt={tilt} view="side" />
+			<Txt x={x + 280} y={70} size={50}>{name}</Txt>
+			<Pill x={x + 280} y={470} text={words} size={46} color={good ? colors.good : colors.bad} s={f >= (good ? at(2) : at(3)) + 10 ? pop(f, fps, (good ? at(2) : at(3)) + 10) : 0} />
+		</g>
+	);
 	return (
 		<Stage>
-			<rect x={110} y={0} width={1480} height={640} rx={30} fill="#E3EED0" />
-			{cow ? <Cow x={850} y={318} s={0.98} back={isBack} sq={sq} f={f} /> : <g transform={`translate(850 ${y + Math.sin(f / 11) * 6}) scale(${sq} 1)`}><DroneSide x={0} y={0} s={1.05} f={f} view={isBack ? 'back' : 'front'} /></g>}
-			{tag(850 - tagX, 'its left', LCOL, showTags)}{tag(850 + tagX, 'its right', RCOL, showTags)}
-			{/* you */}
-			<defs><clipPath id="bt-you"><rect x={110} y={0} width={1480} height={640} rx={30} /></clipPath></defs>
-			<g clipPath="url(#bt-you)"><Person x={850} y={735} s={1.02} view="back" shirt={cow ? '#8E3FB0' : '#D9771A'} hat={cow} armL={cow ? [20, 0] : HOLD_ARMS.armL} armR={cow ? [20, 0] : HOLD_ARMS.armR} hold={cow ? null : <HeldController />} /></g>
-			<rect x={300} y={510} width={330} height={92} rx={24} fill="white" stroke={LCOL} strokeWidth={8} /><Txt x={465} y={574} size={52} color={LCOL}>your left</Txt>
-			<rect x={1070} y={510} width={330} height={92} rx={24} fill="white" stroke={RCOL} strokeWidth={8} /><Txt x={1235} y={574} size={52} color={RCOL}>your right</Txt>
-			<g opacity={link}>
-				{[[LCOL, -1], [RCOL, 1]].map(([c, d]) => {
-					const X = 850 + (d as number) * 385;
-					const T = 850 + (swapped ? -1 : 1) * (d as number) * reach;
-					return swapped ? <path key={d} d={`M ${X} 500 C ${X} 400 ${T} 370 ${T} 236`} fill="none" stroke={c as string} strokeWidth={11} strokeDasharray="4 19" strokeLinecap="round" /> : <path key={d} d={`M ${X} 500 L ${T} 236`} stroke={c as string} strokeWidth={11} strokeLinecap="round" />;
-				})}
-			</g>
-			<Mark x={cow ? 1480 : 1480} y={340} ok={!swapped} r={62} s={cow ? (f > t0 + 26 ? pop(f, fps, at(2)) : tp > 0 ? 0 : pop(f, fps, at(0) + 8)) : f > t0 + 28 ? pop(f, fps, at(2)) : tp > 0 ? 0 : pop(f, fps, 14)} />
-			<Txt x={230} y={350} size={44} color={swapped ? colors.bad : colors.good} o={link}>{swapped ? 'swapped!' : 'the same'}</Txt>
+			<Controller x={245} y={220} s={0.72} right={[0, st]} hi="right" />
+			<Txt x={245} y={410} size={46} o={linear(f, at(0), at(0) + 8)}>stick released</Txt>
+			{card(530, 'Self-levelling', lev, 'goes level', linear(f, at(1), at(1) + 10), true)}
+			{card(1130, 'Rate (acro)', 15, 'stays tilted', linear(f, at(3), at(3) + 10), false)}
+			<Mark x={810} y={585} ok s={f >= at(4) ? pop(f, fps, at(4)) : 0} r={40} />
+			<Txt x={870} y={602} size={48} anchor="start" color={colors.good} o={linear(f, at(4), at(4) + 10)}>for beginners</Txt>
+		</Stage>
+	);
+};
+
+/* ------------------------------ orientation, from above ------------------------------ */
+
+const LCOL = '#1F6FB2';
+const RCOL = '#C2560C';
+/** The pilot from above, looking up the picture. */
+const PilotTop: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+	<g transform={`translate(${x} ${y}) scale(${s})`}>
+		<path d="M -62 0 L -44 -66 L 0 -74 L 44 -66 L 62 0" fill="none" stroke="#6B4226" strokeWidth={20} strokeLinejoin="round" />
+		<ellipse rx={84} ry={38} fill="#D9771A" /><circle r={34} fill="#1E1712" />
+		<rect x={-44} y={-96} width={88} height={38} rx={10} fill="#46544D" />
+	</g>
+);
+export const FacingYou: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const words = [['The drone', 'Push roll right', 'it moves'], ['it faces you', 'Its right', 'Push roll right', 'so you see'], ['Push forward', 'it comes', 'So beginners', 'Small, slow']][beat];
+	const at = phrases('FacingYou', beat, beats, words);
+	const turn = beat === 0 ? 0 : beat === 1 ? tween(f, at(0) - 12, at(0) + 16) : 1 - tween(f, at(2), at(2) + 26);
+	const push = beat === 0 ? tween(f, at(1), at(1) + 12) : beat === 1 ? tween(f, at(2), at(2) + 12) : 0;
+	const fwd = beat === 2 ? tween(f, at(0), at(0) + 12) * (1 - tween(f, at(2) - 10, at(2))) : 0;
+	const mv = beat === 0 ? tween(f, at(2) - 8, beats[0].dur - 4) : beat === 1 ? -tween(f, at(3) - 14, beats[1].dur - 4) : 0;
+	const come = beat === 2 ? tween(f, at(1) - 10, at(1) + 24) * (1 - tween(f, at(2) + 4, at(2) + 30)) : 0;
+	const FX = 570;
+	const x = FX + mv * 210;
+	const y = 190 + come * 90;
+	const rot = 180 * turn;
+	const settled = turn < 0.02 || turn > 0.98;
+	const swapped = turn > 0.5;
+	const side = (d: -1 | 1) => d * Math.cos((rot * Math.PI) / 180) * 215;
+	const chip = (cx: number, cy: number, t: string, col: string, w = 210) => <g transform={`translate(${cx} ${cy})`}><rect x={-w / 2} y={-34} width={w} height={68} rx={18} fill={col} /><text y={14} fontSize={42} fontWeight={800} fill="white" textAnchor="middle">{t}</text></g>;
+	return (
+		<Stage>
+			<rect width={1140} height={640} rx={30} fill="#CFE3AC" />
+			<g stroke="#B9D592" strokeWidth={5}>{Array.from({length: 15}).map((_, i) => <path key={i} d={`M ${i * 78 + 24} 4 V 636`} />)}</g>
+			<Txt x={24} y={46} size={36} anchor="start" color={colors.muted}>from above</Txt>
+			<DroneTop x={x} y={y} s={0.62} rot={rot} f={f} />
+			<g transform={`translate(${x} ${y}) rotate(${rot})`}><Arr x1={0} y1={-72} x2={0} y2={-140} color="#8A5F00" w={13} /></g>
+			{settled ? <>{chip(x + side(-1), y, 'its left', LCOL, 180)}{chip(x + side(1), y, 'its right', RCOL, 200)}</> : null}
+			<PilotTop x={FX} y={560} />
+			{chip(FX - 330, 560, 'your left', LCOL)}{chip(FX + 330, 560, 'your right', RCOL, 230)}
+			{Math.abs(mv) > 0.03 ? <Arr x1={FX} y1={390} x2={FX + mv * 300} y2={390} color={beat === 1 ? colors.bad : colors.good} w={20} /> : null}
+			{come > 0.05 ? <Arr x1={FX + 250} y1={250} x2={FX + 250} y2={250 + 150 * come} color={colors.bad} w={20} /> : null}
+			<Controller x={1425} y={190} s={0.8} right={[push, fwd]} hi={push > 0.1 || fwd > 0.1 ? 'right' : null} />
+			<Txt x={1425} y={395} size={50}>{fwd > 0.1 ? 'pitch: forward' : push > 0.1 ? 'roll: right' : ' '}</Txt>
+			{beat < 2 ? <Pill x={1425} y={500} text={beat === 0 ? 'you see: right' : 'you see: left'} size={50} color={beat === 0 ? colors.good : colors.bad} s={Math.abs(mv) > 0.1 ? pop(f, fps, (beat === 0 ? at(2) : at(3)) + 4) : 0} />
+				: f < at(2) ? <Pill x={1425} y={500} text="towards you!" size={50} color={colors.bad} s={f >= at(1) ? pop(f, fps, at(1)) : 0} />
+				: <><Mark x={1425} y={470} ok r={50} s={pop(f, fps, at(2) + 14)} /><Txt x={1425} y={580} size={50} color={colors.good} o={linear(f, at(3), at(3) + 8)}>small and slow</Txt></>}
+			{swapped && settled && beat === 1 && f < at(2) ? <Txt x={1425} y={500} size={50} color={colors.bad}>opposite sides</Txt> : null}
 		</Stage>
 	);
 };
 
 /* try: thumbs */
-export const ThumbMoves: Visual = ({beatFrame: f, beats, cues}) => {
+export const ThumbMoves: Visual = ({beatFrame: f, beats}) => {
 	const topic = useTopic();
 	const D = beats[0].dur;
-	const at = cueAt(cues, 0, D);
+	const at = phrases('ThumbMoves', 0, beats, ['Take off', 'Turn right', 'Forward', 'Land', 'Ask someone']);
 	const cd = at(4);
 	const per = (D - cd) / 4;
 	const now = f < at(0) ? -1 : f < at(1) ? 0 : f < at(2) ? 1 : f < at(3) ? 2 : f < cd ? 3 : Math.min(3, Math.floor((f - cd) / per));
@@ -313,18 +338,22 @@ export const ThumbMoves: Visual = ({beatFrame: f, beats, cues}) => {
 };
 
 /* quiz */
-export const SlideQuiz: Visual = ({beatFrame: f, beats, cues}) => {
-	const r = cueAt(cues, 0, beats[0].dur)(0);
-	const on = tween(f, r + 4, r + 16);
-	const go = tween(f, r + 12, r + 75);
+export const FacingQuiz: Visual = ({beatFrame: f, beats}) => {
+	const r = quizReveal(lessonJson, beats[0].dur);
+	const cue = phrases('FacingQuiz', 0, beats, ['You push']);
+	const push = tween(f, cue(0), cue(0) + 12);
+	const go = tween(f, r + 8, r + 70);
 	return (
 		<Stage w={1500} h={250}>
-			<Controller x={330} y={136} s={0.66} right={[on, 0]} hi={on > 0.1 ? 'right' : null} />
-			<Above x={680} y={0} w={800} h={250} px={-0.7 + go * 1.4} f={f} s={0.4} label={false} id="q" />
-			<g opacity={1 - on}><Arr x1={930} y1={125} x2={1090} y2={125} color={BLUE} w={16} /><Txt x={1262} y={142} size={52} color={BLUE}>slide right?</Txt></g>
-			<Txt x={1080} y={52} size={46} color={colors.good} o={go}>roll</Txt>
+			<rect width={900} height={250} rx={24} fill="#CFE3AC" />
+			<DroneTop x={450 - go * 210} y={78} s={0.33} rot={180} f={f} />
+			<g transform={`translate(${450 - go * 210} 78)`}><Arr x1={0} y1={38} x2={0} y2={82} color="#8A5F00" w={9} /></g>
+			<PilotTop x={450} y={222} s={0.55} />
+			<Txt x={250} y={226} size={38} color={LCOL}>your left</Txt><Txt x={655} y={226} size={38} color={RCOL}>your right</Txt>
+			{go > 0 ? <Arr x1={560 - go * 210 - 210} y1={150} x2={560 - go * 210 - 210 - 110} y2={150} p={go} color={colors.good} w={13} /> : <Txt x={690} y={98} size={64} color={BLUE} o={push}>?</Txt>}
+			<Controller x={1190} y={138} s={0.62} right={[push, 0]} hi={push > 0.1 ? 'right' : null} />
 		</Stage>
 	);
 };
 
-export const visuals = {BikeAndDrone, FourWords, SticksDemo, BackTowards, ThumbMoves, SlideQuiz};
+export const visuals = {TransmitHook, FourWords, SticksDemo, TargetDemo, FacingYou, ThumbMoves, FacingQuiz};

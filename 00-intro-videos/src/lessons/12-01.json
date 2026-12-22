@@ -9,53 +9,41 @@
       "kind": "hook",
       "emoji": "🚁",
       "picture": {
-        "visual": "12-01/RoadAndSky",
-        "props": {
-          "cues": [
-            [
-              0.2142,
-              0.3397,
-              0.5153,
-              0.5881,
-              0.8284
-            ]
-          ]
-        }
+        "visual": "12-01/FallSpeed"
       },
       "lines": [
-        "A goat walks onto the road.",
-        "A lorry is coming.",
-        "A drone in the wrong place?"
+        "1 kg drone.",
+        "50 metres high.",
+        "The motors stop.",
+        "How fast at the ground?"
       ],
-      "takeaway": "The sky is a road",
-      "narration": "Think of the main road through the village. A goat walks onto the road. A lorry is coming. What happens? An accident. The sky is also a road. A drone in the wrong place is like that goat."
+      "takeaway": "About 113 km/h: this is why we have rules",
+      "narration": "You know powers, and you know Python. A drone weighs one kilogram. It falls from fifty metres. How fast does it hit the ground? Python says {31.3|thirty-one point three} metres per second. That is about {113|one hundred and thirteen} kilometres per hour. Air resistance makes the real speed lower. It can still kill a person."
     },
     {
       "kind": "show",
-      "heading": "Who makes the rules?",
-      "visual": "12-01/RuleOffice",
-      "props": {
-        "cues": [
-          [
-            0.1632,
-            0.248,
-            0.3795,
-            0.6164,
-            0.9308
-          ],
-          [
-            0.2214,
-            0.3758,
-            0.5228,
-            0.7728
-          ]
-        ]
-      },
+      "heading": "Who controls the airspace?",
+      "visual": "12-01/Airspace",
       "beats": [
         {
-          "text": "Civil aviation authority",
-          "narration": "Every country has an office that makes the rules for the sky. It is called the civil aviation authority. In your country it has its own name. Your trainer will tell you. Always check its rules before you fly. Rules are different in every country, and they change."
+          "text": "Airspace is shared",
+          "narration": "Airspace is the air above the ground. Aeroplanes, helicopters and drones share it. Near an airport, aeroplanes fly low."
         },
+        {
+          "text": "Civil aviation authority",
+          "narration": "Every country has an office that controls its airspace. It is called the civil aviation authority. Find its name and its website for your country."
+        },
+        {
+          "text": "Height limit: check",
+          "narration": "Many countries set a height limit near {120|one hundred and twenty} metres. Some countries are different, and rules change. So check your own authority before you fly."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Register, or get a certificate",
+      "visual": "12-01/BeforeYouFly",
+      "beats": [
         {
           "text": "Register? Check.",
           "narration": "In many countries you must register yourself or the drone, or get a pilot certificate, before you fly. Check what your country asks."
@@ -104,113 +92,101 @@
     },
     {
       "kind": "show",
-      "heading": "Line of sight",
+      "heading": "Visual line of sight",
       "visual": "12-01/SightLine",
-      "props": {
-        "cues": [
-          [
-            0.3574,
-            0.5334,
-            0.7424
-          ],
-          [
-            0.1515,
-            0.1935,
-            0.4523,
-            0.6608
-          ]
-        ]
-      },
       "beats": [
         {
           "text": "Keep it in sight",
-          "narration": "When you herd cattle, you keep the animals where you can see them. If one goes over the hill, you cannot see the danger."
+          "narration": "Keep the drone in visual line of sight. That means you see it with your own eyes, not only on the phone screen."
         },
         {
-          "text": "Keep it in sight",
-          "narration": "A drone is the same. You must see it with your own eyes, not only on the phone screen. This is called visual line of sight."
+          "text": "Why?",
+          "narration": "Why? The camera shows only what is in front. With your own eyes you judge the distance, and you see other aircraft and people."
+        },
+        {
+          "text": "Behind a building? No.",
+          "narration": "If the drone goes behind a building, you lose all of that. Bring it back at once."
         }
       ]
     },
     {
       "kind": "show",
-      "heading": "Privacy",
+      "heading": "Privacy: data and consent",
       "visual": "12-01/PrivacyView",
-      "props": {
-        "cues": [
-          [
-            0.1277,
-            0.3734,
-            0.5697,
-            0.7036
-          ],
-          [
-            0.134,
-            0.3769,
-            0.623
-          ]
-        ]
-      },
       "beats": [
         {
-          "text": "Ask first",
-          "narration": "A drone camera can see over a wall. Imagine a stranger filming your house and your children. How would you feel? So never film people or homes without permission."
+          "text": "Video of a person = data",
+          "narration": "A drone camera can see over a wall. A video of a person is personal data. It shows who was there, where, and when."
+        },
+        {
+          "text": "Consent",
+          "narration": "Consent means that the person knows, and says yes. So never film people or homes without permission."
         },
         {
           "text": "Ask first",
-          "narration": "Over a field, point the camera at the crops, not at the houses next door. And ask the landowner before you fly over their land."
+          "narration": "Decide who keeps the video, and delete what you do not need. Point the camera at the job, not at the neighbours. And ask the landowner before you fly over their land."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A simple risk assessment",
+      "visual": "12-01/RiskTable",
+      "beats": [
+        {
+          "text": "Four questions",
+          "narration": "Before each flight, do a risk assessment. What can go wrong? How likely is it? How bad is it? What will reduce it?"
+        },
+        {
+          "text": "One example",
+          "narration": "Here is one example: a propeller breaks, and the drone falls. How likely? Not often. How bad? Very bad, if people are below."
+        },
+        {
+          "text": "Reduce the risk",
+          "narration": "So reduce the risk: inspect the propellers, and keep everybody away from the area under the drone."
+        },
+        {
+          "text": "Go or no-go",
+          "narration": "Then decide: go, or no-go. If one answer is not safe, the answer is no-go."
         }
       ]
     },
     {
       "kind": "try",
-      "task": "Draw your home area.\nRed = no fly.  Green = maybe.",
+      "task": "Assess one flight near you.",
+      "steps": [
+        "What can go wrong?",
+        "How likely? How bad?",
+        "What reduces it?",
+        "Go or no-go?"
+      ],
       "seconds": 10,
-      "narration": "Pause the video now. On paper, draw a small map of the area around your home. Is there an airstrip, a restricted site, a school or a market? Colour those red. Colour open fields green. Then press play.",
-      "picture": {
-        "visual": "12-01/FlyZoneMap",
-        "props": {
-          "mode": "try",
-          "cues": [
-            [
-              0.25,
-              0.4258,
-              0.5608
-            ]
-          ]
-        }
-      }
+      "narration": "Pause the video now. Choose one place near you where a drone could do a job. Write one thing that can go wrong, how likely it is, and how bad it is. Write what reduces it. Then decide: go, or no-go."
     },
     {
       "kind": "quiz",
-      "question": "Film uncle's maize. Can I fly here?",
+      "question": "Film this roof now: go or no-go?",
       "options": [
-        "Yes, it is my uncle's field",
-        "Not now: a crowd is next to it"
+        "Go: I have permission",
+        "No-go: a crowd is next to it"
       ],
       "correct": 1,
       "why": "Never fly over or near a crowd.",
-      "narration": "Your uncle asks you to film his maize field. A football match is on in the next field. Can you fly now? Choose.",
-      "reveal": "The answer is: not now. The match is a crowd. Wait until it ends, check the rules, ask your uncle, and keep the drone in sight.",
       "picture": {
-        "visual": "12-01/FieldAndMatch",
-        "props": {
-          "cues": [
-            [
-              0.5598
-            ]
-          ]
-        }
-      }
+        "visual": "12-01/RoofAndMatch"
+      },
+      "narration": "You have permission to film the roof of a warehouse. A football match is on in the next field. Go, or no-go? Choose.",
+      "reveal": "No-go for now. The match is a crowd. Wait until it ends, check the rules again, and keep the drone in sight."
     },
     {
       "kind": "recap",
       "points": [
-        "Check the rules",
+        "Check your authority's rules",
         "No airports, restricted sites or crowds",
-        "Keep it in sight. Ask first."
+        "Keep it in sight. Ask first.",
+        "Assess the risk: go or no-go"
       ],
-      "narration": "Remember. Check your civil aviation authority's rules. No airports, restricted sites or crowds. Keep the drone in sight, and ask before you film or fly over someone's land."
+      "narration": "Remember. Check your civil aviation authority's rules. No airports, restricted sites or crowds. Keep the drone in sight, and ask before you film or fly over someone's land. Assess the risk, then decide: go or no-go."
     },
     {
       "kind": "next",

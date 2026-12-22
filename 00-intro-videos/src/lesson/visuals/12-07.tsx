@@ -80,9 +80,10 @@ const SOFT_CARD = {fill: 'white', stroke: colors.line, strokeWidth: 5} as const;
 export const PropsOffHook: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const cue = cuesFor(lessonJson, '12-07/PropsOffHook', 0, beats);
-	const so = cue('So on the bench');
-	const off = cue('the propellers are');
-	const say = cue('props off on');
+	const so = cue('So, on the bench');
+	const off = cue('propellers off');
+	const say = off + 26;
+	const tip = cue('The tip');
 	const A = 1 - linear(f, so - 8, so + 4);
 	const B = linear(f, so - 2, so + 10);
 	const box = tween(f, off, off + 26);
@@ -94,6 +95,7 @@ export const PropsOffHook: Visual = ({beatFrame: f, beats}) => {
 					<g transform="translate(290 230)"><circle r={60} fill={DARK} /><Prop r={205} angle={f * 47} color={CW} /><Prop r={205} angle={f * 47 + 60} color={CW} /><circle r={24} fill="white" /></g>
 					<Em x={mix(690, 575, tween(f, 26, cut))} y={235} size={170} r={-90}>☝🏾</Em>
 					<Mark x={560} y={90} ok={false} r={62} s={f > cut ? pop(f, fps, cut) : 0} />
+					<Pill x={300} y={420} text="tip: about 480 km/h" size={48} color={colors.bad} s={f >= tip ? pop(f, fps, tip) : 0} />
 				</g>
 			) : null}
 			{B > 0 ? (
@@ -219,13 +221,13 @@ export const BuildSteps: Visual = ({beat, beatFrame: f, beats}) => {
 				<Zoom x={RX} y={70} w={475} h={480} tone={f > kit + 24 ? 'good' : undefined} s={p(kit - 6)}>
 					<ScrewCut x={237} y={190} long={false} p={tween(f, kit, kit + 24)} f={f} />
 					<Txt x={237} y={390} size={46}>Kit&apos;s own screw</Txt>
-					<Txt x={237} y={442} size={38} w={600}>clear of the wires</Txt>
+					<Txt x={237} y={442} size={38} w={600}>stops before the wire</Txt>
 					<Mark x={425} y={52} ok s={p(kit + 26)} r={40} />
 				</Zoom>
 				<Zoom x={RX + 505} y={70} w={475} h={480} tone={f > long + 30 ? 'bad' : undefined} s={p(long - 6)}>
 					<ScrewCut x={237} y={190} long p={tween(f, long, long + 30)} f={f} />
 					<Txt x={237} y={390} size={46} color={colors.bad}>Too long</Txt>
-					<Txt x={237} y={442} size={38} w={600}>hits the motor&apos;s wires</Txt>
+					<Txt x={237} y={442} size={38} w={600}>touches the wire inside</Txt>
 					<Mark x={425} y={52} ok={false} s={p(long + 32)} r={40} />
 				</Zoom>
 			</>
@@ -388,7 +390,7 @@ export const PowerTest: Visual = ({beat, beatFrame: f, beats}) => {
 			<KitDrone x={1390} y={300} s={0.86} still props={false} place={noBattery} />
 			{flow ? <>{dots(500, 610, 300, 2, 1.6, '#FFD76A')}{glow < 0.5 ? dots(840, 1330, 300, 6, 1.6, '#FFD76A') : dots(840, 1330, 300, 1, 0.8, '#FFD76A')}</> : null}
 			{bad > 0 ? <><Em x={1300} y={250} size={110} s={(0.9 + 0.15 * Math.sin(f / 3)) * bad}>⚡</Em><Pill x={1390} y={42} text="a wiring fault" size={44} color={colors.bad} s={p(wrong)} /></> : flow ? <Mark x={1590} y={60} ok s={p(plug + 30)} r={44} /> : null}
-			<Txt x={720} y={462} size={46} o={glow} color="#8A5F00">It limits the power.</Txt>
+			<Txt x={720} y={462} size={46} o={glow} color="#8A5F00">1 or 2 amps, not 100</Txt>
 			{f >= burn ? <g transform={`translate(1390 590) scale(${p(burn)})`}><Em x={-250} y={-16} size={80}>🔥</Em><Mark x={-222} y={10} ok={false} r={26} /><Txt x={40} y={0} size={48} color={colors.good}>Parts do not burn ✓</Txt></g> : null}
 		</Stage>
 	);
@@ -498,9 +500,9 @@ export const MotorTest: Visual = ({beat, beatFrame: f, beats}) => {
 				<PropsOff x={RX + 490} y={170} s={f >= off ? 1.5 + 0.6 * Math.max(0, 1 - (f - off) / 7) + 0.05 * Math.sin(f / 5) : 0} r={-3} />
 				<g opacity={linear(f, start - 4, start + 6)}>
 					<rect x={RX + 60} y={330} width={860} height={270} rx={30} {...SOFT_CARD} />
-					<Em x={RX + 180} y={465} size={150}>🐢</Em>
-					<Txt x={RX + 300} y={450} size={60} anchor="start" color={topic.accent}>One at a time</Txt>
-					<Txt x={RX + 300} y={520} size={48} anchor="start" w={600}>slowly, low speed</Txt>
+					<Txt x={RX + 110} y={410} size={56} anchor="start" color={topic.accent}>One motor at a time</Txt>
+					<Txt x={RX + 110} y={478} size={44} anchor="start" w={600}>motor speed: low</Txt>
+					<rect x={RX + 110} y={510} width={760} height={48} rx={14} fill="#E6EBE8" /><rect x={RX + 110} y={510} width={760 * (0.09 + 0.02 * Math.sin(f / 9))} height={48} rx={14} fill={colors.good} />
 				</g>
 			</>
 		);
@@ -531,7 +533,9 @@ export const MotorTest: Visual = ({beat, beatFrame: f, beats}) => {
 		);
 	} else {
 		const ch = cue('Change it');
-		const sw = cue('or swap');
+		const sw = cue('swap any');
+		const un = cue('unplug the');
+		const rev = cue('This reverses');
 		const fix = tween(f, sw + 14, sw + 44);
 		const ok = fix > 0.95;
 		const ang = spinAngle(f, sw + 14, sw + 44);
@@ -549,9 +553,9 @@ export const MotorTest: Visual = ({beat, beatFrame: f, beats}) => {
 					<Mark x={320} y={545} ok s={p(ch + 40)} r={34} />
 				</Zoom>
 				<Zoom x={680} y={20} w={1020} h={590} tone={ok ? 'good' : 'bad'} s={p(4)}>
-					<Txt x={510} y={82} size={54} color={f < sw ? colors.bad : topic.accent}>{f < sw ? 'Wrong way ✗' : 'Fix 2: swap two wires'}</Txt>
-					<ThreeWires x={560} y={325} s={1.12} swap={fix} angle={ang} dir={ok ? 1 : -1} tone={ok ? 'good' : 'bad'} turn={fix < 0.05 || ok} />
-					<Txt x={510} y={566} size={44} color={ok ? colors.good : colors.ink} o={linear(f, sw, sw + 8)}>{ok ? 'Now it turns the right way ✓' : 'any two of the three'}</Txt>
+					<Txt x={510} y={82} size={54} color={f < un ? colors.bad : topic.accent}>{f < un ? 'Wrong way ✗' : 'Fix 2: swap two wires'}</Txt>
+					<ThreeWires x={560} y={312} s={1.02} swap={fix} angle={ang} dir={ok ? 1 : -1} tone={ok ? 'good' : 'bad'} turn={fix < 0.05 || ok} />
+					<Txt x={510} y={572} size={44} color={ok ? colors.good : colors.ink} o={linear(f, un, un + 8)}>{f >= rev ? 'order reversed: right way ✓' : f >= sw ? 'any two of the three' : 'battery unplugged first'}</Txt>
 				</Zoom>
 			</Stage>
 		);

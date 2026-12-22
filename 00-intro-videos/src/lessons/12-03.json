@@ -8,192 +8,95 @@
     {
       "kind": "hook",
       "emoji": "🚁",
-      "picture": {
-        "visual": "12-03/HawkAndDrone",
-        "props": {
-          "cues": [
-            [
-              0.2378,
-              0.3172,
-              0.4019,
-              0.6802,
-              0.7999
-            ]
-          ]
-        }
-      },
-      "lines": [
-        "A hawk flaps hard.",
-        "It pushes air down.",
-        "A drone has 4 propellers."
-      ],
-      "takeaway": "Push air down, go up",
-      "narration": "Watch a hawk over the fields. To go up, it flaps hard and pushes air down. A drone has no flapping wings. It has four spinning propellers. Each one pushes air down, so the drone goes up."
+      "picture": {"visual": "12-03/LoopHook"},
+      "lines": ["You wrote loops", "in Python.", "A drone flies", "with a loop."],
+      "takeaway": "Measure, compare, correct",
+      "narration": "You have written loops in Python. A drone stays in the air because of a loop. Hundreds of times every second, a small computer measures, compares and corrects. What does it change? Only the speed of four motors."
     },
     {
       "kind": "show",
-      "heading": "Why two spin each way",
-      "visual": "12-03/UgaliPot",
-      "props": {
-        "cues": [
-          [
-            0.0183,
-            0.2249,
-            0.3852,
-            0.593,
-            0.8476
-          ]
-        ]
-      },
+      "heading": "Thrust against weight",
+      "visual": "12-03/ThrustWeight",
       "beats": [
-        {
-          "text": "One pot, two sticks",
-          "narration": "Two people stir a big pot of ugali. If both stir the same way, the pot starts turning on the fire. If one stirs one way and one the other way, the pot stays still."
-        }
+        {"text": "Thrust up, weight down", "narration": "Each propeller pushes air down. The air pushes the propeller up. This push is called thrust. Weight pulls the drone down."},
+        {"text": "Thrust = weight: hover", "narration": "More thrust than weight: the drone climbs. Less thrust: it sinks. When thrust equals weight, it can stay at one height. That is called hover."},
+        {"text": "A quarter each", "narration": "A small Tello drone weighs about eighty grams. In a hover, each motor lifts a quarter of that: twenty grams."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Torque: the turning force",
+      "visual": "12-03/TorqueDemo",
+      "beats": [
+        {"text": "Push and push back", "narration": "The motor turns the propeller clockwise. The propeller pushes back, and turns the body the other way. This turning force is called torque."},
+        {"text": "All the same way?", "narration": "If all four propellers turned clockwise, the body would spin the other way, all the time."}
       ]
     },
     {
       "kind": "show",
       "heading": "Two spin each way",
       "visual": "12-03/TwoEachWay",
-      "props": {
-        "cues": [
-          [
-            0.1775,
-            0.4366,
-            0.6365
-          ]
-        ]
-      },
       "beats": [
-        {
-          "text": "2 clockwise · 2 counter",
-          "narration": "A drone is the same. Two propellers spin clockwise, and two spin counter-clockwise. The ones on the same diagonal spin the same way."
-        }
+        {"text": "The torques cancel", "narration": "So two propellers spin clockwise, and two spin counter-clockwise. The torques cancel, and the body does not spin. The motors on the same diagonal spin the same way."}
       ]
     },
     {
       "kind": "show",
       "heading": "The motor speeds",
       "visual": "12-03/DroneMotors",
-      "props": {
-        "moves": [
-          "brain",
-          "climb",
-          "pitch",
-          "roll",
-          "yaw"
-        ],
-        "cues": [
-          [
-            0.0662,
-            0.4232,
-            0.7157
-          ],
-          [
-            0.0199,
-            0.423,
-            0.6522
-          ],
-          [
-            0.0602,
-            0.3982,
-            0.554,
-            0.7509
-          ],
-          [
-            0.0489,
-            0.3289,
-            0.5357,
-            0.6171
-          ],
-          [
-            0.0447,
-            0.4318,
-            0.7174,
-            0.8869
-          ]
-        ]
-      },
+      "props": {"moves": ["computer", "climb", "pitch", "roll", "yaw"]},
       "beats": [
-        {
-          "text": "Flight controller = brain",
-          "narration": "The flight controller is the drone's brain. It changes the speed of each motor many times every second."
-        },
-        {
-          "text": "All 4 faster = climb",
-          "narration": "All four motors faster: more push, so the drone climbs. All four slower: it comes down. Just enough push to hold its weight: it hovers."
-        },
-        {
-          "text": "Back 2 faster = forward",
-          "narration": "The back two motors faster than the front two. The nose dips, and the drone moves forward. This is called pitch."
-        },
-        {
-          "text": "Left 2 faster = move right",
-          "narration": "The left two motors faster than the right two. The drone tips to the right, and slides right. This is called roll. Like a bird tipping one wing."
-        },
-        {
-          "text": "Yaw = turn on the spot",
-          "narration": "Now the clockwise pair spins faster than the counter-clockwise pair. The two pairs no longer cancel out, so the body turns the other way. The drone turns on the spot to the left. Speed up the other pair, and it turns right. This is called yaw."
-        }
+        {"text": "Flight controller", "narration": "The flight controller is a small computer on the drone. It sets a new speed for each motor hundreds of times every second."},
+        {"text": "All 4 faster = climb", "narration": "All four motors faster: more thrust, so the drone climbs. All four slower: it sinks. Thrust equal to weight again: it hovers."},
+        {"text": "Pitch: forward and back", "narration": "The back two faster, the front two slower. The nose goes down, and the drone moves forward. This is called pitch."},
+        {"text": "Roll: left and right", "narration": "The left two faster, the right two slower. The drone tilts right, and moves right. This is called roll."},
+        {"text": "Yaw: turn on the spot", "narration": "Now the clockwise pair faster, the other pair slower. The torques no longer cancel, so the body turns the other way: left. Speed up the other pair instead, and it turns right. This is called yaw."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The motor table",
+      "visual": "12-03/MotorTable",
+      "beats": [
+        {"text": "Which motors speed up?", "narration": "Here are the moves together. Climb: all four. Forward: the back two. Right: the left two. Turn left: the clockwise two."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The control loop",
+      "visual": "12-03/ControlLoop",
+      "beats": [
+        {"text": "Then repeat", "narration": "How does it stay at one height in the wind? Measure the height. Compare it with the target. The difference is called the error. Correct the motor speeds. Then start again."},
+        {"text": "A simple model in Python", "narration": "Here is a simple model in Python. The target is one hundred centimetres. The drone starts at zero. Each time, the code finds the error, and adds half of it to the height."},
+        {"text": "The real output", "narration": "Run it. {50.0.|Fifty.} {75.0.|Seventy-five.} {87.5.|Eighty-seven point five.} {93.75.|Ninety-three point seven five.} Each correction is smaller, and the height gets close to one hundred."}
       ]
     },
     {
       "kind": "try",
       "task": "Be the drone with your hand.",
       "seconds": 10,
-      "narration": "Pause the video. Hold your flat hand out like a drone. Show me climb: lift it up. Forward: tip the front down. Move right: tip it to the right. Turn: twist it on the spot. Say each word out loud. Then press play.",
-      "picture": {
-        "visual": "12-03/HandMoves",
-        "props": {
-          "cues": [
-            [
-              0.1644,
-              0.2177,
-              0.3009,
-              0.381,
-              0.5757
-            ]
-          ]
-        }
-      }
+      "narration": "Pause the video. Hold your flat hand out like a drone. Show me climb: lift it up. Forward: tip the front down. Move right: tip it to the right. Turn: twist it on the spot. Say each word, and which motors speed up. Then press play.",
+      "picture": {"visual": "12-03/HandMoves"}
     },
     {
       "kind": "quiz",
       "question": "Go forward. Which motors speed up?",
-      "options": [
-        "The front two",
-        "The back two",
-        "All four"
-      ],
+      "options": ["The front two", "The back two", "All four"],
       "correct": 1,
-      "why": "The back lifts, the nose dips, the push goes forward.",
+      "why": "The back lifts, so part of the thrust points forward.",
       "narration": "You want the drone to go forward. Which motors speed up? Choose.",
-      "reveal": "The back two. The nose dips forward and the drone moves forward.",
-      "picture": {
-        "visual": "12-03/ForwardQuiz",
-        "props": {
-          "cues": [
-            [
-              0.6465
-            ]
-          ]
-        }
-      }
+      "reveal": "The back two. The nose goes down, and part of the thrust points forward.",
+      "picture": {"visual": "12-03/ForwardQuiz"}
     },
     {
       "kind": "recap",
-      "points": [
-        "Propellers push air down",
-        "Two spin each way",
-        "Motor speeds = climb, pitch, roll, yaw"
-      ],
-      "narration": "Remember. Propellers push air down. Two spin each way, so the body does not spin. And changing the four motor speeds makes the drone climb, pitch, roll and yaw."
+      "points": ["Thrust equal to weight: hover", "Two spin each way: torques cancel", "Measure, compare, correct, repeat"],
+      "narration": "Remember. When thrust equals weight, the drone hovers. Two propellers spin each way, so the torques cancel. And the flight controller measures, compares and corrects, again and again."
     },
     {
       "kind": "next",
       "title": "Parts of a drone",
-      "narration": "Next video: the parts of a drone, and what each one does."
+      "narration": "Next video: the parts of a drone, and what happens when one fails."
     }
   ]
 }

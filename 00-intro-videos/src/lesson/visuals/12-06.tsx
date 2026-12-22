@@ -4,14 +4,15 @@ import {colors, pop, useTopic} from '../../theme';
 import type {Visual} from '../registry';
 import type {Lesson, SceneVisual} from '../types';
 import lessonJson from '../../lessons/12-06.json';
-import {Arr, CCW, CW, Controller, DroneSide, Em, Mark, MOTOR_DIR, Person, Prop, Stage, Turn, Txt, YEL, during, linear, mix, tween} from './12-01';
+import {Arr, BLUE, Battery, CCW, CW, Controller, DroneSide, Em, Mark, MOTOR_DIR, Prop, Stage, Turn, Txt, YEL, during, linear, mix, tween} from './12-01';
 
 /*
  * 12.6 Parts of a drone. Exports a kit drone whose every part can be lit,
  * moved or hidden on its own, plus cue helpers used by 12.7 to 12.9.
  *   KitDrone   open-frame quad from above, nose up, about 600 x 530 units at s = 1
  *   HOME       where each part sits; pass `place` to move parts (build, exploded view)
- *   JobRow     icon + name + job card      OxCart   cart with parts that glow
+ *   JobRow     icon + name + job card      FailRow   what happens when that part fails
+ *   BlockMap   block diagram: power arrows (red) and signal arrows (blue)
  *   cuesFor    frame at which a phrase of the narration is spoken
  */
 
@@ -217,30 +218,14 @@ export const JobRow: React.FC<{x: number; y: number; w: number; icon: string; na
 	);
 };
 
-export type CartHi = Partial<Record<'body' | 'wheel' | 'ox' | 'driver' | 'reins', number>>;
-/** Ox-cart going left, about 660 x 330 units, wheels on y. walk = distance walked; lost = wheel gone 0..1. */
-export const OxCart: React.FC<{x: number; y: number; s?: number; walk?: number; hi?: CartHi; lost?: number}> = ({x, y, s = 1, walk = 0, hi = {}, lost = 0}) => {
-	const sink = lost * 13;
-	return (
-		<g transform={`translate(${x} ${y}) scale(${s})`}>
-			<g style={lit(hi.ox ?? 0)}><Em x={-200} y={-92 + Math.sin(walk / 14) * 4} size={230}>🐂</Em></g>
-			<g transform={`rotate(${sink} -60 -100)`}>
-				<line x1={-150} y1={-118} x2={70} y2={-104} stroke="#7A5230" strokeWidth={15} strokeLinecap="round" />
-				<g style={lit(hi.driver ?? 0)}><Person x={104} y={-118} s={0.56} view="side" flip hat shirt="#2E8B57" armL={[62, 14]} armR={[62, 14]} /></g>
-				<path d="M 50 -222 Q -40 -190 -150 -150" fill="none" stroke={(hi.reins ?? 0) > 0.05 ? '#FFB300' : '#4A2E14'} strokeWidth={6 + 6 * (hi.reins ?? 0)} strokeLinecap="round" />
-				<g style={lit(hi.body ?? 0)}>
-					<path d="M 26 -160 L 306 -160 L 288 -82 L 44 -82 Z" fill="#A9713B" stroke="#6B431C" strokeWidth={8} strokeLinejoin="round" />
-					<path d="M 34 -134 L 300 -134 M 40 -108 L 294 -108" stroke="#6B431C" strokeWidth={5} />
-				</g>
-			</g>
-			<g transform={`translate(${176 + lost * 210} ${-66 + lost * 4}) rotate(${-walk * 0.9 + lost * 200})`} style={lit(hi.wheel ?? 0)}>
-				<circle r={62} fill="none" stroke="#5A3716" strokeWidth={16} />
-				{[0, 45, 90, 135].map((a) => <line key={a} x1={-58} x2={58} y1={0} y2={0} stroke="#5A3716" strokeWidth={9} transform={`rotate(${a})`} />)}
-				<circle r={15} fill="#5A3716" />
-			</g>
-		</g>
-	);
-};
+/** Red card: what happens when the part fails. */
+export const FailRow: React.FC<{x: number; y: number; w: number; text: string; s: number; h?: number}> = ({x, y, w, text, s, h = 112}) => s <= 0.01 ? null : (
+	<g transform={`translate(${x + w / 2} ${y + h / 2}) scale(${s})`}>
+		<rect x={-w / 2} y={-h / 2} width={w} height={h} rx={26} fill="#FBE9E6" stroke={colors.bad} strokeWidth={5} />
+		<Mark x={-w / 2 + 66} y={0} ok={false} r={32} />
+		<text x={-w / 2 + 122} y={15} fontSize={44} fontWeight={700} fill={colors.ink}>{text}</text>
+	</g>
+);
 
 /** Radio waves leaving x, y towards `dir` degrees. */
 export const Waves: React.FC<{x: number; y: number; dir: number; f: number; reach?: number; o?: number; color?: string; n?: number; spread?: number}> = ({x, y, dir, f, reach = 150, o = 1, color, n = 3, spread = 68}) => {
@@ -262,34 +247,41 @@ export const PhoneArt: React.FC<{x: number; y: number; s?: number; children?: Re
 
 /* ================================ hook ================================ */
 
-export const CartHook: Visual = ({beatFrame: f, beats}) => {
+export const SystemHook: Visual = ({beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const cue = cuesFor(lessonJson, '12-06/CartHook', 0, beats);
-	const miss = cue('If one part');
-	const same = cue('A drone is');
-	const g = (p: string, q: string) => during(f, cue(p), cue(q));
-	const lost = tween(f, miss + 14, miss + 50) - tween(f, same - 26, same - 6);
-	const small = tween(f, same - 6, same + 18);
-	const parts: ('frame' | 'motor' | 'bat' | 'fc')[] = ['frame', 'motor', 'bat', 'fc'];
-	const job = cue('Every part');
+	const topic = useTopic();
+	const cue = cuesFor(lessonJson, '12-06/SystemHook', 0, beats);
+	const names = ['browser', 'server', 'database'];
+	const at = [cue('a browser'), cue('a server'), cue('a database')];
+	const stop = cue('When one part');
+	const drone = cue('A drone is');
+	const know = cue('you must know');
+	const A = 1 - linear(f, drone - 8, drone + 4);
+	const B = linear(f, drone - 2, drone + 10);
+	const parts: Part[] = ['bat', 'esc', 'motor', 'fc', 'rx'];
+	const down = f >= stop + 8;
 	return (
 		<Stage w={760} h={460}>
-			<rect x={0} y={404} width={mix(760, 400, small)} height={10} rx={5} fill="#C9B88F" />
-			<OxCart x={mix(400, 206, small)} y={404} s={mix(1.12, 0.62, small)} walk={Math.min(f, miss + 14)} lost={lost} hi={{body: g('a body', 'wheels'), wheel: g('wheels', 'the ox'), ox: g('the ox', 'a driver'), driver: g('a driver', 'If one')}} />
-			<Mark x={380} y={58} ok={false} s={f > miss + 44 && small < 0.5 ? pop(f, fps, miss + 44) * (1 - small) : 0} r={50} />
-			{small > 0 ? (
-				<g opacity={small}>
-					<KitDrone x={590} y={236 + (1 - small) * -200 + Math.sin(f / 12) * 5} s={0.56} f={f} hi={Object.fromEntries(parts.map((p, i) => [p, during(f, job + i * 11, job + i * 11 + 12, 6)]))} />
-					<Txt x={590} y={440} size={40} color={CW}>drone</Txt>
-					<Txt x={206} y={456} size={40}>ox-cart</Txt>
+			{A > 0 ? (
+				<g opacity={A}>
+					{names.map((n, i) => {
+						const bad = down && i === 2;
+						return <g key={n} transform={`translate(${118 + i * 262} 210) scale(${f >= at[i] ? pop(f, fps, at[i]) : 0})`}><rect x={-104} y={-70} width={208} height={140} rx={24} fill={bad ? '#FBE9E6' : 'white'} stroke={bad ? colors.bad : topic.accent} strokeWidth={6} /><Txt x={0} y={14} size={42} color={bad ? colors.bad : colors.ink}>{n}</Txt></g>;
+					})}
+					{[0, 1].map((i) => <Arr key={i} x1={226 + i * 262} y1={210} x2={272 + i * 262} y2={210} p={tween(f, at[i + 1], at[i + 1] + 10)} color={down ? colors.bad : topic.accent} w={11} />)}
+					{down ? <><Mark x={642} y={118} ok={false} s={pop(f, fps, stop + 8)} r={38} /><Txt x={380} y={390} size={54} color={colors.bad} o={linear(f, cue('the app failed'), cue('the app failed') + 8)}>The app fails</Txt></> : null}
 				</g>
 			) : null}
+			{B > 0 ? <g opacity={B}><KitDrone x={380} y={228} s={0.8} f={f} hi={Object.fromEntries(parts.map((p, i) => [p, f < know ? 0 : during(f, know + i * 16, know + i * 16 + 18, 6)]))} /></g> : null}
 		</Stage>
 	);
 };
 
 /* ================================ the tour ================================ */
 
+const Panel: React.FC<{x: number; w: number; children: React.ReactNode}> = ({x, w, children}) => (
+	<g><defs><clipPath id="tour-panel"><rect x={x} y={160} width={w} height={334} rx={28} /></clipPath></defs><rect x={x} y={160} width={w} height={334} rx={28} fill="#EAF3FB" /><g clipPath="url(#tour-panel)">{children}</g></g>
+);
 export const PartsTour: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
@@ -299,371 +291,294 @@ export const PartsTour: Visual = ({beat, beatFrame: f, beats}) => {
 	const DY = 345;
 	const RX = 720;
 	const RW = 980;
+	const MX = RX + RW / 2;
+	const pulse = 0.75 + 0.25 * Math.sin(f / 6);
 	let hi: Partial<Record<Part, number>> = {};
 	let ring: number[] | undefined;
-	let arrow = 0;
-	let still = true;
+	let still = false;
 	let over: React.ReactNode = null;
-	let under: React.ReactNode = null;
 	let right: React.ReactNode = null;
-	let front = 0;
-	const pulse = 0.75 + 0.25 * Math.sin(f / 6);
+	/** Tumbling drone: k = 0 level, 1 = fallen. */
+	const falling = (k: number, x = MX) => <DroneSide x={x - 60 * k} y={290 + 60 * k} s={0.92 - 0.1 * k} f={f} view="back" tilt={-150 * k} />;
 
 	if (beat === 0) {
-		const m = cue('The four motors');
-		const spin = cue('spin the');
-		const fr = 1 - linear(f, m - 4, m + 6);
-		hi = {frame: linear(f, 4, 12) * fr * pulse, motor: linear(f, m, m + 8) * pulse};
-		still = f < spin;
-		const w = cue('They are the wheels');
+		const bad = cue('If an arm');
+		const shake = f >= bad ? Math.sin(f * 1.7) * 7 : 0;
+		hi = {frame: pulse};
+		still = true;
 		right = (
 			<>
-				<JobRow x={RX} y={8} w={RW} icon="🦴" name="Frame" job="holds everything, like the cart's body" s={p(cue('holds'))} />
-				<JobRow x={RX} y={164} w={RW} icon="⚙️" name="4 motors" job="spin the propellers, like the wheels" s={p(spin)} />
-				<rect x={RX} y={618} width={RW} height={9} rx={4} fill="#C9B88F" />
-				<OxCart x={RX + 460} y={618} s={0.88} walk={Math.max(0, f - w)} hi={{body: during(f, cue('It is the body'), m), wheel: linear(f, w, w + 8)}} />
+				<JobRow x={RX} y={8} w={RW} icon="🔩" name="Frame" job="holds every part in its place" s={p(6)} />
+				<Panel x={RX} w={RW}><DroneSide x={MX + shake} y={320 + shake * 0.5} s={1.2} f={f} view="back" tilt={shake * 0.7} />
+					{f >= bad ? <path d={`M ${MX + 82 + shake} 288 l 12 16 l -12 8 l 14 18`} fill="none" stroke={colors.bad} strokeWidth={8} /> : null}</Panel>
+				<FailRow x={RX} y={514} w={RW} text="Cracked arm: shaking, bad sensor data" s={p(bad)} />
 			</>
 		);
 	} else if (beat === 1) {
 		const two = cue('Two are');
 		const ccw = cue('two for counter');
-		const mark = cue('A mark');
-		hi = {prop: 1};
-		still = f >= mark - 6;
-		const slow = Math.min(f, mark) * 7;
-		const big = (x: number, col: string, dir: number, at: number, words: string, letter: string) => {
-			const s = p(at);
-			return s <= 0.01 ? null : (
-				<g transform={`translate(${x} 435) scale(${s})`}>
-					<rect x={-235} y={-185} width={470} height={375} rx={30} fill="white" stroke={col} strokeWidth={6} />
-					<g transform="translate(0 -30)">
-						<Prop r={150} angle={dir * (at + slow - Math.min(at, mark) * 7) + (dir > 0 ? 0 : 0)} color={col} still={f >= mark} />
-						<circle r={24} fill="white" stroke={col} strokeWidth={6} />
-						<Turn x={0} y={0} r={118} from={dir > 0 ? 215 : -35} sweep={dir * 110} color={col} w={11} />
-					</g>
-					<Txt x={0} y={165} size={46} color={col}>{words}</Txt>
-					{f >= mark ? (
-						<g transform={`translate(0 -30) scale(${p(mark + 4)})`}>
-							<circle r={62} fill="#FFF3C9" stroke="#B07A06" strokeWidth={7} />
-							<Txt x={0} y={24} size={70} color={col}>{letter}</Txt>
-							<path d="M 45 45 L 92 88" stroke="#B07A06" strokeWidth={18} strokeLinecap="round" />
-						</g>
-					) : null}
-				</g>
-			);
-		};
-		right = (
-			<>
-				<g opacity={1}>
-					<DroneSide x={RX + 260} y={110 + Math.sin(f / 10) * 6} s={0.92} f={f} still={f >= mark} air={f < mark ? [66, 66] : undefined} />
-					<Txt x={RX + 480} y={112} size={48} anchor="start" color={topic.accent} o={linear(f, cue('push air'), cue('push air') + 10)}>push air down</Txt>
-					<Em x={RX + 880} y={80 + Math.sin(f / 5) * 12} size={120} s={p(cue('like a bird'))}>🦅</Em>
-				</g>
-				{big(RX + 240, CW, 1, two, '2 clockwise', 'A')}
-				{big(RX + 740, CCW, -1, ccw, '2 counter-clockwise', 'B')}
-			</>
-		);
+		const bad = cue('If one motor');
+		hi = {motor: pulse, prop: 1};
 		over = [0, 1, 2, 3].map((i) => {
 			const d = MOTOR_DIR[i];
 			const o = linear(f, d > 0 ? two : ccw, (d > 0 ? two : ccw) + 10);
 			return <Turn key={i} x={DX + KIT_XY[i][0]} y={DY + KIT_XY[i][1]} r={116} from={d > 0 ? 205 : -25} sweep={130 * d * o} color={d > 0 ? CW : CCW} w={12} o={o} />;
 		});
+		right = (
+			<>
+				<JobRow x={RX} y={8} w={RW} icon="⚙️" name="4 motors, 4 propellers" job="push air down: thrust" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					{f < bad ? <>
+						<g opacity={linear(f, two, two + 10)}><g transform={`translate(${RX + 250} 300)`}><Prop r={115} angle={f * 14} color={CW} /><circle r={16} fill="white" /></g><Txt x={RX + 250} y={468} size={44} color={CW}>2 clockwise</Txt></g>
+						<g opacity={linear(f, ccw, ccw + 10)}><g transform={`translate(${RX + 720} 300)`}><Prop r={115} angle={-f * 14} color={CCW} /><circle r={16} fill="white" /></g><Txt x={RX + 720} y={468} size={44} color={CCW}>2 counter-clockwise</Txt></g>
+					</> : falling(tween(f, bad + 16, bad + 50))}
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="One motor stops: the drone tumbles" s={p(bad)} />
+			</>
+		);
 	} else if (beat === 2) {
-		const tell = cue('tell each');
-		const rein = cue('They are the reins');
-		hi = {esc: pulse};
-		const v = (i: number) => 0.5 + 0.34 * Math.sin((f - tell) / 13 + [0, 1.6, 3.3, 4.9][i]);
-		ring = f >= tell ? [0, 1, 2, 3].map((i) => v(i) * linear(f, tell, tell + 12)) : undefined;
-		still = f < tell;
-		over = f >= tell ? KIT_XY.map(([x, y], i) => {
-			const t = ((f - tell) * (0.03 + v(i) * 0.03)) % 1;
-			return <circle key={i} cx={DX + x * mix(0.6, 0.96, t)} cy={DY + y * mix(0.6, 0.96, t)} r={13} fill="#FFD76A" stroke="#B07A06" strokeWidth={4} />;
-		}) : null;
-		right = (
-			<>
-				<JobRow x={RX} y={8} w={RW} icon="🎚️" name="4 ESCs" job="electronic speed controllers" s={p(cue('the electronic'))} />
-				<JobRow x={RX} y={164} w={RW} icon="🐂" name="The reins" job="tell each motor how fast to go" s={p(tell)} />
-				<rect x={RX} y={618} width={RW} height={9} rx={4} fill="#C9B88F" />
-				<OxCart x={RX + 460} y={618} s={0.88} walk={f * (f > rein ? 1.4 : 0.5)} hi={{reins: linear(f, rein, rein + 8) * pulse}} />
-			</>
-		);
-	} else if (beat === 3) {
-		const feel = cue('It feels');
-		const fix = cue('and fixes');
-		const arr = cue('Its arrow');
-		hi = {fc: pulse};
-		arrow = linear(f, arr, arr + 10) * pulse;
-		front = arrow;
-		still = false;
-		const cyc = f < feel ? 0 : f < fix ? tween(f, feel + 8, feel + 24) * 20 : f < arr ? Math.abs(Math.cos((f - fix) / 9)) * 20 * Math.exp(-((f - fix) % 56) / 14) : 0;
-		right = (
-			<>
-				<JobRow x={RX} y={8} w={RW} icon="🧠" name="Flight controller" job="the brain: keeps the drone level" s={p(6)} />
-				{f < arr ? (
-					<g opacity={linear(f, feel - 6, feel + 6)}>
-						<line x1={RX + 80} y1={385} x2={RX + 900} y2={385} stroke={colors.line} strokeWidth={6} strokeDasharray="18 14" />
-						<DroneSide x={RX + 490} y={385} s={1.35} f={f} view="back" tilt={cyc} />
-						<Em x={RX + 90 + ((f * 5) % 60)} y={300} size={110} flip o={cyc > 4 ? 1 : 0.15}>💨</Em>
-						<Txt x={RX + 490} y={590} size={52} color={f < fix ? colors.bad : colors.good}>{f < fix ? 'It feels the tilt…' : '…and fixes it, many times a second'}</Txt>
-					</g>
-				) : (
-					<g transform={`translate(${RX + 490} 410) scale(${0.6 + 0.4 * p(arr)})`}>
-						<FrontTag x={0} y={-206} hot={pulse} />
-						<g transform="translate(0 20) scale(3.3)"><FcArt arrow={0.6} /></g>
-						<Txt x={0} y={222} size={50} color={colors.good}>Arrow points to the front ✓</Txt>
-					</g>
-				)}
-				{f >= arr ? <Arr x1={DX} y1={DY - 90} x2={DX} y2={DY - 262} p={tween(f, arr, arr + 16)} color="#FFB300" w={18} /> : null}
-			</>
-		);
-	} else if (beat === 4) {
-		const hear = cue('It hears');
-		const box = cue('the box');
-		const tel = cue('On a small');
-		const wifi = cue('talks to it');
-		hi = {rx: pulse};
-		still = f < hear;
-		const wig = f > box ? Math.sin((f - box) / 9) * 0.8 : 0;
-		const T = linear(f, tel - 4, tel + 8);
-		right = (
-			<>
-				<JobRow x={RX} y={8} w={RW} icon="👂🏾" name="Receiver" job="the ears: hears the pilot" s={p(6)} />
-				<g opacity={linear(f, hear - 4, hear + 8)}>
-					<Controller x={RX + 470} y={330} s={0.68} left={[0, wig]} right={[wig, 0]} hi={f > box && f < tel ? 'both' : null} />
-					<Txt x={RX + 710} y={290} size={42} anchor="start" color={topic.accent}>radio</Txt>
-					<Txt x={RX + 710} y={340} size={42} anchor="start" color={topic.accent}>transmitter</Txt>
-					<Waves x={RX + 450} y={196} dir={172} f={f} reach={130} spread={34} />
-				</g>
-				<g opacity={T}>
-					<rect x={RX} y={456} width={RW} height={180} rx={28} fill="white" stroke={topic.accent} strokeWidth={5} />
-					<PhoneArt x={RX + 90} y={546} s={0.82}><Txt x={0} y={14} size={44}>📱</Txt></PhoneArt>
-					<Txt x={RX + 235} y={622} size={34} color={topic.accent} o={linear(f, wifi, wifi + 8)}>Wi-Fi</Txt>
-					<Waves x={RX + 150} y={556} dir={0} f={f} reach={170} o={linear(f, wifi, wifi + 8)} n={4} spread={44} />
-					<DroneSide x={RX + 510} y={556 + Math.sin(f / 9) * 5} s={0.62} f={f} guards />
-					<Txt x={RX + 680} y={535} size={40} anchor="start">Tello:</Txt>
-					<Txt x={RX + 680} y={584} size={34} anchor="start" w={600}>phone or laptop</Txt>
-				</g>
-			</>
-		);
-		over = f >= hear ? [0, 1, 2].map((k) => {
-			const t = ((f - hear) / 50 + k / 3) % 1;
-			const x = mix(RX + 300, DX + 56, t);
-			return <circle key={k} cx={x} cy={mix(214, DY + 172, t) - Math.sin(t * Math.PI) * 30} r={12} fill={topic.accent} opacity={Math.sin(t * Math.PI)} />;
-		}) : null;
-	} else if (beat === 5) {
-		const ox = cue('It is the ox');
+		const reg = cue('A regulator');
+		const bad = cue('If the battery');
+		const dead = f >= bad + 10;
 		hi = {bat: pulse};
-		still = f < 24;
-		over = f > 18 ? KIT_XY.map(([x, y], i) => [0, 0.5].map((o) => {
+		still = dead;
+		over = f > 14 && !dead ? KIT_XY.map(([x, y], i) => [0, 0.5].map((o) => {
 			const t = ((f / 34) + o) % 1;
 			return <circle key={`${i}${o}`} cx={DX + mix(0, x * 0.94, t)} cy={DY + mix(70, y * 0.94, t)} r={11} fill="#FFD76A" stroke="#B07A06" strokeWidth={4} opacity={Math.sin(t * Math.PI)} />;
 		})) : null;
 		right = (
 			<>
-				<JobRow x={RX} y={30} w={RW} icon="🔋" name="Battery" job="gives the power, like the ox" s={p(10)} />
-				<rect x={RX} y={600} width={RW} height={9} rx={4} fill="#C9B88F" />
-				<OxCart x={RX + 460} y={600} s={1.12} walk={f} hi={{ox: linear(f, ox - 6, ox + 4) * pulse}} />
+				<JobRow x={RX} y={8} w={RW} icon="🔋" name="Battery and regulator" job="power for every part" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					<g opacity={dead ? 0.4 : 1}><Battery x={RX + 170} y={300} s={0.72} /></g>
+					<Txt x={RX + 160} y={410} size={46} color={dead ? colors.bad : BLUE}>{dead ? 'empty' : '11.1 V'}</Txt>
+					<g opacity={linear(f, reg, reg + 10)}>
+						<Arr x1={RX + 385} y1={300} x2={RX + 465} y2={300} color={dead ? colors.muted : RED} w={14} />
+						<rect x={RX + 480} y={240} width={230} height={120} rx={20} fill="white" stroke={RED} strokeWidth={6} /><Txt x={RX + 595} y={314} size={42}>regulator</Txt>
+						<Arr x1={RX + 725} y1={300} x2={RX + 795} y2={300} color={dead ? colors.muted : RED} w={14} />
+						<Txt x={RX + 880} y={320} size={64} color={dead ? colors.bad : BLUE}>{dead ? '0 V' : '5 V'}</Txt>
+						<Txt x={RX + 650} y={430} size={40} w={600}>low and steady, for the electronics</Txt>
+					</g>
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="Empty battery: everything stops" s={p(bad)} />
+			</>
+		);
+	} else if (beat === 3) {
+		const tell = cue('drive each');
+		const bad = cue('If one');
+		const v = (i: number) => (0.5 + 0.3 * Math.sin((f - tell) / 13 + [0, 1.6, 3.3, 4.9][i])) * linear(f, tell, tell + 12) * (i === 1 ? 1 - linear(f, bad + 6, bad + 16) : 1);
+		hi = {esc: pulse};
+		ring = [0, 1, 2, 3].map(v);
+		right = (
+			<>
+				<JobRow x={RX} y={8} w={RW} icon="🎚️" name="4 ESCs" job="electronic speed controllers" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					{['front left', 'front right', 'back left', 'back right'].map((n, i) => {
+						const dead = i === 1 && f >= bad + 8;
+						return <g key={n} transform={`translate(${RX + 40} ${182 + i * 76})`}><Txt x={0} y={44} size={42} anchor="start" color={dead ? colors.bad : colors.ink}>{n}</Txt><rect x={240} y={10} width={640} height={46} rx={14} fill="white" stroke={colors.line} strokeWidth={4} /><rect x={240} y={10} width={640 * Math.max(0, v(i))} height={46} rx={14} fill={topic.accent} />{dead ? <Txt x={560} y={47} size={38} color={colors.bad}>0: stopped</Txt> : null}</g>;
+					})}
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="One ESC fails: its motor stops" s={p(bad)} />
+			</>
+		);
+	} else if (beat === 4) {
+		const gy = cue('a gyroscope');
+		const ac = cue('an accelerometer');
+		const bad = cue('If the sensor');
+		hi = {fc: pulse};
+		const k = tween(f, bad + 30, bad + 66);
+		const ang = f < bad ? 14 * Math.sin(f / 11) : 0;
+		right = (
+			<>
+				<JobRow x={RX} y={8} w={RW} icon="🖥️" name="Flight controller" job="the computer, with its sensors" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					<line x1={RX + 40} y1={300} x2={RX + 470} y2={300} stroke="#B4CADF" strokeWidth={5} strokeDasharray="16 12" />
+					{f < bad ? <DroneSide x={RX + 255} y={300} s={0.92} f={f} view="back" tilt={ang} /> : falling(k, RX + 255)}
+					{f >= gy - 4 ? <g><Txt x={RX + 540} y={222} size={42} anchor="start" color={colors.muted}>IMU</Txt>
+						<g opacity={linear(f, gy, gy + 8)}><Txt x={RX + 540} y={290} size={46} anchor="start">gyroscope: turning</Txt></g>
+						<g opacity={linear(f, ac, ac + 8)}><Txt x={RX + 540} y={355} size={46} anchor="start">accelerometer: tilt</Txt></g>
+						<Txt x={RX + 540} y={445} size={46} anchor="start" color={f >= bad ? colors.bad : BLUE} o={linear(f, ac, ac + 8)}>{f >= bad ? 'reads 30° (wrong)' : `tilt ${Math.round(ang)}°`}</Txt></g> : null}
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="Wrong reading: wrong correction, it flips" s={p(bad)} />
+			</>
+		);
+	} else if (beat === 5) {
+		const gps = cue('Larger drones');
+		const bad = cue('If the');
+		const h = 60 + 24 * Math.sin(f / 16);
+		const dr = tween(f, bad, beats[5].dur);
+		hi = {fc: pulse};
+		right = (
+			<>
+				<JobRow x={RX} y={8} w={RW} icon="📡" name="Barometer and GPS" job="height and position" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					<line x1={RX + 60} y1={460} x2={RX + RW - 60} y2={460} stroke="#5F6E67" strokeWidth={8} strokeLinecap="round" />
+					<DroneSide x={RX + 330 + dr * 330} y={420 - h * 2.1} s={0.78} f={f} view="back" tilt={dr > 0 && dr < 1 ? 5 : 0} />
+					<Arr x1={RX + 100} y1={450} x2={RX + 100} y2={420 - h * 2.1 + 20} color={BLUE} w={10} /><Txt x={RX + 84} y={210} size={44} anchor="start" color={BLUE}>height</Txt>
+					<g opacity={linear(f, gps, gps + 10)}><Em x={RX + 330} y={425} size={76}>📍</Em><Txt x={RX + 700} y={225} size={44} color={topic.accent}>{f >= bad ? 'position?' : 'GPS: position'}</Txt></g>
+					{dr > 0 ? <><Arr x1={RX + 420} y1={425} x2={RX + 420 + 260 * dr} y2={425} color={colors.bad} w={13} /></> : null}
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="No GPS: it drifts with the wind" s={p(bad)} />
 			</>
 		);
 	} else {
-		const see = cue('They see');
-		const st = cue('help keep');
-		hi = {cam: pulse};
-		still = false;
-		const c = tween(f, see - 20, see + 6);
-		under = <path d={`M ${DX} ${DY - 138} L ${DX - 210 * c} ${DY - 138 - 205 * c} L ${DX + 210 * c} ${DY - 138 - 205 * c} Z`} fill="#FFE27A" opacity={0.55} />;
-		const sway = f < st ? Math.sin(f / 7) * 26 : Math.sin(f / 7) * 26 * Math.exp(-(f - st) / 14);
+		const bad = cue('If the signal');
+		const land = cue('for example');
+		const wifi = cue('A small Tello');
+		const wig = f < bad ? Math.sin(f / 9) * 0.8 : 0;
+		const T = linear(f, wifi - 4, wifi + 8);
+		hi = {rx: pulse};
 		right = (
 			<>
-				<JobRow x={RX} y={8} w={RW} icon="👀" name="Camera and sensors" job="the eyes: see the world" s={p(8)} />
-				<path d={`M ${RX + 490 + sway} 330 L ${RX + 330} 560 L ${RX + 650} 560 Z`} fill="#FFE27A" opacity={0.55} />
-				<g>
-					{Array.from({length: 9}).map((_, i) => <rect key={i} x={RX + 220 + i * 60} y={560} width={60} height={34} fill={i % 2 ? '#D9771A' : '#1F6FB2'} />)}
-					<Txt x={RX + 490} y={634} size={38}>a sensor looks down at the floor</Txt>
-				</g>
-				<DroneSide x={RX + 490 + sway} y={290} s={1.2} f={f} tilt={-sway * 0.25} />
-				<Mark x={RX + 850} y={290} ok s={p(st + 26)} r={52} />
-				<Txt x={RX + 850} y={392} size={44} color={colors.good} o={linear(f, st + 26, st + 36)}>steady</Txt>
+				<JobRow x={RX} y={8} w={RW} icon="📻" name="Receiver" job="gets the pilot's commands by radio" s={p(6)} />
+				<Panel x={RX} w={RW}>
+					<g opacity={1 - T}><Controller x={RX + 210} y={330} s={0.56} left={[0, wig]} right={[wig, 0]} /></g>
+					<g opacity={T}><PhoneArt x={RX + 210} y={320} s={1.2}><Txt x={0} y={14} size={36} color={BLUE}>Wi-Fi</Txt></PhoneArt></g>
+					<Waves x={RX + 400} y={300} dir={0} f={f} reach={170} n={4} spread={44} o={f < bad ? 1 : T} />
+					{f >= bad && T < 0.5 ? <Mark x={RX + 480} y={300} ok={false} s={p(bad)} r={40} /> : null}
+					<line x1={RX + 620} y1={476} x2={RX + 940} y2={476} stroke="#5F6E67" strokeWidth={8} strokeLinecap="round" />
+					<DroneSide x={RX + 780} y={270 + 150 * tween(f, land, land + 40) - 150 * tween(f, wifi - 4, wifi + 14)} s={0.76} f={f} view="back" guards={T > 0.5} />
+				</Panel>
+				<FailRow x={RX} y={514} w={RW} text="Signal lost: failsafe, for example land" s={p(bad)} />
 			</>
 		);
 	}
 	return (
 		<Stage>
-			{under}
-			{beat === 6 ? null : <FrontTag x={DX} y={34} hot={front} s={0.9} />}
-			<KitDrone x={DX} y={DY} f={f} still={still} hi={hi} dim={1} ring={ring} arrow={arrow} />
+			<FrontTag x={DX} y={34} s={0.9} />
+			<KitDrone x={DX} y={DY} f={f} still={still} hi={hi} dim={1} ring={ring} />
 			{over}
 			{right}
 		</Stage>
 	);
 };
 
-/* ================================ pulled apart ================================ */
+/* ================================ block diagram ================================ */
 
-const EXP: Record<Part, (i: number) => Pose> = {
-	rx: () => ({x: 170, y: 120, s: 1.5}),
-	fc: () => ({x: 640, y: 125, s: 1.45}),
-	bat: () => ({x: 170, y: 415, s: 1.35}),
-	esc: (i) => ({x: 1010 + (i % 2) * 110, y: 215 + Math.floor(i / 2) * 100, s: 1.2, r: 0}),
-	motor: (i) => ({x: 1400 + (i % 2) * 150, y: 110 + Math.floor(i / 2) * 130, s: 1.15}),
-	prop: (i) => ({x: 1360 + (i % 2) * 230, y: 420 + Math.floor(i / 2) * 90, s: 0.8, r: 0}),
-	frame: () => ({x: 640, y: 492, s: 0.46}),
-	cam: () => ({x: 940, y: 490, s: 1.6}),
+type Edge = [x1: number, y1: number, x2: number, y2: number];
+export const NODES: Record<string, [string, number, number, number]> = {
+	tx: ['Transmitter', 160, 80, 290], rx: ['Receiver', 590, 80, 240], fc: ['Flight controller', 1040, 80, 380], sens: ['Sensors', 1530, 80, 220],
+	reg: ['Regulator', 590, 320, 250], bat: ['Battery', 160, 550, 230], esc: ['ESCs', 1040, 550, 200], motor: ['Motors', 1310, 550, 200], prop: ['Propellers', 1575, 550, 246],
 };
-export const Exploded: Visual = ({beatFrame: f, beats}) => {
-	const cue = cuesFor(lessonJson, '12-06/Exploded', 0, beats);
-	const back = cue('Put them back');
-	const e = tween(f, 8, 42) - tween(f, back, back + 26);
-	const CX = 850;
-	const CY = 330;
-	const place = (p: Part, i: number): Pose => {
-		const h = HOME(p, i);
-		const t = EXP[p](i);
-		return {x: mix(h.x, t.x - CX, e), y: mix(h.y, t.y - CY, e), s: mix(1, t.s ?? 1, e), r: mix(h.r ?? 0, t.r ?? 0, e)};
-	};
-	const line = (a: string, n: number, x1: number, y1: number, x2: number, y2: number, col: string, k: number) => {
-		const s = cue(a, n);
-		const o = e > 0.97 ? 1 : 0;
-		const run = f > s + 16;
-		return (
-			<g key={k} opacity={o}>
-				<Arr x1={x1} y1={y1} x2={x2} y2={y2} p={tween(f, s, s + 18)} color={col} w={14} />
-				{run ? [0, 0.5].map((q) => {
-					const t = ((f - s) / 32 + q) % 1;
-					return <circle key={q} cx={mix(x1, x2, t * 0.9)} cy={mix(y1, y2, t * 0.9)} r={9} fill="white" stroke={col} strokeWidth={5} />;
-				}) : null}
+export const POWER: Record<string, Edge> = {
+	batEsc: [282, 550, 932, 550], escMotor: [1146, 530, 1204, 530], motorProp: [1412, 550, 1448, 550],
+	batReg: [200, 490, 460, 330], regRx: [590, 262, 590, 142], regFc: [720, 300, 930, 142],
+};
+export const SIGNAL: Record<string, Edge> = {
+	txRx: [312, 80, 462, 80], rxFc: [716, 80, 842, 80], sensFc: [1414, 80, 1238, 80], fcEsc: [1040, 142, 1040, 490], escMotor: [1146, 572, 1204, 572],
+};
+export const P_COL = '#C0392B';
+export const S_COL = '#1F5FA8';
+/** pw / sg: 0..1 per arrow; hot: 0..1 per box; mark: ✓ or ✗ on a box; dim: 0..1 fades the power arrows. */
+export const BlockMap: React.FC<{f: number; pw?: Record<string, number>; sg?: Record<string, number>; hot?: Record<string, number>; mark?: Record<string, boolean>; dimPower?: number}> = ({f, pw = {}, sg = {}, hot = {}, mark = {}, dimPower = 0}) => {
+	const edge = (k: string, [x1, y1, x2, y2]: Edge, v: number, col: string, o: number) => v <= 0 ? null : (
+		<g key={col + k} opacity={o}>
+			<Arr x1={x1} y1={y1} x2={x2} y2={y2} p={v} color={col} w={12} />
+			{v >= 1 ? Array.from({length: Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / 170))}).map((_, i, a) => {
+				const t = (f / 40 + i / a.length) % 1;
+				return <circle key={i} cx={mix(x1, x2, t * 0.86)} cy={mix(y1, y2, t * 0.86)} r={9} fill="white" stroke={col} strokeWidth={5} />;
+			}) : null}
+		</g>
+	);
+	return (
+		<g>
+			{Object.entries(POWER).map(([k, e]) => edge(k, e, pw[k] ?? 0, P_COL, 1 - 0.75 * dimPower))}
+			{Object.entries(SIGNAL).map(([k, e]) => edge(k, e, sg[k] ?? 0, S_COL, 1))}
+			{Object.entries(NODES).map(([k, [name, x, y, w]]) => {
+				const h = hot[k] ?? 0;
+				return (
+					<g key={k} transform={`translate(${x} ${y}) scale(${1 + 0.06 * h})`}>
+						<rect x={-w / 2} y={-54} width={w} height={108} rx={22} fill={h > 0.3 ? '#FCE9A8' : 'white'} stroke={h > 0.3 ? '#B07A06' : '#5F6E67'} strokeWidth={6} />
+						<Txt x={0} y={15} size={42}>{name}</Txt>
+						{mark[k] === undefined ? null : <Mark x={w / 2 - 6} y={-50} ok={mark[k]} r={28} />}
+					</g>
+				);
+			})}
+			<g transform="translate(1290 285)">
+				<line x1={0} x2={70} y1={0} y2={0} stroke={P_COL} strokeWidth={14} strokeLinecap="round" /><Txt x={92} y={14} size={42} anchor="start" color={P_COL}>power</Txt>
+				<line x1={0} x2={70} y1={64} y2={64} stroke={S_COL} strokeWidth={14} strokeLinecap="round" /><Txt x={92} y={78} size={42} anchor="start" color={S_COL}>signal</Txt>
 			</g>
-		);
-	};
-	const hot = (a: string, n: number) => during(f, cue(a, n), cue(a, n) + 34);
-	const lab = (x: number, y: number, t: string) => <Txt key={t} x={x} y={y} size={42} o={Math.max(0, (e - 0.85) / 0.15)}>{t}</Txt>;
-	const O = '#B5650F';
+		</g>
+	);
+};
+const ALL = (r: Record<string, Edge>, v = 1) => Object.fromEntries(Object.keys(r).map((k) => [k, v]));
+
+export const BlockDiagram: Visual = ({beat, beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const cue = cuesFor(lessonJson, '12-06/BlockDiagram', beat, beats);
+	const go = (a: string, n = 0) => linear(f, cue(a, n), cue(a, n) + 16);
+	const on = (a: string, n = 0) => during(f, cue(a, n), cue(a, n) + 34);
+	if (beat === 0) {
+		const r2 = go('regulator to');
+		return <Stage><BlockMap f={f} pw={{batEsc: go('Battery to'), escMotor: go('E S seas to'), motorProp: go('Motors to'), batReg: go('battery to', 1), regFc: r2, regRx: r2}} hot={{bat: Math.max(on('Battery to'), on('battery to', 1)), esc: on('E S seas to'), motor: on('Motors to'), reg: on('regulator to')}} /></Stage>;
+	}
+	if (beat === 1) {
+		return <Stage><BlockMap f={f} dimPower={linear(f, 0, 12)} pw={ALL(POWER)} sg={{txRx: go('Transmitter to'), rxFc: go('Receiver to'), sensFc: go('Sensors to'), fcEsc: go('Flight controller to', 0), escMotor: go('E S seas to motors')}} hot={{tx: on('Transmitter to'), rx: on('Receiver to'), sens: on('Sensors to'), fc: on('Flight controller to'), esc: on('E S seas to motors')}} /></Stage>;
+	}
+	const lights = cue('The lights');
+	const no = cue('but no motor');
+	const ok = cue('So the electronics');
+	const chk = cue('Check the signal');
+	const esc = cue('then the');
+	const mark: Record<string, boolean> = {};
+	if (f >= no) mark.motor = false;
+	if (f >= ok) for (const k of ['bat', 'reg', 'rx', 'fc']) mark[k] = true;
+	const blink = (a: number) => (f >= a ? 0.6 + 0.4 * Math.sin(f / 5) : 0);
 	return (
 		<Stage>
-			{line('Battery to', 0, 245, 400, 945, 305, RED, 0)}
-			{line('E S seas to motors', 0, 1190, 265, 1335, 190, '#B08900', 1)}
-			{line('Receiver to', 0, 245, 120, 560, 120, O, 2)}
-			{line('flight controller to', 0, 720, 135, 945, 220, '#6B4BA8', 3)}
-			<KitDrone
-				x={CX} y={CY + (e < 0.05 && f > back ? -Math.sin(Math.min(1, linear(f, back + 28, back + 60)) * Math.PI * 0.5) * 18 : 0)} f={f} still={e > 0.02 || f < back} wires={1 - Math.min(1, e * 3)} place={place}
-				hi={{bat: hot('Battery to', 0), esc: Math.max(hot('E S seas', 0), hot('E S seas', 1), hot('E S seas', 2)), motor: hot('to motors', 0), rx: hot('Receiver to', 0), fc: Math.max(hot('to flight', 0), hot('flight controller to', 0))}}
-			/>
-			{lab(170, 258, 'Receiver')}
-			{lab(640, 228, 'Flight controller')}
-			{lab(170, 530, 'Battery')}
-			{lab(1065, 400, 'ESCs')}
-			{lab(1475, 330, 'Motors')}
-			{lab(1475, 625, 'Propellers')}
-			{lab(640, 625, 'Frame')}
-			{lab(940, 575, 'Camera')}
+			<BlockMap f={f} pw={ALL(POWER)} sg={ALL(SIGNAL)} dimPower={linear(f, chk, chk + 10)} mark={mark} hot={{fc: f < no ? blink(lights) : f < esc ? blink(chk) : 0, rx: f < no ? blink(lights) : f < esc ? blink(chk) : 0, tx: f < esc ? blink(chk) : 0, esc: blink(esc)}} />
+			{f >= chk ? <Txt x={1330} y={440} size={46} color={S_COL} o={linear(f, chk, chk + 8) * (0.9 + 0.1 * pop(f, fps, chk))}>check the signal path</Txt> : null}
 		</Stage>
 	);
+};
+
+export const DiagramAnswer: Visual = ({beatFrame: f, beats}) => {
+	const cue = cuesFor(lessonJson, '12-06/DiagramAnswer', 0, beats);
+	const p = linear(f, cue('Power'), cue('Power') + 20);
+	const g = linear(f, cue('Signal'), cue('Signal') + 20);
+	return <Stage><BlockMap f={f} pw={ALL(POWER, p)} sg={ALL(SIGNAL, g)} /></Stage>;
 };
 
 /* ================================ try: draw it ================================ */
 
+const BOX: [number, number, number][] = [[95, 240, 130], [240, 145, 130], [310, 50, 130], [525, 50, 170], [525, 240, 120], [665, 240, 100], [785, 240, 100]];
 export const DrawIt: Visual = ({beatFrame: f, beats}) => {
 	const cue = cuesFor(lessonJson, '12-06/DrawIt', 0, beats);
-	const a = cue('Draw a drone');
-	const b = cue('Label six');
-	const fr = cue('Mark the front');
-	const stroke = {fill: 'none', stroke: '#3B4A63', strokeWidth: 9, strokeLinecap: 'round', pathLength: 1, strokeDasharray: '1 1.2'} as const;
-	const ink = (k: number) => ({...stroke, strokeDashoffset: 1 - tween(f, a + k * 13, a + k * 13 + 13)});
-	const C: [number, number][] = [[-150, -92], [150, 92], [150, -92], [-150, 92]];
-	const penP = Math.min(6, Math.max(0, (f - a) / 13));
-	const pts: [number, number][] = [[-150, -92], [150, 92], [150, -92], [-150, 92], [150, -92], [-150, 92], [40, 40]];
-	const i = Math.min(5, Math.floor(penP));
-	const t = penP - i;
-	const pen = f < a + 78 ? [mix(pts[i][0], pts[i + 1][0], t), mix(pts[i][1], pts[i + 1][1], t)] : f < fr ? [300 + Math.sin(f / 4) * 14, -90 + (Math.floor((f - b) / 14) % 6) * 38] : [16, -66];
+	const a = cue('Draw seven');
+	const pw = cue('power arrows');
+	const sg = cue('signal arrows');
+	const n = Math.min(6, Math.max(0, Math.floor((f - a) / 16)));
+	const red: Edge[] = [[165, 240, 460, 240], [588, 230, 612, 230], [718, 240, 732, 240], [120, 200, 172, 160], [265, 105, 285, 85], [308, 130, 445, 80]];
+	const blue: Edge[] = [[378, 50, 436, 50], [525, 85, 525, 202], [588, 254, 612, 254]];
+	const pen: [number, number] = f < pw ? [BOX[n][0] + BOX[n][2] / 2, BOX[n][1]] : f < sg ? [300, 240] : [525, 150];
+	const line = (e: Edge, k: number, at: number, col: string) => <Arr key={`${col}${k}`} x1={e[0]} y1={e[1]} x2={e[2]} y2={e[3]} p={linear(f, at + k * 6, at + k * 6 + 10)} color={col} w={7} />;
 	return (
 		<svg width="100%" height="100%" viewBox="0 0 1000 300" style={{overflow: 'visible'}}>
-			<rect x={4} y={4} width={840} height={292} rx={16} fill="#FFFEF8" stroke="#CFC4AE" strokeWidth={5} />
-			<g transform="translate(270 156)">
-				<path d="M -150 -92 L 150 92" {...ink(0)} /><path d="M 150 -92 L -150 92" {...ink(1)} />
-				{C.map(([x, y], k) => <circle key={k} cx={x} cy={y} r={42} {...ink(2 + k * 0.6)} />)}
-				<rect x={-42} y={-52} width={84} height={104} rx={14} {...ink(5)} fill="#FFFEF8" />
-				{f > fr ? <path d="M 0 -76 L 0 -132 M -18 -112 L 0 -134 L 18 -112" {...stroke} stroke={CCW} strokeDashoffset={1 - tween(f, fr, fr + 16)} /> : null}
-			</g>
-			{[0, 1, 2, 3, 4, 5].map((k) => {
-				const o = tween(f, b + k * 14, b + k * 14 + 12);
-				return (
-					<g key={k} opacity={o}>
-						<text x={530} y={56 + k * 42} fontSize={36} fontWeight={800} fill={CW}>{k + 1}</text>
-						<line x1={566} x2={566 + 230 * o} y1={58 + k * 42} y2={58 + k * 42} stroke="#9AA9BC" strokeWidth={5} strokeDasharray="4 9" strokeLinecap="round" />
-					</g>
-				);
-			})}
-			<g transform={`translate(${270 + pen[0] + 34} ${156 + pen[1] - 38})`}><text fontSize={88} textAnchor="middle" y={30} transform="scale(-1 1)">✏️</text></g>
+			<rect x={4} y={4} width={860} height={292} rx={16} fill="#FFFEF8" stroke="#CFC4AE" strokeWidth={5} />
+			{red.map((e, k) => line(e, k, pw, P_COL))}
+			{blue.map((e, k) => line(e, k, sg, S_COL))}
+			{BOX.map(([x, y, w], k) => <g key={k} opacity={linear(f, a + k * 16, a + k * 16 + 12)}><rect x={x - w / 2} y={y - 34} width={w} height={68} rx={10} fill="#FFFEF8" stroke="#3B4A63" strokeWidth={7} /><Txt x={x} y={y + 13} size={36} color="#9AA9BC">?</Txt></g>)}
+			<g transform={`translate(${pen[0] + 30} ${pen[1] - 34})`} opacity={f >= a ? 1 : 0}><text fontSize={80} textAnchor="middle" y={28} transform="scale(-1 1)">✏️</text></g>
 		</svg>
-	);
-};
-
-const SIX: {t: string; part: Part; from: [number, number]; x: number; y: number; end: 'start' | 'end'}[] = [
-	{t: 'Frame', part: 'frame', from: [-128, 112], x: 400, y: 330, end: 'end'},
-	{t: 'Motors', part: 'motor', from: [-190, -165], x: 400, y: 110, end: 'end'},
-	{t: 'Propellers', part: 'prop', from: [262, -178], x: 1215, y: 110, end: 'start'},
-	{t: 'Battery', part: 'bat', from: [40, 90], x: 1215, y: 440, end: 'start'},
-	{t: 'Flight controller', part: 'fc', from: [40, -36], x: 1215, y: 290, end: 'start'},
-	{t: 'Receiver', part: 'rx', from: [-28, 176], x: 400, y: 560, end: 'end'},
-];
-export const SixLabels: Visual = ({beatFrame: f, beats}) => {
-	const {fps} = useVideoConfig();
-	const topic = useTopic();
-	const cue = cuesFor(lessonJson, '12-06/SixLabels', 0, beats);
-	const words = ['Frame', 'motors', 'propellers', 'battery', 'flight controller', 'receiver'];
-	const fr = cue('front is');
-	const hi: Partial<Record<Part, number>> = {};
-	SIX.forEach((l, i) => (hi[l.part] = during(f, cue(words[i]), cue(words[i]) + 26)));
-	return (
-		<Stage>
-			<KitDrone x={850} y={345} still hi={hi} />
-			<FrontTag x={850} y={34} s={f >= fr ? pop(f, fps, fr) : 0} hot={during(f, fr, fr + 30)} />
-			{SIX.map((l, i) => {
-				const a = cue(words[i]);
-				const p = tween(f, a, a + 12);
-				if (p <= 0) return null;
-				const x1 = 850 + l.from[0];
-				const y1 = 345 + l.from[1];
-				const x2 = l.x + (l.end === 'end' ? 20 : -20);
-				return (
-					<g key={l.t}>
-						<line x1={x1} y1={y1} x2={mix(x1, x2, p)} y2={mix(y1, l.y, p)} stroke={topic.accent} strokeWidth={6} />
-						<circle cx={x1} cy={y1} r={11} fill={topic.accent} stroke="white" strokeWidth={4} />
-						<g opacity={p}>
-							<Txt x={l.end === 'end' ? l.x : l.x + 48} y={l.y + 18} size={56} anchor={l.end} color={topic.accent}>{l.t}</Txt>
-							<Mark x={l.end === 'end' ? l.x - l.t.length * 30 - 50 : l.x + 14} y={l.y} ok s={pop(f, fps, a + 6)} r={26} />
-						</g>
-					</g>
-				);
-			})}
-		</Stage>
 	);
 };
 
 /* ================================ quiz ================================ */
 
-export const BrainQuiz: Visual = ({beatFrame: f, beats}) => {
-	const {fps} = useVideoConfig();
-	const cue = cuesFor(lessonJson, '12-06/BrainQuiz', 0, beats);
+export const EscQuiz: Visual = ({beatFrame: f, beats}) => {
+	const cue = cuesFor(lessonJson, '12-06/EscQuiz', 0, beats);
 	const rev = quizReveal(lessonJson, beats[0].dur);
-	const items: [string, React.ReactNode, string][] = [['the battery', <BatArt key="b" />, 'Battery'], ['the flight', <FcArt key="f" />, 'Flight controller'], ['the receiver', <RxArt key="r" />, 'Receiver']];
+	const bad = f >= cue('fails');
+	const k = tween(f, rev + 8, rev + 46);
 	return (
 		<Stage w={1700} h={240}>
-			{items.map(([k, art, name], i) => {
-				const s = f >= cue(k) ? pop(f, fps, cue(k)) : 0;
-				const good = i === 1 && f >= rev;
-				return (
-					<g key={k} transform={`translate(${275 + i * 575} 110) scale(${s * (good ? 1.06 : 1)})`} opacity={f >= rev && i !== 1 ? 0.4 : 1}>
-						<rect x={-250} y={-108} width={500} height={226} rx={26} fill={good ? '#E3F3EA' : 'white'} stroke={good ? colors.good : colors.line} strokeWidth={6} />
-						<g transform={`translate(0 ${i === 2 ? -42 : -22}) scale(${i === 2 ? 1.7 : 1.42})`}>{art}</g>
-						<text x={-215} y={-55} fontSize={44} fontWeight={800} fill={colors.muted}>{'ABC'[i]}</text>
-						<Txt x={0} y={102} size={36}>{name}</Txt>
-						{good ? <Em x={190} y={-30} size={92} s={pop(f, fps, rev)}>🧠</Em> : null}
-					</g>
-				);
-			})}
+			<KitDrone x={420} y={120} s={0.42} f={f} spins={[0, 1, 2, 3].map((i) => (i === 1 && f >= rev ? rev * 31 : f * 31) + i * 40)} hi={{esc: bad ? 0.5 + 0.5 * Math.sin(f / 5) : 0}} />
+			<Mark x={468} y={76} ok={false} s={bad ? 1 : 0} r={24} />
+			<rect x={760} y={0} width={620} height={240} rx={24} fill="#D9EDF9" />
+			<DroneSide x={1070 - 60 * k} y={105 + 25 * k} s={0.66 - 0.1 * k} f={f} view="back" tilt={150 * k} />
+			{f < rev && bad ? <Txt x={1310} y={130} size={90} color={colors.bad}>?</Txt> : null}
 		</Stage>
 	);
 };
 
-export const visuals: Record<string, Visual> = {CartHook, PartsTour, Exploded, DrawIt, SixLabels, BrainQuiz};
+export const visuals: Record<string, Visual> = {SystemHook, PartsTour, BlockDiagram, DrawIt, DiagramAnswer, EscQuiz};

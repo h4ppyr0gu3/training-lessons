@@ -7,63 +7,66 @@
   "scenes": [
     {
       "kind": "hook",
-      "emoji": "🐂",
-      "picture": {"visual": "12-06/CartHook"},
-      "lines": ["An ox-cart:", "body, wheels,", "ox and driver.", "One missing? Stuck."],
-      "takeaway": "Every part has a job.",
-      "narration": "An ox-cart has a body, wheels, the ox and a driver. If one part is missing, it does not move. A drone is the same. Every part has a job."
+      "emoji": "🚁",
+      "picture": {"visual": "12-06/SystemHook"},
+      "lines": ["Your web app:", "browser, server,", "database. One part", "stops: the app fails."],
+      "takeaway": "A drone is a system of parts",
+      "narration": "Your web app had parts: a browser, a server and a database. When one part stopped, the app failed. A drone is also a system of parts. To build it or repair it, you must know the job of each part, and what happens when it fails."
     },
     {
       "kind": "show",
-      "heading": "Every part has a job",
+      "heading": "Jobs and failures",
       "visual": "12-06/PartsTour",
       "beats": [
-        {"text": "Frame · Motors", "narration": "The frame holds everything. It is the body of the cart. The four motors spin the propellers. They are the wheels."},
-        {"text": "Propellers: CW and CCW", "narration": "The propellers push air down, like a bird's wings. Two are made for clockwise, two for counter-clockwise. A mark on each prop tells you which."},
-        {"text": "ESC = reins", "narration": "The {ESCs|E S seas}, the electronic speed controllers, tell each motor how fast to go. They are the reins."},
-        {"text": "Flight controller = brain", "narration": "The flight controller is the brain. It feels if the drone tilts, and fixes it many times every second. Its arrow must point to the front."},
-        {"text": "Receiver = ears", "narration": "The receiver is the ears. It hears the radio transmitter, the box with two sticks in the pilot's hands. On a small Tello, the phone or laptop talks to it over Wi-Fi."},
-        {"text": "Battery = power", "narration": "The battery gives the power. It is the ox."},
-        {"text": "Camera = eyes", "narration": "The camera and sensors are the eyes. They see the world and help keep the drone steady."}
+        {"text": "Frame", "narration": "The frame holds every part. If an arm cracks, the drone shakes, and the sensors give bad data."},
+        {"text": "Motors + propellers", "narration": "Four motors spin four propellers. Two are made for clockwise, two for counter-clockwise. If one motor stops, the drone tumbles down."},
+        {"text": "Battery + regulator", "narration": "The battery gives the power. A regulator makes a low, steady voltage for the electronics, often five volts. If the battery is empty, everything stops."},
+        {"text": "ESCs", "narration": "The {ESCs|E S seas}, electronic speed controllers, take battery power and drive each motor at the speed they are told. If one {ESC|E S C} fails, its motor stops."},
+        {"text": "Flight controller + IMU", "narration": "The flight controller is the computer. Its {IMU|I M U} is a sensor chip with a gyroscope, which measures turning, and an accelerometer, which helps to measure tilt. If the sensor is wrong, the drone corrects the wrong way, and flips."},
+        {"text": "Barometer + GPS", "narration": "A barometer measures air pressure, to estimate the height. Larger drones also have {GPS|G P S}, to find their position. If the {GPS|G P S} fails, the drone can drift with the wind."},
+        {"text": "Receiver", "narration": "The receiver gets the pilot's commands by radio. If the signal is lost, the drone follows its failsafe setting: for example, it lands. A small Tello uses Wi-Fi for its commands."}
       ]
     },
     {
       "kind": "show",
-      "heading": "All together",
-      "visual": "12-06/Exploded",
+      "heading": "Power flow and signal flow",
+      "visual": "12-06/BlockDiagram",
       "beats": [
-        {"text": "Follow the lines", "narration": "Here they are, pulled apart. Battery to {ESCs|E S seas}, {ESCs|E S seas} to motors. Receiver to flight controller, flight controller to {ESCs|E S seas}. Put them back, and you have a drone."}
+        {"text": "Follow the power", "narration": "Now follow the power. Battery to {ESCs|E S seas}. {ESCs|E S seas} to motors. Motors to propellers. And battery to regulator, regulator to the flight controller and the receiver."},
+        {"text": "Follow the signal", "narration": "Now follow the signal. Transmitter to receiver. Receiver to flight controller. Sensors to flight controller. Flight controller to {ESCs|E S seas}. {ESCs|E S seas} to motors."},
+        {"text": "Find the fault", "narration": "Use the diagram to find a fault. The lights are on, but no motor turns. So the electronics have power. Check the signal path first, then the {ESCs|E S seas}."}
       ]
     },
     {
       "kind": "try",
-      "task": "Draw a drone. Label 6 parts.",
+      "task": "Red = power, blue = signal.",
+      "hint": "7 boxes: battery, regulator, receiver, flight controller, ESCs, motors, propellers",
       "picture": {"visual": "12-06/DrawIt"},
       "seconds": 12,
-      "narration": "Pause the video. Draw a drone from the top. Label six parts: frame, motors, propellers, battery, flight controller, and receiver. Mark the front. Then press play."
+      "narration": "Pause the video. Draw seven boxes: battery, regulator, receiver, flight controller, {ESCs|E S seas}, motors and propellers. Draw the power arrows in red, and the signal arrows in blue. Then press play."
     },
     {
       "kind": "show",
       "heading": "Check your drawing",
-      "visual": "12-06/SixLabels",
+      "visual": "12-06/DiagramAnswer",
       "beats": [
-        {"text": "6 parts + the front", "narration": "Check your drawing. Frame, motors, propellers, battery, flight controller, and receiver. And the front is marked."}
+        {"text": "Two paths", "narration": "Check your drawing. Power, in red, starts at the battery. Signal, in blue, goes through the flight controller. Both paths meet at the {ESCs|E S seas}."}
       ]
     },
     {
       "kind": "quiz",
-      "question": "Which part is the brain of the drone?",
-      "picture": {"visual": "12-06/BrainQuiz"},
-      "options": ["Battery", "Flight control", "Receiver"],
+      "question": "One ESC fails in flight. What happens?",
+      "picture": {"visual": "12-06/EscQuiz"},
+      "options": ["The other 3 motors hold it level", "One motor stops, and it tumbles"],
       "correct": 1,
-      "why": "It decides how fast each motor spins.",
-      "narration": "Which part is the brain of the drone? A: the battery. B: the flight controller. C: the receiver.",
-      "reveal": "The flight controller. It decides how fast each motor spins. The battery gives power, and the receiver hears the pilot."
+      "why": "A quadcopter needs all four motors.",
+      "narration": "One {ESC|E S C} fails in flight. What happens? A: the other three motors hold the drone level. B: one motor stops, and the drone tumbles down.",
+      "reveal": "One motor stops, and the drone tumbles down. A quadcopter needs all four motors. That is why we check every part before a flight."
     },
     {
       "kind": "recap",
-      "points": ["Motors spin the props", "ESCs set each motor's speed", "Flight controller = brain"],
-      "narration": "Remember. Motors spin the propellers. The {ESCs|E S seas} set each motor's speed. The flight controller is the brain."
+      "points": ["Power: battery → ESCs → motors", "Signal: receiver → flight controller → ESCs", "Know what happens when each part fails"],
+      "narration": "Remember. Power goes from the battery to the {ESCs|E S seas}, and then to the motors. The signal goes from the receiver to the flight controller, and then to the {ESCs|E S seas}. And know what happens when each part fails."
     },
     {
       "kind": "next",

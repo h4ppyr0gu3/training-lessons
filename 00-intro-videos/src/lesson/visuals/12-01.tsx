@@ -1,6 +1,8 @@
 import React from 'react';
 import {Easing, interpolate, useVideoConfig} from 'remotion';
-import {appear, colors, pop, useTopic} from '../../theme';
+import {appear, colors, mono, pop, useTopic} from '../../theme';
+import type {Lesson} from '../types';
+import lessonJson from '../../lessons/12-01.json';
 import type {Visual} from '../registry';
 
 /*
@@ -13,6 +15,7 @@ import type {Visual} from '../registry';
  *   Controller    two sticks; left / right = [x, y] from -1 to 1 (y up); centres of the sticks at x ± STICK_DX
  *   Person        simple figure, feet at x, y, about 300 units tall; view, arms [angle, bend], lean, nod
  *   Battery, Tree, Hut, Maize, Bubble, Pill, Mark (✓ / ✗), Arr (arrow), Em (emoji), TickList
+ *   PyPanel (Python shell), Building, says (frame at which a phrase is spoken), answerAt (quiz reveal)
  *   tween, linear, cueAt, spinTo (blade angle when the speed changes)
  */
 
@@ -406,110 +409,213 @@ export const Sky: React.FC<{x?: number; y?: number; w?: number; h?: number; grou
 	</g>
 );
 
+/* ================================ timing by phrase, code panel ================================ */
+
+const spokenText = (t: string) => t.replace(/\{[^|{}]*\|([^{}]*)\}/g, '$1');
+const weigh = (s: string) => {
+	let n = 0;
+	for (const c of s) n += /[.?!:]/.test(c) ? 6 : c === ',' ? 3 : 1;
+	return n;
+};
+const place = (text: string, len: number, from: number) => (phrase: string) => {
+	const t = spokenText(text);
+	const i = t.toLowerCase().indexOf(phrase.toLowerCase());
+	if (i < 0) throw new Error(`Cue "${phrase}" is not in: ${t}`);
+	return from + (weigh(t.slice(0, i)) / Math.max(1, weigh(t))) * len;
+};
+/** Scene frame at which a quiz shows its answer. */
+export const answerAt = (lesson: unknown, dur: number) => {
+	const q = (lesson as Lesson).scenes.find((s) => s.kind === 'quiz');
+	if (!q || q.kind !== 'quiz') return dur * 0.6;
+	const cd = (q.seconds ?? 5) * 30;
+	const a = weigh(spokenText(q.narration));
+	const b = weigh(spokenText(q.reveal));
+	return 25 + ((dur - cd - 81) * a) / (a + b) + cd + 8;
+};
+/** says(lesson, 'file/Visual', beat, beats)('phrase as spoken') = frame when the phrase starts. */
+export const says = (lesson: unknown, visual: string, beat: number, beats: {dur: number}[]) => {
+	const dur = beats[beat].dur;
+	for (const s of (lesson as Lesson).scenes) {
+		if (s.kind === 'show' && s.visual === visual) return place(s.beats[beat].narration, Math.max(30, dur - 18), 6);
+		if ('picture' in s && s.picture?.visual === visual) {
+			if (s.kind === 'hook') return place(s.narration, dur - 65, 20);
+			if (s.kind === 'try') return place(s.narration, dur - 50 - s.seconds * 30, 15);
+			if (s.kind === 'quiz') return place(s.narration, answerAt(lesson, dur) - 31 - (s.seconds ?? 5) * 30, 15);
+		}
+	}
+	throw new Error(`No scene uses ${visual}`);
+};
+
+/** Python shell panel. lines: [text, frame, kind]; 'in' lines are typed after >>>, 'out' lines pop in blue. */
+export const PyPanel: React.FC<{x: number; y: number; w: number; f: number; lines: [string, number, 'in' | 'out'][]; size?: number; h?: number}> = ({x, y, w, f, lines, size = 38, h}) => {
+	const rh = size * 1.45;
+	return (
+		<g transform={`translate(${x} ${y})`}>
+			<rect width={w} height={h ?? 62 + lines.length * rh + 16} rx={20} fill="#1E2723" />
+			<rect width={w} height={48} rx={20} fill="#33413B" /><rect y={26} width={w} height={22} fill="#33413B" />
+			{['#FF5B4D', '#F2B632', '#7FE08A'].map((c, i) => <circle key={c} cx={30 + i * 30} cy={24} r={9} fill={c} />)}
+			<text x={w - 24} y={34} fontSize={28} fontWeight={700} textAnchor="end" fill="#C9D6D0">Python</text>
+			{lines.map(([t, a, kind], i) => {
+				const n = kind === 'in' ? Math.floor(linear(f, a, a + t.length * 1.1) * t.length) : t.length;
+				if (f < a) return null;
+				return (
+					<text key={i} x={26} y={62 + (i + 0.72) * rh} fontSize={size} fontWeight={700} fontFamily={mono} fill={kind === 'in' ? '#F4F7F5' : '#8FD0FF'} style={{whiteSpace: 'pre'}} opacity={kind === 'in' ? 1 : appear(f, a, 8)}>
+						{kind === 'in' ? <tspan fill="#F2B632">{'>>> '}</tspan> : null}{t.slice(0, n)}
+					</text>
+				);
+			})}
+		</g>
+	);
+};
+
+/** Building with windows; x = centre, y = ground. */
+export const Building: React.FC<{x: number; y: number; w?: number; h?: number; wall?: string; glass?: string}> = ({x, y, w = 200, h = 300, wall = '#C9B8A4', glass = '#A9D3EA'}) => {
+	const cols = Math.max(1, Math.floor((w - 20) / 58));
+	const rows = Math.max(1, Math.floor((h - 60) / 66));
+	const gx = (w - cols * 36) / (cols + 1);
+	return (
+		<g transform={`translate(${x - w / 2} ${y - h})`}>
+			<rect width={w} height={h} fill={wall} stroke="#6F6254" strokeWidth={6} /><rect x={-8} y={-10} width={w + 16} height={18} fill="#6F6254" />
+			{Array.from({length: rows * cols}).map((_, i) => <rect key={i} x={gx + (i % cols) * (36 + gx)} y={28 + Math.floor(i / cols) * 66} width={36} height={42} fill={glass} stroke="#6F6254" strokeWidth={4} />)}
+			<rect x={w / 2 - 19} y={h - 52} width={38} height={52} fill="#6B4A33" />
+		</g>
+	);
+};
+
 /* ================================ 12.1 ================================ */
 
-/* hook: the goat on the road, the drone in the sky */
-export const RoadAndSky: Visual = ({beatFrame: f, beats, cues}) => {
-	const at = cueAt(cues, 0, beats[0].dur);
-	const goat = tween(f, at(0, 0.15), at(1, 0.25) + 20);
-	const brake = tween(f, at(1, 0.25), at(2, 0.4) + 12);
-	const alarm = pop(f, 30, at(2, 0.4));
-	const sky = tween(f, at(3, 0.55), at(3, 0.55) + 20);
-	const join = tween(f, at(4, 0.75), at(4, 0.75) + 40);
+/* hook: a falling drone, worked out in Python */
+export const FallSpeed: Visual = ({beatFrame: f, beats}) => {
+	const cue = says(lessonJson, '12-01/FallSpeed', 0, beats);
+	const drop = cue('It falls');
+	const py = cue('How fast');
+	const p = linear(f, drop, py + 20);
+	const hit = p >= 1;
+	const dy = mix(74, 402, p * p); // constant acceleration
 	return (
 		<Stage w={760} h={460}>
-			<g opacity={mix(0.25, 1, sky)}>
-				<rect width={760} height={206} rx={28} fill="#D9EDF9" />
-				<path d="M 90 190 H 700" stroke="white" strokeWidth={6} strokeDasharray="34 24" />
-				<ellipse cx={200} cy={46} rx={70} ry={17} fill="white" /><ellipse cx={610} cy={160} rx={60} ry={13} fill="white" />
-			</g>
-			<Em x={mix(790, 560, linear(f, at(3, 0.55), beats[0].dur))} y={62} size={92} r={-135} o={sky}>✈️</Em>
-			<g opacity={sky}><DroneSide x={215} y={126 + Math.sin(f / 9) * 5} s={0.42} f={f} /></g>
-			<rect y={236} width={760} height={224} rx={28} fill="#BFD99A" />
-			<rect y={296} width={760} height={120} fill="#7C7F80" /><path d="M 10 356 H 750" stroke="white" strokeWidth={8} strokeDasharray="46 32" />
-						<defs><clipPath id="hookroad"><rect y={210} width={760} height={250} rx={28} /></clipPath></defs>
-			<g clipPath="url(#hookroad)"><Em x={mix(-60, 215, goat)} y={326 - Math.abs(Math.sin(goat * 22)) * 7} size={104} flip>🐐</Em><Em x={mix(870, 540, brake)} y={328} size={160}>🚚</Em></g>
-			<g transform={`translate(368 322) scale(${alarm})`}><path d="M 0 -56 L 56 42 L -56 42 Z" fill="#FFD23F" stroke={colors.bad} strokeWidth={9} strokeLinejoin="round" /><text y={32} fontSize={72} fontWeight={800} textAnchor="middle" fill={colors.bad}>!</text></g>
-			<line x1={215} y1={268} x2={215} y2={mix(268, 166, join)} stroke={colors.bad} strokeWidth={9} strokeDasharray="4 17" strokeLinecap="round" opacity={join > 0 ? 1 : 0} />
+			<rect width={210} height={460} rx={24} fill="#D9EDF9" /><path d="M 0 418 H 210 V 436 Q 210 460 186 460 H 24 Q 0 460 0 436 Z" fill="#9AA5A0" />
+			<path d="M 176 60 V 418 M 162 60 H 190 M 162 418 H 190" stroke={BLUE} strokeWidth={6} />
+			<g transform="translate(168 240) rotate(-90)"><rect x={-54} y={-26} width={108} height={46} rx={10} fill="white" /><Txt x={0} y={12} size={40} color={BLUE}>50 m</Txt></g>
+			<DroneSide x={86} y={dy} s={0.36} f={f} still={f > drop} tilt={p > 0 ? p * 24 : 0} />
+			<Txt x={86} y={34} size={34}>1 kg</Txt>
+			{hit ? <path d="M 30 420 l -16 -26 M 60 408 l -4 -30 M 122 408 l 6 -30 M 146 420 l 16 -26" stroke={colors.bad} strokeWidth={8} strokeLinecap="round" opacity={1 - linear(f, py + 40, py + 70)} /> : null}
+			<PyPanel x={234} y={0} w={526} h={300} size={28} f={f} lines={[
+				['v = (2 * 9.8 * 50) ** 0.5', py - 8, 'in'],
+				['round(v, 1)', cue('Python says') - 14, 'in'],
+				['31.3', cue('thirty-one'), 'out'],
+				['round(v * 3.6)', cue('That is about') - 6, 'in'],
+				['113', cue('one hundred and'), 'out'],
+			]} />
+			<g opacity={appear(f, cue('thirty-one'))}><Txt x={360} y={392} size={52} color={BLUE}>31.3 m/s</Txt></g>
+			<g opacity={appear(f, cue('one hundred and'))}><Txt x={620} y={392} size={52} color={colors.bad}>113 km/h</Txt></g>
+			<Txt x={497} y={446} size={34} w={700} color={colors.muted} o={appear(f, cue('Air resistance'))}>before air resistance</Txt>
 		</Stage>
 	);
 };
 
-/* who makes the rules; registration */
-export const RuleOffice: Visual = ({beat, beatFrame: f, beats, cues}) => {
+/* airspace: shared, controlled, with a height limit */
+const Office: React.FC<{x: number; y: number; s?: number; f: number; sign: number}> = ({x, y, s = 1, f, sign}) => {
+	const topic = useTopic();
+	const wave = (k: number) => Math.sin(f / 7 + k) * 8;
+	return (
+		<g transform={`translate(${x} ${y}) scale(${s})`}>
+			<rect x={-430} y={-16} width={860} height={34} rx={8} fill="#CDBF9F" />
+			<rect x={-390} y={-280} width={780} height={264} fill="#F5E7C8" stroke="#A98F5F" strokeWidth={6} />
+			<path d="M -420 -280 L 0 -415 L 420 -280 Z" fill="#E3CC9A" stroke="#A98F5F" strokeWidth={6} strokeLinejoin="round" />
+			{[-330, -205, 205, 330].map((cx) => <rect key={cx} x={cx - 21} y={-166} width={42} height={150} fill="white" stroke="#A98F5F" strokeWidth={5} />)}
+			<rect x={-62} y={-146} width={124} height={130} rx={8} fill="#8A5B34" /><circle cx={38} cy={-78} r={7} fill={YEL} />
+			<line x1={0} x2={0} y1={-415} y2={-562} stroke="#6B6B6B" strokeWidth={9} />
+			<path d={`M 4 -560 Q 50 ${-572 + wave(0)} 95 ${-556 + wave(1)} T 190 ${-556 + wave(2)} L 190 ${-476 + wave(2)} Q 140 ${-462 + wave(1.6)} 95 ${-476 + wave(1)} T 4 -480 Z`} fill="#5DB4E8" stroke="#2F7FB0" strokeWidth={4} />
+			<g opacity={sign}><rect x={-352} y={-268} width={704} height={86} rx={14} fill={topic.accent} /><text y={-210} fontSize={52} fontWeight={800} fill="white" textAnchor="middle">Civil aviation authority</text></g>
+		</g>
+	);
+};
+export const Airspace: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
 	const topic = useTopic();
-	const at = cueAt(cues, beat, beats[beat].dur);
-	if (beat === 0) {
-		const sign = tween(f, at(1), at(1) + 25);
-		const line = tween(f, at(2), at(3));
-		const flip = f >= at(4) ? f - at(4) : -1;
-		const page = flip < 0 ? 0 : Math.floor(flip / 26);
-		const turn = flip < 0 ? 0 : (flip % 26) / 26;
-		const wave = (k: number) => Math.sin(f / 7 + k) * 8;
+	const cue = says(lessonJson, '12-01/Airspace', beat, beats);
+	const D = beats[beat].dur;
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	if (beat === 1) {
+		const site = cue('Find its name');
+		const line = tween(f, site, site + 36);
 		return (
 			<Stage>
-				<g transform={`translate(560 590) scale(${pop(f, fps, 4)})`}>
-					<rect x={-430} y={-16} width={860} height={34} rx={8} fill="#CDBF9F" />
-					<rect x={-390} y={-280} width={780} height={264} fill="#F5E7C8" stroke="#A98F5F" strokeWidth={6} />
-					<path d="M -420 -280 L 0 -415 L 420 -280 Z" fill="#E3CC9A" stroke="#A98F5F" strokeWidth={6} strokeLinejoin="round" />
-					{[-330, -205, 205, 330].map((cx) => <rect key={cx} x={cx - 21} y={-166} width={42} height={150} fill="white" stroke="#A98F5F" strokeWidth={5} />)}
-					<rect x={-62} y={-146} width={124} height={130} rx={8} fill="#8A5B34" /><circle cx={38} cy={-78} r={7} fill={YEL} />
-					<line x1={0} x2={0} y1={-415} y2={-562} stroke="#6B6B6B" strokeWidth={9} />
-					<path d={`M 4 -560 Q 50 ${-572 + wave(0)} 95 ${-556 + wave(1)} T 190 ${-556 + wave(2)} L 190 ${-476 + wave(2)} Q 140 ${-462 + wave(1.6)} 95 ${-476 + wave(1)} T 4 -480 Z`} fill="#5DB4E8" stroke="#2F7FB0" strokeWidth={4} />
-					<g opacity={sign}>
-						<rect x={-352} y={-268} width={704} height={86} rx={14} fill={topic.accent} />
-						<text y={-210} fontSize={52} fontWeight={800} fill="white" textAnchor="middle">Civil aviation authority</text>
-					</g>
+				<Office x={520} y={600} f={f} sign={tween(f, cue('the civil'), cue('the civil') + 14)} />
+				<g opacity={appear(f, site - 8)}>
+					<rect x={1040} y={70} width={620} height={220} rx={24} fill="white" stroke={topic.accent} strokeWidth={6} />
+					<Txt x={1350} y={134} size={42} color={colors.muted}>Its name in our country:</Txt>
+					<line x1={1090} x2={mix(1090, 1610, line)} y1={236} y2={236} stroke={BLUE} strokeWidth={8} strokeLinecap="round" />
+					<Em x={mix(1090, 1610, line) + 20} y={200} size={76} flip>✏️</Em>
 				</g>
-				<g opacity={tween(f, at(0), at(0) + 15)}><Em x={1010} y={110} size={90} r={-135}>✈️</Em><DroneSide x={1000} y={235} s={0.42} f={f} /></g>
-				<g opacity={appear(f, at(2) - 8)}>
-					<rect x={1090} y={40} width={590} height={212} rx={24} fill="white" stroke={topic.accent} strokeWidth={6} />
-					<Txt x={1385} y={104} size={40} color={colors.muted}>Its name in our country:</Txt>
-					<line x1={1140} x2={mix(1140, 1630, line)} y1={204} y2={204} stroke={BLUE} strokeWidth={8} strokeLinecap="round" />
-					<Em x={mix(1140, 1630, line) + 26} y={168 + (line > 0 && line < 1 ? Math.sin(f) * 4 : 0)} size={76} flip>✏️</Em>
+				<g transform={`translate(1350 460) scale(${p(cue('website'))})`}>
+					<rect x={-310} y={-120} width={620} height={240} rx={24} fill="white" stroke={topic.accent} strokeWidth={6} /><rect x={-310} y={-120} width={620} height={58} rx={24} fill={topic.accent} />
+					<rect x={-240} y={-108} width={480} height={34} rx={17} fill="white" />
+					<Em x={-220} y={30} size={110}>🌐</Em><Txt x={-140} y={18} size={44} anchor="start">Its official website</Txt><Txt x={-140} y={72} size={38} anchor="start" w={600} color={colors.muted}>the rules for today</Txt>
 				</g>
-				<g opacity={appear(f, at(3) - 4)} transform="translate(1235 455)">
-					<rect x={-125} y={-140} width={250} height={264} rx={18} fill="white" stroke="#9A927F" strokeWidth={6} />
-					<rect x={-125} y={-140} width={250} height={62} rx={18} fill={colors.bad} />
-					<Txt x={0} y={-96} size={38} color="white">RULES</Txt>
-					<Txt x={0} y={62} size={110} color={BLUE}>{['1', '2', '3', '4', '5', '6', '7'][Math.min(6, page)]}</Txt>
-					{flip >= 0 && page < 6 ? <g transform={`translate(0 -78) scale(1 ${1 - turn})`} opacity={1 - turn * 0.6}><rect x={-122} y={0} width={244} height={198} fill="#FFFDF6" stroke="#CFC4AE" strokeWidth={4} /></g> : null}
-				</g>
-				<g opacity={appear(f, at(3))}><Txt x={1535} y={430} size={48} color={topic.accent}>Check first</Txt></g>
-				<g opacity={appear(f, at(4) + 6)}><Txt x={1535} y={500} size={48} color={colors.bad}>Rules change</Txt></g>
 			</Stage>
 		);
 	}
-	const rows = [['Register yourself?', at(0)], ['Register the drone?', at(1)], ['Pilot certificate?', at(2)]] as const;
-	const ys = [215, 335, 455];
-	const seg = rows.reduce((n, r, i) => (f >= r[1] - 8 ? i : n), 0);
-	const my = seg === 0 ? ys[0] : mix(ys[seg - 1], ys[seg], tween(f, rows[seg][1] - 8, rows[seg][1] + 12));
-	const end = tween(f, at(3) - 6, at(3) + 14);
+	const first = beat === 0;
+	const Y = (m: number) => 560 - m * 1.55;
+	const lim = first ? 0 : tween(f, cue('height limit'), cue('height limit') + 24);
+	const heli = first ? p(cue('helicopters')) : 1;
+	const dr = first ? p(cue('and drones')) : 1;
+	const port = first ? tween(f, cue('Near an airport'), cue('Near an airport') + 14) : 1;
+	const land = first ? linear(f, cue('Near an airport'), D) : 0.35;
+	const climb = first ? 0 : tween(f, 10, cue('height limit') + 20);
 	return (
 		<Stage>
-			<g transform={`translate(0 ${(1 - pop(f, fps, 2)) * 60})`}>
-				<rect x={210} y={36} width={1280} height={500} rx={36} fill="white" stroke={topic.accent} strokeWidth={8} />
-				<rect x={210} y={36} width={1280} height={92} rx={36} fill={topic.accent} /><rect x={210} y={90} width={1280} height={40} fill={topic.accent} />
-				<Txt x={850} y={102} size={50} color="white">Before you fly</Txt>
-				<rect x={262} y={176} width={400} height={312} rx={26} fill={topic.soft} />
-				<DroneTop x={462} y={332} s={0.68} f={f} still />
+			<clipPath id="airsp"><rect width={1700} height={636} rx={30} /></clipPath>
+			<g clipPath="url(#airsp)">
+				<rect width={1700} height={636} fill="#D3E9F7" /><rect y={Y(120)} width={1700} height={400} fill="#E6F4FB" />
+				<rect y={560} width={1700} height={80} fill="#BFD99A" />
+				{[[330, 130, 150], [470, 170, 100], [600, 120, 190]].map(([x, w, h]) => <Building key={x} x={x} y={562} w={w} h={h} />)}
+				<g opacity={port}><rect x={1200} y={566} width={470} height={26} fill="#777C7E" /><path d="M 1220 579 H 1660" stroke="white" strokeWidth={6} strokeDasharray="30 20" /></g>
+				<path d="M 1050 200 L 1500 545" stroke={colors.bad} strokeWidth={7} strokeDasharray="4 18" strokeLinecap="round" opacity={port} />
+				<Em x={mix(1050, 1470, land)} y={mix(200, 520, land)} size={110} r={82} o={port}>✈️</Em>
+				<Em x={mix(200, 1250, linear(f, 0, D))} y={62} size={120} r={45} o={first ? 1 : 0}>✈️</Em>
+				<g transform={`translate(${800 + Math.sin(f / 30) * 20} 190) scale(${heli})`}><Em x={0} y={0} size={120}>🚁</Em></g>
+				<g transform={`translate(850 ${first ? 420 : mix(500, Y(120) + 64, climb)}) scale(${dr})`}><DroneSide x={0} y={0} s={0.5} f={f} /></g>
+				<Pill x={1090} y={596} text="Airport" size={36} o={port} />
+				{lim > 0 ? <><path d={`M 0 ${Y(120)} H ${1700 * lim}`} stroke={colors.bad} strokeWidth={9} strokeDasharray="34 18" /><g opacity={lim}><Pill x={280} y={Y(120) - 46} text="about 120 m" size={50} color={BLUE} /></g></> : null}
 			</g>
-			{rows.map(([t, a], i) => (
-				<g key={t} opacity={mix(0.3, 1, appear(f, a - 6))}>
-					<rect x={740} y={ys[i] - 34} width={68} height={68} rx={12} fill="white" stroke={colors.ink} strokeWidth={7} />
-					<Txt x={850} y={ys[i] + 18} size={56} anchor="start">{t}</Txt>
-				</g>
-			))}
-			<g transform={`translate(${mix(774, 1330, end)} ${mix(my, 455, end)}) rotate(${Math.sin(f / 16) * 4})`} opacity={1 - end}>
-				<circle r={62} fill="#BFE3F7" opacity={0.35} /><circle r={62} fill="none" stroke={colors.ink} strokeWidth={13} /><line x1={46} y1={46} x2={100} y2={100} stroke="#8A5B34" strokeWidth={24} strokeLinecap="round" />
-			</g>
-			<Pill x={850} y={590} text="Ask: what does our country need?" size={46} bg={YEL} stroke="#B07A06" s={pop(f, fps, at(3))} />
+			<rect width={1700} height={636} rx={30} fill="none" stroke="#9BB9CC" strokeWidth={6} />
+			{first ? <><Pill x={1090} y={190} text="Helicopters" size={40} s={p(cue('helicopters'))} /><Pill x={170} y={60} text="Aeroplanes" size={40} s={p(cue('Aeroplanes'))} /><Pill x={1040} y={430} text="Drones" size={40} s={p(cue('and drones'))} /><Pill x={1450} y={300} text="low here!" size={44} color={colors.bad} s={p(cue('aeroplanes fly'))} /></>
+				: <><Pill x={850} y={70} text="Some countries are different" size={48} s={p(cue('Some countries'))} /><Pill x={850} y={520} text="Check your own authority" size={60} bg={YEL} stroke="#B07A06" s={p(cue('So check'))} /></>}
 		</Stage>
 	);
 };
 
-/* the village map */
+/* registration */
+export const BeforeYouFly: Visual = ({beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-01/BeforeYouFly', 0, beats);
+	const rows: [string, number][] = [['Register yourself?', cue('yourself')], ['Register the drone?', cue('or the drone')], ['Pilot certificate?', cue('or get a pilot')]];
+	return (
+		<Stage>
+			<g transform={`translate(0 ${(1 - pop(f, fps, 2)) * 60})`}>
+				<rect x={210} y={36} width={1280} height={470} rx={36} fill="white" stroke={topic.accent} strokeWidth={8} />
+				<rect x={210} y={36} width={1280} height={92} rx={36} fill={topic.accent} /><rect x={210} y={90} width={1280} height={40} fill={topic.accent} />
+				<Txt x={850} y={102} size={50} color="white">Before you fly</Txt>
+				<rect x={262} y={166} width={400} height={302} rx={26} fill={topic.soft} />
+				<DroneTop x={462} y={317} s={0.68} f={f} still />
+			</g>
+			{rows.map(([t, a], i) => (
+				<g key={t} opacity={mix(0.3, 1, appear(f, a - 6))}>
+					<rect x={740} y={181 + i * 110} width={68} height={68} rx={12} fill={f >= a ? '#FFF3C9' : 'white'} stroke={colors.ink} strokeWidth={7} />
+					{f >= a ? <Txt x={774} y={233 + i * 110} size={52} color={BLUE}>?</Txt> : null}
+					<Txt x={850} y={233 + i * 110} size={56} anchor="start">{t}</Txt>
+				</g>
+			))}
+			<Pill x={850} y={584} text="Check what your country asks" size={50} bg={YEL} stroke="#B07A06" s={f >= cue('Check what') ? pop(f, fps, cue('Check what')) : 0} />
+		</Stage>
+	);
+};
+
+/* the no-fly map */
 const RedZone: React.FC<{x: number; y: number; r: number; p: number; f: number}> = ({x, y, r, p, f}) => (
 	<g transform={`translate(${x} ${y}) scale(${p})`}>
 		<circle r={r} fill={colors.bad} opacity={0.24 + Math.sin(f / 10) * 0.04} />
@@ -523,7 +629,7 @@ const Players: React.FC<{x: number; y: number; f: number}> = ({x, y, f}) => (
 	<g>{Array.from({length: 10}).map((_, i) => <circle key={i} cx={x - 100 + ((i * 53) % 200) + Math.sin(f / 13 + i * 2) * 11} cy={y - 48 + ((i * 37) % 96) + Math.cos(f / 15 + i) * 9} r={9} fill={i % 2 ? '#E0402F' : '#2C5FC9'} stroke="white" strokeWidth={3} />)}
 		<circle cx={x + Math.sin(f / 18) * 90} cy={y + Math.cos(f / 11) * 40} r={6} fill="white" stroke="#222" strokeWidth={2} /></g>
 );
-export const VillageGround: React.FC<{f: number; labels?: boolean}> = ({f, labels = true}) => (
+export const TownGround: React.FC<{f: number; labels?: boolean}> = ({f, labels = true}) => (
 	<g>
 		<rect width={1700} height={640} rx={30} fill="#CFE3AC" />
 		<path d="M 640 0 C 600 130 720 230 660 360 S 560 540 610 640" fill="none" stroke="#7DBCE0" strokeWidth={46} />
@@ -539,14 +645,15 @@ export const VillageGround: React.FC<{f: number; labels?: boolean}> = ({f, label
 		<g transform="translate(870 500)"><rect x={-128} y={-78} width={256} height={156} fill="#6DB35A" stroke="white" strokeWidth={6} /><path d="M 0 -78 V 78" stroke="white" strokeWidth={5} /><circle r={28} fill="none" stroke="white" strokeWidth={5} /></g>
 		<Players x={870} y={500} f={f} />
 		{/* fields */}
-		{[[1390, 140, 480, 200], [1430, 505, 400, 210]].map(([cx, cy, w, h], k) => <g key={k}><rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={14} fill="#A9CC6E" stroke="#7FA548" strokeWidth={5} />{[0, 1, 2, 3, 4].map((r) => <path key={r} d={`M ${cx - w / 2 + 20} ${cy - h / 2 + 26 + r * (h - 52) / 4} H ${cx + w / 2 - 20}`} stroke="#5F9440" strokeWidth={15} strokeDasharray="13 11" />)}</g>)}
+		<g><rect x={1230} y={400} width={400} height={210} rx={14} fill="#D9C7A3" stroke="#9A8763" strokeWidth={5} />{[[1290, 445], [1400, 440], [1540, 450], [1300, 565], [1560, 565]].map(([a, b]) => <rect key={`${a}${b}`} x={a - 36} y={b - 22} width={72} height={44} fill="#B9BEC0" stroke="#7D8588" strokeWidth={5} />)}<path d="M 1470 430 V 590 M 1420 570 H 1560" stroke="#E0A512" strokeWidth={10} strokeLinecap="round" /></g>
+		{[[1390, 140, 480, 200]].map(([cx, cy, w, h], k) => <g key={k}><rect x={cx - w / 2} y={cy - h / 2} width={w} height={h} rx={14} fill="#A9CC6E" stroke="#7FA548" strokeWidth={5} />{[0, 1, 2, 3, 4].map((r) => <path key={r} d={`M ${cx - w / 2 + 20} ${cy - h / 2 + 26 + r * (h - 52) / 4} H ${cx + w / 2 - 20}`} stroke="#5F9440" strokeWidth={15} strokeDasharray="13 11" />)}</g>)}
 		{/* houses and school */}
 		{[[1070, 210], [1090, 90], [1120, 420], [505, 500]].map(([a, b], i) => <g key={i} transform={`translate(${a} ${b})`}><rect x={-30} y={-26} width={60} height={52} fill="#B5633A" stroke="#7D3E20" strokeWidth={4} /><path d="M -30 0 H 30" stroke="#7D3E20" strokeWidth={4} /></g>)}
 		<g transform="translate(545 212)"><rect x={-62} y={-30} width={124} height={58} fill="#4E86C6" stroke="#2F5C8E" strokeWidth={5} /><path d="M -62 -1 H 62" stroke="#2F5C8E" strokeWidth={4} /></g>
-		{labels ? <VillageTags /> : null}
+		{labels ? <TownTags /> : null}
 	</g>
 );
-const VillageTags: React.FC = () => <><Tag x={265} y={248} t="Airstrip" /><Tag x={860} y={262} t="Power station" /><Tag x={290} y={606} t="Market" /><Tag x={870} y={610} t="Football match" /><Tag x={1390} y={140} t="Maize field" /><Tag x={1430} y={505} t="Bean field" /><Tag x={545} y={276} t="School" /></>;
+const TownTags: React.FC = () => <><Tag x={265} y={248} t="Airstrip" /><Tag x={860} y={262} t="Power station" /><Tag x={290} y={606} t="Market" /><Tag x={870} y={610} t="Football match" /><Tag x={1390} y={140} t="Open field" /><Tag x={1430} y={505} t="Building site" /><Tag x={545} y={276} t="School" /></>;
 
 export const FlyZoneMap: Visual = ({beat, beatFrame: f, beats, cues, mode = 'zones'}) => {
 	const {fps} = useVideoConfig();
@@ -558,7 +665,7 @@ export const FlyZoneMap: Visual = ({beat, beatFrame: f, beats, cues, mode = 'zon
 		const step = (at(1, 0.8) - t0) / 5;
 		return (
 			<Stage>
-				<VillageGround f={f} labels={false} />
+				<TownGround f={f} labels={false} />
 				{[...reds, ...greens].map(([x, y], i) => {
 					const s = i < 5 ? t0 + i * step : at(1, 0.8) + (i - 5) * 14;
 					const d = tween(f, s, s + 12);
@@ -571,12 +678,12 @@ export const FlyZoneMap: Visual = ({beat, beatFrame: f, beats, cues, mode = 'zon
 	const small = (b: number, i: number) => (beat === b ? pop(f, fps, at(i)) : 0);
 	return (
 		<Stage>
-			<VillageGround f={f + beats[beat].from} labels={false} />
+			<TownGround f={f + beats[beat].from} labels={false} />
 			<RedZone x={265} y={160} r={150} p={z(0, 1)} f={f} />
 			<RedZone x={860} y={155} r={146} p={z(1, 0)} f={f} />
 			<RedZone x={290} y={502} r={146} p={z(2, 1)} f={f} />
 			<RedZone x={870} y={505} r={158} p={z(2, 2)} f={f} />
-			<VillageTags />
+			<TownTags />
 			{/* a funeral gathering appears near the houses */}
 			<g transform={`translate(1160 555) scale(${beat === 2 ? pop(f, fps, at(3) - 6) : 0})`}>
 				{Array.from({length: 11}).map((_, i) => <circle key={i} cx={Math.cos(i * 0.57) * 38} cy={Math.sin(i * 0.57) * 28 - 18} r={10} fill={i % 2 ? '#2B2B2B' : '#5A3A22'} stroke="white" strokeWidth={3} />)}
@@ -600,126 +707,208 @@ export const FlyZoneMap: Visual = ({beat, beatFrame: f, beats, cues, mode = 'zon
 	);
 };
 
+
 /* line of sight */
-export const SightLine: Visual = ({beat, beatFrame: f, beats, cues}) => {
+export const SightLine: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const at = cueAt(cues, beat, beats[beat].dur);
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-01/SightLine', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const pilot = (nod: number) => <Person x={210} y={590} s={1} view="side" armR={[40, 48]} armL={[30, 60]} nod={nod} hold={<HeldController x={82} y={-206} />} />;
+	const cone = (dx: number, dy: number, tipX: number, col: string) => {
+		const ang = Math.atan2(dy - 292, dx - 250);
+		const R = (tipX - 250) / Math.cos(ang);
+		return <path d={`M 250 292 L ${250 + R * Math.cos(ang - 0.13)} ${292 + R * Math.sin(ang - 0.13)} L ${250 + R * Math.cos(ang + 0.13)} ${292 + R * Math.sin(ang + 0.13)} Z`} fill={col} opacity={0.42} />;
+	};
 	if (beat === 0) {
-		const lost = tween(f, at(1), at(2) + 10);
-		const hill = (x: number) => 520 - 250 * Math.exp(-Math.pow((x - 1130) / 210, 2));
-		const cx = mix(930, 1300, lost);
+		const eyes = cue('your own eyes');
+		const ph = cue('not only');
+		const dx = 1000 + Math.sin(f / 25) * 60;
+		const dy = 220 + Math.sin(f / 11) * 6;
 		return (
 			<Stage>
-				<rect width={1700} height={640} rx={30} fill="#D9EDF9" /><circle cx={1500} cy={95} r={52} fill="#FFD76A" />
-				{/* the cow that goes over the hill is drawn behind it */}
-				<Em x={cx} y={hill(cx) - 44 + (lost > 0.5 ? (lost - 0.5) * 210 : 0)} size={120} flip o={1 - linear(lost, 0.6, 0.72)}>🐄</Em>
-				<path d={`M 0 530 L ${Array.from({length: 60}).map((_, i) => `${i * 28.8} ${hill(i * 28.8) + 10}`).join(' L ')} L 1700 530 V 610 Q 1700 640 1670 640 H 30 Q 0 640 0 610 Z`} fill="#A9CC7C" />
-				{/* what the herder can see */}
-				<path d="M 262 305 L 850 210 L 850 560 Z" fill={YEL} opacity={0.3 * (1 - lost * 0.2)} />
-				<path d={`M 262 305 L 1130 262`} stroke={colors.bad} strokeWidth={8} strokeDasharray="5 18" strokeLinecap="round" opacity={appear(f, at(2))} />
-				<Person x={210} y={590} s={0.95} view="side" shirt="#8E3FB0" hat armR={[62, -10]} hold={<line x1={100} y1={-250} x2={88} y2={0} stroke="#7A5230" strokeWidth={11} strokeLinecap="round" />} />
-				{[[480, 545, 0], [640, 575, 2], [770, 535, 4]].map(([x, y, k]) => <Em key={x} x={x + Math.sin(f / 30 + k) * 14} y={y - 30} size={130} flip={k === 2}>{'🐄'}</Em>)}
-				<g transform={`translate(1410 380) scale(${pop(f, fps, at(2))})`}><circle r={70} fill="white" stroke={colors.bad} strokeWidth={9} /><text y={36} fontSize={104} fontWeight={800} fill={colors.bad} textAnchor="middle">?</text></g>
-				<Pill x={600} y={80} text="Keep them where you can see them" size={46} s={pop(f, fps, at(0))} />
-				<Pill x={1330} y={590} text="You cannot see the danger" size={44} bg={colors.bad} color="white" stroke="white" s={pop(f, fps, at(2) + 8)} />
+				<Sky ground={90} />{f >= eyes - 6 ? cone(dx, dy, dx + 60, YEL) : null}
+				<DroneSide x={dx} y={dy} s={0.6} f={f} />{pilot(-8)}
+				<Mark x={dx} y={dy - 108} ok r={46} s={p(eyes + 8)} />
+				<g transform={`translate(1410 420) rotate(5) scale(${p(ph)})`}>
+					<rect x={-170} y={-95} width={340} height={190} rx={26} fill="#222B27" /><rect x={-150} y={-78} width={300} height={156} rx={10} fill="#9FD3EE" /><path d="M -150 50 h 300 v 28 h -300 Z" fill="#A9CC7C" /><DroneSide x={0} y={-10} s={0.34} f={f} /><Mark x={170} y={-90} ok={false} r={40} />
+				</g>
+				<Txt x={1410} y={590} size={44} color={colors.bad} o={appear(f, ph)}>Not only the screen</Txt>
+				<Pill x={740} y={575} text="Visual line of sight" size={62} bg={YEL} stroke="#B07A06" s={p(cue('visual line'))} />
 			</Stage>
 		);
 	}
-	// drone: visible → behind the tree → back
-	const hide = tween(f, 0, at(0) - 6);
-	const back = tween(f, at(1) + 20, at(1) + 58);
+	if (beat === 1) {
+		const own = cue('With your own');
+		const dist = cue('judge');
+		const oth = cue('and you see');
+		const right = tween(f, own - 8, own + 8);
+		return (
+			<Stage>
+				<g opacity={mix(1, 0.75, right)}>
+					<Txt x={330} y={44} size={46} color={topic.accent}>The camera sees</Txt>
+					<rect x={20} y={76} width={620} height={440} rx={40} fill="#222B27" /><clipPath id="cams"><rect x={48} y={104} width={564} height={384} rx={16} /></clipPath>
+					<g clipPath="url(#cams)"><rect x={48} y={104} width={564} height={384} fill="#CFE6F4" /><rect x={48} y={420} width={564} height={70} fill="#BFD99A" /><Building x={330} y={430} w={190} h={210} /><path d="M 270 296 h 120 M 330 236 v 120" stroke="white" strokeWidth={5} opacity={0.8} /></g>
+					<Txt x={330} y={584} size={44} color={colors.muted}>only what is in front</Txt>
+				</g>
+				<g opacity={right}>
+					<Txt x={1190} y={44} size={46} color={topic.accent}>You see</Txt>
+					<rect x={690} y={76} width={1000} height={440} rx={30} fill="#D9EDF9" /><rect x={690} y={456} width={1000} height={60} fill="#BFD99A" />
+					<Person x={760} y={496} s={0.68} view="side" armR={[40, 48]} armL={[30, 60]} nod={-8} hold={<HeldController x={82} y={-206} />} />
+					<DroneSide x={1170} y={300 + Math.sin(f / 10) * 4} s={0.42} f={f} />
+					<Building x={1460} y={460} w={150} h={210} />
+					<g opacity={appear(f, dist)}><Arr x1={1250} y1={300} x2={1378} y2={300} color={BLUE} w={9} /><Arr x1={1378} y1={300} x2={1250} y2={300} color={BLUE} w={9} /><Txt x={1314} y={270} size={38} color={BLUE}>distance</Txt></g>
+					<Em x={mix(1720, 1060, tween(f, oth, oth + 60))} y={150} size={120} o={appear(f, oth)}>🚁</Em>
+					<Txt x={1190} y={584} size={44} color={colors.good} o={appear(f, oth)}>distance, aircraft and people</Txt>
+				</g>
+			</Stage>
+		);
+	}
+	// behind the building, then back
+	const lost = cue('behind a building');
+	const bk = cue('Bring it');
+	const hide = tween(f, 0, lost + 24);
+	const back = tween(f, bk, bk + 40);
 	const hidden = hide > 0.8 && back < 0.35;
 	const dx = mix(mix(860, 1330, hide), 900, back) + Math.sin(f / 25) * 8;
-	const dy = mix(mix(210, 330, hide), 200, back) + Math.sin(f / 11) * 6;
-	const coneCol = hidden ? colors.bad : YEL;
-	const tipX = hidden ? 1180 : dx + 60;
-	const ang = Math.atan2(dy - 292, dx - 250);
-	const spread = 0.13;
-	const R = (tipX - 250) / Math.cos(ang);
-	const phone = during(f, at(2) - 6, at(3) - 6);
+	const dy = mix(mix(210, 350, hide), 200, back) + Math.sin(f / 11) * 6;
 	return (
 		<Stage>
 			<Sky ground={90} />
-			<path d={`M 250 292 L ${250 + R * Math.cos(ang - spread)} ${292 + R * Math.sin(ang - spread)} L ${250 + R * Math.cos(ang + spread)} ${292 + R * Math.sin(ang + spread)} Z`} fill={coneCol} opacity={0.42} />
-			<g opacity={hidden ? 0.35 : 1}><DroneSide x={dx} y={dy} s={0.5} f={f} tilt={hide < 1 ? 6 * Math.sin(hide * Math.PI) : -7 * Math.sin(back * Math.PI)} view="side" /></g>
-			<Tree x={1330} y={590} s={1.5} />
-			<Person x={210} y={590} s={1} view="side" armR={[40, 48]} armL={[30, 60]} nod={hidden ? 0 : -8} hold={<HeldController x={82} y={-206} />} />
-			<Mark x={1330} y={130} ok={false} r={60} s={hidden ? pop(f, fps, at(0) - 8) : 0} />
-			<Mark x={dx} y={dy - 98} ok r={46} s={pop(f, fps, at(1) + 54)} />
-			<g opacity={phone} transform={`translate(570 455) rotate(-6)`}>
-				<rect x={-150} y={-84} width={300} height={168} rx={24} fill="#222B27" /><rect x={-132} y={-68} width={264} height={136} rx={10} fill="#9FD3EE" />
-				<path d="M -132 40 h 264 v 18 q 0 10 -10 10 h -244 q -10 0 -10 -10 Z" fill="#A9CC7C" /><DroneSide x={0} y={-14} s={0.3} f={f} />
-				<Mark x={150} y={-80} ok={false} r={38} />
-			</g>
-			<Txt x={570} y={600} size={42} o={phone} color={colors.bad}>Not only the screen</Txt>
-			<Pill x={700} y={545} text="Visual line of sight" size={62} bg={YEL} stroke="#B07A06" s={pop(f, fps, at(3))} />
+			{cone(dx, dy, hidden ? 1190 : dx + 60, hidden ? colors.bad : YEL)}
+			<DroneSide x={dx} y={dy} s={0.5} f={f} tilt={hide < 1 ? 6 * Math.sin(hide * Math.PI) : -7 * Math.sin(back * Math.PI)} />
+			<Building x={1330} y={575} w={270} h={410} />
+			{pilot(hidden ? 0 : -8)}
+			<Mark x={1330} y={90} ok={false} r={56} s={hidden ? p(lost + 18) : 0} />
+			<Pill x={760} y={560} text={f < bk ? 'You lose all of that' : 'Bring it back at once'} size={56} bg={f < bk ? colors.bad : YEL} color={f < bk ? 'white' : colors.ink} stroke={f < bk ? 'white' : '#B07A06'} s={f < bk ? p(cue('you lose')) : p(bk)} />
+			<Mark x={dx} y={dy - 98} ok r={46} s={p(bk + 38)} />
 		</Stage>
 	);
 };
 
-/* privacy */
-export const PrivacyView: Visual = ({beat, beatFrame: f, beats, cues}) => {
+/* privacy: data and consent */
+export const PrivacyView: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const at = cueAt(cues, beat, beats[beat].dur);
-	const first = beat === 0;
-	const go = first ? 0 : tween(f, at(0) - 6, at(0) + 34);
-	const ask = first ? 0 : tween(f, at(2) - 8, at(2) + 12);
-	const dx = mix(720, 1080, go);
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-01/PrivacyView', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const go = beat < 2 ? 0 : tween(f, cue('Point the') - 6, cue('Point the') + 34);
+	const dx = mix(690, 1010, go);
 	const dy = 118 + Math.sin(f / 12) * 6;
-	const look = mix(147, 90, go); // camera direction, degrees
-	const L = mix(520, 400, go);
-	const ray = (d: number, l = L) => `${dx + Math.cos((d * Math.PI) / 180) * l} ${dy + 34 + Math.sin((d * Math.PI) / 180) * l}`;
-	const no = first ? pop(f, fps, at(3)) : 1 - go;
-	const cone = first ? tween(f, at(0), at(0) + 26) : 1;
-	const film = first && f > at(1);
-	const face = first ? tween(f, at(1), at(1) + 14) : 1;
+	const look = mix(147, 90, go);
+	const ray = (d: number, l: number) => `${dx + Math.cos((d * Math.PI) / 180) * l} ${dy + 34 + Math.sin((d * Math.PI) / 180) * l}`;
+	const L = mix(500, 400, go);
+	const film = beat === 0 ? tween(f, 6, 26) : 1;
+	const yes = beat === 1 ? cue('says yes') : 0;
+	const card = (x: number, y: number, s: number, head: string, rows: [string, string][]) => (
+		<g transform={`translate(${x} ${y}) scale(${s})`}>
+			<rect x={-300} y={-150} width={600} height={300} rx={26} fill="white" stroke={topic.accent} strokeWidth={6} /><Txt x={0} y={-88} size={46} color={topic.accent}>{head}</Txt>
+			{rows.map(([e, t], i) => <g key={t}><Em x={-235} y={-28 + i * 66} size={48}>{e}</Em><Txt x={-190} y={-14 + i * 66} size={42} anchor="start">{t}</Txt></g>)}
+		</g>
+	);
 	return (
 		<Stage>
 			<Sky ground={92} />
-			<Hut x={270} y={560} s={1.15} />
-			<Person x={450} y={582} s={0.62} scarf="#E8A317" shirt="#8E3FB0" mouth={first && f > at(1) ? 'sad' : 'smile'} armR={first && f > at(2) ? [150, 20] : [14, 0]} />
-			<Person x={530} y={584} s={0.42} shirt="#2C82C9" mouth={first && f > at(1) ? 'sad' : 'smile'} />
-			{/* wall */}
-			<rect x={596} y={386} width={48} height={192} fill="#C8906A" stroke="#8C5B3A" strokeWidth={5} />{[-1, 0, 1, 2, 3].map((i) => <path key={i} d={`M 596 ${450 + i * 32} h 48`} stroke="#8C5B3A" strokeWidth={4} />)}
-			{Array.from({length: 12}).map((_, i) => <Maize key={i} x={790 + i * 72} y={i % 2 ? 612 : 578} s={0.95} sway={Math.sin(f / 22 + i) * 3} />)}
-			<path d={`M ${dx} ${dy + 34} L ${ray(look - 17)} L ${ray(look + 17)} Z`} fill={first ? colors.bad : go > 0.6 ? colors.good : colors.bad} opacity={0.26 * cone} />
-			<DroneSide x={dx} y={dy} s={0.62} f={f} view="back" tilt={go > 0 && go < 1 ? 8 : 0}>
+			<Building x={215} y={560} w={250} h={250} wall="#E2C9A2" />
+			<Person x={410} y={582} s={0.72} shirt="#8E3FB0" armR={beat === 0 && f > cue('A video') ? [150, 20] : [14, 0]} mouth={beat === 0 ? 'sad' : 'smile'} />
+			<Person x={510} y={584} s={0.6} shirt="#2C82C9" />
+			<rect x={586} y={400} width={44} height={178} fill="#C8906A" stroke="#8C5B3A" strokeWidth={5} />
+			<path d={`M ${dx} ${dy + 34} L ${ray(look - 17, L)} L ${ray(look + 17, L)} Z`} fill={go > 0.6 ? colors.good : colors.bad} opacity={0.24 * film} />
+			<DroneSide x={dx} y={dy} s={0.56} f={f} view="back" tilt={go > 0 && go < 1 ? 8 : 0}>
 				<g transform={`translate(0 46) rotate(${look - 90})`}><rect x={-24} y={-14} width={48} height={36} rx={8} fill="#16211C" /><circle cy={26} r={18} fill="#16211C" stroke="#9FC3E8" strokeWidth={6} /></g>
 			</DroneSide>
-			{film ? <g opacity={face}><circle cx={870} cy={70} r={15} fill={Math.floor(f / 14) % 2 ? colors.bad : '#E8A59E'} /><Txt x={898} y={86} size={46} anchor="start" color={colors.bad}>filming</Txt></g> : null}
-			{first ? <Bubble x={300} y={210} w={510} text="How would you feel?" size={46} s={pop(f, fps, at(2))} tail={[440, 380]} color={colors.bad} /> : null}
-			<Mark x={270} y={440} ok={false} r={86} s={no} />
-			{!first ? <Mark x={1080} y={395} ok r={62} s={pop(f, fps, at(0) + 36)} /> : null}
-			{!first ? <Mark x={270} y={440} ok={false} r={66} s={pop(f, fps, at(1))} /> : null}
-			{!first ? (
-				<g opacity={ask} transform={`translate(${(1 - ask) * 120} 0)`}>
-					<Person x={1420} y={592} s={0.85} view="side" flip hat shirt="#3E9B57" armR={f > at(2) + 40 ? [115, 20] : [20, 0]} />
-					<Person x={1230} y={592} s={0.85} view="side" armR={[70, 30]} />
-					<Bubble x={1225} y={230} w={390} text="May I fly here?" size={44} s={pop(f, fps, at(2) + 4)} tail={[1240, 330]} color={BLUE} />
-					<Bubble x={1560} y={230} w={200} text="Yes!" size={46} s={pop(f, fps, at(2) + 40)} tail={[1440, 312]} color={colors.good} />
+			{beat === 0 ? <>
+				{[[410, 390, 60], [510, 423, 50]].map(([x, y, r]) => <rect key={x} x={x - r / 1.4} y={y - r / 1.4} width={r * 1.4} height={r * 1.4} fill="none" stroke={colors.bad} strokeWidth={7} opacity={appear(f, 30)} />)}
+				<circle cx={840} cy={66} r={15} fill={Math.floor(f / 14) % 2 ? colors.bad : '#E8A59E'} /><Txt x={866} y={82} size={46} anchor="start" color={colors.bad}>recording</Txt>
+				{card(1310, 330, p(cue('A video')), 'Personal data', [['🧑🏾', 'who was there'], ['📍', 'where'], ['🕒', 'when']])}
+			</> : null}
+			{beat === 1 ? <>
+				{card(1310, 200, p(cue('Consent')), 'Consent', [['💬', 'the person knows'], ['✅', 'the person says yes']])}
+				<Bubble x={300} y={235} w={330} text="Yes, you can" size={44} s={p(yes) * (1 - linear(f, cue('So never') - 8, cue('So never')))} tail={[405, 350]} color={colors.good} />
+				<Mark x={215} y={430} ok={false} r={76} s={p(cue('or homes'))} /><Mark x={460} y={270} ok={false} r={58} s={p(cue('So never'))} />
+				<Pill x={1230} y={590} text="No permission = no filming" size={54} bg={colors.bad} color="white" stroke="white" s={p(cue('without permission'))} />
+			</> : null}
+			{beat === 2 ? <>
+				<g opacity={1 - go}>{card(1310, 330, p(6), 'The video files', [['🔒', 'who keeps them?'], ['🗑️', 'delete the rest']])}</g>
+				<g opacity={go}>{[0, 1, 2].map((i) => <g key={i} transform={`translate(${860 + i * 150} 548)`}><path d="M -66 0 L -40 -76 H 74 L 48 0 Z" fill="#23497D" stroke="#C9D6E2" strokeWidth={6} /><path d="M -53 -38 H 61 M -10 0 L 16 -76" stroke="#C9D6E2" strokeWidth={4} /></g>)}<Txt x={1010} y={606} size={40}>the job: solar panels</Txt></g>
+				<Mark x={1010} y={400} ok r={48} s={p(cue('Point the') + 36)} />
+				<g transform={`translate(${(1 - tween(f, cue('ask the') - 8, cue('ask the') + 10)) * 140} 0)`} opacity={tween(f, cue('ask the') - 8, cue('ask the') + 10)}>
+					<Person x={1580} y={592} s={0.85} view="side" flip shirt="#3E9B57" armR={[20, 0]} /><Person x={1370} y={592} s={0.85} view="side" armR={[70, 30]} />
+					<Bubble x={1360} y={215} w={390} text="May I fly here?" size={44} s={p(cue('ask the') + 4)} tail={[1380, 322]} color={BLUE} />
+					<Bubble x={1600} y={95} w={170} text="Yes" size={46} s={p(cue('ask the') + 40)} tail={[1590, 310]} color={colors.good} />
 				</g>
-			) : null}
+			</> : null}
 		</Stage>
 	);
 };
 
-/* quiz: the uncle's field beside a match */
-export const FieldAndMatch: Visual = ({beatFrame: f, beats, cues}) => {
+/* risk assessment */
+export const RiskTable: Visual = ({beat, beatFrame: f, beats}) => {
 	const {fps} = useVideoConfig();
-	const r = cueAt(cues, 0, beats[0].dur)(0, 0.6);
-	const on = pop(f, fps, r);
+	const topic = useTopic();
+	const cue = says(lessonJson, '12-01/RiskTable', beat, beats);
+	const p = (a: number) => (f >= a ? pop(f, fps, a) : 0);
+	const X = [20, 470, 790, 1110, 1680];
+	const heads = ['What can go wrong?', 'How likely?', 'How bad?', 'What reduces it?'];
+	const ha = beat === 0 ? [cue('What can'), cue('How likely'), cue('How bad'), cue('What will')] : [-20, -20, -20, -20];
+	const cell = (c: number, y: number, a: number, lines: string[], fill = 'white', col = colors.ink) => {
+		const s = p(a);
+		return s > 0 ? <g transform={`translate(${(X[c] + X[c + 1]) / 2} ${y}) scale(${s})`}><rect x={-(X[c + 1] - X[c]) / 2 + 8} y={-74} width={X[c + 1] - X[c] - 16} height={148} rx={18} fill={fill} stroke="#CFC4AE" strokeWidth={4} />{lines.map((t, i) => <Txt key={t} x={0} y={14 + (i - (lines.length - 1) / 2) * 52} size={42} color={col}>{t}</Txt>)}</g> : null;
+	};
+	const b1 = (q: string) => (beat > 1 ? -20 : beat === 1 ? cue(q) : 1e6);
+	const b2 = (q: string) => (beat > 2 ? -20 : beat === 2 ? cue(q) : 1e6);
+	return (
+		<Stage>
+			<rect y={10} width={1700} height={beat === 3 ? 292 : 300} rx={26} fill={topic.soft} opacity={0.7} />
+			{heads.map((h, i) => <g key={h} transform={`translate(${(X[i] + X[i + 1]) / 2} 66) scale(${p(ha[i])})`}><rect x={-(X[i + 1] - X[i]) / 2 + 8} y={-42} width={X[i + 1] - X[i] - 16} height={84} rx={18} fill={topic.accent} /><Txt x={0} y={14} size={42} color="white">{h}</Txt></g>)}
+			{cell(0, 208, b1('a propeller breaks'), ['A propeller breaks:', 'the drone falls'])}
+			{cell(1, 208, b1('Not often'), ['Low'], '#E3F3EA', colors.good)}
+			{cell(2, 208, b1('Very bad'), ['Very high'], '#FBE1DC', colors.bad)}
+			{cell(3, 208, b2('inspect'), ['Inspect the propellers.', 'Nobody under the drone.'], '#FFF3C9')}
+			{beat === 0 ? <Em x={850} y={430} size={190} s={p(8)}>📋</Em> : null}
+			{beat === 1 ? (() => {
+				const br = cue('a propeller breaks');
+				const fall = tween(f, br + 10, br + 44);
+				const pe = p(cue('if people'));
+				return <g><rect y={590} width={1700} height={40} rx={14} fill="#BFD99A" /><DroneSide x={600} y={mix(390, 556, fall * fall)} s={0.55} f={f} still={f > br} tilt={fall * 32} />{f > br ? <path d={`M 700 ${360 + fall * 40} l 40 -30`} stroke={colors.bad} strokeWidth={12} strokeLinecap="round" /> : null}
+					<g transform={`translate(1000 0) scale(1)`} opacity={Math.min(1, pe)}>{[0, 1, 2].map((i) => <Person key={i} x={i * 100} y={596} s={0.7} shirt={['#2C82C9', '#8E3FB0', '#3E9B57'][i]} mouth="open" />)}</g></g>;
+			})() : null}
+			{beat === 2 ? (() => {
+				const ins = cue('inspect');
+				const keep = tween(f, cue('keep everybody'), cue('keep everybody') + 40);
+				return <g><rect y={590} width={1700} height={40} rx={14} fill="#BFD99A" />
+					<g transform="translate(420 470)"><Prop angle={0} r={170} still color="#6F8F88" /><circle r={18} fill="#33413B" /><g transform={`translate(${Math.sin((f - ins) / 16) * 120} 0)`} opacity={appear(f, ins)}><circle r={52} fill="#BFE3F7" opacity={0.35} /><circle r={52} fill="none" stroke={colors.ink} strokeWidth={10} /><path d="M 38 38 L 78 78" stroke="#8A5B34" strokeWidth={18} strokeLinecap="round" /></g></g>
+					<DroneSide x={1080} y={385} s={0.5} f={f} /><path d="M 1080 420 L 930 590 H 1230 Z" fill={colors.bad} opacity={0.22} />
+					{[0, 1, 2].map((i) => <Person key={i} x={1010 + i * 70 + keep * (330 + i * 30)} y={596} s={0.6} view="side" shirt={['#2C82C9', '#8E3FB0', '#3E9B57'][i]} walk={keep > 0 && keep < 1 ? f / 3 : 0} />)}
+				</g>;
+			})() : null}
+			{beat === 3 ? <>
+				<g transform={`translate(520 470) scale(${p(cue('go, or'))})`}><rect x={-250} y={-105} width={500} height={210} rx={40} fill={colors.good} /><Txt x={0} y={42} size={120} color="white">GO</Txt></g>
+				<g transform={`translate(1180 470) scale(${p(cue('no-go')) * (f > cue('the answer is') ? 1.06 + 0.02 * Math.sin(f / 5) : 1)})`}><rect x={-310} y={-105} width={620} height={210} rx={40} fill={colors.bad} /><Txt x={0} y={42} size={120} color="white">NO-GO</Txt></g>
+				<Txt x={850} y={630} size={46} color={colors.bad} o={appear(f, cue('If one'))}>One answer is not safe = no-go</Txt>
+			</> : null}
+		</Stage>
+	);
+};
+
+/* quiz: a roof job beside a match */
+export const RoofAndMatch: Visual = ({beatFrame: f, beats}) => {
+	const {fps} = useVideoConfig();
+	const r = answerAt(lessonJson, beats[0].dur);
+	const on = f >= r ? pop(f, fps, r) : 0;
 	return (
 		<Stage w={1500} h={240}>
-			<rect width={730} height={240} rx={22} fill="#BFD99A" />{Array.from({length: 9}).map((_, i) => <Maize key={i} x={205 + i * 60} y={i % 2 ? 232 : 214} s={0.92} sway={Math.sin(f / 20 + i) * 3} />)}
-			<DroneSide x={92} y={202} s={0.4} f={f} still />
+			<rect width={730} height={240} rx={22} fill="#D9EDF9" /><rect y={206} width={730} height={34} fill="#BFD99A" />
+			<Building x={450} y={210} w={440} h={120} /><path d="M 222 92 L 270 44 H 630 L 678 92 Z" fill="#8E9A9F" stroke="#5F6E67" strokeWidth={6} />
+			<DroneSide x={110} y={82 + Math.sin(f / 10) * 4} s={0.4} f={f} />
 			<rect x={770} width={730} height={240} rx={22} fill="#6DB35A" stroke="white" strokeWidth={6} /><path d="M 1135 0 V 240" stroke="white" strokeWidth={5} /><circle cx={1135} cy={120} r={50} fill="none" stroke="white" strokeWidth={5} />
 			{Array.from({length: 24}).map((_, i) => <circle key={i} cx={790 + i * 30} cy={i % 2 ? 18 : 224} r={13} fill={['#6B4226', '#8A5B34', '#4A2C18'][i % 3]} stroke="white" strokeWidth={3} />)}
 			<g transform="translate(-160 -330) scale(1.49 0.9)"><Players x={870} y={500} f={f} /></g>
 			<rect x={770} width={730} height={240} rx={22} fill={colors.bad} opacity={0.3 * Math.min(1, on)} />
 			<Pill x={1135} y={120} text="A crowd" size={58} bg={colors.bad} color="white" stroke="white" s={on} />
-			<Pill x={365} y={190} text="Wait" size={50} bg={YEL} stroke="#B07A06" s={pop(f, fps, r + 12)} />
+			<Pill x={450} y={150} text="Wait" size={50} bg={YEL} stroke="#B07A06" s={f >= r + 12 ? pop(f, fps, r + 12) : 0} />
 		</Stage>
 	);
 };
 
-export const visuals = {RoadAndSky, RuleOffice, FlyZoneMap, SightLine, PrivacyView, FieldAndMatch};
+export const visuals = {FallSpeed, Airspace, BeforeYouFly, FlyZoneMap, SightLine, PrivacyView, RiskTable, RoofAndMatch};
