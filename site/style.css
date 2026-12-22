@@ -126,3 +126,4 @@ summary { cursor: pointer; }
 .foot a { display: inline-block; padding: .4rem 1.25rem .4rem 0; }
 @media print { .top .squares, .bar, .watch, .onward, .foot { display: none; } .top { background: none; color: #000; } details > * { display: block; } }
 .answer::first-letter { text-transform: uppercase; }
+.stage .count { font-size: 1rem; font-variant-numeric: tabular-nums; }

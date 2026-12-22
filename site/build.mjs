@@ -216,14 +216,15 @@ for (const t of topics) {
 }
 
 /* ---------- home ---------- */
+const count = (t) => { const ids = t.steps.flatMap((s) => s.videos), ready = ids.filter((id) => videoInfo(id, t).file).length; return `${t.steps.length} steps, ${ids.length} videos${ready === ids.length ? '' : ready ? ` (${ready} ready so far)` : ' (coming soon)'}`; };
 const first = allSteps[0], v1 = videoInfo(first.videos[0], first.topic);
 const stepData = allSteps.map((s) => [s.id, s.title, s.url]);
 write('', page({up: '', cls: 'home', title: 'Learn technology from the beginning', desc: 'A free, self-paced course for people who have never used a computer: short videos, hands-on practice and answers.', body: `<header class="hero"><div class="say"><h1>Learn technology from the beginning</h1>
 <p class="lead">Free lessons for people who have never used a computer. Watch a short video, try it with your hands, check yourself, go on.</p>
 <a class="go" id="start" href="${first.url}"><span>Start with step 1 <b>${esc(first.title)}</b></span>${arrow}</a></div>
 <div class="show">${player(v1, '')}</div></header>
-<main id="main"><p class="how">Each numbered square is one step. Take an hour or two for each, at your own speed. When you can do it, it gets a tick. Start at the top. Maths and Computer Basics can go side by side.</p>
-${STAGES.map(([name, ns]) => `<section class="stage"><h2>${name}</h2>${ns.map((n) => { const t = topics[n]; return `<article style="--topic:${t.colour};--soft:${t.soft}"><div><h3><a href="${t.dir}/">${esc(t.name)}</a></h3><p>${esc(t.why)}</p></div>${squares(t, '')}</article>`; }).join('')}</section>`).join('')}
+<main id="main"><p class="how">Each numbered square is one step, with one or more short videos inside. Take an hour or two for each, at your own speed. When you can do it, it gets a tick. Start at the top. Maths and Computer Basics can go side by side.</p>
+${STAGES.map(([name, ns]) => `<section class="stage"><h2>${name}</h2>${ns.map((n) => { const t = topics[n]; return `<article style="--topic:${t.colour};--soft:${t.soft}"><div><h3><a href="${t.dir}/">${esc(t.name)}</a></h3><p>${esc(t.why)}</p><p class="count">${count(t)}</p></div>${squares(t, '')}</article>`; }).join('')}</section>`).join('')}
 <section class="data"><h2>Using little data</h2><p>A video is about 2 to 3 MB and loads only when you press play. You can also download it once, and watch it many times without internet. The pages themselves are very small.</p></section>
 <section class="data"><h2>Teaching a group?</h2><p>Every step has a plan for the trainer, with materials and a way to teach it without power. See also the <a href="${REPO}/blob/main/CURRICULUM.md">curriculum</a> and the <a href="${REPO}/blob/main/LEARNING-PLAN.md">learning plan</a>.</p></section></main>
 <script type="application/json" id="steps">${JSON.stringify(stepData).replace(/</g, '\\u003c')}</script>`}));
