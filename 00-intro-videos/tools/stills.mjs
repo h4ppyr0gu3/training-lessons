@@ -2,11 +2,14 @@
  *   node tools/stills.mjs 2-01              24 evenly spaced frames
  *   node tools/stills.mjs 2-01 400 900      these frames, larger
  * Prints the sheet paths, and the start frame of every scene and beat. */
+import os from 'node:os';
 import {openBrowser, renderStill} from '@remotion/renderer';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import {bundleLesson, getComposition} from './lib.mjs';
+
+os.setPriority(10); // previews give way to the final renders
 
 const [key, ...rest] = process.argv.slice(2);
 const out = `/tmp/lesson-stills/${key}`;

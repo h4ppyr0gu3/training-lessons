@@ -1,0 +1,91 @@
+{
+  "id": "5.3",
+  "topic": 5,
+  "title": "The database and the bucket together",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧵",
+      "picture": {"visual": "5-03/Threads"},
+      "lines": ["Every sack has a line", "Every line has a sack"],
+      "takeaway": "Today we join the two.",
+      "narration": "In a good store, every sack has a line in the register. And every line in the register has a sack. Today we join the two."
+    },
+    {
+      "kind": "show",
+      "heading": "A new table",
+      "visual": "5-03/PhotosTable",
+      "beats": [
+        {"text": "Table: photos", "narration": "In the database we add a new table called photos. It has a photo number, the member number, the key, the date, the crop and a note. There is no photo inside. Only its key."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Save a photo: 4 steps",
+      "visual": "5-03/PhotoFlow",
+      "props": {"steps": ["check", "key", "upload", "row"]},
+      "beats": [
+        {"text": "1. Is M004 a member?", "narration": "Step one. Ask the register: is {M004|M zero zero four} a real member? Yes, it is Peter Phiri. If not, we stop. No photo for a member who doesn't exist."},
+        {"text": "2. Make the key", "narration": "Step two. Make the key from our pattern, and check that the key is not used yet."},
+        {"text": "3. Upload to the bucket", "narration": "Step three. Put the photo in the bucket, {coop-photos|coop dash photos}, with that key."},
+        {"text": "4. Write the key in the table", "narration": "Step four. Write one new row in the photos table, with the same key. Now the register and the store agree."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Show the photo",
+      "visual": "5-03/PhotoFlow",
+      "props": {"steps": ["show"]},
+      "beats": [
+        {"text": "Row → key → photo", "narration": "Later, the app wants Peter's photos. It asks the database for {M004's|M zero zero four's} rows. It reads the key. It fetches the file from the bucket with that key. The photo appears."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "If only half happens",
+      "visual": "5-03/PhotoFlow",
+      "props": {"steps": ["orphan"]},
+      "beats": [
+        {"text": "Both steps, every time", "narration": "If the upload works but the row is never written, we get a lost sack with no line. So always do both steps."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Whose photo? Which crop?",
+      "hint": "Read the key. The member number is inside it.",
+      "picture": {"visual": "5-03/RowTwo"},
+      "seconds": 12,
+      "narration": "Pause the video. Look at this row. The key is {farmers/M002/2027-01-03-beans.jpg|farmers, slash, M zero zero two, slash, twenty twenty-seven, dash, zero one, dash, zero three, dash, beans, dot, J P G}. Whose photo is it, and which crop? Say it, then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: read the key",
+      "visual": "5-03/ReadKey",
+      "beats": [
+        {"text": "John Banda · beans", "narration": "{M002|M zero zero two} is John Banda. The crop is beans. The date is the third of January, twenty twenty-seven."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "The trainer points at a row. How do you find the photo?",
+      "picture": {"visual": "5-03/WhichPhoto", "props": {"share": 0.722}},
+      "options": ["Look through every photo", "Read the key, open that object"],
+      "correct": 1,
+      "why": "The key in the row is the exact label of the file.",
+      "narration": "The trainer points at a row in the photos table. How do you find the photo? A: look through every photo in the bucket. B: read the key in the row, and open the object with that key.",
+      "reveal": "B. The key in the row is the exact label of the file in the bucket."
+    },
+    {
+      "kind": "recap",
+      "points": ["Check member · make key · upload · write row", "Row → key → photo", "Every sack has a line"],
+      "narration": "Four steps: check the member, make the key, upload, write the row. To show it: row, then key, then photo. Every sack has a line."
+    },
+    {
+      "kind": "next", "end": true,
+      "title": "Next topic: Apps",
+      "narration": "That is the end of storage buckets. Next, you build your own phone app."
+    }
+  ]
+}

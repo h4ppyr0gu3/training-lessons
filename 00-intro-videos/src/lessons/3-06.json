@@ -30,7 +30,7 @@
         },
         {
           "text": "8 → Re-order · 15 → OK",
-          "narration": "On a Store sheet, kilos in store are in column B. Equals If, B two is less than ten, then Re-order, else OK. Tomatoes have eight kilos: Re-order. Beans have fifteen: OK."
+          "narration": "On a Store sheet, kilos in store are in column B. {=IF(B2<10,\"Re-order\",\"OK\")|Equals If, B two is less than ten, then Re-order, else OK}. Tomatoes have eight kilos: Re-order. Beans have fifteen: OK."
         }
       ]
     },
@@ -52,7 +52,7 @@
       "beats": [
         {
           "text": "2000 or more → Big sale",
-          "narration": "Back to the sales. Equals If, E two is greater than or equal to two thousand, Big sale, else Small sale. Fill it down. Four sales are big."
+          "narration": "Back to the sales. {=IF(E2>=2000,\"Big sale\",\"Small sale\")|Equals If, E two is greater than or equal to two thousand, Big sale, else Small sale}. Fill it down. Four sales are big."
         }
       ]
     },
@@ -74,7 +74,7 @@
       "beats": [
         {
           "text": "3 sales pass both gates",
-          "narration": "Maize and paid? Equals If, AND, crop is Maize, paid is Yes, then OK, else Check. Three sales pass both gates."
+          "narration": "Maize and paid? {=IF(AND(…),\"OK\",\"Check\")|Equals If, AND, crop is Maize, paid is Yes, then OK, else Check}. Three sales pass both gates."
         }
       ]
     },

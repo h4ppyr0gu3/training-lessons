@@ -1,0 +1,86 @@
+{
+  "id": "4.7",
+  "topic": 4,
+  "title": "Joining tables",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚶🏾",
+      "picture": {"visual": "4-07/WalkToBook"},
+      "lines": ["M004 paid 1000", "Who is M004?", "Look in the members book"],
+      "takeaway": "The database can do that walk.",
+      "narration": "The payments book says {M004|M zero zero four} paid one thousand. Who is {M004|M zero zero four}? You walk to the members book and look. The database can do that walk for you."
+    },
+    {
+      "kind": "show",
+      "heading": "Like a lookup",
+      "visual": "4-07/LookupTrip",
+      "beats": [
+        {"text": "Spreadsheet: VLOOKUP · Database: JOIN", "narration": "In the spreadsheet you used a lookup. VLOOKUP took a member number to the members sheet and brought the name back. In a database, this is called JOIN."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The JOIN query",
+      "visual": "4-07/JoinQuery",
+      "beats": [
+        {"text": "ON c.member_no = m.member_no", "narration": "FROM contributions, call it {c|C}. JOIN members, call it {m|M}. ON: the member number on the payment equals the member number on the member card. That is the string to follow."},
+        {"text": "15 rows, with names", "narration": "Watch the two tables zip together on member number. Fifteen rows come back. Now each payment shows a name: Amina Okello, John Banda, Grace Mwangi, and so on."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Total per village",
+      "visual": "4-07/VillageTotals",
+      "beats": [
+        {"text": "JOIN + GROUP BY m.village", "narration": "The village is only in the members table. With JOIN and GROUP BY we get the total for each village. Riverside, three thousand six hundred. Hillside, one thousand nine hundred. Valley, one thousand."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Who is missing?",
+      "visual": "4-07/MissingMember",
+      "beats": [
+        {"text": "JOIN shows only members with a string", "narration": "Count the members in a JOIN list of totals: seven. We have eight. Samuel has no payments, so no string, so JOIN leaves him out."},
+        {"text": "LEFT JOIN keeps every member", "narration": "LEFT JOIN keeps every row from the left table, the members, even with no string. Where there is no payment, we get nothing, NULL. IFNULL turns that into zero. Samuel Mensah: zero payments, total zero. Now the secretary knows whom to call."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "You forget ON. How many rows?\n15 × 8 = ?",
+      "hint": "SQLite ties every payment to every member.",
+      "seconds": 25,
+      "narration": "Pause the video. If you forget ON, SQLite ties every payment to every member. Fifteen payments, eight members. How many rows come back?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 15 × 8",
+      "visual": "4-07/Tangle",
+      "beats": [
+        {"text": "120 nonsense rows", "narration": "One hundred and twenty. Nonsense rows. ON says which string to follow."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "List every member with their total, even if they paid nothing.",
+      "picture": {"visual": "4-07/QuizList"},
+      "options": ["JOIN", "LEFT JOIN"],
+      "correct": 1,
+      "why": "LEFT JOIN, with members on the left, keeps every member.",
+      "narration": "Question. You want every member with their total, even members who paid nothing. JOIN, or LEFT JOIN?",
+      "reveal": "LEFT JOIN, with members on the left. It keeps every member."
+    },
+    {
+      "kind": "recap",
+      "points": ["JOIN follows the string", "ON says which string", "LEFT JOIN keeps everyone"],
+      "narration": "Remember. JOIN follows the string. ON says which string. LEFT JOIN keeps every member, even with no payments."
+    },
+    {
+      "kind": "next",
+      "title": "Changing data safely",
+      "narration": "Next video: changing data safely."
+    }
+  ]
+}

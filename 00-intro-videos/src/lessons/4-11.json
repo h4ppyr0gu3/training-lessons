@@ -1,0 +1,122 @@
+{
+  "id": "4.11",
+  "topic": 4,
+  "title": "Normalisation: one fact, one place",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🪪",
+      "picture": {
+        "visual": "4-11/CardAndSlips"
+      },
+      "lines": [
+        "One member card",
+        "Many payment slips",
+        "Only the number on each"
+      ],
+      "takeaway": "That habit is called normalisation",
+      "narration": "A good secretary writes each member's details once, on a member card. Payment slips write only the member number. That habit has a name: normalisation."
+    },
+    {
+      "kind": "show",
+      "heading": "Split the flat sheet",
+      "visual": "4-11/NormaliseSplit",
+      "beats": [
+        {
+          "text": "What is this fact about?",
+          "narration": "Look at the flat sheet's sixteen columns. For each one, ask: what is this fact about? Paid on, amount and method are about a payment. Name, phone and joined are about a member."
+        },
+        {
+          "text": "members: each member once",
+          "narration": "The member columns lift out into their own table, members. Each member is written once. Amina had two payment rows, but now she has one member row."
+        },
+        {
+          "text": "contributions keeps member_no",
+          "narration": "What stays in the payments table? Only the member number. It is the string that points back to the member."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Unfold the crops",
+      "visual": "4-11/UnfoldCrops",
+      "beats": [
+        {
+          "text": "crop1, crop2, crop3 → rows",
+          "narration": "Now {crop1, crop2, crop3|crop one, crop two, crop three}. Repeating columns break the first rule: one value per box, no repeating columns. What if Grace grows a fourth crop? There is no column. So the crops unfold into rows. One row for each member and crop."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A linking table",
+      "visual": "4-11/ManyToMany",
+      "beats": [
+        {
+          "text": "Two strings on every row",
+          "narration": "One member grows many crops. One crop, maize, is grown by many members. That is many-to-many. So {member_crops|member crops} is a linking table. Each row has two strings: one to the member, one to the crop."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Glue it back",
+      "visual": "4-11/JoinBack",
+      "beats": [
+        {
+          "text": "JOIN rebuilds the long sheet",
+          "narration": "The treasurer still wants one long sheet? No problem. A {JOIN|join} glues the tables back together, in one question. Split for storing. Join for reading."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Write Amina's crops as rows\nof member_crops",
+      "picture": {
+        "visual": "4-11/AminaEmpty"
+      },
+      "seconds": 30,
+      "narration": "Pause the video. Amina grows maize on two acres and beans on one acre. Write her rows for the {member_crops|member crops} table: member number, crop, acres."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: two rows",
+      "visual": "4-11/AminaAnswer",
+      "beats": [
+        {
+          "text": "1 row for each crop",
+          "narration": "Two rows. {M001|M zero zero one}, maize, {2|two}. {M001|M zero zero one}, beans, {1|one}."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "After normalising, where does John's phone live?",
+      "options": [
+        "On every payment row",
+        "Once, in members",
+        "In member_crops"
+      ],
+      "correct": 1,
+      "why": "one fact, one place. Change it once.",
+      "narration": "Question. After normalising, where does John's phone live? A, on every payment row. B, once, in the members table. C, in {member_crops|member crops}.",
+      "reveal": "B. One fact, one place. Change it once, and every {JOIN|join} shows the new number."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Write each fact once",
+        "Leave the key behind as the link",
+        "Repeating columns → rows"
+      ],
+      "narration": "Remember. Write each fact once. Leave the key behind as the link. Turn repeating columns into rows."
+    },
+    {
+      "kind": "next",
+      "title": "The normal forms in plain words",
+      "narration": "Next video: the normal forms, in plain words."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "4.3",
+  "topic": 4,
+  "title": "Keys and links",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🔑",
+      "picture": {"visual": "4-03/TwoJohns"},
+      "lines": ["Two members,", "the same name.", "Two different numbers."],
+      "takeaway": "Two John Bandas. One M002.",
+      "narration": "Two members can both be called John Banda. But the secretary writes a number on each member card. There is only one {M002|M zero zero two}. That number is the key."
+    },
+    {
+      "kind": "show",
+      "heading": "The primary key",
+      "visual": "4-03/PrimaryKey",
+      "beats": [
+        {"text": "Primary key = names one row", "narration": "In the members table, the column member number is the primary key. Primary means main. It names exactly one row, and it can never repeat."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two tables, tied together",
+      "visual": "4-03/FollowStrings",
+      "beats": [
+        {"text": "contributions: only M004", "narration": "Now the contributions table. Each payment does not write the full name, village and phone. It writes only the member number, like {M004|M zero zero four}. Each fact is written once, on the member card."},
+        {"text": "Foreign key = the string", "narration": "The member number in contributions points to a member card. That is a foreign key: a key from another table. Think of a string tied from each payment card to its member card."},
+        {"text": "One member → many payments", "narration": "Count the strings. Three go to Amina, {M001|M zero zero one}. None go to Samuel, {M008|M zero zero eight}: he has not paid yet. Each payment has only one string. One member, many payments. We call this one-to-many."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The clerk checks the string",
+      "visual": "4-03/ClerkString",
+      "beats": [
+        {"text": "REFERENCES", "narration": "We write this rule as {REFERENCES members(member_no)|REFERENCES members, member number}. Now the clerk checks it. A payment for {M099|M zero nine nine}? There is no such member. Refused."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "How many strings go to\nPeter Phiri, M004?",
+      "picture": {"visual": "4-03/PayGrid"},
+      "seconds": 25,
+      "narration": "Pause the video. Look at the contributions table. How many strings go to Peter Phiri, {M004|M zero zero four}?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: Peter, M004",
+      "visual": "4-03/PeterStrings",
+      "beats": [
+        {"text": "2 strings", "narration": "Two. Peter paid twice."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Amina paid 3 times. How many rows in members?",
+      "picture": {"visual": "4-03/OneRow"},
+      "options": ["1", "3"],
+      "correct": 0,
+      "why": "Her details are written once.",
+      "narration": "Question. Amina paid three times. How many rows does she have in the members table? A, one. B, three.",
+      "reveal": "A, one. Her details are written once. The three payments point to that one row."
+    },
+    {
+      "kind": "recap",
+      "points": ["Primary key: names one row", "Foreign key: points to that row", "One member, many payments"],
+      "narration": "Remember. The primary key names one row. The foreign key points to it, like a string. One member, many payments."
+    },
+    {
+      "kind": "next",
+      "title": "Joining tables",
+      "narration": "Next video: joining tables."
+    }
+  ]
+}

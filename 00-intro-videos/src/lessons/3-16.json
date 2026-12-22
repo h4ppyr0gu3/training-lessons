@@ -67,7 +67,7 @@
       "beats": [
         {
           "text": "=SUM(Sales!E2:E13)",
-          "narration": "A formula can reach another tab. On Summary, type equals SUM, open bracket, then click the Sales tab and drag over E two to E thirteen. Close the bracket and press Enter. Twenty-one thousand five hundred."
+          "narration": "A formula can reach another tab. On Summary, type {=SUM(|equals SUM, open bracket}, then click the Sales tab and drag over {E2:E13|E two to E thirteen}. Close the bracket and press Enter. Twenty-one thousand five hundred."
         }
       ]
     },
@@ -78,7 +78,7 @@
       "beats": [
         {
           "text": "Tab name ! Cell",
-          "narration": "Read it as: the tab name, an exclamation mark, then the cell. Prices, exclamation mark, B two: the maize price, forty-five. With Calc's own setting, the same cell is written dollar Prices, dot, B two. Same cell, another style."
+          "narration": "Read it as: the tab name, an exclamation mark, then the cell. {Prices!B2|Prices, exclamation mark, B two}: the maize price, forty-five. With Calc's own setting, the same cell is written {$Prices.B2|dollar Prices, dot, B two}. Same cell, another style."
         }
       ]
     },
@@ -103,7 +103,7 @@
         "On another tab:  =100*Prices!B2"
       ],
       "seconds": 10,
-      "narration": "Pause the video. Add a tab called Prices and give it a colour. Type the maize price, forty-five, in B two. On another tab, write equals one hundred times Prices, exclamation mark, B two. You should get four thousand five hundred."
+      "narration": "Pause the video. Add a tab called Prices and give it a colour. Type the maize price, forty-five, in B two. On another tab, write {=100*Prices!B2|equals one hundred times Prices, exclamation mark, B two}. You should get four thousand five hundred."
     },
     {
       "kind": "quiz",
@@ -114,7 +114,7 @@
       ],
       "correct": 0,
       "why": "In our file, that is the beans price: 130.",
-      "narration": "What does Prices, exclamation mark, B three mean?",
+      "narration": "What does {Prices!B3|Prices, exclamation mark, B three} mean?",
       "reveal": "Cell B three on the tab called Prices. In our file, that is the beans price, one hundred and thirty."
     },
     {

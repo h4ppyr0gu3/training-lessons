@@ -1,0 +1,77 @@
+{
+  "id": "4.1",
+  "topic": 4,
+  "title": "Why databases?",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "4-01/BookClerks"},
+      "lines": ["Every co-op has a database:", "the register book.", "One book, kept at the office."],
+      "takeaway": "One book. Many clerks.",
+      "narration": "You already know a database. Every co-op has one. It is the register book. One official book, kept at the office. Today we ask: what happens when many clerks write in it?"
+    },
+    {
+      "kind": "show",
+      "heading": "Two clerks, one book",
+      "visual": "4-01/MessyBook",
+      "beats": [
+        {"text": "Same man? 3 spellings", "narration": "Two clerks share one book. Look at what they wrote. John Banda. JOHN BANDA in capitals. john banda in small letters. Is that one man or three?"},
+        {"text": "\"two hundred\"? -500?", "narration": "One clerk wrote 'two hundred' in words. You cannot add that up. Another wrote minus five hundred. A minus payment? And one phone number lost its first zero."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why not a spreadsheet?",
+      "visual": "4-01/FiveCopies",
+      "beats": [
+        {"text": "5 copies = 5 truths", "narration": "A spreadsheet adds up for us. But it does not stop anyone writing rubbish. And if five clerks each keep their own copy, soon there are five different truths."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The careful clerk",
+      "visual": "4-01/CarefulClerk",
+      "beats": [
+        {"text": "Database = book + careful clerk", "narration": "A database is a register book kept by a computer. It has a careful clerk at the desk. The clerk checks every line. No name? Refused. Minus fifty? Refused."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What a database gives us",
+      "visual": "4-01/FourGifts",
+      "beats": [
+        {"narration": "So a database gives us four things. One shared truth: one book, not five copies. Rules that stop bad data. Many people using it at the same time. And fast search, even in one hundred thousand lines."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Think of a book at home.\nWrite 3 rules for it.",
+      "hint": "Sales book, school register, water-point log…",
+      "picture": {"visual": "4-01/RuleBook"},
+      "seconds": 25,
+      "narration": "Pause the video. Think of a real book: a sales book, a school register, a water-point log. Write three rules a careful clerk should check. For example: every row must have a date."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does the database \"clerk\" do?",
+      "options": ["Types the data for you", "Checks every line and refuses bad ones", "Prints receipts"],
+      "correct": 1,
+      "why": "The rules check every line, so bad data cannot get in.",
+      "narration": "Question. What does the database clerk do? A, types the data for you. B, checks every line and refuses bad ones. C, prints receipts.",
+      "reveal": "The answer is B. The rules check every line, so bad data cannot get in."
+    },
+    {
+      "kind": "recap",
+      "points": ["One shared book", "Rules check every line", "Many users, fast search"],
+      "narration": "Remember. A database is one shared book. Its rules check every line. Many people can use it at once, and it searches fast."
+    },
+    {
+      "kind": "next",
+      "title": "Tables, rows and columns",
+      "narration": "Next video: tables, rows and columns."
+    }
+  ]
+}

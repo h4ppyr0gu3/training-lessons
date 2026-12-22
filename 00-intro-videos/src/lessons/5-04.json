@@ -1,0 +1,105 @@
+{
+  "id": "5.4",
+  "topic": 5,
+  "title": "RustFS, hands on",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏪",
+      "picture": {"visual": "5-04/LaptopStore"},
+      "lines": ["Your laptop", "becomes the store"],
+      "takeaway": "Window open = store open.",
+      "narration": "Today your laptop becomes the co-op's store. We start a free program called {RustFS|Rust F S}. While its window is open, the store is open."
+    },
+    {
+      "kind": "show",
+      "heading": "One common language",
+      "visual": "5-04/S3Stores",
+      "beats": [
+        {"text": "S3 = the common language", "narration": "Storage servers and apps speak a common language called {S3|S three}. Many servers speak it. Big cloud companies, and free programs too. We use {RustFS|Rust F S}. It is free, and what you learn works with all of them."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Open the store",
+      "visual": "5-04/StartServer",
+      "beats": [
+        {"text": "Start RustFS", "narration": "Open the storage kit folder. Unzip {RustFS|Rust F S}. Open a terminal in that folder and type the start lines from your handout, exactly."},
+        {"text": "Keep the window open", "narration": "After the last line, the window goes quiet. No new prompt comes back. That means the store is open. Don't close it."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two doors",
+      "visual": "5-04/TwoDoors",
+      "beats": [
+        {"text": "9000 programs · 9001 people", "narration": "The store has two doors, called ports. Door {9000|nine thousand} is for programs. Door {9001|nine thousand and one} is the console, for people, in the browser."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Log in",
+      "visual": "5-04/LogIn",
+      "beats": [
+        {"text": "http://127.0.0.1:9001", "narration": "Open the browser and type {http://127.0.0.1:9001.|H T T P, colon, slash, slash, one two seven dot zero dot zero dot one, colon, nine thousand and one.}"},
+        {"text": "Account + Key → Login", "narration": "The address grows longer by itself. That's fine. In Account and Key, type the practice login from your handout, and click Login."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make the bucket",
+      "visual": "5-04/MakeBucket",
+      "beats": [
+        {"text": "Create Bucket → coop-photos", "narration": "Click Create Bucket. Type the name {coop-photos|coop dash photos}. Small letters, a dash, no spaces. With a capital letter, the console says no. Click Create. The new, empty bucket appears in the list."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Upload with a key",
+      "visual": "5-04/UploadKey",
+      "beats": [
+        {"text": "Prefix: farmers/M004/", "narration": "Open the bucket. Click {Upload File/Folder|Upload File or Folder}. In Current Prefix, type {farmers/M004/|farmers, slash, M zero zero four, slash}. Click Select File and pick the maize photo. Click Start Upload."},
+        {"text": "Folder + file name = key", "narration": "The full key is {farmers/M004/2026-12-22-maize.jpg|farmers, slash, M zero zero four, slash, the file name}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Download and delete",
+      "visual": "5-04/GetDelete",
+      "beats": [
+        {"text": "Object Details → Download", "narration": "Click the photo's name to see its details: the full key, size, type and date. Click Download and open it: it is the same photo."},
+        {"text": "Delete only tests", "narration": "Delete only test files. Real photos are never deleted without asking."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Upload one photo for your own member number",
+      "picture": {"visual": "5-04/YourPrefix"},
+      "hint": "Click the photo. Read its full key out loud.",
+      "seconds": 12,
+      "narration": "Pause the video. Upload one photo with the prefix farmers, slash, your member number, slash. Click it, and read its full key out loud. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "The console won't open. What do you check first?",
+      "picture": {"visual": "5-04/WontOpen", "props": {"share": 0.6}},
+      "options": ["Is the RustFS window still open?", "Buy a new laptop"],
+      "correct": 0,
+      "why": "Window closed = store closed. Start it again. Your files are still on the disk.",
+      "narration": "The console won't open in the browser. What do you check first? A: is the {RustFS|Rust F S} window still open? B: buy a new laptop.",
+      "reveal": "A. Window closed means the store is closed. Start it again. Your files are still on the disk."
+    },
+    {
+      "kind": "recap",
+      "points": ["Window open = store open", "9001 = console", "Folder + file name = key"],
+      "narration": "Window open means store open. The console is on door {9001|nine thousand and one}. The folder plus the file name make the key."
+    },
+    {
+      "kind": "next",
+      "title": "Private, public and share links",
+      "narration": "Next video: private, public, and share links that run out."
+    }
+  ]
+}

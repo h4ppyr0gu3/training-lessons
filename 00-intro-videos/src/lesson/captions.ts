@@ -10,7 +10,16 @@ const EXT = 'com|org|example|html|css|docx|env|yaml|txt|json|test|gov|edu';
 
 export const toCaption = (t: string): string =>
 	t
-		.replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1')
+		.replace(/\{([^|{}]*)\|[^{}]*\}/g, (_, shown) => shown.replace(/([.!?]) /g, '$1\u00A0')) // keep code in one piece
+		// spreadsheet words the voice needs spelled softly
+		.replace(/\b(Sum|Count|Average)(Ifs?)\b/g, (w) => w.toUpperCase())
+		.replace(/\bIfError\b/g, 'IFERROR')
+		.replace(/\b[Hh]ash N slash A\b/g, '#N/A')
+		.replace(/\b[Hh]ash (?:D I V|DIV) slash zero\b/g, '#DIV/0!')
+		.replace(/\b[Hh]ash NAME( question mark)?/g, '#NAME?')
+		.replace(/\b[Hh]ash REF\b/g, '#REF!')
+		.replace(/\b[Hh]ash VALUE\b/g, '#VALUE!')
+		.replace(/\b[Hh]ash hash hash\b/g, '###')
 		.replace(/\b[Kk]ay gee\b|\bK G\b/g, 'kg')
 		// "A P D F", "a U R L": the first letter is the word "a"
 		.replace(/\b([Aa]) (P D F|U R L|C S V|J P G)\b/g, (_, a, w) => `${a} ${w.replace(/ /g, '')}`)
@@ -23,8 +32,9 @@ export const toCaption = (t: string): string =>
 		.replace(/\b(?!(?:a|an|the|as|or|and|in|to|is|with|its|save|called|of|no|for)\b)(\w+) (\.(?:py|db|sb3?|apk|aia|css|csv|ods|odt|jpg)\b)(?! file| ending| copy)/gi, '$1$2')
 		// letters spelled out: "P D F" -> "PDF"
 		.replace(/\b(?:[B-HJ-Z]|A(?= [A-Z] [A-Z]\b))(?: [A-Z])+\b/g, (w) => w.replace(/ /g, ''))
+		.replace(/\bUTF eight\b/g, 'UTF-8')
 		.replace(/\bA I\b/g, 'AI')
-		.replace(/\b[b-hj-z](?: [a-z])+\b/g, (w) => w.replace(/ /g, ''));
+		.replace(/(?<!['’])\b[b-hj-z](?: [a-z])+\b/g, (w) => w.replace(/ /g, ''));
 
 /** Split into sentences without breaking "market.py" or "3.5". */
-export const sentences = (t: string): string[] => t.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+export const sentences = (t: string): string[] => t.split(/(?<=[.!?])[ \n]+/).map((s) => s.trim()).filter(Boolean);

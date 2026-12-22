@@ -1,0 +1,106 @@
+{
+  "id": "5.2",
+  "topic": 5,
+  "title": "Buckets, objects and keys",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏷️",
+      "picture": {"visual": "5-02/LabelRows"},
+      "lines": ["No random labels", "The keeper uses a pattern", "Anyone can find a sack"],
+      "takeaway": "A good label finds the sack",
+      "narration": "In a big store, nobody writes random labels. The store keeper uses a pattern. Then anyone can find a sack without asking him. Today you learn our pattern."
+    },
+    {
+      "kind": "show",
+      "heading": "Bucket, object, key",
+      "visual": "5-02/BucketKey",
+      "beats": [
+        {"text": "Bucket · Object", "narration": "Our bucket is called {coop-photos|coop dash photos}. Small letters, and a dash between the words. Each file we put in it is an object."},
+        {"text": "Every object has a key", "narration": "Every object has a key. Our pattern is: {farmers / member number / date - crop|farmers, slash, the member number, slash, the date, dash, the crop}. For Peter it is {farmers/M004/2026-12-22-maize.jpg|farmers, slash, M zero zero four, slash, twenty twenty-six, dash, twelve, dash, twenty-two, dash, maize, dot, J P G}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The date: year first",
+      "visual": "5-02/DateSort",
+      "beats": [
+        {"text": "Year - month - day", "narration": "We write the date year first, then month, then day. Then sorting by name also sorts by date. The same idea you met in the spreadsheet and database topics."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The computer is strict",
+      "visual": "5-02/StrictKeys",
+      "beats": [
+        {"text": "small letters · no spaces", "narration": "The computer is strict. Capital M {Maize|maize} and small m maize are two different objects. A space is a real letter too. So we use small letters, no spaces, and a dash between words. Only the member number keeps its capital M, to match the database."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Never reuse a key",
+      "visual": "5-02/SameKey",
+      "beats": [
+        {"text": "Same key = old file replaced", "narration": "Never reuse a key. If you upload a new file with the same key, it replaces the old one. The new grain is poured over the old. A second photo on the same day gets a {-2|dash two} at the end."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Prefix and metadata",
+      "visual": "5-02/PrefixMeta",
+      "beats": [
+        {"text": "Prefix = start of the key", "narration": "The slashes are just part of the label. The start of a key, like {farmers/M004/|farmers slash M zero zero four slash}, is called a prefix. The screen shows it like a folder, to help us."},
+        {"text": "Metadata = the tag", "narration": "Each object also has a small tag called metadata: its size, its type, the date it was uploaded."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Write the key:\nM006 · tomatoes · 9 Feb 2027",
+      "hint": "Our pattern: farmers / member / date - crop",
+      "seconds": 12,
+      "narration": "Pause the video. Write the key for member {M006|M zero zero six}, a tomatoes photo, taken on the ninth of February twenty twenty-seven. Use our pattern. Then press play and check."
+    },
+    {
+      "kind": "show",
+      "heading": "Check your key",
+      "visual": "5-02/KeyAnswer",
+      "props": {
+        "kind": "tomatoes",
+        "facts": ["M006", "9 Feb 2027", "tomatoes"],
+        "parts": [
+          {"t": "farmers/", "label": "area", "at": 0.03},
+          {"t": "M006/", "label": "member", "at": 0.15},
+          {"t": "2027-02-09", "label": "date", "at": 0.36},
+          {"t": "-", "at": 0.74},
+          {"t": "tomatoes", "label": "crop", "at": 0.77},
+          {"t": ".jpg", "label": "type", "at": 0.88}
+        ]
+      },
+      "beats": [
+        {"text": "Year, month, day", "narration": "{farmers/M006/2027-02-09-tomatoes.jpg|Farmers, slash, M zero zero six, slash, twenty twenty-seven, dash, zero two, dash, zero nine, dash, tomatoes, dot, J P G}."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which is a good key?",
+      "picture": {"visual": "5-02/TwoLabels", "props": {"share": 0.71}},
+      "options": ["Peter Maize Photo.JPG", "farmers/M004/2026-12-22-maize.jpg"],
+      "correct": 1,
+      "why": "Member number, date, small letters, no spaces.",
+      "narration": "Which is a good key? A: {Peter Maize Photo.JPG|Peter Maize Photo dot J P G}, with spaces. B: {farmers/M004/2026-12-22-maize.jpg|farmers, slash, M zero zero four, slash, twenty twenty-six, dash, twelve, dash, twenty-two, dash, maize, dot, J P G}.",
+      "reveal": "B. It has the member number and the date, small letters and no spaces. A has spaces, capitals, and no date."
+    },
+    {
+      "kind": "recap",
+      "points": ["Bucket holds objects", "Key = farmers/member/date-crop", "Never reuse a key"],
+      "narration": "A bucket holds objects. Each key follows our pattern: area, member, date, crop. And never reuse a key."
+    },
+    {
+      "kind": "next",
+      "title": "RustFS, hands on",
+      "narration": "Next video: we run a real storage server on a laptop, called RustFS."
+    }
+  ]
+}

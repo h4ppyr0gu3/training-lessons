@@ -84,7 +84,7 @@
         "Add quotes:  =IF(B2=\"Maize\",\"a\",\"b\")"
       ],
       "seconds": 10,
-      "narration": "Pause the video. In an empty cell, type equals IF, B two equals Maize without quotes, then a, then b. See hash NAME. Now add quotes around Maize and watch it work."
+      "narration": "Pause the video. In an empty cell, type {=IF(B2=Maize,\"a\",\"b\")|equals IF, B two equals Maize without quotes, then a, then b}. See hash NAME. Now add quotes around Maize and watch it work."
     },
     {
       "kind": "quiz",

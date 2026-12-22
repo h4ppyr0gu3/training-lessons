@@ -52,7 +52,7 @@
       "beats": [
         {
           "text": "HYPERLINK(where, text)",
-          "narration": "Or use a formula. Equals HYPERLINK, open bracket, in quotes hash Prices dot A one, comma, in quotes Prices, close bracket. The hash means inside this file. The second part is the word to show."
+          "narration": "Or use a formula. {=HYPERLINK(\"#Prices.A1\",\"Prices\")|Equals HYPERLINK, open bracket, in quotes hash Prices dot A one, comma, in quotes Prices, close bracket}. The hash means inside this file. The second part is the word to show."
         }
       ]
     },

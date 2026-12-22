@@ -1,0 +1,86 @@
+{
+  "id": "4.8",
+  "topic": 4,
+  "title": "Changing data safely",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "4-08/PhotocopyBook"},
+      "lines": ["A new secretary starts", "Photocopy the register first", "Lock the copy away"],
+      "takeaway": "That copy is a backup.",
+      "narration": "Before a new secretary starts, a wise co-op photocopies the register book. If something goes wrong, the old copy is still safe. That copy is a backup."
+    },
+    {
+      "kind": "show",
+      "heading": "The disaster",
+      "visual": "4-08/Disaster",
+      "beats": [
+        {"text": "UPDATE … no WHERE", "narration": "Watch this mistake. {UPDATE members SET village = 'Valley'.|UPDATE members, set village equals Valley.} No WHERE. The database does exactly what it is told. Eight rows affected. Everyone now lives in Valley!"},
+        {"text": "Not saved yet? Revert Changes", "narration": "In DB Browser, nothing goes into the file until you press Write Changes. So Revert Changes takes it all back. But after Write Changes, only a backup can save you."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Three safe habits",
+      "visual": "4-08/BackupCopy",
+      "beats": [
+        {"text": "1. Backup first", "narration": "So, three habits. One: backup first. Close DB Browser. Copy {coop.db|coop dot d b}. Give the copy today's date in its name, year-month-day. Keep another copy on a {USB|U S B} stick in a different place."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Three safe habits",
+      "visual": "4-08/SafeUpdate",
+      "beats": [
+        {"text": "2. SELECT first", "narration": "Two: SELECT first. Grace has a new phone. Run {SELECT * FROM members WHERE member_no = 'M003'.|SELECT star FROM members WHERE member number equals M zero zero three.} Exactly one row, Grace. Good."},
+        {"text": "3. UPDATE with the same WHERE", "narration": "Three: copy the same WHERE into the UPDATE. {SET phone = '0700000199'|Set phone equals the new number}, {WHERE member_no = 'M003'.|WHERE member number equals M zero zero three.} The message says one row affected. If it said eight, you would Revert."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "DELETE is the same",
+      "visual": "4-08/DeleteDanger",
+      "beats": [
+        {"text": "No WHERE = EVERY ROW", "narration": "DELETE works the same way, and the danger is the same. DELETE FROM contributions with no WHERE removes every payment. Always SELECT first, then DELETE with the same WHERE."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Joseph (M006) moved to Hillside.\nWrite the 2 safe commands.",
+      "steps": ["Look first", "Then change"],
+      "seconds": 30,
+      "narration": "Pause the video. Joseph Tembo, {M006|M zero zero six}, moved to Hillside. Write the two safe commands: look first, then change."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: Joseph moved",
+      "visual": "4-08/JosephAnswer",
+      "beats": [
+        {"text": "Same WHERE, twice", "narration": "SELECT first, {WHERE member_no = 'M006'.|WHERE member number equals M zero zero six.} Then UPDATE, with the same WHERE."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You pressed Write Changes after a wrong DELETE. What saves you?",
+      "picture": {"visual": "4-08/QuizRestore"},
+      "options": ["Revert Changes", "A backup copy", "Nothing"],
+      "correct": 1,
+      "why": "Close DB Browser and copy the backup back.",
+      "narration": "Question. You pressed Write Changes after a wrong DELETE. What saves you now? A, Revert Changes. B, the backup copy. C, nothing.",
+      "reveal": "B. After Write Changes, Revert cannot help. Close DB Browser and copy the backup back."
+    },
+    {
+      "kind": "recap",
+      "points": ["Backup first", "SELECT first", "Same WHERE, then check the row count"],
+      "narration": "Remember the three habits. Backup first. SELECT first. Then change, with the same WHERE, and check the row count."
+    },
+    {
+      "kind": "next",
+      "title": "Rules that protect data",
+      "narration": "Next video: rules that protect data."
+    }
+  ]
+}

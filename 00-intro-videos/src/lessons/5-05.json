@@ -1,0 +1,79 @@
+{
+  "id": "5.5",
+  "topic": 5,
+  "title": "Private, public and share links",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🔒",
+      "picture": {"visual": "5-05/LockOrStall"},
+      "lines": ["Locked store?", "Or market stall?"],
+      "takeaway": "When to lock, and when to open.",
+      "narration": "The co-op store is locked. Only the store keeper has the key. But the price list on the market board? Everyone may see it. Today: when to lock, and when to open."
+    },
+    {
+      "kind": "show",
+      "heading": "Private: locked",
+      "visual": "5-05/PrivateBucket",
+      "beats": [
+        {"text": "Private = the default", "narration": "A new bucket is private. Only people with the keys can open it. If a stranger types the address of Peter's photo, the server says: Access Denied. Good. The store is locked."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Public: open to all",
+      "visual": "5-05/PublicBucket",
+      "beats": [
+        {"text": "Public = anyone, no password", "narration": "Public means anyone who knows the address can open it, with no password and no time limit. Use it only for things like the price list. Never for people's photos."},
+        {"text": "Copies can't be taken back", "narration": "Once a photo is public, anyone can copy it. You cannot take the copies back."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The gate pass",
+      "visual": "5-05/GatePass",
+      "beats": [
+        {"text": "Share link = gate pass", "narration": "The extension officer needs to see Peter's photo. We don't give her the store keeper's key. We give her a gate pass, valid until five o'clock. On a computer, the gate pass is a share link."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The share link",
+      "visual": "5-05/ShareLink",
+      "beats": [
+        {"text": "Anyone · until it expires", "narration": "Anyone who has the link can open that one file, until it expires. After that, the server says: request has expired. A link can last one week at most. Choose a short time, and send it only to the right person."},
+        {"text": "Change one letter → refused", "narration": "The link has a secret signature in it. If anyone changes even one letter, the server refuses it: the signature does not match. A forged gate pass does not work."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make a 1-hour share link",
+      "picture": {"visual": "5-05/ExpiryBoxes"},
+      "hint": "Click your photo first. Then open the link in a private browser window.",
+      "seconds": 12,
+      "narration": "Pause the video. In the console, click your photo. Under Temporary {URL|U R L} Expiration, set zero days, one hour, zero minutes. Click Generate {URL|U R L} and copy the link. Open it in a private browser window. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Who can open a share link?",
+      "picture": {"visual": "5-05/Forwarded", "props": {"share": 0.525}},
+      "options": ["Only the person you sent it to", "Anyone who has the link, until it expires"],
+      "correct": 1,
+      "why": "The link itself is the pass. So keep the time short.",
+      "narration": "Who can open a share link? A: only the person you sent it to. B: anyone who has the link, until it expires.",
+      "reveal": "B. The link itself is the pass. If it is forwarded, the next person can open it too. So keep the time short."
+    },
+    {
+      "kind": "recap",
+      "points": ["Private, unless there's a good reason", "Never make people's photos public", "Share links: short time, right person"],
+      "narration": "Keep buckets private unless there is a good reason. Never make people's photos public. Share links: a short time, to the right person."
+    },
+    {
+      "kind": "next",
+      "title": "Keeping files safe",
+      "narration": "Next video: keeping files safe, with versions and backups."
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "id": "4.10",
+  "topic": 4,
+  "title": "Why duplication hurts",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "picture": {
+        "visual": "4-10/TwoJohns"
+      },
+      "lines": [
+        "One friend",
+        "Two numbers",
+        "Which one is right?"
+      ],
+      "takeaway": "One fact in many places = trouble",
+      "narration": "Have you ever had a friend with two numbers in your phone? Which one is right? You must ask him. A book that writes one fact in many places has the same problem."
+    },
+    {
+      "kind": "show",
+      "heading": "Everything in one sheet",
+      "visual": "4-10/LongSheet",
+      "beats": [
+        {
+          "text": "1 row = 1 payment",
+          "narration": "A clerk kept everything in one sheet. Every row is one payment. But each row also copies the member's name, village and phone. John has paid for three years: his phone is written on fifty rows."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "John gets a new phone",
+      "visual": "4-10/UpdateProblem",
+      "beats": [
+        {
+          "text": "Changed 49. Missed 1.",
+          "narration": "John gets a new phone. The clerk changes it, row by row. Forty-nine rows. She misses the fiftieth. Now the book says two different things. Two truths, and we cannot tell which is right. This is the update problem."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Samuel joins today",
+      "visual": "4-10/InsertProblem",
+      "beats": [
+        {
+          "text": "No payment = no place",
+          "narration": "Samuel joins today. He has not paid yet. Where do we write him? Every row is a payment. We would have to invent a fake payment row. This is the insert problem."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One wrong payment",
+      "visual": "4-10/DeleteProblem",
+      "beats": [
+        {
+          "text": "Delete a payment → lose a member",
+          "narration": "Joseph has only one row: his {400|four hundred} payment. It was typed by mistake, so the clerk deletes it. Where is Joseph now? Gone. His name, his phone and his crops were only on that row. This is the delete problem."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One cause, one cure",
+      "visual": "4-10/OneFact",
+      "beats": [
+        {
+          "text": "One fact, one place",
+          "narration": "All three problems have one cause. Facts about different things are mixed in one row: a payment, a member, a village, crops. The fix: one fact, one place. John's phone lives on his member card only."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Which facts repeat?\nWhat could go wrong?",
+      "picture": {
+        "visual": "4-10/MarketBook"
+      },
+      "seconds": 25,
+      "narration": "Pause the video. A market book writes the price list and the buyer's phone on every sale. Which facts repeat? What could go wrong?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the market book",
+      "visual": "4-10/MarketAnswer",
+      "beats": [
+        {
+          "text": "Phone: trouble · Price: history",
+          "narration": "The buyer's phone repeats. Miss one row when it changes, and the book disagrees with itself. The price on the day of a sale is history, so it may stay."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Joseph's only payment row is deleted. What else is lost?",
+      "picture": {
+        "visual": "4-10/JosephRow"
+      },
+      "options": [
+        "Nothing",
+        "Joseph: name, phone, crops"
+      ],
+      "correct": 1,
+      "why": "those facts were only on that row. The delete problem.",
+      "narration": "Question. Joseph's only payment row is deleted. What else is lost? A, nothing. B, Joseph himself: his name, phone and crops.",
+      "reveal": "B. That is the delete problem."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Update: change one row, miss another",
+        "Insert: no place for a new member",
+        "Delete: lose more than you wanted",
+        "The cure: one fact, one place"
+      ],
+      "narration": "Remember. Repeated facts cause the update, insert and delete problems. The cure: one fact, one place."
+    },
+    {
+      "kind": "next",
+      "title": "Normalisation",
+      "narration": "Next video: normalisation. One fact, one place."
+    }
+  ]
+}

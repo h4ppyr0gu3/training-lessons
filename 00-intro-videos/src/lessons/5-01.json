@@ -1,0 +1,65 @@
+{
+  "id": "5.1",
+  "topic": 5,
+  "title": "Where do photos live?",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "picture": {"visual": "5-01/PhonePhoto"},
+      "lines": ["Yellow maize leaves", "One photo on a phone", "The co-op wants to keep it"],
+      "takeaway": "Where does the photo go?",
+      "narration": "Peter's maize leaves are turning yellow. He takes a photo with his phone. The co-op wants to keep it. But where? You already know the answer. You just don't know it yet."
+    },
+    {
+      "kind": "show",
+      "heading": "Why not in the register?",
+      "visual": "5-01/RegisterPhotos",
+      "beats": [
+        {"text": "Register = short facts", "narration": "Think of the co-op's register book. Each line is short. A member number. A name. A village. A date. The database is the same: one short line for each fact."},
+        {"text": "A photo is heavy", "narration": "Now look at a photo. To the computer, one photo is like a thick bundle of paper. A short video is like ten bundles. Imagine gluing all of them into the register book."},
+        {"text": "Heavy · slow · risky", "narration": "The book becomes too heavy to carry. It is slow to open and slow to search. Copying it for a backup takes all day. And if the book is damaged, we lose the names and the photos together."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Use the store room",
+      "visual": "5-01/StoreToBucket",
+      "beats": [
+        {"text": "Sacks go in the store room", "narration": "So we do what every co-op does with grain. The sacks do not go inside the register. They go in the store room. Each sack has a label painted on it. The register writes down the label."},
+        {"text": "Store = bucket · Label = key", "narration": "On a computer, the store room is called a bucket. Each file in it is an object, like one sack. The label on the sack is called the key. The register is our database."},
+        {"text": "Read the key → fetch the file", "narration": "Remember this one picture. The database keeps the key. The bucket keeps the file. To see the photo, read the key, then fetch the file."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Name 3 heavy files.",
+      "hint": "Look at your phone, or think of your co-op.",
+      "picture": {"visual": "5-01/HeavyDrift"},
+      "seconds": 10,
+      "narration": "Pause the video. Look at your phone or think of your co-op. Name three kinds of heavy files that should go in a bucket, not in the register. Say them out loud. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does the database keep for Peter's photo?",
+      "picture": {"visual": "5-01/WhatIsKept", "props": {"share": 0.6}},
+      "options": ["The whole photo", "The key, plus who and when"],
+      "correct": 1,
+      "why": "The heavy photo stays in the bucket.",
+      "narration": "Question. What does the database keep for Peter's photo? A: the whole photo. B: the photo's key, with who and when. Think.",
+      "reveal": "B. The database keeps short facts and the key. The heavy photo stays in the bucket."
+    },
+    {
+      "kind": "recap",
+      "points": ["Heavy files → bucket", "Database → short facts + key", "Key = label on the sack"],
+      "narration": "Heavy files go in the bucket. The database keeps short facts and the key. The key is the label on the sack."
+    },
+    {
+      "kind": "next",
+      "title": "Buckets, objects and keys",
+      "narration": "Next video: buckets, objects and keys. How to write a good label."
+    }
+  ]
+}

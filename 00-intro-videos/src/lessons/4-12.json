@@ -1,0 +1,139 @@
+{
+  "id": "4.12",
+  "topic": 4,
+  "title": "The normal forms in plain words",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📖",
+      "picture": {
+        "visual": "4-12/Promise"
+      },
+      "lines": [
+        "In court: the truth",
+        "the whole truth",
+        "In a table: the key"
+      ],
+      "takeaway": "The key, the whole key, and nothing but the key",
+      "narration": "In court, a witness promises: the truth, the whole truth, and nothing but the truth. A good table makes a promise too: the key, the whole key, and nothing but the key."
+    },
+    {
+      "kind": "show",
+      "heading": "Three gates",
+      "visual": "4-12/ThreeGates",
+      "beats": [
+        {
+          "text": "1NF · 2NF · 3NF",
+          "narration": "Picture three gates. At each gate, one kind of mess is taken out."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Gate 1: one value per box",
+      "visual": "4-12/GateOne",
+      "beats": [
+        {
+          "text": "1NF",
+          "narration": "First gate, first normal form. One value in each box, and no repeating columns. {“maize, beans”|Maize comma beans} in one cell? Not allowed. {crop1, crop2, crop3|Crop one, crop two, crop three}? Not allowed. They become rows in {member_crops|member crops}."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Gate 2: the WHOLE key",
+      "visual": "4-12/GateTwo",
+      "beats": [
+        {
+          "text": "2NF",
+          "narration": "Second gate: every column depends on the whole key. In {member_crops|member crops}, the key is a pair: member number plus crop. Acres needs both: Amina has two acres of maize, one of beans. So acres stays. The member's name needs only half the key. So the name leaves."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Gate 3: nothing BUT the key",
+      "visual": "4-12/GateThree",
+      "beats": [
+        {
+          "text": "3NF",
+          "narration": "Third gate: nothing but the key. Is district a fact about the member? No. Everyone in Riverside is in North district. District depends on the village. So it moves to a small villages table."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Out the other side",
+      "visual": "4-12/FiveTables",
+      "beats": [
+        {
+          "text": "5 tidy tables",
+          "narration": "Out of the last gate come five tidy tables. Each one is about one thing. Each fact lives in one place."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "When is repeating fine?",
+      "visual": "4-12/CopiesFine",
+      "beats": [
+        {
+          "text": "Store once. Copies are for reading.",
+          "narration": "Is repeating ever fine? Yes, for reading: a printed report, a file for the bank, a view made fresh each time. And history, like the price on the day of a sale. The true copy still lives in one place."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Which table gets “acres”? Why?",
+      "picture": {
+        "visual": "4-12/AcresWaits"
+      },
+      "seconds": 25,
+      "narration": "Pause the video. Acres: does it go in members, in crops, or in {member_crops|member crops}? Say why."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: member_crops",
+      "visual": "4-12/AcresAnswer",
+      "beats": [
+        {
+          "text": "It needs the whole key",
+          "narration": "{member_crops|Member crops}. Acres depends on the member and the crop together: the whole key."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "District written on every member row breaks which rule?",
+      "picture": {
+        "visual": "4-12/GatesQuiz"
+      },
+      "options": [
+        "1NF",
+        "2NF",
+        "3NF"
+      ],
+      "correct": 2,
+      "why": "district depends on the village, not on the member.",
+      "narration": "Question. District written on every member row. Which rule does it break? A, first normal form. B, second. C, third.",
+      "reveal": "C, third normal form. District depends on the village, not on the member. Nothing but the key."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "1NF: one value per box",
+        "2NF: the whole key",
+        "3NF: nothing but the key"
+      ],
+      "narration": "Remember. First: one value per box. Second: depend on the whole key. Third: nothing but the key."
+    },
+    {
+      "kind": "next",
+      "title": "Keys and links",
+      "narration": "Next video: keys and links, the strings between tables."
+    }
+  ]
+}

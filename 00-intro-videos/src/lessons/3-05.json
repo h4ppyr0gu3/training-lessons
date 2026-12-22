@@ -45,7 +45,7 @@
         },
         {
           "text": "=A4*$B$1 🔒",
-          "narration": "Pin the price board with dollar signs: dollar B, dollar one. Now copy again. The kilos move with each row. The price stays pinned to B one. The dollar sign here is not money. It is only a pin."
+          "narration": "Pin the price board with dollar signs: {$B$1|dollar B, dollar one}. Now copy again. The kilos move with each row. The price stays pinned to B one. The dollar sign here is not money. It is only a pin."
         },
         {
           "text": "45 → 50 · 2700 → 3000",
@@ -78,7 +78,7 @@
       "beats": [
         {
           "text": "=A9*$B$1 → 2700",
-          "narration": "A9 times dollar B, dollar one. Sixty times forty-five is two thousand seven hundred."
+          "narration": "{A9*$B$1|A9 times dollar B, dollar one}. Sixty times forty-five is two thousand seven hundred."
         }
       ]
     },

@@ -1,0 +1,94 @@
+{
+  "id": "4.2",
+  "topic": 4,
+  "title": "Tables, rows and columns",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "4-02/PageToGrid"},
+      "lines": ["Headings at the top.", "One line for each member."],
+      "takeaway": "The register → a table",
+      "narration": "You know the members page of the register book. Headings at the top: name, village, phone. One line for each member. A database keeps the same page. It calls it a table."
+    },
+    {
+      "kind": "show",
+      "heading": "The parts of a table",
+      "visual": "4-02/TableParts",
+      "beats": [
+        {"text": "Table · Row · Column", "narration": "The whole members book is one table. One line, one member, is a row. A row is also called a record. Each heading is a column, also called a field. Our members table has eight rows and five columns."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every column gets a type",
+      "visual": "4-02/TypeStory",
+      "beats": [
+        {"text": "Choose the types first", "narration": "In a spreadsheet you can type anything in any cell. In a database, every column has a type, chosen before the first row is written. Like printing the headings before the first member signs."},
+        {"text": "TEXT · INTEGER · REAL", "narration": "Names, villages and phone numbers are TEXT. We never add phone numbers, and text keeps the first zero. Whole numbers, like {500|five hundred}, are INTEGER. Numbers with a point, like {37.5|thirty-seven point five} kilos, are REAL."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Dates",
+      "visual": "4-02/DateSort",
+      "beats": [
+        {"text": "year-month-day", "narration": "SQLite has no date type. So we write dates as text: year, then month, then day. The fifteenth of March {2026|twenty twenty-six} is {2026-03-15|two zero two six, dash, zero three, dash, one five}."},
+        {"text": "Sorting works", "narration": "Then sorting also works. Put the day first, and the order goes wrong: January comes last."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Yes or no",
+      "visual": "4-02/WaterPoints",
+      "beats": [
+        {"text": "Yes = 1 · No = 0", "narration": "SQLite has no yes or no type either. Is the borehole working? We write one for yes, zero for no."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The command",
+      "visual": "4-02/CreateTable",
+      "beats": [
+        {"text": "CREATE TABLE", "narration": "In DB Browser, one command makes the table: CREATE TABLE members. One line per column: its name, then its type. Then press {Ctrl+S|Control S} to save."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Which type for each column?",
+      "picture": {"visual": "4-02/TypeGuess"},
+      "seconds": 25,
+      "narration": "Pause the video. Choose a type for each column: number of goats, phone number, date of a sale, and is the borehole working."
+    },
+    {
+      "kind": "show",
+      "heading": "Answers",
+      "visual": "4-02/TypeAnswers",
+      "beats": [
+        {"narration": "Goats, INTEGER. Phone, TEXT. Date, TEXT, year-month-day. Borehole working, INTEGER, one or zero."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which type for a phone number?",
+      "picture": {"visual": "4-02/PhoneZero"},
+      "options": ["INTEGER", "TEXT", "REAL"],
+      "correct": 1,
+      "why": "We never add phone numbers, and a number loses its first 0.",
+      "narration": "Question. What type do we use for a phone number? A, INTEGER. B, TEXT. C, REAL.",
+      "reveal": "B, TEXT. We never add phone numbers, and as a number it would lose its first zero."
+    },
+    {
+      "kind": "recap",
+      "points": ["Table = one book", "Row = one line", "Every column has a type", "Dates: year-month-day"],
+      "narration": "Remember. A table is one book. A row is one line. Every column has a type, and dates are year-month-day."
+    },
+    {
+      "kind": "next",
+      "title": "Asking questions with SELECT",
+      "narration": "Next video: asking questions with SELECT."
+    }
+  ]
+}

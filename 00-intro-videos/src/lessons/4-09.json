@@ -1,0 +1,115 @@
+{
+  "id": "4.9",
+  "topic": 4,
+  "title": "Rules that protect data",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "💂🏾",
+      "picture": {
+        "visual": "4-09/StampNo"
+      },
+      "lines": [
+        "No name? Refused.",
+        "−50? Refused.",
+        "She never gets tired."
+      ],
+      "takeaway": "The clerk at the gate",
+      "narration": "The treasurer refuses a payment slip with no name. She refuses {−50|minus fifty}. She does not get tired. A database has rules like her, and they sit right at the gate."
+    },
+    {
+      "kind": "show",
+      "heading": "A sign, or a gate?",
+      "visual": "4-09/SignOrGate",
+      "beats": [
+        {
+          "text": "Spreadsheet: a sign on the door",
+          "narration": "In the spreadsheet, data validation was like a sign on the door. Helpful, but anyone could paste around it, or delete it. In a database, the rules are part of the table. Nobody gets round them."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The clerk at the gate",
+      "visual": "4-09/RuleGate",
+      "beats": [
+        {
+          "text": "NOT NULL = must be written",
+          "narration": "{NOT NULL|not null} means the value must be written. A new member with no name walks to the gate. Refused. The message says: {NOT NULL constraint failed: members.full_name|not null constraint failed, members dot full name}."
+        },
+        {
+          "text": "UNIQUE = never twice",
+          "narration": "{UNIQUE|unique} means never the same value twice. The primary key is unique too. A second member {M001|M zero zero one}? Refused: {UNIQUE|unique} constraint failed."
+        },
+        {
+          "text": "CHECK (amount > 0)",
+          "narration": "{CHECK|check} tests a condition. Amount must be bigger than zero, so {−50|minus fifty} is refused. Method must be exactly cash or mobile money. So Cash with a capital C is refused too. In the spreadsheet, Cash and cash both got in, and the totals came out wrong."
+        },
+        {
+          "text": "REFERENCES = must exist",
+          "narration": "The foreign key checks the link. A payment for {M099|M zero nine nine}? No such member. Refused: {FOREIGN KEY|foreign key} constraint failed."
+        },
+        {
+          "text": "The error tells you which rule",
+          "narration": "Do not fear the error message. Read it aloud. It is the clerk saying which rule said no. Fix the value and try again. A good row, {M008|M zero zero eight} paying {500|five hundred} by mobile money, passes."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "A payment of 0.\nWhich rule says no?",
+      "picture": {
+        "visual": "4-09/ZeroWaits",
+        "props": {
+          "seconds": 25
+        }
+      },
+      "seconds": 25,
+      "narration": "Pause the video. Someone types a payment of zero. Which rule refuses it?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the CHECK rule",
+      "visual": "4-09/ZeroAnswer",
+      "beats": [
+        {
+          "text": "0 is not bigger than 0",
+          "narration": "The {CHECK|check} rule. Zero is not bigger than zero."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which rule stops “Cash” with a capital C?",
+      "picture": {
+        "visual": "4-09/CapitalC"
+      },
+      "options": [
+        "NOT NULL",
+        "CHECK",
+        "UNIQUE"
+      ],
+      "correct": 1,
+      "why": "only 'cash' or 'mobile money' is allowed.",
+      "narration": "Question. Which rule stops Cash with a capital C? A, {NOT NULL|not null}. B, {CHECK|check}. C, {UNIQUE|unique}.",
+      "reveal": "B, {CHECK|check}. The rule allows only exactly cash or mobile money."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "NOT NULL → must be written",
+        "UNIQUE → never twice",
+        "CHECK → must pass a test",
+        "REFERENCES → the link must exist"
+      ],
+      "narration": "Remember. {NOT NULL|not null}: must be written. {UNIQUE|unique}: never twice. {CHECK|check}: must pass a test. {REFERENCES|references}: the link must exist. Write the rules when you create the table."
+    },
+    {
+      "kind": "next", "end": true,
+      "title": "Next topic: Storage buckets",
+      "narration": "That is the end of the database videos. Next topic: storage buckets, where the photos go."
+    }
+  ]
+}

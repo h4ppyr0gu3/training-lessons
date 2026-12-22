@@ -1,0 +1,86 @@
+{
+  "id": "4.5",
+  "topic": 4,
+  "title": "Finding text: =, LIKE, ILIKE",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🔎",
+      "picture": {"visual": "4-05/NameCardsHook"},
+      "lines": ["John", "JOHN", "john + a hidden space"],
+      "takeaway": "One man. Three different words.",
+      "narration": "Remember these name cards? John. JOHN in capitals. And john in small letters, with a hidden space at the end. To you, one man. To the computer, three different words."
+    },
+    {
+      "kind": "show",
+      "heading": "Equals",
+      "visual": "4-05/EqualsSearch",
+      "beats": [
+        {"text": "= is exact", "narration": "Equals is exact. Capitals count and spaces count. {name = 'John'|Name equals John}, with a capital J, finds only John. {name = 'john'|Name equals john} in small letters finds nothing at all, because the only small john has a space."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Searching with a pattern",
+      "visual": "4-05/Wildcards",
+      "beats": [
+        {"text": "% = any letters", "narration": "LIKE searches with a pattern. The percent sign {(%) |}means any letters, any number of them, even none. So {'jo%'|J O percent} means: starts with {jo|j o}."},
+        {"text": "_ = exactly one letter", "narration": "The underscore {(_) |}means exactly one letter. {'J_hn'|J, underscore, H N} matches John: J, one letter, then {hn|H N}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Capitals: a surprise",
+      "visual": "4-05/TwoDatabases",
+      "beats": [
+        {"text": "SQLite: LIKE ignores capitals (A to Z)", "narration": "Now an important surprise. In SQLite, the database in DB Browser, LIKE ignores capitals for the letters A to Z. So {LIKE 'jo%'|LIKE J O percent} finds John, JOHN, john with the space, Joan and josephine."},
+        {"text": "PostgreSQL: LIKE checks · ILIKE ignores", "narration": "In PostgreSQL, the big shared database, LIKE checks capitals. The same search finds only john with the space, and josephine. To ignore capitals there, use {ILIKE|eye like}. I for insensitive. But SQLite does not know {ILIKE|eye like}. It gives an error."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The safe way",
+      "visual": "4-05/TrimLower",
+      "beats": [
+        {"text": "LOWER(TRIM(name)) works everywhere", "narration": "One way works in every database. TRIM cuts the spaces off the ends. LOWER makes small letters. Then compare. {LOWER(TRIM(name)) = 'john'|LOWER of TRIM of name equals john} finds all three Johns. Never assume. Test with John and john."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "In SQLite, which cards does\nLIKE 'J_hn' find?",
+      "picture": {"visual": "4-05/TryCards"},
+      "seconds": 25,
+      "narration": "Pause the video. In SQLite, which name cards does {LIKE 'J_hn'|LIKE J underscore H N} find?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: LIKE 'J_hn' in SQLite",
+      "visual": "4-05/TryAnswer",
+      "beats": [
+        {"text": "John and JOHN", "narration": "John and JOHN. Not john with the space: the space makes it five letters."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "PostgreSQL: does LIKE 'grace%' find \"Grace Mwangi\"?",
+      "picture": {"visual": "4-05/QuizGrace"},
+      "options": ["Yes", "No"],
+      "correct": 1,
+      "why": "PostgreSQL's LIKE checks capitals. Use ILIKE, or LOWER.",
+      "narration": "Question. In PostgreSQL, does {LIKE 'grace%'|LIKE grace percent}, in small letters, find Grace Mwangi? A, yes. B, no.",
+      "reveal": "B, no. PostgreSQL's LIKE checks capitals. Use {ILIKE|eye like}, or LOWER."
+    },
+    {
+      "kind": "recap",
+      "points": ["=  is exact", "%  many letters   ·   _  one letter", "Capitals: test it!"],
+      "narration": "Remember. Equals is exact. Percent means any letters, underscore means one letter. Capitals depend on the database, so test it."
+    },
+    {
+      "kind": "next",
+      "title": "Counting and totals",
+      "narration": "Next video: counting and totals."
+    }
+  ]
+}

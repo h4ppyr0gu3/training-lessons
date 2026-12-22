@@ -1,0 +1,92 @@
+{
+  "id": "4.4",
+  "topic": 4,
+  "title": "Asking questions with SELECT",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🗃️",
+      "picture": {"visual": "4-04/SecretaryBox"},
+      "lines": ["“Secretary, show me", "everyone from Riverside.”", "She hands you 3 cards."],
+      "takeaway": "Asking a database = a query",
+      "narration": "You ask the secretary: show me everyone from Riverside. She looks through the cards and hands you three. Asking a database works the same way. It is called a query."
+    },
+    {
+      "kind": "show",
+      "heading": "Ask for what you want",
+      "visual": "4-04/QueryBuild",
+      "beats": [
+        {"text": "SELECT … FROM …", "narration": "Every question starts with SELECT. It means: show me. Then the columns: {full_name|full name} and phone. Then FROM members: from the members table."},
+        {"text": "WHERE = only these rows", "narration": "{WHERE village = 'Riverside'.|WHERE village equals Riverside.} Only the rows where this is true come back. Like the if in Python. Riverside is text, so it goes in single quotes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Run it",
+      "visual": "4-04/RunIt",
+      "beats": [
+        {"text": "Ctrl + Return", "narration": "In DB Browser, type it in Execute SQL and press Control and Return. The answer: Amina Okello, Peter Phiri and Esther Njeri, with their phones."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "More ways to choose",
+      "visual": "4-04/CompareRows",
+      "beats": [
+        {"text": "=  >  <  AND  OR  BETWEEN", "narration": "You can compare numbers too. Amount bigger than or equal to {500|five hundred} gives eight payments. Dates written year-month-day compare the same way: {paid_on|paid on} from the first of June gives four payments."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sort, then cut",
+      "visual": "4-04/SortCut",
+      "beats": [
+        {"text": "ORDER BY … LIMIT 3", "narration": "ORDER BY sorts. DESC means biggest first, newest first. LIMIT {3|three} means only the first three lines. The three newest members are Samuel Mensah, Esther Njeri and Joseph Tembo."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The fixed order",
+      "visual": "4-04/WordOrder",
+      "beats": [
+        {"narration": "The words always come in this order. Show me, from, only where, sorted by, only the first."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Write the query:\nnames of all members\nfrom Hillside.",
+      "hint": "Then run it in DB Browser: Ctrl + Return",
+      "seconds": 30,
+      "narration": "Pause the video. Write a query for the names of all members from Hillside. Then run it in DB Browser."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: Hillside",
+      "visual": "4-04/HillsideAnswer",
+      "beats": [
+        {"text": "3 names", "narration": "SELECT {full_name|full name} FROM members WHERE {village = 'Hillside'.|village equals Hillside.} John Banda, Mary Achieng and Samuel Mensah."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does LIMIT 3 do?",
+      "options": ["Shows only the first 3 rows", "Shows rows with amount 3", "Sorts by 3 columns"],
+      "correct": 0,
+      "why": "It cuts after 3 lines. ORDER BY first chooses which 3.",
+      "narration": "Question. What does LIMIT {3|three} do? A, shows only the first three rows. B, shows rows with amount three. C, sorts by three columns.",
+      "reveal": "A. LIMIT cuts the answer after three lines. Use ORDER BY first to choose which three."
+    },
+    {
+      "kind": "recap",
+      "points": ["SELECT shows columns", "WHERE chooses rows", "ORDER BY sorts, LIMIT cuts"],
+      "narration": "Remember. SELECT shows columns. WHERE chooses rows. ORDER BY sorts, and LIMIT keeps only the first lines."
+    },
+    {
+      "kind": "next",
+      "title": "Finding text",
+      "narration": "Next video: finding text with equals, LIKE and ILIKE."
+    }
+  ]
+}

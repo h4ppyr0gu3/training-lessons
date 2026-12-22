@@ -21,7 +21,7 @@
         {"text": "Prompt = I am ready", "narration": "The code way is called the terminal. You type a command, press enter, and the computer answers in words. The short line with the blinking cursor is the prompt. It says: I am ready. It also shows where you are. The wavy line means your home folder."},
         {"text": "pwd = where am I?", "narration": "Type {pwd|P W D} and press enter. It means print working directory. Tell me which folder I am in. The answer: slash home slash amina. Your own room."},
         {"text": "ls = list", "narration": "Type {ls|L S}. It means list. Show me what is in this folder. Desktop, Documents, Pictures. The same folders you see with the mouse, seen with words. On Windows, dir does the same."},
-        {"text": "mkdir = make a folder", "narration": "Make dir programs. Make a new folder called programs. Type {ls|L S} again. There it is."},
+        {"text": "mkdir = make a folder", "narration": "{mkdir programs|Make dir programs}. Make a new folder called programs. Type {ls|L S} again. There it is."},
         {"text": "cd = go in · cd .. = out", "narration": "{cd programs|C D programs}. Change directory: walk into the folder. Look, the prompt changed. Now {“cd ..”|C D, space, dot dot}. Two dots mean the folder above. The prompt is back home."}
       ]
     },

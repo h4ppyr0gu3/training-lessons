@@ -10,8 +10,8 @@ export const course = [
 		['Writer: tables, pictures, PDF', ['1.15'], 7], ['Text, numbers and capitals', ['1.9', '1.10'], 8], ['The internet and links', ['1.11', '1.16'], 9], ['Staying safe', ['1.12'], 10]]},
 	{n: 2, name: 'Programming', why: 'Make a game, then the same calculator in blocks and in Python.', need: 'Scratch and Thonny (both free, both work offline)', sheets: ['programming-words-and-robot-game', 'terminal-cheat-sheet', 'python-cheat-sheet', 'common-errors-and-fixes', 'python-practice-projects'], steps: [
 		['What is a program?', ['2.1'], 1], ['Steps in order', ['2.2'], 2], ['Loops and decisions', ['2.3', '2.4'], 3], ['First steps in Scratch', ['2.5'], 4],
-		['Build a game and a calculator', ['2.6', '2.7'], 5], ['The terminal', ['2.8'], 6], ['First steps in Python', ['2.9', '2.10', '2.11'], 7], ['If, loops and lists', ['2.13'], 8],
-		['Types and errors', ['2.12', '2.14'], 9], ['Your own projects', [], 10], ['Extra: micro:bit', [], 11], ['Check yourself', [], 'final-check']]},
+		['Build a game and a calculator', ['2.6', '2.7'], 5], ['The terminal', ['2.8'], 6], ['First steps in Python', ['2.9', '2.10', '2.11'], 7], ['If, loops and lists', ['2.12', '2.13'], 8],
+		['Types and errors', ['2.14'], 9], ['Your own projects', [], 10], ['Extra: micro:bit', [], 11], ['Check yourself', [], 'final-check']]},
 	{n: 3, name: 'Spreadsheets', why: 'Let formulas do the work of the record book.', need: 'LibreOffice Calc (free)', sheets: ['spreadsheet-basics-step-by-step', 'formula-cheat-sheet', 'practice-exercises-with-answers'], steps: [
 		['Cells, rows and columns', ['3.1', '3.2'], 1], ['Your first formulas', ['3.3'], 2], ['SUM, copying and $', ['3.4', '3.5'], 3], ['Sort, filter and charts', [], 4],
 		['Sheet tabs and links', ['3.16', '3.17'], 5], ['IF, and error messages', ['3.6', '3.14'], 6], ['Totals with conditions', ['3.7'], 7], ['Lookups', ['3.8'], 8],
@@ -28,7 +28,7 @@ export const course = [
 	{n: 7, name: 'How the Internet Works', why: 'What really happens when a phone goes online.', need: 'A computer with a terminal', sheets: ['internet-words-and-pictures', 'network-commands-cheat-sheet', 'role-play-cards'], steps: [
 		['What is a network?', ['7.1'], 1], ['Addresses', ['7.2'], 2], ['Packets and routers', ['7.3', '7.4'], 3], ['DNS: the phonebook', ['7.5'], 4], ['Clients, servers and ports', ['7.6'], 5], ['Speed and data', ['7.7'], 6], ['Wi-Fi, mobile data and safety', [], 7]]},
 	{n: 8, name: 'How Websites Work', why: 'Build a page for the co-op, and learn what makes it easy to use.', need: 'A text editor and a browser', sheets: ['web-page-cheat-sheet', 'farm-site-build-card', 'flask-coop-app-build-card'], steps: [
-		['From address to page', ['8.1', '8.2'], 1], ['HTML: your first page', ['8.3', '8.6'], 2], ['Lists, pictures, links, tables', ['8.9'], 3], ['CSS: the paint', ['8.4'], 4], ['JavaScript: a calculator', ['8.5'], 5],
+		['From address to page', ['8.1', '8.2'], 1], ['HTML: your first page', ['8.3'], 2], ['Lists, pictures, links, tables', ['8.9'], 3], ['CSS: the paint', ['8.4'], 4], ['JavaScript: a calculator', ['8.5', '8.6'], 5],
 		['Hover, focus and cursors', ['8.10', '8.11'], 6], ['Front end and back end', ['8.7'], 7], ['A small back end', [], 8], ['Going online', ['8.8'], 9]]},
 	{n: 9, name: 'Docker', why: 'Pack your whole system so it runs the same everywhere.', need: 'Docker (free) and 8 GB of memory', sheets: ['docker-words-and-pictures', 'docker-cheat-sheet', 'compose-project-build-card'], steps: [
 		['Why containers?', ['9.1', '9.2'], 1], ['First commands', ['9.3'], 2], ['Images and containers', [], 3], ['Ports', ['9.4'], 4], ['Volumes: keeping data', ['9.5'], 5], ['Your own image', ['9.6'], 6], ['Compose: the whole system', ['9.7'], 7], ['Good habits', [], 8]]},

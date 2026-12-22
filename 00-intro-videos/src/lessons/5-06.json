@@ -1,0 +1,88 @@
+{
+  "id": "5.6",
+  "topic": 5,
+  "title": "Keeping files safe",
+  "accent": "#A63D57",
+  "soft": "#F6DCE2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌱",
+      "picture": {"visual": "5-06/TwoVillages"},
+      "lines": ["Keep seed", "in two places"],
+      "takeaway": "Files are the same.",
+      "narration": "A wise farmer never keeps all the seed in one place. If the store burns, there is seed in another village. Files are the same."
+    },
+    {
+      "kind": "show",
+      "heading": "Keep the old copy",
+      "visual": "5-06/Versions",
+      "beats": [
+        {"text": "Versioning keeps the old copy", "narration": "Someone uploads a new photo with the same key. Without versioning, the old photo is gone. With versioning switched on when you create the bucket, the bucket keeps the old copy in the back, as an older version."},
+        {"text": "Click photo → Versions", "narration": "Click the photo, click Versions, and you can download it again."},
+        {"text": "Delete = a “removed” note", "narration": "With versioning on, even a delete only puts a note on top that says removed. The old versions are still there."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A copy in a second place",
+      "visual": "5-06/Backup",
+      "beats": [
+        {"text": "rclone copy → backup", "narration": "Versioning does not help if the laptop breaks. So we copy the whole bucket to a second place, like a {USB|U S B} stick, with a program called {rclone|R clone}. Then we check the copy. A backup you have never checked is only a hope."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Three, two, one",
+      "visual": "5-06/ThreeTwoOne",
+      "beats": [
+        {"text": "3 copies · 2 kinds · 1 elsewhere", "narration": "Remember three, two, one. Three copies. On two different kinds of storage. With one copy in another place."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Copy, not sync",
+      "visual": "5-06/CopySync",
+      "beats": [
+        {"text": "Backup: use copy", "narration": "For backups use copy. Another command, sync, can delete files in the backup. If the first store is empty by mistake, sync empties the backup too."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Good keys, good manners",
+      "visual": "5-06/SafeKeys",
+      "beats": [
+        {"text": "Member + date + crop", "narration": "Keys that never clash use the member number, the date and the crop, and a {-2|dash two} for a second photo."},
+        {"text": "No names, no phone numbers", "narration": "Never put names or phone numbers in keys. Ask before you photograph people, and delete on request."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Where are your phone's photos copied?",
+      "picture": {"visual": "5-06/SecondCopy"},
+      "hint": "Phone lost = photos lost? Tell a partner.",
+      "seconds": 12,
+      "narration": "Pause the video. Think about the photos on your phone. Is there a second copy anywhere else? If you lost the phone today, would you lose them? Tell a partner. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command is safer for a backup?",
+      "picture": {"visual": "5-06/CopySyncQuiz", "props": {"share": 0.59}},
+      "options": ["rclone copy", "rclone sync"],
+      "correct": 0,
+      "why": "Copy only adds files. Sync can delete files in the backup.",
+      "narration": "Which command is safer for a backup? A: {rclone copy|R clone copy}. B: {rclone sync|R clone sync}.",
+      "reveal": "A. Copy only adds files. Sync can delete files in the backup."
+    },
+    {
+      "kind": "recap",
+      "points": ["Versioning keeps old copies", "Back up with copy, then check", "Keys never clash, no names"],
+      "narration": "Versioning keeps old copies. Back up with copy, then check it. Keys never clash, and never hold names."
+    },
+    {
+      "kind": "next",
+      "title": "The database and the bucket",
+      "narration": "Next video: the database and the bucket, working together."
+    }
+  ]
+}

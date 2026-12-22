@@ -102,10 +102,10 @@ Make a game, then the same calculator in blocks and in Python.
 | 3 | 2.3 Loops *(coming soon)*<br>2.4 Decisions *(coming soon)* | [Loops and decisions](02-programming/lesson-plans/session-03-loops-and-decisions-unplugged.md) |
 | 4 | 2.5 Scratch tour *(coming soon)* | [First steps in Scratch](02-programming/lesson-plans/session-04-scratch-first-steps.md) |
 | 5 | 2.6 Build: Catch the Mangoes *(coming soon)*<br>2.7 Build: market calculator in Scratch *(coming soon)* | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
-| 6 | 2.8 Meet the terminal *(coming soon)* | [The terminal](02-programming/lesson-plans/session-06-the-terminal.md) |
-| 7 | 2.9 Same program, two ways *(coming soon)*<br>2.10 Variables and types *(coming soon)*<br>2.11 Text vs numbers in code *(coming soon)* | [First steps in Python](02-programming/lesson-plans/session-07-python-first-steps.md) |
-| 8 | 2.13 Python: if, loops, lists *(coming soon)* | [If, loops and lists](02-programming/lesson-plans/session-08-python-decisions-loops-lists.md) |
-| 9 | 2.12 Common errors and how to fix them *(coming soon)*<br>2.14 Reading any error message *(coming soon)* | [Types and errors](02-programming/lesson-plans/session-09-types-division-errors.md) |
+| 6 | ▶ [2.8 Meet the terminal](02-programming/videos/2-08-meet-the-terminal.mp4) (2:54) | [The terminal](02-programming/lesson-plans/session-06-the-terminal.md) |
+| 7 | ▶ [2.9 Same program, two ways](02-programming/videos/2-09-same-program-two-ways.mp4) (2:23)<br>▶ [2.10 Variables and types](02-programming/videos/2-10-variables-and-types.mp4) (2:38)<br>▶ [2.11 Text vs numbers in code](02-programming/videos/2-11-text-vs-numbers-in-code.mp4) (2:29) | [First steps in Python](02-programming/lesson-plans/session-07-python-first-steps.md) |
+| 8 | ▶ [2.12 Common errors and how to fix them](02-programming/videos/2-12-common-errors-and-how-to-fix-them.mp4) (2:38)<br>▶ [2.13 Python: if, loops, lists](02-programming/videos/2-13-python-if-loops-lists.mp4) (2:38) | [If, loops and lists](02-programming/lesson-plans/session-08-python-decisions-loops-lists.md) |
+| 9 | ▶ [2.14 Reading any error message](02-programming/videos/2-14-reading-any-error-message.mp4) (2:38) | [Types and errors](02-programming/lesson-plans/session-09-types-division-errors.md) |
 | 10 | — | [Your own projects](02-programming/lesson-plans/session-10-python-projects.md) |
 | 11 | — | [Extra: micro:bit](02-programming/lesson-plans/session-11-optional-microbit.md) |
 | 12 | — | [Check yourself](02-programming/lesson-plans/final-check.md) |
@@ -233,10 +233,10 @@ Build a page for the co-op, and learn what makes it easy to use.
 | Step | Watch | Then practise |
 |---|---|---|
 | 1 | 8.1 From address to page *(coming soon)*<br>8.2 Reading a URL *(coming soon)* | [From address to page](08-websites/lesson-plans/session-01-what-happens-when-you-type-an-address.md) |
-| 2 | 8.3 HTML: the walls *(coming soon)*<br>8.6 Look inside any page *(coming soon)* | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
+| 2 | 8.3 HTML: the walls *(coming soon)* | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
 | 3 | 8.9 Links *(coming soon)* | [Lists, pictures, links, tables](08-websites/lesson-plans/session-03-lists-images-links-tables.md) |
 | 4 | 8.4 CSS: the paint *(coming soon)* | [CSS: the paint](08-websites/lesson-plans/session-04-css-paint-and-decoration.md) |
-| 5 | 8.5 JavaScript: the electricity *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
+| 5 | 8.5 JavaScript: the electricity *(coming soon)*<br>8.6 Look inside any page *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
 | 6 | 8.10 Hover, focus, active, disabled *(coming soon)*<br>8.11 Why the cursor changes *(coming soon)* | [Hover, focus and cursors](08-websites/lesson-plans/session-06-states-cursors-and-links.md) |
 | 7 | 8.7 Front end and back end *(coming soon)* | [Front end and back end](08-websites/lesson-plans/session-07-static-and-dynamic-sites.md) |
 | 8 | — | [A small back end](08-websites/lesson-plans/session-08-flask-back-end-forms.md) |
@@ -278,7 +278,7 @@ How machines learn from examples, and when not to trust them.
 | 1 | 10.1 What is an algorithm? *(coming soon)* | [What is an algorithm?](10-ai/lesson-plans/session-01-what-is-an-algorithm.md) |
 | 2 | 10.2 Rules vs learning *(coming soon)*<br>10.3 What is AI? *(coming soon)* | [Rules or learning?](10-ai/lesson-plans/session-02-rules-vs-learning.md) |
 | 3 | 10.4 How a machine learns *(coming soon)* | [How a machine learns](10-ai/lesson-plans/session-03-how-a-machine-learns.md) |
-| 4 | 10.4b Predict from examples: w, x, y → z *(coming soon)* | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
+| 4 | 10.4b Predict from examples *(coming soon)* | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
 | 5 | 10.6 Teachable Machine *(coming soon)* | [Train your first model](10-ai/lesson-plans/session-05-teachable-machine-first-model.md) |
 | 6 | — | [Leaf health project](10-ai/lesson-plans/session-06-leaf-health-project.md) |
 | 7 | 10.5 Good examples, bad examples *(coming soon)* | [Good and bad examples](10-ai/lesson-plans/session-07-data-quality-and-bias.md) |

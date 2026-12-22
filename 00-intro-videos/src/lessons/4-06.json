@@ -1,0 +1,86 @@
+{
+  "id": "4.6",
+  "topic": 4,
+  "title": "Counting and totals",
+  "accent": "#8A4B2A",
+  "soft": "#F1E0D4",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧺",
+      "picture": {"visual": "4-06/BasketsHook"},
+      "lines": ["15 payment slips", "One basket per member", "Add up each basket"],
+      "takeaway": "A database calls this GROUP BY.",
+      "narration": "Fifteen payment slips on the table. Put each slip in its member's basket. Then add up each basket. You have just done what a database calls GROUP BY."
+    },
+    {
+      "kind": "show",
+      "heading": "Five counting words",
+      "visual": "4-06/FiveWords",
+      "beats": [
+        {"text": "COUNT · SUM · AVG · MIN · MAX", "narration": "Five counting words. COUNT: how many rows. Fifteen payments. SUM: add them up. Six thousand five hundred. AVG: the average. MIN and MAX: the smallest and the biggest."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Like the spreadsheet",
+      "visual": "4-06/LikeSumif",
+      "beats": [
+        {"text": "SUM(amount) WHERE … = SUMIF", "narration": "In the spreadsheet you wrote {SUMIF|sum if}. Here you write {SUM(amount)|SUM of amount}, {WHERE member_no = 'M001'|WHERE member number equals M zero zero one}. Amina's total is fifteen hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One basket per member",
+      "visual": "4-06/BasketFloor",
+      "beats": [
+        {"text": "GROUP BY member_no", "narration": "{GROUP BY member_no|GROUP BY member number} makes one basket per member. SUM adds up each basket, and one line comes back per basket. Three members have fifteen hundred: {M001|M zero zero one}, {M002|M zero zero two} and {M004|M zero zero four}."},
+        {"text": "No payments = no basket", "narration": "Where is Samuel, {M008|M zero zero eight}? He has no payments, so he has no basket here. To see him with zero, we need the members table too."},
+        {"text": "WHERE picks rows · HAVING picks groups", "narration": "WHERE chooses slips before they go into baskets. HAVING chooses baskets after they are added up. {HAVING SUM(amount) >= 1000|HAVING sum of amount at least one thousand} keeps only the three baskets of fifteen hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Careful with dividing",
+      "visual": "4-06/WholeDivide",
+      "beats": [
+        {"text": "6500 / 8 = 812 · 6500 % 8 = 4", "narration": "Share six thousand five hundred among eight members. SQLite says eight hundred and twelve: whole numbers give a whole answer. The percent sign gives the remainder, four. Multiply by one point zero first to keep the decimals: eight hundred and twelve point five."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Total for each payment method?",
+      "hint": "Table: contributions (method, amount).\nHint: GROUP BY method.",
+      "seconds": 30,
+      "narration": "Pause the video. Write a query that gives the total for each payment method. Hint: GROUP BY method."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: total per method",
+      "visual": "4-06/MethodAnswer",
+      "beats": [
+        {"text": "GROUP BY method", "narration": "Cash, two thousand eight hundred. Mobile money, three thousand seven hundred."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "\"Only members who paid 1000 or more\": WHERE or HAVING?",
+      "picture": {"visual": "4-06/QuizBaskets"},
+      "options": ["WHERE", "HAVING"],
+      "correct": 1,
+      "why": "You only know the total after adding up each basket.",
+      "narration": "Question. Only members who paid one thousand or more in total. WHERE, or HAVING?",
+      "reveal": "HAVING. You only know the total after adding up each basket."
+    },
+    {
+      "kind": "recap",
+      "points": ["GROUP BY = baskets", "HAVING picks baskets", "whole ÷ whole = whole"],
+      "narration": "Remember. GROUP BY makes baskets. HAVING chooses baskets. And a whole number divided by a whole number loses its decimals."
+    },
+    {
+      "kind": "next",
+      "title": "Why duplication hurts",
+      "narration": "Next video: why writing the same fact twice hurts."
+    }
+  ]
+}

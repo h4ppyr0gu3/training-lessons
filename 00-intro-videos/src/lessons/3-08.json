@@ -37,7 +37,7 @@
       "beats": [
         {
           "text": "Find Maize",
-          "narration": "On the Order tab, A2 says Maize. The list is on the Prices tab, A2 to B six, pinned with dollar signs. The answer is in column two. And FALSE."
+          "narration": "On the Order tab, A2 says Maize. The list is on the Prices tab, {A2:B6|A2 to B six}, pinned with dollar signs. The answer is in column two. And FALSE."
         },
         {
           "text": "Maize → 45",
@@ -49,7 +49,7 @@
         },
         {
           "text": "Maiz → #N/A",
-          "narration": "A spelling mistake does the same. M, A, I, Z, without the E, is not Maize. Check the spelling, and watch for extra spaces."
+          "narration": "A spelling mistake does the same. {Maiz|M, A, I, Z}, without the E, is not Maize. Check the spelling, and watch for extra spaces."
         }
       ]
     },

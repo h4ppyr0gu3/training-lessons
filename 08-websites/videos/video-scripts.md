@@ -369,7 +369,7 @@ These are the scripts for the eleven lesson videos in [LEARNING-PLAN.md](../../L
 
 **Beat 4: read, multiply, show**
 - **ON-SCREEN TEXT:** "price × kg = total"
-- **NARRATION:** "Now the steps. Read the price of the product: beans, one hundred and twenty. Read the kilos: three. Number turns the typed text into a number, like int in Python. Multiply: one hundred and twenty times three is three hundred and sixty. Show it: Total, three hundred and sixty. These are example prices only."
+- **NARRATION:** "Now the steps. Read the price of the product: beans, one hundred and twenty. Read the kilos: three. Number turns the typed text into a number, like float in Python. Multiply: one hundred and twenty times three is three hundred and sixty. Show it: Total, three hundred and sixty. These are example prices only."
 - **VISUAL:** The `script.js` lines light up one by one as numbers (blue) travel from the boxes into a `VariableJar` style tin, then into the answer line: "Total: 360".
 
 **Beat 5: the script goes at the bottom**
@@ -425,7 +425,7 @@ These are the scripts for the eleven lesson videos in [LEARNING-PLAN.md](../../L
 
 **Beat 1: a page is text**
 - **ON-SCREEN TEXT:** "Ctrl+U = page source"
-- **NARRATION:** "Press control U. A new tab shows plain text: words with tags. That text is all the server sent. Your browser turned it into the page."
+- **NARRATION:** "Press control U. A new tab shows plain text: words with tags. That is the HTML the server sent. Your browser turned it into the page."
 - **VISUAL:** `ScreenRecording` of the co-op page; `Keycap` Ctrl+U; the source tab opens with a click ripple.
 
 **Beat 2: Inspect**
@@ -440,7 +440,7 @@ These are the scripts for the eleven lesson videos in [LEARNING-PLAN.md](../../L
 
 **Beat 4: the Console**
 - **ON-SCREEN TEXT:** "Console = errors + messages"
-- **NARRATION:** "The console tab shows messages and errors. Red means an error, with the file and line number. Here, the button's id was spelled wrong on line five. Fix the spelling, save, refresh, and the error is gone."
+- **NARRATION:** "The console tab shows messages and errors. Red means an error, with the file and line number. Here, line five did not find the button, because its id was spelled wrong. Fix the spelling, save, refresh, and the error is gone."
 - **VISUAL:** `ScreenRecording`: Console tab; a red line "Cannot read properties of null (reading 'addEventListener')" with "script.js:5" zoomed and boxed.
 
 **Beat 5: phone size**
