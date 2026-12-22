@@ -19,7 +19,7 @@ By the end, learners can:
 - Learners' Android phones.
 - Role-play props: a big paper "front gate" with numbered counters (8080, 8081, 8082...) and small paper "doors" with 80 written on them, string to connect them.
 - Video 9.4 "Ports", see [video scripts](../videos/video-scripts.md).
-- Revise ports from topic 07: [session 5: Clients, Servers and Ports](../../07-internet/lesson-plans/session-05-clients-servers-and-ports.md).
+- Revise ports from topic 07: [session 6: Clients, Servers and Ports](../../07-internet/lesson-plans/session-06-clients-servers-and-ports.md).
 
 ## Timed plan
 

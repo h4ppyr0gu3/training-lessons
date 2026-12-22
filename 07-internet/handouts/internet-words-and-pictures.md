@@ -21,6 +21,10 @@ Only the first step goes through the air. The rest is mostly **cables** on the g
 | **LAN** | A small network in one place (home, shop, classroom) | One homestead |
 | **Internet** | A network of networks, all over the world | All the roads of all countries |
 | **Router** | Box that passes messages on, one step at a time | The stage worker at the bus stage |
+| **Switch** | Box that joins devices by cable inside one network, and sends each message to the right socket only | The school secretary with named letter boxes |
+| **Access point** | Box that turns a cable into Wi-Fi | A tap at the end of a water pipe |
+| **MAC address** | The number of a network card, e.g. `A4:5E:60:12:9B:07`; switches use it | The number stamped on a bicycle frame |
+| **Topology** | The shape of a network: star, tree, mesh, bus or ring | The shape of the roads in a town |
 | **Wi-Fi router** | The router in your home or shop; gives out addresses | The courtyard / the school clerk |
 | **Mobile mast** | Tall tower that talks to phones by radio | The bus stage on the main road |
 | **ISP** | The company that connects you (bundles, Wi-Fi line) | The matatu company |

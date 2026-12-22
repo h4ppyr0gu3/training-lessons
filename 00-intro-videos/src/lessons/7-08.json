@@ -1,0 +1,81 @@
+{
+  "id": "7.8",
+  "topic": 7,
+  "title": "Switches, routers and access points",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📬",
+      "picture": {"visual": "7-08/PigeonHoles"},
+      "lines": [],
+      "takeaway": "Inside one place, a switch does this job.",
+      "narration": "In a school office, every teacher has a letter box with a name on it. A letter for Grace goes into Grace's box, and nobody else is disturbed. Inside a network, one device does this job. It is called a switch."
+    },
+    {
+      "kind": "show",
+      "heading": "The switch",
+      "visual": "7-08/SwitchTable",
+      "beats": [
+        {"text": "Switch = joins cables in one place", "narration": "A switch is a box with many cable sockets. Each computer in the room gets its own cable to the switch. Now they are one LAN."},
+        {"text": "MAC address = the device's own number", "narration": "Every network card has its own number, called a MAC address. When a computer sends something, the switch reads that number and remembers: this one is on socket one."},
+        {"text": "Sent to one socket only", "narration": "Now Amina prints. The switch looks at its list, finds the printer on socket four, and sends the job there only. If a number is not on the list yet, it sends to all the other sockets, and learns from the answer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Switch or router?",
+      "visual": "7-08/InsideOutside",
+      "beats": [
+        {"text": "Switch = inside one network", "narration": "A switch works inside one network. It reads MAC addresses."},
+        {"text": "Router = between networks", "narration": "A router joins different networks, like your LAN and the internet. It reads IP addresses. So a file for the next desk stays with the switch. A message for WhatsApp must go out through the router."},
+        {"text": "Access point = cable to Wi-Fi", "narration": "And phones? They have no cable. An access point is plugged into the switch, and gives Wi-Fi to everyone near it."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Three boxes in one",
+      "visual": "7-08/HomeBox",
+      "beats": [
+        {"text": "Home Wi-Fi box = 3 in 1", "narration": "At home you see only one box. Inside, it does three jobs: router, switch and access point. In a school or an office these are often separate boxes, because there are more people and more rooms."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Put the boxes in order.",
+      "picture": {"visual": "7-08/TryOrder"},
+      "hint": "Start at the phone. End at the internet.",
+      "seconds": 12,
+      "narration": "Pause the video. A teacher's phone opens a website at school. Which boxes does the message pass, in order? Router, access point, switch. Draw the line from the phone to the internet. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the way out",
+      "visual": "7-08/OrderAnswer",
+      "beats": [
+        {"text": "Access point → switch → router", "narration": "First the access point, by Wi-Fi. Then the switch, by cable. Then the router, and out to the internet."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Two computers in one office. Who passes the file?",
+      "picture": {"visual": "7-08/QuizDesk"},
+      "options": ["The router", "The switch"],
+      "correct": 1,
+      "why": "Same network: the switch is enough.",
+      "narration": "Two computers in one office are joined by cables. One sends a file to the other. Which box passes it across? A: the router. B: the switch.",
+      "reveal": "The switch. Both computers are in the same network, so the file never needs to leave it."
+    },
+    {
+      "kind": "recap",
+      "points": ["Switch: inside one network", "Router: between networks", "Access point: gives Wi-Fi"],
+      "narration": "A switch joins devices inside one network. A router joins one network to another. An access point gives Wi-Fi."
+    },
+    {
+      "kind": "next",
+      "title": "Network topology",
+      "narration": "Next video: the shape of a network, called topology."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Session 6: Protocols, Speed and Data Bundles
+# Session 7: Protocols, Speed and Data Bundles
 
 **Time:** 90 minutes · **Outcomes:** IN7 (and protocols for IN4-IN6) · **Computer needed:** Phones; 1 laptop helps · **Internet:** Helpful (a speed test), not required · **Video:** 7.7 · **Handouts:** [Internet Words and Pictures](../handouts/internet-words-and-pictures.md), [Role-Play Cards](../handouts/role-play-cards.md) (part E: data cards)
 
@@ -54,7 +54,7 @@ By the end, learners can:
 
 **UDP: the market announcement**
 
-> "UDP means *User Datagram Protocol*. It is like the man with the loudspeaker at the market announcing the bus: he shouts and keeps going. If you missed a word, he doesn't go back. Fast, no checking. Used when **speed matters more than every piece**: voice and video calls, live radio and TV online, games. A missing piece in a video call is just a tiny jump; going back would make the call worse. DNS questions (session 4) usually use UDP too, because they are so small."
+> "UDP means *User Datagram Protocol*. It is like the man with the loudspeaker at the market announcing the bus: he shouts and keeps going. If you missed a word, he doesn't go back. Fast, no checking. Used when **speed matters more than every piece**: voice and video calls, live radio and TV online, games. A missing piece in a video call is just a tiny jump; going back would make the call worse. DNS questions (session 5) usually use UDP too, because they are so small."
 
 1. A reads a 6-word message aloud fast, once, while 2 learners make market noise.
 2. B writes what they heard. Some words may be missing. Nobody repeats.
@@ -70,7 +70,7 @@ Ask: "For sending money, TCP or UDP?" (TCP: every digit matters.) "For a video c
 >
 > HTTP travels on top of TCP, because a web page needs every piece.
 >
-> **HTTPS** is HTTP inside a **sealed envelope**. The S means *secure*. People along the road (the router at a café, anyone on the same Wi-Fi) can see *which building* you are writing to, but they can't read *what is inside* or change it. That's why you see a **padlock** next to the address. HTTP uses door (port) 80, HTTPS uses door 443 (session 5)."
+> **HTTPS** is HTTP inside a **sealed envelope**. The S means *secure*. People along the road (the router at a café, anyone on the same Wi-Fi) can see *which building* you are writing to, but they can't read *what is inside* or change it. That's why you see a **padlock** next to the address. HTTP uses door (port) 80, HTTPS uses door 443 (session 6)."
 
 Show the envelope: write a message on paper, put it in an envelope and **seal** it (HTTPS) vs write on an open postcard (HTTP). Pass both through 3 "routers": the routers can read the postcard but not the sealed letter.
 
@@ -164,4 +164,4 @@ All parts already work without computers. Without bottles: use two cups and a na
 - Data usage is private. Never ask a learner to show their screen. Ask for "kinds of apps", not names.
 - If someone asks "is 4G faster than 3G?": usually yes, more bandwidth and lower latency, but it depends on the signal and how many people share the mast. Same with Wi-Fi: a slow internet line behind a Wi-Fi router is still slow.
 - If a learner who knows more asks: the newest version of HTTP (HTTP/3) runs on a protocol called QUIC, which is built on UDP but adds its own checking and resending. The idea "web pages need every piece" is still true.
-- Keep the "sealed envelope vs postcard" props. Session 7 uses them again.
+- Keep the "sealed envelope vs postcard" props. Session 8 uses them again.

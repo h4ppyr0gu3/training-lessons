@@ -22,13 +22,13 @@ The course runs in four stages. Each stage ends with a practical check, and lear
 | | [4 · Databases](04-databases/lesson-plans/00-overview.md) | 10 | 13 | Normalise and query the co-op data |
 | | [5 · Storage Buckets](05-storage-buckets/lesson-plans/00-overview.md) | 7 | 9 | Photo in the bucket, key in the database |
 | **3 · Building** | [6 · Apps](06-apps/lesson-plans/00-overview.md) | 8 | 10 | A working app on a phone |
-| | [7 · How the Internet Works](07-internet/lesson-plans/00-overview.md) | 7 | 9 | Role-play and network commands |
+| | [7 · How the Internet Works](07-internet/lesson-plans/00-overview.md) | 8 | 10.5 | Role-play and network commands |
 | | [8 · How Websites Work](08-websites/lesson-plans/00-overview.md) | 9 | 12 | A co-op web page with links, states and a calculator |
 | | [9 · Docker & Containers](09-docker/lesson-plans/00-overview.md) | 8 | 11 | The whole system from one `docker compose up` |
 | **4 · Advanced & applied** | [10 · AI and Algorithms](10-ai/lesson-plans/00-overview.md) | 12 | 17 | Rule or learn? A model that works in sun and shade; checking AI code |
 | | [11 · Advanced Programming: Speed and Big O](11-advanced-programming/lesson-plans/00-overview.md) | 9 | 13 | The 50,000-record duplicate finder |
 | | [12 · Drones](12-drones/lesson-plans/00-overview.md) | 9 | 12.5 | Pre-flight checklist and a supervised flight or Python mission |
-| | **Total** | **≈ 124** | **≈ 160** | |
+| | **Total** | **≈ 125** | **≈ 161** | |
 
 \* Hours are approximate: 60-minute sessions for maths and 75–90 minutes for hands-on computer work. Add time for repeats; that is normal, not failure.
 

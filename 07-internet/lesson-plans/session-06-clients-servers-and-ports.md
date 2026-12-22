@@ -1,4 +1,4 @@
-# Session 5: Clients, Servers and Ports
+# Session 6: Clients, Servers and Ports
 
 **Time:** 90 minutes · **Outcomes:** IN6 · **Computer needed:** Yes · **Internet:** Not needed (classroom Wi-Fi only) · **Video:** 7.6 · **Handouts:** [Internet Words and Pictures](../handouts/internet-words-and-pictures.md), [Network Commands Cheat Sheet](../handouts/network-commands-cheat-sheet.md), [Role-Play Cards](../handouts/role-play-cards.md) (part D: door signs)
 
@@ -59,7 +59,7 @@ By the end, learners can:
 | **80** | Web pages (HTTP) | Every website |
 | **443** | Secure web pages (HTTPS, padlock) | Banks, email, most websites |
 | **22** | SSH: typing commands on another computer far away | (Docker and servers later) |
-| **53** | DNS, the phonebook | Session 4 |
+| **53** | DNS, the phonebook | Session 5 |
 | **5432** | PostgreSQL database | Topic 04 |
 | **9000** | The RustFS storage bucket (S3 API): the door for **programs** like rclone and Python | Topic 05 |
 | **9001** | The RustFS console: the door for **people** with a browser | Topic 05 |
@@ -193,7 +193,7 @@ State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
 LISTEN 0      5            0.0.0.0:8000       0.0.0.0:*
 LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*
 ```
-Look for `8000` in the list. "These are all the doors that are open on this laptop right now. `LISTENING` (or `LISTEN`) means 'waiting for customers'. `0.0.0.0:8000` means door 8000, open to every network. `127.0.0.54:53` is the laptop's own little phonebook helper (door 53, from session 4), open only to itself." If PostgreSQL is installed you may see `5432`; if RustFS is running, `9000` and `9001`.
+Look for `8000` in the list. "These are all the doors that are open on this laptop right now. `LISTENING` (or `LISTEN`) means 'waiting for customers'. `0.0.0.0:8000` means door 8000, open to every network. `127.0.0.54:53` is the laptop's own little phonebook helper (door 53, from session 5), open only to itself." If PostgreSQL is installed you may see `5432`; if RustFS is running, `9000` and `9001`.
 
 ## Safety talk (5 min)
 

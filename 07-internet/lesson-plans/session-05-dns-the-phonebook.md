@@ -1,4 +1,4 @@
-# Session 4: DNS: The Phonebook of the Internet
+# Session 5: DNS: The Phonebook of the Internet
 
 **Time:** 75 minutes · **Outcomes:** IN5 · **Computer needed:** Yes · **Internet:** Needed for real lookups (role-play works without) · **Video:** 7.5 · **Handouts:** [Network Commands Cheat Sheet](../handouts/network-commands-cheat-sheet.md), [Role-Play Cards](../handouts/role-play-cards.md) (part C: DNS phonebook)
 
@@ -101,7 +101,7 @@ Address: 185.15.58.224
 Name:	wikipedia.org
 Address: 2a02:ec80:600:ed1a::1
 ```
-(`127.0.0.53` is a small helper on the laptop itself that asks the real DNS server for you. Yes, that's "this computer" again, from session 2. `#53` means "door 53", the DNS door; you'll meet doors, called ports, in session 5. Linux gives the name twice: once for the IPv4 answer, once for the IPv6 answer.)
+(`127.0.0.53` is a small helper on the laptop itself that asks the real DNS server for you. Yes, that's "this computer" again, from session 2. `#53` means "door 53", the DNS door; you'll meet doors, called ports, in session 6. Linux gives the name twice: once for the IPv4 answer, once for the IPv6 answer.)
 
 **Explain each line** (Checker points, the group says it aloud):
 

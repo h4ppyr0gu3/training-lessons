@@ -35,7 +35,7 @@ The practice pages are written for a trainer with a group. If you are learning a
 | 4 | [Databases](#topic-4-databases) | Keep records that many people can use, with no repeats and no mess. | 12 |
 | 5 | [Storage Buckets](#topic-5-storage-buckets) | Where photos and files live, and how to keep them safe. | 6 |
 | 6 | [Apps](#topic-6-apps) | Build a phone app that keeps records. | 7 |
-| 7 | [How the Internet Works](#topic-7-how-the-internet-works) | What really happens when a phone goes online. | 7 |
+| 7 | [How the Internet Works](#topic-7-how-the-internet-works) | What really happens when a phone goes online. | 9 |
 | 8 | [How Websites Work](#topic-8-how-websites-work) | Build a page for the co-op, and learn what makes it easy to use. | 11 |
 | 9 | [Docker](#topic-9-docker) | Pack your whole system so it runs the same everywhere. | 7 |
 | 10 | [AI and Algorithms](#topic-10-ai-and-algorithms) | How machines learn from examples, and when not to trust them. | 11 |
@@ -214,13 +214,14 @@ What really happens when a phone goes online.
 |---|---|---|
 | 1 | ▶ [7.1 What is a network?](07-internet/videos/7-01-what-is-a-network.mp4) (2:34) | [What is a network?](07-internet/lesson-plans/session-01-what-is-a-network.md) |
 | 2 | ▶ [7.2 Addresses](07-internet/videos/7-02-addresses.mp4) (2:37) | [Addresses](07-internet/lesson-plans/session-02-ip-addresses.md) |
-| 3 | ▶ [7.3 Packets](07-internet/videos/7-03-packets.mp4) (2:13)<br>▶ [7.4 Routers](07-internet/videos/7-04-routers.mp4) (2:27) | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
-| 4 | ▶ [7.5 DNS: the phonebook](07-internet/videos/7-05-dns-the-phonebook.mp4) (2:19) | [DNS: the phonebook](07-internet/lesson-plans/session-04-dns-the-phonebook.md) |
-| 5 | ▶ [7.6 Ports](07-internet/videos/7-06-ports.mp4) (2:44) | [Clients, servers and ports](07-internet/lesson-plans/session-05-clients-servers-and-ports.md) |
-| 6 | ▶ [7.7 Speed: bandwidth vs latency](07-internet/videos/7-07-speed-bandwidth-vs-latency.mp4) (2:39) | [Speed and data](07-internet/lesson-plans/session-06-protocols-speed-and-data.md) |
-| 7 | — | [Wi-Fi, mobile data and safety](07-internet/lesson-plans/session-07-wifi-mobile-data-and-staying-safe.md) |
+| 3 | ▶ [7.3 Packets](07-internet/videos/7-03-packets.mp4) (2:13)<br>▶ [7.4 Routers](07-internet/videos/7-04-routers.mp4) (2:28) | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
+| 4 | 7.8 Switches, routers and access points *(coming soon)*<br>7.9 Network topology *(coming soon)* | [Switches and network shapes](07-internet/lesson-plans/session-04-switches-and-topology.md) |
+| 5 | ▶ [7.5 DNS: the phonebook](07-internet/videos/7-05-dns-the-phonebook.mp4) (2:19) | [DNS: the phonebook](07-internet/lesson-plans/session-05-dns-the-phonebook.md) |
+| 6 | ▶ [7.6 Ports](07-internet/videos/7-06-ports.mp4) (2:44) | [Clients, servers and ports](07-internet/lesson-plans/session-06-clients-servers-and-ports.md) |
+| 7 | ▶ [7.7 Speed: bandwidth vs latency](07-internet/videos/7-07-speed-bandwidth-vs-latency.mp4) (2:39) | [Speed and data](07-internet/lesson-plans/session-07-protocols-speed-and-data.md) |
+| 8 | — | [Wi-Fi, mobile data and safety](07-internet/lesson-plans/session-08-wifi-mobile-data-and-staying-safe.md) |
 
-**Keep beside you:** [Internet words and pictures](07-internet/handouts/internet-words-and-pictures.md) · [Network commands cheat sheet](07-internet/handouts/network-commands-cheat-sheet.md) · [Role play cards](07-internet/handouts/role-play-cards.md)
+**Keep beside you:** [Internet words and pictures](07-internet/handouts/internet-words-and-pictures.md) · [Network commands cheat sheet](07-internet/handouts/network-commands-cheat-sheet.md) · [Network shapes](07-internet/handouts/network-shapes.md) · [Role play cards](07-internet/handouts/role-play-cards.md)
 
 [Back to the topics](#the-topics)
 
@@ -236,9 +237,9 @@ Build a page for the co-op, and learn what makes it easy to use.
 | 2 | ▶ [8.3 HTML: the walls](08-websites/videos/8-03-html-the-walls.mp4) (3:07) | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
 | 3 | ▶ [8.9 Links](08-websites/videos/8-09-links.mp4) (3:14) | [Lists, pictures, links, tables](08-websites/lesson-plans/session-03-lists-images-links-tables.md) |
 | 4 | ▶ [8.4 CSS: the paint](08-websites/videos/8-04-css-the-paint.mp4) (2:59) | [CSS: the paint](08-websites/lesson-plans/session-04-css-paint-and-decoration.md) |
-| 5 | ▶ [8.5 JavaScript: the electricity](08-websites/videos/8-05-javascript-the-electricity.mp4) (2:42)<br>8.6 Look inside any page *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
+| 5 | ▶ [8.5 JavaScript: the electricity](08-websites/videos/8-05-javascript-the-electricity.mp4) (2:42)<br>▶ [8.6 Look inside any page](08-websites/videos/8-06-look-inside-any-page.mp4) (2:25) | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
 | 6 | ▶ [8.10 Hover, focus, active, disabled](08-websites/videos/8-10-hover-focus-active-disabled.mp4) (3:15)<br>▶ [8.11 Why the cursor changes](08-websites/videos/8-11-why-the-cursor-changes.mp4) (2:58) | [Hover, focus and cursors](08-websites/lesson-plans/session-06-states-cursors-and-links.md) |
-| 7 | 8.7 Front end and back end *(coming soon)* | [Front end and back end](08-websites/lesson-plans/session-07-static-and-dynamic-sites.md) |
+| 7 | ▶ [8.7 Front end and back end](08-websites/videos/8-07-front-end-and-back-end.mp4) (3:10) | [Front end and back end](08-websites/lesson-plans/session-07-static-and-dynamic-sites.md) |
 | 8 | — | [A small back end](08-websites/lesson-plans/session-08-flask-back-end-forms.md) |
 | 9 | ▶ [8.8 Putting it online](08-websites/videos/8-08-putting-it-online.mp4) (3:03) | [Going online](08-websites/lesson-plans/session-09-going-online-fast-and-for-everyone.md) |
 
@@ -258,7 +259,7 @@ Pack your whole system so it runs the same everywhere.
 | 2 | ▶ [9.3 First commands](09-docker/videos/9-03-first-commands.mp4) (2:55) | [First commands](09-docker/lesson-plans/session-02-installing-docker-and-hello-world.md) |
 | 3 | — | [Images and containers](09-docker/lesson-plans/session-03-images-and-containers.md) |
 | 4 | ▶ [9.4 Ports](09-docker/videos/9-04-ports.mp4) (2:47) | [Ports](09-docker/lesson-plans/session-04-ports-and-serving-your-website.md) |
-| 5 | 9.5 Volumes: keeping data *(coming soon)* | [Volumes: keeping data](09-docker/lesson-plans/session-05-volumes-and-environment-variables.md) |
+| 5 | ▶ [9.5 Volumes: keeping data](09-docker/videos/9-05-volumes-keeping-data.mp4) (3:07) | [Volumes: keeping data](09-docker/lesson-plans/session-05-volumes-and-environment-variables.md) |
 | 6 | 9.6 Your own image *(coming soon)* | [Your own image](09-docker/lesson-plans/session-06-writing-a-dockerfile.md) |
 | 7 | 9.7 Compose: the whole system *(coming soon)* | [Compose: the whole system](09-docker/lesson-plans/session-07-compose-the-whole-course.md) |
 | 8 | — | [Good habits](09-docker/lesson-plans/session-08-good-habits-and-review.md) |
@@ -278,14 +279,14 @@ How machines learn from examples, and when not to trust them.
 | 1 | ▶ [10.1 What is an algorithm?](10-ai/videos/10-01-what-is-an-algorithm.mp4) (2:35) | [What is an algorithm?](10-ai/lesson-plans/session-01-what-is-an-algorithm.md) |
 | 2 | ▶ [10.2 Rules vs learning](10-ai/videos/10-02-rules-vs-learning.mp4) (2:49)<br>▶ [10.3 What is AI?](10-ai/videos/10-03-what-is-ai.mp4) (2:22) | [Rules or learning?](10-ai/lesson-plans/session-02-rules-vs-learning.md) |
 | 3 | ▶ [10.4 How a machine learns](10-ai/videos/10-04-how-a-machine-learns.mp4) (2:53) | [How a machine learns](10-ai/lesson-plans/session-03-how-a-machine-learns.md) |
-| 4 | 10.4b Predict from examples *(coming soon)* | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
-| 5 | 10.6 Teachable Machine *(coming soon)* | [Train your first model](10-ai/lesson-plans/session-05-teachable-machine-first-model.md) |
+| 4 | ▶ [10.4b Predict from examples](10-ai/videos/10-04b-predict-from-examples.mp4) (3:47) | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
+| 5 | ▶ [10.6 Teachable Machine](10-ai/videos/10-06-teachable-machine.mp4) (3:34) | [Train your first model](10-ai/lesson-plans/session-05-teachable-machine-first-model.md) |
 | 6 | — | [Leaf health project](10-ai/lesson-plans/session-06-leaf-health-project.md) |
-| 7 | 10.5 Good examples, bad examples *(coming soon)* | [Good and bad examples](10-ai/lesson-plans/session-07-data-quality-and-bias.md) |
-| 8 | 10.7 How a chatbot writes *(coming soon)* | [How chatbots write](10-ai/lesson-plans/session-08-how-chatbots-write.md) |
-| 9 | 10.8 Asking a chatbot well *(coming soon)* | [Asking good questions](10-ai/lesson-plans/session-09-chatbots-good-questions.md) |
-| 10 | 10.10 Staying safe with AI *(coming soon)* | [Limits and privacy](10-ai/lesson-plans/session-10-chatbot-limits-and-privacy.md) |
-| 11 | 10.9 AI writes code; you check it *(coming soon)* | [AI writes code; you check it](10-ai/lesson-plans/session-11-ai-writes-code.md) |
+| 7 | ▶ [10.5 Good examples, bad examples](10-ai/videos/10-05-good-examples-bad-examples.mp4) (2:39) | [Good and bad examples](10-ai/lesson-plans/session-07-data-quality-and-bias.md) |
+| 8 | ▶ [10.7 How a chatbot writes](10-ai/videos/10-07-how-a-chatbot-writes.mp4) (2:57) | [How chatbots write](10-ai/lesson-plans/session-08-how-chatbots-write.md) |
+| 9 | ▶ [10.8 Asking a chatbot well](10-ai/videos/10-08-asking-a-chatbot-well.mp4) (2:30) | [Asking good questions](10-ai/lesson-plans/session-09-chatbots-good-questions.md) |
+| 10 | ▶ [10.10 Staying safe with AI](10-ai/videos/10-10-staying-safe-with-ai.mp4) (3:00) | [Limits and privacy](10-ai/lesson-plans/session-10-chatbot-limits-and-privacy.md) |
+| 11 | ▶ [10.9 AI writes code; you check it](10-ai/videos/10-09-ai-writes-code-you-check-it.mp4) (3:33) | [AI writes code; you check it](10-ai/lesson-plans/session-11-ai-writes-code.md) |
 | 12 | — | [AI in our world](10-ai/lesson-plans/session-12-ai-in-our-world.md) |
 
 **Keep beside you:** [How ai works fundamentals](10-ai/handouts/how-ai-works-fundamentals.md) · [Ai basics and teachable machine guide](10-ai/handouts/ai-basics-and-teachable-machine-guide.md) · [Chatbots good questions and safety](10-ai/handouts/chatbots-good-questions-and-safety.md) · [Spot the ai scam](10-ai/handouts/spot-the-ai-scam.md)
@@ -306,9 +307,9 @@ Why some programs crawl when the data grows, and how to fix them.
 | 4 | ▶ [11.6 Binary search](11-advanced-programming/videos/11-06-binary-search.mp4) (2:52) | [Binary search](11-advanced-programming/lesson-plans/session-04-linear-and-binary-search.md) |
 | 5 | ▶ [11.7 Sorting race](11-advanced-programming/videos/11-07-sorting-race.mp4) (3:04) | [Sorting race](11-advanced-programming/lesson-plans/session-05-sorting-race.md) |
 | 6 | ▶ [11.8 Dictionaries and sets](11-advanced-programming/videos/11-08-dictionaries-and-sets.mp4) (3:05) | [Dictionaries and sets](11-advanced-programming/lesson-plans/session-06-dictionaries-and-sets.md) |
-| 7 | 11.9 Database indexes *(coming soon)* | [Database indexes](11-advanced-programming/lesson-plans/session-07-database-indexes-and-n-plus-one.md) |
-| 8 | 11.10 The exponential trap *(coming soon)* | [The exponential trap](11-advanced-programming/lesson-plans/session-08-recursion-and-memoisation.md) |
-| 9 | 11.11 Measure first *(coming soon)* | [Measure first: final project](11-advanced-programming/lesson-plans/session-09-measure-first-capstone.md) |
+| 7 | ▶ [11.9 Database indexes](11-advanced-programming/videos/11-09-database-indexes.mp4) (2:59) | [Database indexes](11-advanced-programming/lesson-plans/session-07-database-indexes-and-n-plus-one.md) |
+| 8 | ▶ [11.10 The exponential trap](11-advanced-programming/videos/11-10-the-exponential-trap.mp4) (3:15) | [The exponential trap](11-advanced-programming/lesson-plans/session-08-recursion-and-memoisation.md) |
+| 9 | ▶ [11.11 Measure first](11-advanced-programming/videos/11-11-measure-first.mp4) (3:49) | [Measure first: final project](11-advanced-programming/lesson-plans/session-09-measure-first-capstone.md) |
 
 **Keep beside you:** [Big o cheat sheet](11-advanced-programming/handouts/big-o-cheat-sheet.md) · [Speed lab code](11-advanced-programming/handouts/speed-lab-code.md) · [Find the slow part practice](11-advanced-programming/handouts/find-the-slow-part-practice.md)
 

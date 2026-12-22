@@ -1,0 +1,82 @@
+{
+  "id": "7.9",
+  "topic": 7,
+  "title": "Network topology",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛣️",
+      "picture": {"visual": "7-09/TwoTowns"},
+      "lines": [],
+      "takeaway": "The shape of a network is its topology.",
+      "narration": "This town has one road. A tree falls, and nobody can pass. That town has many roads. A tree falls, and people go another way. The shape matters. Networks have shapes too. The shape is called the topology."
+    },
+    {
+      "kind": "show",
+      "heading": "Two old shapes",
+      "visual": "7-09/OldShapes",
+      "beats": [
+        {"text": "Bus: one long cable", "narration": "The bus. Every computer joins one long cable. It is cheap. But if that cable breaks, the whole network stops. You will rarely see it today."},
+        {"text": "Ring: a circle", "narration": "The ring. Each computer joins the next one, in a circle, and messages go round. In a simple ring, one break stops everybody."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The star",
+      "visual": "7-09/Star",
+      "beats": [
+        {"text": "Star: a switch in the middle", "narration": "The star. Every computer has its own cable to a switch in the middle. Most offices, schools and homes use this shape."},
+        {"text": "One cable breaks: one computer stops", "narration": "If one cable breaks, only that computer stops. The others keep working, and the fault is easy to find."},
+        {"text": "The switch breaks: all stop", "narration": "But if the switch breaks, everybody stops. One part that can stop everything is called a single point of failure. So keep a spare switch."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Bigger shapes",
+      "visual": "7-09/Bigger",
+      "beats": [
+        {"text": "Tree: stars joined together", "narration": "The tree. Join a few stars and you get a tree. One main switch, then a smaller switch in each room. This is how a school network grows."},
+        {"text": "Mesh: many roads", "narration": "The mesh. Each router has links to several others. If one link breaks, the message takes another road. The big routers of the internet are joined like this."},
+        {"text": "Star: 6 cables · Full mesh: 15", "narration": "So why not use a mesh everywhere? Count the cables. Six computers in a star need six cables. Six computers all joined to each other need fifteen."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw the school network.",
+      "picture": {"visual": "7-09/TryDraw"},
+      "hint": "Boxes for devices, lines for cables.",
+      "seconds": 15,
+      "narration": "Pause the video. A school has one router. The office has three computers. The classroom has four. Draw the network with a switch in each room. Which shape did you make? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: a tree",
+      "visual": "7-09/SchoolAnswer",
+      "beats": [
+        {"text": "2 stars joined = a tree", "narration": "Each room is a star. Both switches join a main switch, and that joins the router. Together, a tree. If the office switch breaks, the classroom still works."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A star network. One computer's cable is cut. Who stops?",
+      "picture": {"visual": "7-09/QuizCut"},
+      "options": ["Only that computer", "Everybody"],
+      "correct": 0,
+      "why": "Each computer has its own cable.",
+      "narration": "In a star network, a goat bites through one computer's cable. Who loses the network? A: only that computer. B: everybody.",
+      "reveal": "Only that computer. Every other computer has its own cable to the switch."
+    },
+    {
+      "kind": "recap",
+      "points": ["Topology = the shape", "Star: most rooms · Tree: many rooms", "Mesh: another road if one breaks"],
+      "narration": "Topology is the shape of a network. A star fits one room. A tree joins many rooms. A mesh always has another road."
+    },
+    {
+      "kind": "next",
+      "title": "DNS, the phonebook",
+      "narration": "Next video: how a name becomes a number. D N S, the phonebook."
+    }
+  ]
+}

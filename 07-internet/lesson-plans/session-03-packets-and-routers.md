@@ -81,7 +81,7 @@ By the end, learners can:
 - "Did all pieces go the same road?" (No, some went via City A, some via City B.)
 - "Did they arrive in order?" (No. The numbers let the receiver fix the order.)
 - "Did any router know the whole road?" (No. Each knew only its next stop.)
-- "What happened to the lost piece?" (The receiver asked for it again. In session 6 we will learn the name for this rule: **TCP**.)
+- "What happened to the lost piece?" (The receiver asked for it again. In session 7 we will learn the name for this rule: **TCP**.)
 
 ## Hands-on activity, part 2: `ping` (15 min)
 
@@ -167,7 +167,7 @@ If a learner's laptop doesn't answer other people's pings, that's fine. Use the 
 1. Learner A stands at the front with a stopwatch. Learner B stands at the back of the room ("far away"). Learner C stands next to A ("same LAN").
 2. A says "ping!" to C, starts the stopwatch, C says "pong!" immediately. Stop. Note the time.
 3. A says "ping!" and a "packet" learner walks to B, B says "pong!", the packet walks back. Stop. Note the time.
-4. "Which was faster? Why?" (Closer = less travel = less time.) "That time is called **latency**. We'll use that word again in session 6."
+4. "Which was faster? Why?" (Closer = less travel = less time.) "That time is called **latency**. We'll use that word again in session 7."
 
 ## Hands-on activity, part 3: `tracert` / `traceroute` (20 min)
 
@@ -257,6 +257,6 @@ traceroute to wikipedia.org (185.15.58.224), 30 hops max, 60 byte packets
 
 - Prepare the trainer laptop beforehand so it answers ping. On Windows: in *Windows Defender Firewall → Advanced settings → Inbound Rules*, enable "File and Printer Sharing (Echo Request - ICMPv4-In)" for the **Private** profile only. Or simply use a Linux laptop or the router as the ping target. Remember to turn the rule off again after the course if the laptop is used elsewhere.
 - Make the Torn Letter fun: let the "City B" router dance slowly. Laughter helps memory.
-- Keep the envelopes. Sessions 4, 5 and 6 use them again.
+- Keep the envelopes. Sessions 5, 6 and 7 use them again.
 - Don't explain TTL in detail. If asked: "Each packet carries a counter. Each router takes 1 off. At 0 the packet is thrown away, so lost packets don't go round forever. tracert uses this trick to make each router answer in turn."
 - On slow mobile internet, `tracert` can take a minute or more. Start it, then talk while it runs.

@@ -1,4 +1,4 @@
-# Session 7: Wi-Fi, Mobile Data and Staying Safe + Review
+# Session 8: Wi-Fi, Mobile Data and Staying Safe + Review
 
 **Time:** 90 minutes · **Outcomes:** IN7, plus the final check for IN1-IN7 · **Computer needed:** Phones and laptops · **Internet:** Helpful · **Handouts:** all three: [Internet Words and Pictures](../handouts/internet-words-and-pictures.md), [Network Commands Cheat Sheet](../handouts/network-commands-cheat-sheet.md), [Role-Play Cards](../handouts/role-play-cards.md)
 
@@ -9,12 +9,12 @@ By the end, learners can:
 - Use a phone as a **hotspot** and explain that it shares the phone's bundle. (IN7)
 - Name three risks of **public Wi-Fi** and what to do about them. (IN7)
 - Check a web address for the **HTTPS padlock** and the **right name** before typing a password. (IN7)
-- Show, in a practical review, all the skills from sessions 1-6: the role-play "deliver a web page", and `ping` and `nslookup` explained line by line. (IN1-IN7)
+- Show, in a practical review, all the skills from sessions 1-7: the role-play "deliver a web page", and `ping` and `nslookup` explained line by line. (IN1-IN7)
 
 ## Materials
 
 - Phones; laptops on the classroom Wi-Fi.
-- Sealed envelope and open postcard from session 6.
+- Sealed envelope and open postcard from session 7.
 - Printed "address cards" with 8 web addresses for the padlock game (below).
 - Assessment tick-sheet (overview, section 6), one per group.
 - Envelopes, door signs, router signs and the DNS phonebook sheet for the review stations and the final role-play.
@@ -74,7 +74,7 @@ Set up "Bus Park Free Wi-Fi":
 4. Customer 1 sends an **open postcard** (HTTP): `TO: shop.example  "My name is Juma, my PIN is 4321"`. It passes the router; the nosy person reads it aloud. Everyone gasps.
 5. Customer 2 sends a **sealed envelope** (HTTPS) to the bank. The nosy person can only read the outside: `TO: bank.example`. Inside is safe.
 6. A second "router" appears, also called `FREE_BUSPARK_WIFI` (a fake one with the same name). One customer joins it by mistake. "Anyone can make a Wi-Fi with any name. A name doesn't prove who owns it."
-7. Customer 4 has `http.server` from session 5 still running on their laptop: "door 8000 open". The nosy person walks in and reads their shared folder. "Close your doors!"
+7. Customer 4 has `http.server` from session 6 still running on their laptop: "door 8000 open". The nosy person walks in and reads their shared folder. "Close your doors!"
 
 **What to do on public Wi-Fi** (learners say them, you write):
 - Prefer your **mobile data** for money, passwords and private things.

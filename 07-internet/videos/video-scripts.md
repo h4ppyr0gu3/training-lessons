@@ -1,6 +1,6 @@
 # Topic 7 · How the Internet Works: Video Scripts
 
-Seven short videos, 7.1 to 7.7, one idea each. They follow the lesson shape in LEARNING-PLAN.md (Hook, Show, Try it, Check, Recap, Next) and use the same facts, examples and words as the [lesson plans](../lesson-plans/00-overview.md).
+Nine short videos, 7.1 to 7.9, one idea each. Watch them in this order: 7.1, 7.2, 7.3, 7.4, 7.8, 7.9, 7.5, 7.6, 7.7. They follow the lesson shape in LEARNING-PLAN.md (Hook, Show, Try it, Check, Recap, Next) and use the same facts, examples and words as the [lesson plans](../lesson-plans/00-overview.md).
 
 **How to read these scripts**
 
@@ -249,16 +249,155 @@ Approximate lengths assume 130 words per minute. Each video is 2 to 4 minutes of
 - **VISUAL:** `Recap` with three points.
 
 ### Scene 6 · Next (about 6 s)
-- **ON-SCREEN TEXT:** Next: DNS, the phonebook
-- **NARRATION:** Next video: how a name becomes a number. D N S, the phonebook.
+- **ON-SCREEN TEXT:** Next video: Switches, routers and access points
+- **NARRATION:** Next video: the other boxes in a network. Switches and access points.
 - **VISUAL:** `Closing` with a phone's Contacts list.
+
+---
+
+## 7.8 Switches, routers and access points
+
+**Goal:** Learners can say what a switch, a router and an access point do, and that a home Wi-Fi box is all three.
+**Outcomes:** IN8 · **Lesson:** [session 4](../lesson-plans/session-04-switches-and-topology.md) · **Length:** about 2 minutes 45 seconds
+
+### Scene 1 · Hook
+- **ON-SCREEN TEXT:** Inside one place, a switch does this job.
+- **NARRATION:** In a school office, every teacher has a letter box with a name on it. A letter for Grace goes into Grace's box, and nobody else is disturbed. Inside a network, one device does this job. It is called a switch.
+- **VISUAL:** A secretary puts a letter in one named letter box; a switch appears beside it.
+
+### Scene 2 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Switch = joins cables in one place
+  - **NARRATION:** A switch is a box with many cable sockets. Each computer in the room gets its own cable to the switch. Now they are one LAN.
+- **Beat 2**
+  - **ON-SCREEN TEXT:** MAC address = the device's own number
+  - **NARRATION:** Every network card has its own number, called a MAC address. When a computer sends something, the switch reads that number and remembers: this one is on socket one.
+- **Beat 3**
+  - **ON-SCREEN TEXT:** Sent to one socket only
+  - **NARRATION:** Now Amina prints. The switch looks at its list, finds the printer on socket four, and sends the job there only. If a number is not on the list yet, it sends to all the other sockets, and learns from the answer.
+- **VISUAL:** Three laptops and a printer on a switch; its list of MAC addresses fills in; a print job goes to socket 4 only.
+
+### Scene 3 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Switch = inside one network
+  - **NARRATION:** A switch works inside one network. It reads MAC addresses.
+- **Beat 2**
+  - **ON-SCREEN TEXT:** Router = between networks
+  - **NARRATION:** A router joins different networks, like your LAN and the internet. It reads IP addresses. So a file for the next desk stays with the switch. A message for WhatsApp must go out through the router.
+- **Beat 3**
+  - **ON-SCREEN TEXT:** Access point = cable to Wi-Fi
+  - **NARRATION:** And phones? They have no cable. An access point is plugged into the switch, and gives Wi-Fi to everyone near it.
+- **VISUAL:** A LAN with a switch, a router at its edge, and an access point feeding phones.
+
+### Scene 4 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Home Wi-Fi box = 3 in 1
+  - **NARRATION:** At home you see only one box. Inside, it does three jobs: router, switch and access point. In a school or an office these are often separate boxes, because there are more people and more rooms.
+- **VISUAL:** One home box opens into router + switch + access point.
+
+### Scene 5 · Try it
+- **ON-SCREEN TEXT:** ⏸ Put the boxes in order.
+- **NARRATION:** Pause the video. A teacher's phone opens a website at school. Which boxes does the message pass, in order? Router, access point, switch. Draw the line from the phone to the internet. Then press play.
+- **VISUAL:** Phone, three boxes in the wrong order, internet.
+
+### Scene 6 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Access point → switch → router
+  - **NARRATION:** First the access point, by Wi-Fi. Then the switch, by cable. Then the router, and out to the internet.
+- **VISUAL:** An envelope moves phone → access point → switch → router → internet.
+
+### Scene 7 · Check
+- **ON-SCREEN TEXT:** Two computers in one office. Who passes the file? A) The router B) The switch
+- **NARRATION:** Two computers in one office are joined by cables. One sends a file to the other. Which box passes it across? A: the router. B: the switch. ... The switch. Both computers are in the same network, so the file never needs to leave it.
+- **VISUAL:** Two laptops and a hidden box; the switch is revealed.
+
+### Scene 8 · Recap
+- **ON-SCREEN TEXT:** Switch: inside one network · Router: between networks · Access point: gives Wi-Fi
+- **NARRATION:** A switch joins devices inside one network. A router joins one network to another. An access point gives Wi-Fi.
+- **VISUAL:** Three points.
+
+### Scene 9 · Next
+- **ON-SCREEN TEXT:** Next video: Network topology
+- **NARRATION:** Next video: the shape of a network, called topology.
+- **VISUAL:** Title card.
+
+---
+
+## 7.9 Network topology
+
+**Goal:** Learners can draw a star, a tree and a mesh, and say what stops when one part breaks.
+**Outcomes:** IN8 · **Lesson:** [session 4](../lesson-plans/session-04-switches-and-topology.md) · **Length:** about 2 minutes 45 seconds
+
+### Scene 1 · Hook
+- **ON-SCREEN TEXT:** The shape of a network is its topology.
+- **NARRATION:** This town has one road. A tree falls, and nobody can pass. That town has many roads. A tree falls, and people go another way. The shape matters. Networks have shapes too. The shape is called the topology.
+- **VISUAL:** Two towns: a fallen tree blocks one road, but not many roads.
+
+### Scene 2 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Bus: one long cable
+  - **NARRATION:** The bus. Every computer joins one long cable. It is cheap. But if that cable breaks, the whole network stops. You will rarely see it today.
+- **Beat 2**
+  - **ON-SCREEN TEXT:** Ring: a circle
+  - **NARRATION:** The ring. Each computer joins the next one, in a circle, and messages go round. In a simple ring, one break stops everybody.
+- **VISUAL:** Bus and ring networks draw themselves; one cut stops every computer.
+
+### Scene 3 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Star: a switch in the middle
+  - **NARRATION:** The star. Every computer has its own cable to a switch in the middle. Most offices, schools and homes use this shape.
+- **Beat 2**
+  - **ON-SCREEN TEXT:** One cable breaks: one computer stops
+  - **NARRATION:** If one cable breaks, only that computer stops. The others keep working, and the fault is easy to find.
+- **Beat 3**
+  - **ON-SCREEN TEXT:** The switch breaks: all stop
+  - **NARRATION:** But if the switch breaks, everybody stops. One part that can stop everything is called a single point of failure. So keep a spare switch.
+- **VISUAL:** A star: one cable cut stops one computer; a broken switch stops all.
+
+### Scene 4 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** Tree: stars joined together
+  - **NARRATION:** The tree. Join a few stars and you get a tree. One main switch, then a smaller switch in each room. This is how a school network grows.
+- **Beat 2**
+  - **ON-SCREEN TEXT:** Mesh: many roads
+  - **NARRATION:** The mesh. Each router has links to several others. If one link breaks, the message takes another road. The big routers of the internet are joined like this.
+- **Beat 3**
+  - **ON-SCREEN TEXT:** Star: 6 cables · Full mesh: 15
+  - **NARRATION:** So why not use a mesh everywhere? Count the cables. Six computers in a star need six cables. Six computers all joined to each other need fifteen.
+- **VISUAL:** A tree of three rooms; a mesh finds another road; cable counters run to 6 and 15.
+
+### Scene 5 · Try it
+- **ON-SCREEN TEXT:** ⏸ Draw the school network.
+- **NARRATION:** Pause the video. A school has one router. The office has three computers. The classroom has four. Draw the network with a switch in each room. Which shape did you make? Then press play.
+- **VISUAL:** One router, an office with 3 computers and a classroom with 4.
+
+### Scene 6 · Show
+- **Beat 1**
+  - **ON-SCREEN TEXT:** 2 stars joined = a tree
+  - **NARRATION:** Each room is a star. Both switches join a main switch, and that joins the router. Together, a tree. If the office switch breaks, the classroom still works.
+- **VISUAL:** The answer as a tree; the office switch breaks and the classroom still works.
+
+### Scene 7 · Check
+- **ON-SCREEN TEXT:** A star network. One computer's cable is cut. Who stops? A) Only that computer B) Everybody
+- **NARRATION:** In a star network, a goat bites through one computer's cable. Who loses the network? A: only that computer. B: everybody. ... Only that computer. Every other computer has its own cable to the switch.
+- **VISUAL:** A goat bites one cable of a star.
+
+### Scene 8 · Recap
+- **ON-SCREEN TEXT:** Topology = the shape · Star: most rooms · Tree: many rooms · Mesh: another road if one breaks
+- **NARRATION:** Topology is the shape of a network. A star fits one room. A tree joins many rooms. A mesh always has another road.
+- **VISUAL:** Three points.
+
+### Scene 9 · Next
+- **ON-SCREEN TEXT:** Next video: DNS, the phonebook
+- **NARRATION:** Next video: how a name becomes a number. D N S, the phonebook.
+- **VISUAL:** Title card.
 
 ---
 
 ## 7.5 DNS: the phonebook
 
 **Goal:** Learners can explain DNS as the phonebook that turns a name into an IP address, and read `nslookup`.
-**Outcomes:** IN5 · **Lesson:** [session 4](../lesson-plans/session-04-dns-the-phonebook.md) · **Length:** about 2 minutes 15 seconds
+**Outcomes:** IN5 · **Lesson:** [session 5](../lesson-plans/session-05-dns-the-phonebook.md) · **Length:** about 2 minutes 15 seconds
 
 ### Scene 1 · Hook (about 11 s)
 - **ON-SCREEN TEXT:** You remember names. The phone needs numbers.
@@ -316,7 +455,7 @@ Approximate lengths assume 130 words per minute. Each video is 2 to 4 minutes of
 ## 7.6 Ports
 
 **Goal:** Learners can explain ports as numbered doors on one computer, name 80, 443, 22, 5432 and 9000, and say which side is the client and which is the server.
-**Outcomes:** IN6 · **Lesson:** [session 5](../lesson-plans/session-05-clients-servers-and-ports.md) · **Length:** about 2 minutes 20 seconds
+**Outcomes:** IN6 · **Lesson:** [session 6](../lesson-plans/session-06-clients-servers-and-ports.md) · **Length:** about 2 minutes 20 seconds
 
 ### Scene 1 · Hook (about 11 s)
 - **ON-SCREEN TEXT:** One building, many doors
@@ -374,7 +513,7 @@ Approximate lengths assume 130 words per minute. Each video is 2 to 4 minutes of
 ## 7.7 Speed: bandwidth vs latency
 
 **Goal:** Learners can explain bandwidth and latency with the road picture, and say what uses the most mobile data.
-**Outcomes:** IN7 · **Lesson:** [session 6](../lesson-plans/session-06-protocols-speed-and-data.md) (public Wi-Fi and the padlock are in [session 7](../lesson-plans/session-07-wifi-mobile-data-and-staying-safe.md)) · **Length:** about 2 minutes 30 seconds
+**Outcomes:** IN7 · **Lesson:** [session 7](../lesson-plans/session-07-protocols-speed-and-data.md) (public Wi-Fi and the padlock are in [session 8](../lesson-plans/session-08-wifi-mobile-data-and-staying-safe.md)) · **Length:** about 2 minutes 30 seconds
 
 ### Scene 1 · Hook (about 15 s)
 - **ON-SCREEN TEXT:** Lorry or boda boda?

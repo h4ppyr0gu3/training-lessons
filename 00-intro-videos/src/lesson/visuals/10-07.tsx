@@ -147,7 +147,7 @@ const PickSlip: Visual = ({beat, beatFrame: f, beats}) => {
 	const like = cue('It is like');
 	const cup = cue('from a cup');
 	const more = cue('where ready');
-	const roll = Math.floor((f - 4) / 5) % 5;
+	const roll = Math.floor(Math.max(0, f - 4) / 5) % 5;
 	const pick = f < most - 14 ? roll : f < not ? 0 : f < like ? [1, 3, 2, 0][Math.floor((f - not) / 14) % 4] : 0;
 	const picked = (f >= most - 14 && f < not) || f >= more + 10;
 	const px = 1330;

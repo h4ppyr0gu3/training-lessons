@@ -124,5 +124,5 @@ Keep this poster on the wall for all 7 sessions.
 - Do not say "the cloud" yet. Learners heard "cloud storage" in topic 05; remind them: "The cloud is just someone else's computer in a data centre."
 - Some learners think Wi-Fi *is* the internet. Use the light on the router: "Wi-Fi is only the last few metres. It is the courtyard, not the road."
 - Keep strings short and tidy. Tape the ends to chairs if people trip.
-- If someone asks "who owns the internet?": many companies and governments own **parts** of it (cables, networks). Nobody owns all of it. They agree on shared rules called **protocols** (session 6).
+- If someone asks "who owns the internet?": many companies and governments own **parts** of it (cables, networks). Nobody owns all of it. They agree on shared rules called **protocols** (session 7).
 - New words today: **network, LAN, internet, router, ISP**. Stop there. Write each in English and the local language on the wall.

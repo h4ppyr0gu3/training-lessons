@@ -583,7 +583,7 @@ Every answer must update when the trainer changes one number.
 
 **Before this:** Computer Basics (CB10), the terminal (PR11, for `ping` and friends), and Apps (they've used things that go online).
 
-**Sessions:** 7.
+**Sessions:** 8.
 
 **Outcomes:** by the end, learners can:
 
@@ -596,8 +596,9 @@ Every answer must update when the trainer changes one number.
 | IN5 | Explain DNS as the phonebook, and run `nslookup` |
 | IN6 | Explain ports as doors (80, 443, 22, 5432, 9000) and client vs server |
 | IN7 | Explain bandwidth vs latency, what uses mobile data, and safe use of public Wi-Fi (HTTPS padlock) |
+| IN8 | Say what a switch, a router and an access point do, and draw a star, a tree and a mesh network |
 
-**Key words:** network, router, IP address, packet, DNS, port, client, server, protocol, HTTPS, bandwidth, latency.
+**Key words:** network, router, switch, access point, topology, IP address, packet, DNS, port, client, server, protocol, HTTPS, bandwidth, latency.
 
 **How we check:** a role-play where learners act as phone, router, DNS and server to deliver a "web page", then run `ping` and `nslookup` and explain each line of output.
 
@@ -609,6 +610,8 @@ Every answer must update when the trainer changes one number.
 | 7.2 | Addresses | `IpAddress`: each house gets a number; home vs public numbers |
 | 7.3 | Packets | `PacketJourney`: a letter tears into numbered pieces that take different buses and rebuild |
 | 7.4 | Routers | Packets hop junction to junction on a map, with `traceroute` lines appearing alongside |
+| 7.8 | Switches, routers and access points | A switch learns which computer is on which socket; the home box opens into three boxes |
+| 7.9 | Network topology | Bus, ring, star, tree and mesh draw themselves, then one cable breaks |
 | 7.5 | DNS: the phonebook | A name is looked up, a number comes back, then the connection is made |
 | 7.6 | Ports | A building with numbered doors: 443 web, 5432 database, 9000 storage bucket |
 | 7.7 | Speed: bandwidth vs latency | A wide road vs a short road; a loading bar on a slow link |

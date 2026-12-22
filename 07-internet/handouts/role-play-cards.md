@@ -67,7 +67,7 @@ PIECE: ___ of ___
 
 ---
 
-## Part C: DNS phonebook (Session 4)
+## Part C: DNS phonebook (Session 5)
 
 Give this sheet to the learner who is the **DNS SERVER**.
 
@@ -92,7 +92,7 @@ Give this sheet to the learner who is the **DNS SERVER**.
 
 ---
 
-## Part D: Door signs for the District Office (Session 5)
+## Part D: Door signs for the District Office (Session 6)
 
 Big label for the wall: **BUILDING 192.168.1.100**
 
@@ -116,7 +116,7 @@ Big label for the wall: **BUILDING 192.168.1.100**
 
 ---
 
-## Part E: Data cards (Session 6)
+## Part E: Data cards (Session 7)
 
 Cut out. Groups sort from **eats most data** to **eats least**.
 
@@ -135,7 +135,7 @@ Cut out. Groups sort from **eats most data** to **eats least**.
 
 ---
 
-## Part F: Padlock game cards (Session 7)
+## Part F: Padlock game cards (Session 8)
 
 Sort into **OK to type my password** / **NOT OK**.
 
@@ -152,7 +152,7 @@ Sort into **OK to type my password** / **NOT OK**.
 
 ---
 
-## Part G: Final check: deliver a web page (Session 7)
+## Part G: Final check: deliver a web page (Session 8)
 
 Five signs, big letters:
 
