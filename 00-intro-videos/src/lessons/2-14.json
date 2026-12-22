@@ -1,0 +1,75 @@
+{
+  "id": "2.14",
+  "topic": 2,
+  "title": "Reading any error message",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📝",
+      "picture": {"visual": "2-14/GateNote"},
+      "lines": ["Red writing is not anger.", "It is a note:", "what went wrong, and where."],
+      "takeaway": "An error is a note, not a shout.",
+      "narration": "Red writing is not the computer being angry. It is a note, like a note on the gate: gate is locked. It tells you what went wrong, and where."
+    },
+    {
+      "kind": "show",
+      "heading": "Read the note, step by step",
+      "visual": "2-14/ErrorReader",
+      "beats": [
+        {"text": "1. Read the LAST line", "narration": "Here is a program. It asks your age and adds one. You type thirty, and it stops with an error. Read it from the bottom. The last line has the error's name, then what went wrong. Type error: can only concatenate {str|S T R}, not int, to {str|S T R}."},
+        {"text": "2. Find the line number", "narration": "Go up. File age dot p y, line two. That is where Python stopped."},
+        {"text": "3. Look at the line", "narration": "Under it, Python shows the line itself. The small marks point to the exact place: the plus sign. Age plus one. Text plus a number."},
+        {"text": "Look one line up too", "narration": "Line two looks right. So look at the line above. Line one: input gives text, and we never changed it. Python stops where it trips. The mistake was made one line earlier."},
+        {"text": "4. Fix it · 5. Run again", "narration": "Fix it: age equals int of input. Run again. It prints thirty-one. A new error? Good. You are one step closer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Notes in the terminal too",
+      "visual": "2-14/TerminalNote",
+      "beats": [
+        {"text": "Spelling? Folder? File?", "narration": "The terminal has notes too. No such file or directory? Ask three questions. Is the spelling right? Am I in the right folder? Is the file there?"},
+        {"text": "Go to the right folder", "narration": "Here, the folder is wrong. {cd programs|C D programs}. Then press the up arrow twice, and enter. It runs."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find the line. Fix it.",
+      "picture": {"visual": "2-14/BrokenLine"},
+      "seconds": 10,
+      "narration": "Pause the video. Type this broken line into Thonny: print, open bracket, quote, hello, close bracket. No closing quote. Run it. Read the last line. Find the line number. Fix it. Press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the missing quote",
+      "visual": "2-14/HelloFix",
+      "beats": [
+        {"text": "SyntaxError · line 1", "narration": "The last line says: syntax error, unterminated string literal, line one. The text has no closing quote."},
+        {"text": "Fixed", "narration": "Add the quote. Run again. Hello."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Where do you start reading an error?",
+      "picture": {"visual": "2-14/WhereToStart", "props": {"revealAt": 0.675}},
+      "options": ["The first line", "The last line", "The middle"],
+      "correct": 1,
+      "why": "It says what went wrong. Then go up.",
+      "narration": "Where do you start reading an error? A: the first line. B: the last line. C: in the middle. Five seconds.",
+      "reveal": "B. The last line says what went wrong. Then go up to find the line number."
+    },
+    {
+      "kind": "recap",
+      "points": ["Last line → line number", "Look at the line, and the one above", "Fix it → run again"],
+      "narration": "Remember. Read the last line. Find the line number. Look at that line, and the one above. Fix it, and run again."
+    },
+    {
+      "kind": "next",
+      "end": true,
+      "title": "Now build your own project",
+      "narration": "That is the end of the programming videos. Now build your own project, and read every error."
+    }
+  ]
+}

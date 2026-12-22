@@ -1,0 +1,89 @@
+{
+  "id": "2.12",
+  "topic": 2,
+  "title": "Common errors and how to fix them",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🖼️",
+      "picture": {"visual": "2-12/MuseumWall"},
+      "lines": ["A museum shows things.", "We look, and we learn.", "Our museum shows errors."],
+      "takeaway": "Seen it before? Then you are not afraid of it.",
+      "narration": "A museum shows things so we can learn from them. Our museum shows errors. A programmer who has seen an error before is not afraid of it."
+    },
+    {
+      "kind": "show",
+      "heading": "1. Sharing among nobody",
+      "visual": "2-12/ZeroExhibit",
+      "beats": [
+        {"text": "ZeroDivisionError", "narration": "The co-op shares three hundred kilos among its members. But members is zero. Zero division error: division by zero. You tried to share among nobody."},
+        {"text": "Fix: if members != 0:", "narration": "The fix: check before you divide. If members not equals zero, share. Else, print: no members, so we cannot share."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "2. A word, not a number",
+      "visual": "2-12/ValueExhibit",
+      "beats": [
+        {"text": "ValueError", "narration": "Int of five, written as a word. Value error: invalid literal for int. Int can only change digits into a number, not a word."},
+        {"text": "Fix: type the digit", "narration": "Fix: type the digit five."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "3. No tin with that name",
+      "visual": "2-12/NameExhibit",
+      "beats": [
+        {"text": "NameError", "narration": "Goats equals twelve, then print goat, without the s. Name error: name goat is not defined. Did you mean goats?"},
+        {"text": "Fix: check the spelling", "narration": "There is no tin with that label. Check the spelling, and the capitals."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "4. Push it in",
+      "visual": "2-12/IndentExhibit",
+      "beats": [
+        {"text": "IndentationError", "narration": "If goats is more than twenty, colon. Then print big herd, with no spaces in front. Indentation error: expected an indented block."},
+        {"text": "Fix: 4 spaces", "narration": "The line after the colon must be inside the kraal. Push it in four spaces."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "5. Not an error, a surprise",
+      "visual": "2-12/FloatExhibit",
+      "beats": [
+        {"text": "0.1 + 0.2", "narration": "Not an error, but a surprise. Nought point one plus nought point two gives nought point three, then many zeros, and a four. Computers keep some decimals a tiny bit wrong."},
+        {"text": "Money: round( , 2)", "narration": "For money, round to two places. Round gives nought point three."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make one error happen.\nRead it. Fix it.",
+      "picture": {"visual": "2-12/PickOne"},
+      "seconds": 10,
+      "narration": "Pause the video. Pick one error from the museum. Make it happen in Thonny on purpose. Read the last line out loud. Say what it means in your own words. Then fix it. Press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "This program crashes. What is the fix?",
+      "picture": {"visual": "2-12/AverageCrash", "props": {"revealAt": 0.72}},
+      "options": ["if count != 0:", "round( )"],
+      "correct": 0,
+      "why": "Check before you divide.",
+      "narration": "Average equals total divided by count. It crashes with a zero division error. What is the fix? A: check first, if count not equals zero. B: use round. Five seconds.",
+      "reveal": "A. Check before you divide. Round helps with long decimals, not with zero."
+    },
+    {
+      "kind": "recap",
+      "points": ["Read the error's name", "Check before you divide", "Round money to 2 places"],
+      "narration": "Remember. Every error has a name that tells you what went wrong. Check before you divide. And round money to two places."
+    },
+    {
+      "kind": "next",
+      "title": "if, loops, lists",
+      "narration": "Next video: we build market calculator version two."
+    }
+  ]
+}

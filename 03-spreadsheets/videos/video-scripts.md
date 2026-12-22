@@ -130,7 +130,7 @@ Scripts for the Remotion lesson videos listed in [LEARNING-PLAN.md](../../LEARNI
 
 ### Scene 4 · Check (18 s)
 - **ON-SCREEN TEXT:** A number went to the LEFT. Why? · A) Calc reads it as text ✓ · B) It is a big number
-- **NARRATION:** "You typed a number, but it went to the left side. Why? … Calc reads it as text. Maybe a space slipped in, or it was typed with an apostrophe."
+- **NARRATION:** "You typed a number, but it went to the left side. Why? … Calc reads it as text. Maybe a space slipped inside it, or it was typed with an apostrophe."
 - **VISUAL:** `Quiz`; A turns green ✓.
 
 ### Scene 5 · Recap (10 s)
@@ -224,7 +224,7 @@ Scripts for the Remotion lesson videos listed in [LEARNING-PLAN.md](../../LEARNI
   - **VISUAL:** The range glows; numbers fly into B16; a counter rolls to `21500`.
 - **Beat 3**
   - **ON-SCREEN TEXT:** AVERAGE 1791.67 · MIN 900 · MAX 3250
-  - **NARRATION:** "AVERAGE gives the middle value: about one thousand seven hundred and ninety-two. MIN finds the smallest sale, nine hundred. MAX finds the biggest, three thousand two hundred and fifty."
+  - **NARRATION:** "AVERAGE shares the total equally: about one thousand seven hundred and ninety-two. MIN finds the smallest sale, nine hundred. MAX finds the biggest, three thousand two hundred and fifty."
   - **VISUAL:** Three rows of the summary box fill in; the smallest and biggest cells flash in the table.
 - **Beat 4**
   - **ON-SCREEN TEXT:** COUNT 12 · COUNT(B) 0 · COUNTA(B) 12

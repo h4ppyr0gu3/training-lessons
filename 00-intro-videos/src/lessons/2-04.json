@@ -1,0 +1,171 @@
+{
+  "id": "2.4",
+  "topic": 2,
+  "title": "Decisions",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌧️",
+      "picture": {
+        "visual": "2-04/MorningSky"
+      },
+      "lines": [
+        "Is it raining?",
+        "Yes → goats stay inside",
+        "No → goats go out"
+      ],
+      "takeaway": "You make decisions every day.",
+      "narration": "Every morning you look at the sky. If it is raining, the goats stay inside. If not, they go out to graze. You make decisions every day."
+    },
+    {
+      "kind": "show",
+      "heading": "The path splits",
+      "visual": "2-04/RainPath",
+      "props": {
+        "modes": [
+          "ask",
+          "split"
+        ]
+      },
+      "beats": [
+        {
+          "text": "A program asks a question",
+          "narration": "A program makes choices the same way. It asks a question. Is it raining?"
+        },
+        {
+          "text": "IF → inside · ELSE → graze",
+          "narration": "Then the path splits in two. If yes, the goats go inside. Else, if no, they go out to graze."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "True or false",
+      "visual": "2-04/RainPath",
+      "props": {
+        "modes": [
+          "words",
+          "true",
+          "false"
+        ]
+      },
+      "beats": [
+        {
+          "text": "Yes = True · No = False",
+          "narration": "The question has only two answers. Yes or no. In a computer we say true or false."
+        },
+        {
+          "text": "Rain: True",
+          "narration": "Rain: true. The goats go inside."
+        },
+        {
+          "text": "Rain: False",
+          "narration": "No rain: false. The goats go out."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The borehole rule",
+      "visual": "2-04/TokenPath",
+      "beats": [
+        {
+          "text": "IF blue token → fill",
+          "narration": "At the borehole, the attendant follows a rule. If the person shows a blue water token, then: welcome, fill your jerrycan."
+        },
+        {
+          "text": "ELSE → buy a token",
+          "narration": "Else: please buy a token at the committee table first."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Which check comes first?",
+      "visual": "2-04/NightPath",
+      "props": {
+        "modes": [
+          "closed",
+          "first",
+          "wrong"
+        ]
+      },
+      "beats": [
+        {
+          "text": "After 6 pm? Closed.",
+          "narration": "Now add a second rule. After {6 pm|six p m}, the borehole is closed, even with a blue token."
+        },
+        {
+          "text": "Check the time first",
+          "narration": "Which question comes first? The time."
+        },
+        {
+          "text": "Wrong order = open at night",
+          "narration": "If we checked the token first, a blue token would open the borehole at night."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Later, in Python",
+      "visual": "2-04/PythonIf",
+      "beats": [
+        {
+          "text": "We write it in session 8",
+          "narration": "Later, in Python, the same rule looks like this. {if token == \"blue\":|If token equals equals blue, colon}. Two equals signs ask a question: is it the same? We write it in session eight."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "IF the phone battery is low,\nTHEN ...   ELSE ...",
+      "picture": {
+        "visual": "2-04/LowBattery"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Finish this decision out loud, or on paper. If the phone battery is low, then what? Else, what? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "One good answer",
+      "visual": "2-04/BatteryPath",
+      "beats": [
+        {
+          "text": "Other answers are fine too",
+          "narration": "If the battery is low, then charge it. Else, keep using it. Other answers are fine too."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "7 pm. Blue token. What happens?",
+      "picture": {
+        "visual": "2-04/QuizNight"
+      },
+      "options": [
+        "She fills her jerrycan",
+        "It is closed"
+      ],
+      "correct": 1,
+      "why": "The time is checked first. After 6 pm it is closed.",
+      "narration": "The borehole closes at {6 pm|six p m}. A woman comes at {7 pm|seven p m} with a blue token. What happens? A: she fills her jerrycan. B: the borehole is closed. Five seconds.",
+      "reveal": "B. The time is checked first. After {6 pm|six p m} it is closed, token or no token."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "A question: True or False",
+        "IF ... ELSE ...",
+        "The order of checks matters"
+      ],
+      "narration": "Remember. A decision asks a question with a true or false answer. If true, do this. Else, do that."
+    },
+    {
+      "kind": "next",
+      "title": "🐱 Scratch tour",
+      "narration": "Next video: a tour of Scratch, where we build programs with blocks."
+    }
+  ]
+}

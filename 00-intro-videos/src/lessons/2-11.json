@@ -1,0 +1,81 @@
+{
+  "id": "2.11",
+  "topic": 2,
+  "title": "Text vs numbers in code",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🫘",
+      "picture": {"visual": "2-11/SlipsAndBeans"},
+      "lines": ["2 slips: 11", "2 beans: 2"],
+      "takeaway": "Text joins. Numbers add.",
+      "narration": "Put a paper slip with one next to another slip with one. What do you read? Eleven. Put one bean with one bean. You have two. Text joins. Numbers add."
+    },
+    {
+      "kind": "show",
+      "heading": "What does + do?",
+      "visual": "2-11/PlusDemo",
+      "beats": [
+        {"text": "\"1\" + \"1\" → 11", "narration": "In Python, print one in quotes plus one in quotes. The answer is eleven. Both are text, so plus joins them."},
+        {"text": "1 + 1 → 2", "narration": "Print one plus one, with no quotes. The answer is two. Both are numbers, so plus adds them."},
+        {"text": "\"1\" + 1 → TypeError", "narration": "Now one in quotes plus one. Python stops with a type error: can only concatenate {str|S T R}, not int, to {str|S T R}. Concatenate means join. Python does not know: join or add? So it stops and asks you to choose."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "You choose what you mean",
+      "visual": "2-11/ChooseFix",
+      "beats": [
+        {"text": "To add: int( )", "narration": "You choose what you mean. To add, change the text into a number: int of one in quotes, plus one, gives two."},
+        {"text": "To join: str( )", "narration": "To join, change the number into text: one in quotes plus {str(1)|S T R of one} gives eleven."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The trap in input( )",
+      "visual": "2-11/InputTrap",
+      "beats": [
+        {"text": "input( ) gives text", "narration": "Here is the trap. The program asks for two numbers. You type one and one. It prints eleven, because input gives text."},
+        {"text": "int(input( )) → number", "narration": "Wrap each input in int. Now one and one give two."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Guess first. What do they print?",
+      "picture": {"visual": "2-11/GuessTwo"},
+      "hint": "Then type them into Thonny and check.",
+      "seconds": 10,
+      "narration": "Pause the video. Guess before you run. What does print five in quotes plus three in quotes show? And print five plus three? Then type them into Thonny and check. Press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answers",
+      "visual": "2-11/GuessAnswer",
+      "beats": [
+        {"text": "Join or add?", "narration": "Five and three in quotes are text, so they join: fifty-three. Five plus three with no quotes are numbers, so they add: eight."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You type 30. What happens?",
+      "picture": {"visual": "2-11/AgeQuiz"},
+      "options": ["It prints 31", "TypeError"],
+      "correct": 1,
+      "why": "age is text, and 1 is a number.",
+      "narration": "{age = input(\"Your age? \")|Age equals input, your age}. Then {print(age + 1)|print age plus one}. You type thirty. What happens? A: it prints thirty-one. B: a type error. Five seconds.",
+      "reveal": "B. Age is text, and one is a number. Fix it with int of input. Then it prints thirty-one."
+    },
+    {
+      "kind": "recap",
+      "points": ["Text + text joins", "Number + number adds", "Mixed → TypeError: use int( ) or str( )"],
+      "narration": "Remember. Text plus text joins. Number plus number adds. Mixing them is a type error. Use int or {str|S T R} to choose."
+    },
+    {
+      "kind": "next",
+      "title": "Common errors",
+      "narration": "Next video: the common errors, and how to fix each one."
+    }
+  ]
+}

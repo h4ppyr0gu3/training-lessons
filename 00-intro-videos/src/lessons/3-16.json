@@ -1,0 +1,135 @@
+{
+  "id": "3.16",
+  "topic": 3,
+  "title": "Sheet tabs",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🗂️",
+      "picture": {
+        "visual": "3-16/BoxFile"
+      },
+      "lines": [
+        "Members in one part",
+        "Payments in another",
+        "Prices in another"
+      ],
+      "takeaway": "One file, many pages",
+      "narration": "The co-op's box file has dividers. Members in one part, payments in another, prices in another. You never write the prices in the middle of the members list."
+    },
+    {
+      "kind": "show",
+      "heading": "Pages in one file",
+      "visual": "3-16/TabsTour",
+      "beats": [
+        {
+          "text": "Workbook · Sheet · Tab",
+          "narration": "A Calc file is a workbook. Each page in it is a sheet. At the bottom left, each sheet has a tab, like the paper tab on a divider. Click a tab to open that page."
+        },
+        {
+          "text": "Ctrl + Page Down / Page Up",
+          "narration": "Move without the mouse. Control and Page Down goes to the next tab. Control and Page Up goes back. On small laptops, hold the F N key too."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Change your tabs",
+      "visual": "3-16/TabsEdit",
+      "beats": [
+        {
+          "text": "Right-click a tab",
+          "narration": "Right-click a tab. Insert Sheet adds a new page. Name it Prices. Add another called Summary. Double-click a tab to rename it. Tab Color gives each one a colour."
+        },
+        {
+          "text": "Move · Copy · Delete",
+          "narration": "Drag a tab to move it. Move or Copy Sheet makes a copy, called Sales underscore two. Delete Sheet removes a page. Control Z at once brings it back."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The rule",
+      "visual": "3-16/OneTable",
+      "beats": [
+        {
+          "text": "One table per tab",
+          "narration": "The rule: one table per tab. Sales on Sales. Prices on Prices. Totals on Summary. Then sorting and pivot tables never mix two tables, and everyone knows where to look."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A formula that reaches another tab",
+      "visual": "3-16/ReachAcross",
+      "beats": [
+        {
+          "text": "=SUM(Sales!E2:E13)",
+          "narration": "A formula can reach another tab. On Summary, type equals SUM, open bracket, then click the Sales tab and drag over E two to E thirteen. Close the bracket and press Enter. Twenty-one thousand five hundred."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "How to read it",
+      "visual": "3-16/ReadAddress",
+      "beats": [
+        {
+          "text": "Tab name ! Cell",
+          "narration": "Read it as: the tab name, an exclamation mark, then the cell. Prices, exclamation mark, B two: the maize price, forty-five. With Calc's own setting, the same cell is written dollar Prices, dot, B two. Same cell, another style."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Rename or delete a tab",
+      "visual": "3-16/RenameDelete",
+      "beats": [
+        {
+          "text": "Rename ✓   Delete ✗",
+          "narration": "Rename a tab, and formulas follow it. Delete a tab, and formulas that used it show hash REF."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Add a Prices tab",
+      "hint": "You should get 4500.",
+      "steps": [
+        "Name it Prices and give it a colour",
+        "Maize price: type 45 in B2",
+        "On another tab:  =100*Prices!B2"
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. Add a tab called Prices and give it a colour. Type the maize price, forty-five, in B two. On another tab, write equals one hundred times Prices, exclamation mark, B two. You should get four thousand five hundred."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does  =Prices!B3  mean?",
+      "options": [
+        "Cell B3 on the Prices tab",
+        "Price times B3"
+      ],
+      "correct": 0,
+      "why": "In our file, that is the beans price: 130.",
+      "narration": "What does Prices, exclamation mark, B three mean?",
+      "reveal": "Cell B three on the tab called Prices. In our file, that is the beans price, one hundred and thirty."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "One table per tab",
+        "Ctrl + Page Down / Page Up",
+        "Tab!Cell  reaches across"
+      ],
+      "narration": "One table per tab. Control Page Down and Page Up to move. And tab name, exclamation mark, cell, to reach across."
+    },
+    {
+      "kind": "next",
+      "title": "Links in a workbook",
+      "narration": "Next video: links, and a Contents tab that points the way."
+    }
+  ]
+}

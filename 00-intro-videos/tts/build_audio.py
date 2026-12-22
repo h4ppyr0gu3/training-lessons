@@ -12,6 +12,7 @@ name into the folder and run this script with --keep-recordings.
 
 import hashlib
 import json
+import re
 import sys
 import wave
 from pathlib import Path
@@ -65,6 +66,7 @@ def main():
         entry = {}
         made = 0
         for key, text in clips(lesson):
+            text = re.sub(r"\{[^|{}]*\|([^{}]*)\}", r"\1", text)  # {shown|spoken}
             wav_path = folder / f"{key}.wav"
             h = hashlib.sha1(text.encode()).hexdigest()[:12]
             if not (wav_path.exists() and (hashes.get(key) == h or keep)):

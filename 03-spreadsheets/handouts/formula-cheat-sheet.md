@@ -34,7 +34,7 @@ All numbers are practice numbers for this course.
 | `( )` | do this part first | `=(50+30)*40` | 3200 |
 | `%` | percent | `=5000*2%` | 100 |
 | `SUM` | add a range | `=SUM(E2:E13)` | 21500 |
-| `AVERAGE` | the middle value (total ÷ how many) | `=AVERAGE(E2:E13)` | 1791.67 |
+| `AVERAGE` | the equal share (total ÷ how many) | `=AVERAGE(E2:E13)` | 1791.67 |
 | `MIN` | smallest | `=MIN(E2:E13)` | 900 |
 | `MAX` | biggest | `=MAX(E2:E13)` | 3250 |
 | `COUNT` | how many **numbers** | `=COUNT(E2:E13)` | 12 |

@@ -39,7 +39,7 @@
       "task": "Type your name and an email.",
       "hint": "Shift for the first letter: Amina. Then amina@example.com. Fix one mistake with Backspace.",
       "seconds": 12,
-      "narration": "Your turn. Pause the video. Open Writer. Type your first name, with Shift for the first letter. Then type amina at example dot com. Fix one mistake with Backspace. Then press play."
+      "narration": "Your turn. Pause the video. Open Writer. Type your first name, with Shift for the first letter. Then type {amina@example.com|amina at example dot com}. Fix one mistake with Backspace. Then press play."
     },
     {
       "kind": "quiz",

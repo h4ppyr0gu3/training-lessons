@@ -38,6 +38,10 @@ These keep everything looking like one course:
 - Each beat should *show* what the narration *says*, at the moment it is said. Avoid walls of text.
 - Use emoji for objects (🥭 🐐 🌽 🧺 📱 🖱️ ⌨️), which render through Noto Color Emoji. Use skin tones `🏾`/`🏿` for people.
 
+## Spoken words and written captions
+
+The captions are made from the narration. Common spoken spellings are converted for you: "P D F" shows as PDF, "market dot p y" as market.py, "kay gee" as kg. For anything else that would read oddly in a caption, write both forms as `{shown|spoken}`: `"Type {kg_text|kay gee text}."` or `"{ls -l|L S dash L}"`. Use it for code, commands, formulas, addresses and file names; plain sentences with numbers in words are fine as they are. Check the captions on your stills.
+
 ## Optional extras in the shared frame
 
 - **hook** `picture: {"visual": "...", "props": {}}` replaces the emoji with an animated visual (about 760 × 460 px). Use it when the script describes a hook picture.

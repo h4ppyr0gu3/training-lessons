@@ -1,0 +1,130 @@
+{
+  "id": "3.7",
+  "topic": 3,
+  "title": "Totals with conditions",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧺",
+      "picture": {
+        "visual": "3-07/SlipBaskets"
+      },
+      "lines": [
+        "12 sale slips",
+        "3 baskets",
+        "Count, or add up"
+      ],
+      "takeaway": "Sort the slips into baskets.",
+      "narration": "Picture three baskets: maize, beans, tomatoes. You drop each sale slip into its basket. Then you count the slips, or add up their money. The spreadsheet can do this for you, in one line, and redo it every time a sale changes."
+    },
+    {
+      "kind": "show",
+      "heading": "One basket: maize",
+      "visual": "3-07/OneBasket",
+      "beats": [
+        {
+          "text": "COUNTIF → 5",
+          "narration": "CountIf counts the slips in one basket. Look down the Crop column, count where it says Maize. Five."
+        },
+        {
+          "text": "SUMIF → 9450",
+          "narration": "SumIf adds the money in one basket. Three parts: where to look, the Crop column. What to look for, Maize. What to add, the Total column. Nine thousand four hundred and fifty."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two conditions",
+      "visual": "3-07/Sieves",
+      "beats": [
+        {
+          "text": "Maize AND paid",
+          "narration": "Now the chairperson asks: how much maize money did we actually receive? Two conditions. The crop is Maize, and Paid is Yes. Like two sieves, one after the other."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "SUMIFS: many conditions",
+      "visual": "3-07/ManyConditions",
+      "beats": [
+        {
+          "text": "SUMIFS → 6500",
+          "narration": "SumIfs with an S takes many conditions. Careful: in SumIfs, the money column comes first. Then each column with its condition. The answer: six thousand five hundred."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Conditions with signs",
+      "visual": "3-07/OverSign",
+      "beats": [
+        {
+          "text": "\">1500\" → 7 sales",
+          "narration": "Conditions can use signs. Sales over one thousand five hundred: CountIf, the Total column, then greater than one thousand five hundred, inside quotes. Seven sales."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Totals from another tab",
+      "visual": "3-07/AcrossTabs",
+      "beats": [
+        {
+          "text": "Contributions!D2:D16",
+          "narration": "These work across tabs too. On the co-op ledger, SumIf looks at the Contributions tab and adds what member M001 paid: one thousand five hundred."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "How much money is still owed?",
+      "steps": [
+        "Look for \"No\" in the Paid column",
+        "Type  =SUMIF(G2:G13,\"No\",E2:E13)"
+      ],
+      "hint": "You should get 4200.",
+      "seconds": 10,
+      "narration": "Pause the video. Find the money still owed: add the Total column where Paid says No. You should get four thousand two hundred."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: money still owed",
+      "visual": "3-07/OwedAnswer",
+      "beats": [
+        {
+          "text": "SUMIF → 4200",
+          "narration": "Three sales say No. One thousand two hundred, plus one thousand two hundred and fifty, plus one thousand seven hundred and fifty, is four thousand two hundred."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In SUMIFS, where does the column to add go?",
+      "options": [
+        "First",
+        "Last"
+      ],
+      "correct": 0,
+      "why": "SUMIFS: money first. Only plain SUMIF puts it last.",
+      "narration": "In SumIfs, where does the column to add go? First, or last?",
+      "reveal": "First. SumIfs: money first. Only plain SumIf puts it last."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "COUNTIF counts the rows that match",
+        "SUMIF adds them",
+        "SUMIFS: money column first"
+      ],
+      "narration": "CountIf counts the rows that match. SumIf adds them. SumIfs takes many conditions, with the money column first."
+    },
+    {
+      "kind": "next",
+      "title": "Lookups",
+      "narration": "Next video: lookups. Finding a price on the price board."
+    }
+  ]
+}

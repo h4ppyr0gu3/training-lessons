@@ -3,6 +3,7 @@ import {AbsoluteFill, Html5Audio, Sequence, interpolate, staticFile, useCurrentF
 import {appear, colors, font, pop, useTopic} from '../theme';
 import type {Clip, SceneTiming} from './timing';
 import type {HookScene, Lesson, NextScene, QuizScene, RecapScene, SceneVisual, ShowScene, TryScene} from './types';
+import {sentences, toCaption} from './captions';
 import {visuals} from './registry';
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
@@ -103,12 +104,12 @@ const Captions: React.FC<{clips: Clip[]}> = ({clips}) => {
 	const frame = useCurrentFrame();
 	const clip = clips.find((c) => frame >= c.from && frame < c.from + c.dur + 6);
 	if (!clip) return null;
-	const sentences = clip.text.match(/[^.!?]+[.!?]*\s*/g)?.map((s) => s.trim()).filter(Boolean) ?? [clip.text];
-	const total = sentences.reduce((n, s) => n + s.length, 0);
+	const parts = sentences(toCaption(clip.text));
+	const total = parts.reduce((n, s) => n + s.length, 0);
 	let acc = 0;
 	const local = frame - clip.from;
-	let current = sentences[sentences.length - 1];
-	for (const s of sentences) {
+	let current = parts[parts.length - 1];
+	for (const s of parts) {
 		const end = ((acc + s.length) / total) * clip.dur;
 		if (local < end) {
 			current = s;

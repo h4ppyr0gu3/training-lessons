@@ -1,0 +1,112 @@
+{
+  "id": "3.5",
+  "topic": 3,
+  "title": "Copying formulas and $",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🪧",
+      "picture": {
+        "visual": "3-05/PriceBoardCrowd"
+      },
+      "lines": [
+        "6 customers",
+        "6 different bags",
+        "1 price board"
+      ],
+      "takeaway": "Everyone reads the same price board.",
+      "narration": "At the market, every customer looks at the same price board. Each one has their own bag, but the price board stays in one place."
+    },
+    {
+      "kind": "show",
+      "heading": "Copy a formula down",
+      "visual": "3-05/FillHandle",
+      "beats": [
+        {
+          "text": "Fill handle ■",
+          "narration": "Click a cell with a formula. At its bottom right corner is a tiny square. That is the fill handle. Drag it down, and the formula is copied."
+        },
+        {
+          "text": "Relative: addresses move",
+          "narration": "Look at the copies. C two times D two becomes C three times D three, then C four times D four. Each row uses its own cells. This is called relative."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The price board in B1",
+      "visual": "3-05/PinPrice",
+      "beats": [
+        {
+          "text": "=A4*B1 copied → ✗",
+          "narration": "But now a price board in B one: forty-five. Write A4 times B one, and copy it down. Wrong! The price address slid down too, to empty cells and to a word."
+        },
+        {
+          "text": "=A4*$B$1 🔒",
+          "narration": "Pin the price board with dollar signs: dollar B, dollar one. Now copy again. The kilos move with each row. The price stays pinned to B one. The dollar sign here is not money. It is only a pin."
+        },
+        {
+          "text": "45 → 50 · 2700 → 3000",
+          "narration": "Change the price board to fifty. All six answers change at once. The money for sixty kilos becomes three thousand."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A shortcut for the pin",
+      "visual": "3-05/KeyCycle",
+      "beats": [
+        {
+          "text": "Shift+F4 cycles $",
+          "narration": "A shortcut: put the cursor on the address and press Shift and F four in Calc. In Excel it is F four. It cycles through the pins."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "In B9: the money for 60 kg,\nusing the price in B1.",
+      "hint": "It must still work when copied. You should get 2700.",
+      "seconds": 10,
+      "narration": "Pause the video. Write the money for sixty kilos, using the price in B one, so the formula still works when copied. You should get two thousand seven hundred."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 60 kg",
+      "visual": "3-05/PinAnswer",
+      "beats": [
+        {
+          "text": "=A9*$B$1 → 2700",
+          "narration": "A9 times dollar B, dollar one. Sixty times forty-five is two thousand seven hundred."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You copy =C2*D2 from E2 down to E5. What does E5 say?",
+      "options": [
+        "=C5*D5",
+        "=C2*D2"
+      ],
+      "correct": 0,
+      "why": "without $, the addresses move with the row.",
+      "narration": "You copy C two times D two from E two down to E five. What does E five say?",
+      "reveal": "C five times D five. Without dollar signs, the addresses move with the row."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Fill handle ■ copies a formula",
+        "Normal addresses move",
+        "$ pins a cell"
+      ],
+      "narration": "The fill handle copies a formula. Normal addresses move with each row. A dollar sign pins a cell, like the price board."
+    },
+    {
+      "kind": "next",
+      "title": "Sheet tabs",
+      "narration": "Next video: sheet tabs. One book, many pages."
+    }
+  ]
+}

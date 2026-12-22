@@ -1,0 +1,112 @@
+{
+  "id": "3.17",
+  "topic": 3,
+  "title": "Links in a workbook",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🪧",
+      "picture": {
+        "visual": "3-17/MarketGate"
+      },
+      "lines": [
+        "Vegetables this way",
+        "Grain that way",
+        "Animals over there"
+      ],
+      "takeaway": "A signboard at the gate",
+      "narration": "At the gate of a big market there is a signboard: vegetables this way, grain that way, animals over there. It saves visitors from getting lost."
+    },
+    {
+      "kind": "show",
+      "heading": "Contents: our signboard",
+      "visual": "3-17/ContentsTab",
+      "beats": [
+        {
+          "text": "Contents = the signboard",
+          "narration": "Our workbook gets a signboard too: a tab called Contents, at the front. It lists every tab and what is on it."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make a link with Ctrl + K",
+      "visual": "3-17/CtrlK",
+      "beats": [
+        {
+          "text": "Document → Target",
+          "narration": "Click a cell and press Control K. Choose Document on the left. Leave the path empty, which means this file. Click Target in Document, pick the Sales sheet, then Apply and Close. Type the text Sales, and click OK."
+        },
+        {
+          "text": "Ctrl + click = follow",
+          "narration": "To follow a link in Calc, hold Control and click. A plain click only selects the cell. In Excel and Google Sheets, a plain click is enough."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make a link with a formula",
+      "visual": "3-17/HyperlinkFormula",
+      "beats": [
+        {
+          "text": "HYPERLINK(where, text)",
+          "narration": "Or use a formula. Equals HYPERLINK, open bracket, in quotes hash Prices dot A one, comma, in quotes Prices, close bracket. The hash means inside this file. The second part is the word to show."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Out to the web, and back home",
+      "visual": "3-17/WebAndBack",
+      "beats": [
+        {
+          "text": "Ctrl + K → Internet",
+          "narration": "A link can also go to a web page. Control K, choose Internet, and type the web address. It opens in the browser, only when there is internet."
+        },
+        {
+          "text": "Back to Contents",
+          "narration": "Put a Back to Contents link on each tab, so nobody gets lost. Now anyone who opens the file starts at the signboard."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "On Contents, link to Summary",
+      "steps": [
+        "Use Ctrl + K or HYPERLINK",
+        "Hold Ctrl and click the link",
+        "Did you land on Summary?"
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. On your Contents tab, add a link to the Summary tab, with Control K or with HYPERLINK. Then hold Control and click it. You should land on Summary."
+    },
+    {
+      "kind": "quiz",
+      "question": "You click a link in Calc. Nothing happens. Why?",
+      "options": [
+        "You must hold Ctrl",
+        "The tab is deleted"
+      ],
+      "correct": 0,
+      "why": "In Calc: Ctrl + click follows a link.",
+      "narration": "You click a link in Calc and nothing happens. Why?",
+      "reveal": "In Calc you must hold Control while you click."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Ctrl + K makes a link",
+        "HYPERLINK( ) does it too",
+        "Contents tab first"
+      ],
+      "narration": "Control K makes a link to a tab or a web page. HYPERLINK does it with a formula. A Contents tab at the front points the way."
+    },
+    {
+      "kind": "next",
+      "title": "Making decisions with IF",
+      "narration": "Next video: making decisions with IF."
+    }
+  ]
+}

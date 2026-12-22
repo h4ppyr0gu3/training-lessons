@@ -1,0 +1,73 @@
+{
+  "id": "2.6",
+  "topic": 2,
+  "title": "Build: Catch the Mangoes",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥭",
+      "picture": {"visual": "2-06/GamePlay"},
+      "lines": ["Mangoes fall.", "Move the basket.", "1 catch = 1 point"],
+      "takeaway": "Catch the Mangoes! Let's build it.",
+      "narration": "Mangoes fall from the tree. You move a basket and try to catch them. Every mango you catch gives one point. Let's build this game."
+    },
+    {
+      "kind": "show",
+      "heading": "Build the game",
+      "visual": "2-06/MangoBuild",
+      "beats": [
+        {"text": "Basket · Mango · score", "narration": "We paint two sprites: a wide brown basket, and a small mango. Keep the mango small. Then we make a variable called score. It is a tin that counts the mangoes."},
+        {"text": "right arrow → x by 20", "narration": "Click the basket. When the right arrow key is pressed, change x by twenty. When the left arrow key is pressed, change x by minus twenty. Pressing a key is an event. The blocks under it run when it happens."},
+        {"text": "random · repeat until", "narration": "Click the mango. Go to x: pick random, minus two hundred to two hundred, and y one hundred and forty. That is a random place at the top. Then repeat until touching edge or touching basket: change y by minus five. The mango falls a little at a time."},
+        {"text": "if touching Basket", "narration": "Under the loop: if touching basket, then change score by one, and start sound pop. If it was not the basket, nothing happens."},
+        {"text": "forever", "narration": "Put all of this inside forever, and set score to zero at the start. Now a new mango falls again and again, until you press the red stop sign."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Now change it",
+      "visual": "2-06/Challenges",
+      "beats": [
+        {"text": "Make it yours", "narration": "Make the mangoes faster. Add a rotten mango that takes one point away. Or say you win at ten points."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make the mangoes faster.",
+      "picture": {"visual": "2-06/TryHint"},
+      "hint": "A bigger minus number means bigger steps down.",
+      "seconds": 10,
+      "narration": "Pause the video. Make the mangoes fall faster. Hint: look inside repeat until. A bigger minus number means bigger steps down. Test it. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "One answer",
+      "visual": "2-06/FasterRace",
+      "beats": [
+        {"text": "(-5) → (-10)", "narration": "Here is one answer. Change y by minus ten. Each step is twice as big, so the mango falls twice as fast."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why repeat until, not repeat 10?",
+      "picture": {"visual": "2-06/UntilQuiz"},
+      "options": ["We don't know how many steps", "Repeat 10 is too slow"],
+      "correct": 0,
+      "why": "It must fall until it touches something.",
+      "narration": "Why does the mango fall with repeat until, and not repeat ten? A: we don't know how many steps it needs. B: repeat ten is too slow. Five seconds.",
+      "reveal": "A. The mango must fall until it touches the ground or the basket. We cannot know the number of steps."
+    },
+    {
+      "kind": "recap",
+      "points": ["Event", "Loop", "Decision", "Variable", "Random"],
+      "narration": "Remember the five ideas in your game. Event, loop, decision, variable, random. And change the game to make it yours."
+    },
+    {
+      "kind": "next",
+      "title": "Market calculator in Scratch",
+      "narration": "Next video: a useful program. A market calculator in Scratch."
+    }
+  ]
+}

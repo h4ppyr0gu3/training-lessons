@@ -1,0 +1,79 @@
+{
+  "id": "2.9",
+  "topic": 2,
+  "title": "Same program, two ways",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🎵",
+      "picture": {"visual": "2-09/SameSong"},
+      "lines": ["Same tune.", "Other words."],
+      "takeaway": "Same song, new words.",
+      "narration": "You know a song in one language. Someone sings it in another language. The tune is the same. Only the words change. Today our market calculator gets new words."
+    },
+    {
+      "kind": "show",
+      "heading": "The market calculator",
+      "visual": "2-09/BlocksToCode",
+      "beats": [
+        {"text": "Scratch · Python", "narration": "On the left, the Scratch market calculator you built. On the right, three lines of Python. Same colours mean the same job."},
+        {"text": "ask → input( )", "narration": "Ask, how many kilos, becomes input. Set kay gee to answer becomes {kg =|kay gee equals}. The equals sign means put into the tin."},
+        {"text": "float( ) = has a dot", "narration": "Only one word is new: float. Scratch quietly turns two point five into a number. Python waits for us to ask. Float means a number that can have a dot."},
+        {"text": "say → print( )", "narration": "Kay gee times price is the same thinking. Say becomes print. Print shows the answer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Way 1: run it in Thonny",
+      "visual": "2-09/ThonnyRun",
+      "beats": [
+        {"text": "F5 = Run", "narration": "In Thonny, press F five. Type two point five, enter. One hundred and twenty, enter. Total: three hundred point nought. Scratch said three hundred. The point nought is there because we used float. Same amount."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Way 2: run it from the terminal",
+      "visual": "2-09/TerminalRun",
+      "beats": [
+        {"text": "python market.py", "narration": "Now the terminal. {cd programs|C D programs}. Then python market dot p y. Use the tab key to finish the name. Same questions, same answer. Press the up arrow to run it again."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Run market.py:\n4 kg at 50 per kg",
+      "hint": "In the terminal. What does it print?",
+      "seconds": 10,
+      "narration": "Pause the video. Run market dot p y from the terminal. Type four kilos at fifty per kilo. What does it print? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 4 kg at 50",
+      "visual": "2-09/RunAnswer",
+      "beats": [
+        {"text": "4 × 50 = 200", "narration": "Four, enter. Fifty, enter. It prints total: two hundred point nought."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which Python line does the job of say?",
+      "picture": {"visual": "2-09/SayMatch"},
+      "options": ["kg = float(input(...))", "print(\"Total:\", kg * price)"],
+      "correct": 1,
+      "why": "print tells the answer, like say. input asks, like ask.",
+      "narration": "Which Python line does the same job as the Scratch say block? A: {kg = float(input( ))|kay gee equals float of input}. B: {print(\"Total:\", kg * price)|print, total, kay gee times price}. Five seconds.",
+      "reveal": "B. Print tells the answer, like say. Input asks, like ask."
+    },
+    {
+      "kind": "recap",
+      "points": ["Same program, new writing", "input asks, print tells", "Run: F5 or python market.py"],
+      "narration": "Remember. You already knew this program. Only the writing changed. Run it with F five, or from the terminal."
+    },
+    {
+      "kind": "next",
+      "title": "Variables and types",
+      "narration": "Next video: what kind of thing is in each tin. Variables and types."
+    }
+  ]
+}

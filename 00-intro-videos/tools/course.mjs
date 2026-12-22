@@ -1,7 +1,7 @@
 /** The learner's path: topic -> steps. Each step: [title, videos, session file number or name, what to do]. */
 export const course = [
 	{n: 0, name: 'Basic Maths', why: 'The numbers behind every program and spreadsheet.', need: 'Paper, a pencil, and beans or stones for counting', sheets: ['maths-cheat-sheet', 'division-and-remainders-practice', 'growth-table'], steps: [
-		['Which sum comes first? Below zero', ['0.1', '0.2'], 1], ['Percentages', ['0.3'], 2], ['Division and remainders', ['0.4', '0.5'], 3],
+		['Which sum comes first, and numbers below zero', ['0.1', '0.2'], 1], ['Percentages', ['0.3'], 2], ['Division and remainders', ['0.4', '0.5'], 3],
 		['Dividing by zero, and rounding', ['0.6', '0.7'], 4], ['Doubling', ['0.8'], 5], ['Halving, and the growth race', ['0.9', '0.10'], 6],
 		['Averages and charts', ['0.11'], 7], ['Binary and bytes', ['0.12'], 8], ['Check yourself: market day', [], 9]]},
 	{n: 1, name: 'Computer Basics', why: 'Mouse, keyboard, files, writing a document, and staying safe.', need: 'A computer with LibreOffice (free)', sheets: ['cursor-shapes', 'mouse-and-desktop-basics', 'keyboard-and-text-cheat-sheet', 'files-and-folders', 'libreoffice-writer-basics', 'safe-internet-and-passwords'], steps: [

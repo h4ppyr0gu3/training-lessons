@@ -13,3 +13,5 @@ youtube-upload/
 __pycache__/
 .DS_Store
 .~lock.*
+
+.claude/

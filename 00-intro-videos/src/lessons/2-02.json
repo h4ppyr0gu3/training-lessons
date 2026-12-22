@@ -1,0 +1,150 @@
+{
+  "id": "2.2",
+  "topic": 2,
+  "title": "Steps in order",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧦",
+      "picture": {
+        "visual": "2-02/SocksShoes"
+      },
+      "lines": [
+        "Socks, then shoes.",
+        "Never shoes, then socks."
+      ],
+      "takeaway": "The order of steps matters.",
+      "narration": "You put on your socks, then your shoes. Never shoes, then socks. You already know that the order of steps matters."
+    },
+    {
+      "kind": "show",
+      "heading": "An algorithm is a recipe",
+      "visual": "2-02/UgaliCards",
+      "beats": [
+        {
+          "text": "Cooking ugali",
+          "narration": "When you cook ugali, you follow steps. Boil water, add flour slowly, stir, keep stirring, cover."
+        },
+        {
+          "text": "Algorithm = a recipe",
+          "narration": "A list of steps in the right order to finish a job is called an algorithm. It is a big word for a simple thing: a recipe."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make tea: 8 steps",
+      "visual": "2-02/TeaCards",
+      "beats": [
+        {
+          "text": "Steps 1 to 4",
+          "narration": "Let's make tea. One, take a clean cup. Two, put one tea bag in the cup. Three, pour hot water into the cup. Four, wait three minutes."
+        },
+        {
+          "text": "Steps 5 to 8",
+          "narration": "Five, take out the tea bag. Six, add two spoons of sugar. Seven, stir five times. Eight, give the cup to the visitor."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Same steps, wrong order",
+      "visual": "2-02/WrongOrder",
+      "beats": [
+        {
+          "text": "Water before the cup",
+          "narration": "Now mix up the cards. Pour hot water first, before the cup. The water goes on the table!"
+        },
+        {
+          "text": "A cup of nothing",
+          "narration": "Give the cup to the visitor before the tea bag. She gets a cup of nothing."
+        },
+        {
+          "text": "Wrong order → funny tea",
+          "narration": "Same steps, wrong order, wrong result."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every step must be exact",
+      "visual": "2-02/ExactStep",
+      "beats": [
+        {
+          "text": "How much?",
+          "narration": "A step must also be exact. Add some water. How much? Into what?"
+        },
+        {
+          "text": "You skip steps",
+          "narration": "You know, because you have made tea many times. You skip steps in your head."
+        },
+        {
+          "text": "A computer cannot skip",
+          "narration": "A computer cannot skip. It only does what is written."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "From recipe to program",
+      "visual": "2-02/IntoLaptop",
+      "beats": [
+        {
+          "text": "Program = algorithm for a computer",
+          "narration": "A program is an algorithm written so a computer can follow it. Right steps, right order, exact words."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Put the mobile money steps in order.",
+      "picture": {
+        "visual": "2-02/MoneyCards"
+      },
+      "seconds": 12,
+      "narration": "Pause the video. Here are five steps to send mobile money: press send, type the amount, open the menu, enter your PIN, type the phone number. Put them in order. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: send mobile money",
+      "visual": "2-02/MoneyOrder",
+      "beats": [
+        {
+          "text": "Some menus differ",
+          "narration": "Open the menu. Type the phone number. Type the amount. Enter your PIN. Press send. Some menus differ."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "“Put some water in the pot.” What is wrong?",
+      "picture": {
+        "visual": "2-02/QuizPot"
+      },
+      "options": [
+        "Nothing",
+        "“Some” is not exact"
+      ],
+      "correct": 1,
+      "why": "Say how much, for example 2 cups.",
+      "narration": "Put some water in the pot. What is wrong with this step for a computer? A: nothing. B: some is not exact. Five seconds.",
+      "reveal": "B. Some is not exact. Say how much, for example two cups."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Algorithm = recipe",
+        "Order matters",
+        "Every step must be exact"
+      ],
+      "narration": "Remember. An algorithm is a recipe. The order matters. And every step must be exact, because the computer cannot guess."
+    },
+    {
+      "kind": "next",
+      "title": "🔁 Loops",
+      "narration": "Next video: loops. How to repeat steps without writing them again and again."
+    }
+  ]
+}

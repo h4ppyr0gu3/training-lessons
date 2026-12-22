@@ -36,8 +36,8 @@
       "props": {"modes": ["eq", "like", "under"]},
       "beats": [
         {"text": "= 'John' → John", "narration": "A database is a big register kept by a computer. Equals asks for an exact match. Name equals John, with a capital, finds only John."},
-        {"text": "LIKE 'Jo%' · ILIKE 'jo%'", "narration": "The percent sign means: any letters after this. Like J o percent finds names starting with J o, and capitals still matter. I like ignores capitals. I like j o percent finds all three Johns, and Joan, and Josephine."},
-        {"text": "_ = one letter", "narration": "An underscore means exactly one letter: J underscore h n finds John. Many forms don't check what people type. So type carefully, and search ignoring capitals."}
+        {"text": "LIKE 'Jo%' · ILIKE 'jo%'", "narration": "The percent sign means: any letters after this. Like J o percent finds names starting with J o, and capitals still matter. I like ignores capitals. {ILIKE 'jo%'|I like j o percent} finds all three Johns, and Joan, and Josephine."},
+        {"text": "_ = one letter", "narration": "An underscore means exactly one letter: {J_hn|J underscore h n} finds John. Many forms don't check what people type. So type carefully, and search ignoring capitals."}
       ]
     },
     {
@@ -53,7 +53,7 @@
       "options": ["name = 'John'", "name ILIKE 'jo%'"],
       "correct": 1,
       "why": "ILIKE ignores capitals. % allows any letters after, even a hidden space.",
-      "narration": "Which search finds John, JOHN and john? A: name equals John. B: name I like j o percent.",
+      "narration": "Which search finds John, JOHN and john? A: name equals John. B: {name ILIKE 'jo%'|name I like j o percent}.",
       "reveal": "B. I like ignores capitals, and the percent sign allows any letters after, even the hidden space."
     },
     {

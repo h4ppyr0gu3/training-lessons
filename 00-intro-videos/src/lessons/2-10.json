@@ -1,0 +1,96 @@
+{
+  "id": "2.10",
+  "topic": 2,
+  "title": "Variables and types",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥭",
+      "picture": {"visual": "2-10/SlipOrMangoes"},
+      "lines": ["A paper slip,", "or real mangoes?"],
+      "takeaway": "The kind of thing is its type.",
+      "narration": "A paper slip with twelve written on it is not twelve mangoes. You cannot eat the paper. Python sees the same difference. The kind of thing is called its type."
+    },
+    {
+      "kind": "show",
+      "heading": "A variable is a labelled jar",
+      "visual": "2-10/GoatJar",
+      "beats": [
+        {"text": "goats = 12", "narration": "A variable is a labelled jar. Goats equals twelve means: take a jar, write goats on it, put twelve inside."},
+        {"text": "goats = goats + 1", "narration": "Goats equals goats plus one: now the jar holds thirteen. The label stays. The thing inside changes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Four boxes, four types",
+      "visual": "2-10/FourTypes",
+      "beats": [
+        {"text": "str · int · float · bool", "narration": "Python has four basic types. A string is text, always in quotes, like Neema. An integer is a whole number, like twelve. A float is a number with a dot, like two point five. A boolean is only true or false."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Ask Python the type",
+      "visual": "2-10/AskType",
+      "beats": [
+        {"text": "type( )", "narration": "Python can tell you the type. Print type of goat in quotes: class {str|S T R}, a string. Type of twelve: int. Type of two point five: float. Type of true: bool."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Quotes make a string",
+      "visual": "2-10/QuotesSlip",
+      "beats": [
+        {"text": "\"12\" is a string", "narration": "Now twelve in quotes. It looks like a number, but it is a paper slip. Type says: string."},
+        {"text": "input( ) gives a string", "narration": "And input always gives a string, even when the person types a number."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Change the slip into a number",
+      "visual": "2-10/TypeMachine",
+      "beats": [
+        {"text": "int(\"12\") → 12", "narration": "To do maths, change the slip into a number. Int of twelve in quotes gives the whole number twelve."},
+        {"text": "float( ) · str( )", "narration": "Float makes a number with a dot. {str|S T R} turns a number back into text."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Name the type of each one:",
+      "picture": {"visual": "2-10/FiveValues"},
+      "hint": "str, int, float or bool? Say it or write it.",
+      "seconds": 10,
+      "narration": "Pause the video. Name the type of each one: maize in quotes, forty, two point five, true, and forty in quotes. Say it out loud or write it. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answers",
+      "visual": "2-10/SortFive",
+      "beats": [
+        {"text": "Look for quotes", "narration": "Maize in quotes: string. Forty: integer. Two point five: float. True: boolean. And forty in quotes: string. Quotes always make a string."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A person types 25 into input( ). What type?",
+      "picture": {"visual": "2-10/InputQuiz"},
+      "options": ["integer", "string", "boolean"],
+      "correct": 1,
+      "why": "input( ) always gives a string.",
+      "narration": "A person types twenty-five into input. What type does the program get? A: integer. B: string. C: boolean. Five seconds.",
+      "reveal": "B. Input always gives a string. Use int, or float, to make it a number."
+    },
+    {
+      "kind": "recap",
+      "points": ["Four types: str, int, float, bool", "type( ) tells you which", "input( ) always gives a string"],
+      "narration": "Remember. String, integer, float, boolean. Type tells you which. Input always gives a string."
+    },
+    {
+      "kind": "next",
+      "title": "Text vs numbers in code",
+      "narration": "Next video: what happens when you add text and numbers."
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "id": "3.14",
+  "topic": 3,
+  "title": "When formulas break",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏍️",
+      "picture": {
+        "visual": "3-14/WarningLights"
+      },
+      "lines": [
+        "A light comes on.",
+        "It tells you",
+        "what is wrong."
+      ],
+      "takeaway": "Warning lights, not anger",
+      "narration": "A motorbike has warning lights. Each one tells you what is wrong. A spreadsheet error is the same. It is not the computer being angry. It is a short message."
+    },
+    {
+      "kind": "show",
+      "heading": "Read the code, find the fix",
+      "visual": "3-14/ErrorsOne",
+      "beats": [
+        {
+          "text": "#DIV/0!",
+          "narration": "Hash DIV slash zero. You divided by zero, or by an empty cell. You cannot share among nobody. Fix: check the cell you divide by."
+        },
+        {
+          "text": "#N/A",
+          "narration": "Hash N slash A. Not available. The thing you looked for is not in the list, like Rice on our price board. Fix: check the spelling, or add it to the list."
+        },
+        {
+          "text": "#VALUE!",
+          "narration": "Hash VALUE. Maths with words. A number plus a crop name cannot be done. Fix: make sure the cells hold numbers. Numbers sit on the right."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Names and missing cells",
+      "visual": "3-14/ErrorsTwo",
+      "beats": [
+        {
+          "text": "#NAME?",
+          "narration": "Hash NAME question mark. An unknown name. A function spelled wrong, like SUMM with two Ms, or a word without quotes. Fix the spelling, and put words in quotes."
+        },
+        {
+          "text": "#REF!",
+          "narration": "Hash REF. The cell the formula pointed at was deleted. A column, or a whole tab. Fix: press Control Z at once, or write the formula again."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "This one is not an error",
+      "visual": "3-14/TooNarrow",
+      "beats": [
+        {
+          "text": "### = too narrow",
+          "narration": "Hash hash hash is not an error. The column is too narrow to show the number. Double-click the edge of the column to widen it."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A cloth over the hole",
+      "visual": "3-14/ClothOverHole",
+      "beats": [
+        {
+          "text": "IFERROR(…, \"message\")",
+          "narration": "IFERROR shows a friendly message instead of an error. But it is a cloth over a hole in the floor. First ask why the hole is there."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make #NAME? then fix it",
+      "steps": [
+        "Type  =IF(B2=Maize,\"a\",\"b\")",
+        "See #NAME?",
+        "Add quotes:  =IF(B2=\"Maize\",\"a\",\"b\")"
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. In an empty cell, type equals IF, B two equals Maize without quotes, then a, then b. See hash NAME. Now add quotes around Maize and watch it work."
+    },
+    {
+      "kind": "quiz",
+      "question": "You see ### in a cell. Is it an error?",
+      "options": [
+        "No: widen the column",
+        "Yes: delete the cell"
+      ],
+      "correct": 0,
+      "why": "The column is too narrow for the number.",
+      "narration": "You see three hash signs in a cell. Is it an error?",
+      "reveal": "No. The column is too narrow. Widen it."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Read the code",
+        "Find the cause",
+        "Fix, don't hide"
+      ],
+      "narration": "Read the code. Find the cause. Fix it, do not just hide it."
+    },
+    {
+      "kind": "next",
+      "title": "Totals with conditions",
+      "narration": "Next video: totals with conditions."
+    }
+  ]
+}

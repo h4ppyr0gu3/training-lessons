@@ -1,0 +1,74 @@
+{
+  "id": "2.8",
+  "topic": 2,
+  "title": "Meet the terminal",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "picture": {"visual": "2-08/TapOrDial"},
+      "lines": ["Tap an app,", "or dial a code?", "Same job."],
+      "takeaway": "A computer has a code way too.",
+      "narration": "How do you check your mobile money balance? Some people tap an app. Others dial a code: star, a number, hash. Both ways do the same job. A computer has a code way too."
+    },
+    {
+      "kind": "show",
+      "heading": "Talk to the computer by typing",
+      "visual": "2-08/TermRooms",
+      "beats": [
+        {"text": "Prompt = I am ready", "narration": "The code way is called the terminal. You type a command, press enter, and the computer answers in words. The short line with the blinking cursor is the prompt. It says: I am ready. It also shows where you are. The wavy line means your home folder."},
+        {"text": "pwd = where am I?", "narration": "Type {pwd|P W D} and press enter. It means print working directory. Tell me which folder I am in. The answer: slash home slash amina. Your own room."},
+        {"text": "ls = list", "narration": "Type {ls|L S}. It means list. Show me what is in this folder. Desktop, Documents, Pictures. The same folders you see with the mouse, seen with words. On Windows, dir does the same."},
+        {"text": "mkdir = make a folder", "narration": "Make dir programs. Make a new folder called programs. Type {ls|L S} again. There it is."},
+        {"text": "cd = go in · cd .. = out", "narration": "{cd programs|C D programs}. Change directory: walk into the folder. Look, the prompt changed. Now {“cd ..”|C D, space, dot dot}. Two dots mean the folder above. The prompt is back home."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two safety rules",
+      "visual": "2-08/SafetyRules",
+      "beats": [
+        {"text": "1 · Never paste", "narration": "Two rules. Never paste a command from a stranger. Type this for free data is a trick."},
+        {"text": "2 · No rm, no del", "narration": "And delete commands, {rm|R M} and del, delete for ever, with no recycle bin. We don't use them in class."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Open the terminal. Type:",
+      "steps": ["pwd", "mkdir programs", "cd programs", "pwd"],
+      "picture": {"visual": "2-08/OpenKeys"},
+      "seconds": 10,
+      "narration": "Pause the video. Open the terminal. On Windows, press the Windows key, type terminal, press enter. On Linux, press control, alt and T. Type {pwd|P W D}. Make the programs folder. Go into it. Type {pwd|P W D} again. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "What you should see",
+      "visual": "2-08/TryAnswer",
+      "beats": [
+        {"text": "In programs ✓", "narration": "Did it work? The first {pwd|P W D} shows your home folder. The last one ends in programs. You walked in. Did it say, file exists? Fine, carry on."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You are in programs. How do you go back?",
+      "picture": {"visual": "2-08/QuizRoom"},
+      "options": ["cd programs", "cd ..", "mkdir"],
+      "correct": 1,
+      "why": "Two dots mean the folder above.",
+      "narration": "You are in the programs folder. Which command takes you back to your home folder? A: {cd programs|C D programs}. B: {“cd ..”|C D, space, dot dot}. C: {mkdir|make dir}. Five seconds.",
+      "reveal": "B. Two dots mean the folder above. Then read the prompt to check where you are."
+    },
+    {
+      "kind": "recap",
+      "points": ["The prompt shows where you are", "pwd, ls, mkdir, cd", "Never paste a stranger's command"],
+      "narration": "Remember. The prompt shows where you are. {pwd|P W D}, {ls|L S}, {mkdir|make dir} and {cd|C D} move you around. And never paste a command from a stranger."
+    },
+    {
+      "kind": "next",
+      "title": "Same program, two ways",
+      "narration": "Next video: the market calculator again, in Python, run from the terminal."
+    }
+  ]
+}

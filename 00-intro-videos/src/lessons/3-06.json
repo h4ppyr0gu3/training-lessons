@@ -1,0 +1,130 @@
+{
+  "id": "3.6",
+  "topic": 3,
+  "title": "Making decisions with IF",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏷️",
+      "picture": {
+        "visual": "3-06/StoreShelf"
+      },
+      "lines": [
+        "Look at each crop",
+        "Very little left? Re-order",
+        "Enough? OK"
+      ],
+      "takeaway": "Less than 10 left? Order more!",
+      "narration": "The store keeper looks at each crop. If there is very little left, she writes: re-order. If not, she writes: OK. She makes a decision for every line."
+    },
+    {
+      "kind": "show",
+      "heading": "IF is a gate",
+      "visual": "3-06/IfGate",
+      "beats": [
+        {
+          "text": "Test · if yes · if no",
+          "narration": "The If function has three parts, separated by commas. The test. What to show if yes. What to show if no. It is the if-else you wrote in Python."
+        },
+        {
+          "text": "8 → Re-order · 15 → OK",
+          "narration": "On a Store sheet, kilos in store are in column B. Equals If, B two is less than ten, then Re-order, else OK. Tomatoes have eight kilos: Re-order. Beans have fifteen: OK."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Words wear quotes",
+      "visual": "3-06/QuoteClips",
+      "beats": [
+        {
+          "text": "\"words\" · numbers without",
+          "narration": "Words in a formula wear double quotes. Numbers do not. Forget the quotes, and you see hash NAME question mark."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Big sale or small sale?",
+      "visual": "3-06/SalesGate",
+      "beats": [
+        {
+          "text": "2000 or more → Big sale",
+          "narration": "Back to the sales. Equals If, E two is greater than or equal to two thousand, Big sale, else Small sale. Fill it down. Four sales are big."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two tests: AND, OR",
+      "visual": "3-06/AndOr",
+      "beats": [
+        {
+          "text": "AND = both · OR = one",
+          "narration": "AND is strict: both tests must be true, like a school that needs the fee and the uniform. OR is kind: one is enough, like a bus that takes a ticket or a pass."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Maize AND paid?",
+      "visual": "3-06/AndRows",
+      "beats": [
+        {
+          "text": "3 sales pass both gates",
+          "narration": "Maize and paid? Equals If, AND, crop is Maize, paid is Yes, then OK, else Check. Three sales pass both gates."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Unpaid? Show OWES.",
+      "steps": [
+        "Type  =IF(G2=\"No\",\"OWES\",\"\")",
+        "Fill it down",
+        "How many OWES? You should see 3."
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. Next to the Paid column, write an If that shows OWES when Paid is No, and nothing when it is paid. Fill it down. How many OWES? You should see three."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 3 sales are unpaid",
+      "visual": "3-06/OwesRows",
+      "beats": [
+        {
+          "text": "3 × OWES",
+          "narration": "Three sales say OWES: rows four, eight and twelve. The paid rows stay empty."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A loan only if the member has paid ___ came to 3 meetings.",
+      "options": [
+        "AND",
+        "OR"
+      ],
+      "correct": 0,
+      "why": "both must be true.",
+      "narration": "A loan is given only if the member has paid and has come to three meetings. AND or OR?",
+      "reveal": "AND. Both must be true."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "IF: test, yes, no",
+        "Words in \"quotes\"",
+        "AND needs both · OR needs one"
+      ],
+      "narration": "If has a test, a yes answer and a no answer. Words go in quotes. AND needs both tests, OR needs one."
+    },
+    {
+      "kind": "next",
+      "title": "When formulas break",
+      "narration": "Next video: when formulas break, and what the error codes mean."
+    }
+  ]
+}

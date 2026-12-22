@@ -1,0 +1,110 @@
+{
+  "id": "3.3",
+  "topic": 3,
+  "title": "Your first formula",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✏️",
+      "picture": {
+        "visual": "3-03/PenCross"
+      },
+      "lines": [
+        "50 kg × 40 = ?",
+        "Wrong price?",
+        "Do it again…"
+      ],
+      "takeaway": "What if the book did the sums for you?",
+      "narration": "In the sales book you do every sum with a pen. If the price was wrong, you cross it out and do it again. What if the book did the sums for you?"
+    },
+    {
+      "kind": "show",
+      "heading": "The book does the sum",
+      "visual": "3-03/FormulaTrace",
+      "beats": [
+        {
+          "text": "= means \"Calculate!\"",
+          "narration": "Every formula starts with an equals sign. The equals sign tells the computer: calculate this. Without it, Calc just writes your words."
+        },
+        {
+          "text": "=C2*D2",
+          "narration": "Click E two and type: {=C2*D2|equals C two, star, D two}. The star means times. C two is the kilos, fifty. D two is the price, forty. Press Enter."
+        },
+        {
+          "text": "2000",
+          "narration": "The cell shows the answer, two thousand. Click it again. The formula bar at the top shows the formula. The cell shows the answer. The bar shows the sum."
+        },
+        {
+          "text": "50 → 55 · 2000 → 2200",
+          "narration": "Now change the kilos in C two to fifty-five. Watch E two. Two thousand two hundred, by itself. The formula looks at the cells, so the answer follows them."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The four signs",
+      "visual": "3-03/FourSigns",
+      "beats": [
+        {
+          "text": "+  -  *  /",
+          "narration": "The four signs: plus, minus, star for times, and slash for divide. The computer does not use the times cross or the divide sign."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Which part goes first?",
+      "visual": "3-03/OrderGlow",
+      "beats": [
+        {
+          "text": "Brackets go first",
+          "narration": "Like in maths class, times comes before plus. Fifty plus thirty times forty is one thousand two hundred and fifty. Put brackets around fifty plus thirty, and the plus goes first: three thousand two hundred."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "In E3, type  =C3*D3",
+      "hint": "Then change a number and watch.",
+      "picture": {
+        "visual": "3-03/GhostAnswer"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. In {E3|E three}, type {=C3*D3|equals C three, star, D three}, and press Enter. You should see two thousand four hundred. Then change a number and watch."
+    },
+    {
+      "kind": "quiz",
+      "question": "The cell just shows C2*D2. Why?",
+      "picture": {
+        "visual": "3-03/NoEquals",
+        "props": {
+          "share": 0.574
+        }
+      },
+      "options": [
+        "No = at the start",
+        "Wrong cell"
+      ],
+      "correct": 0,
+      "why": "no equals, no sum.",
+      "narration": "A learner typed C two star D two, and the cell just shows those words. Why?",
+      "reveal": "There is no equals sign at the start. No equals, no sum."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Start with =",
+        "Use addresses, not numbers",
+        "Brackets go first"
+      ],
+      "narration": "Start every formula with equals. Use cell addresses, not the numbers, so answers update. And brackets go first."
+    },
+    {
+      "kind": "next",
+      "title": "SUM and friends",
+      "narration": "Next video: SUM and friends. Adding twelve sales in one go."
+    }
+  ]
+}

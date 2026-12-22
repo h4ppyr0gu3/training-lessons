@@ -1,0 +1,74 @@
+{
+  "id": "3.11",
+  "topic": 3,
+  "title": "Live lists: UNIQUE, SORT, FILTER",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "3-11/Register"},
+      "lines": ["Calling the register", "Each name: one time", "That is UNIQUE"],
+      "takeaway": "Call each name once",
+      "narration": "When the secretary calls the register, she calls each name once, even if that person paid five times. That is UNIQUE."
+    },
+    {
+      "kind": "show",
+      "heading": "First: which version?",
+      "visual": "3-11/Steps",
+      "props": {"steps": ["Version"]},
+      "beats": [
+        {"text": "Help > About", "narration": "First, check your version: Help, About. These functions need LibreOffice Calc twenty-four point eight or newer, Excel twenty twenty-one or Microsoft three six five, or Google Sheets. Older versions show hash NAME. Then use AutoFilter and pivot tables instead."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Lists that build themselves",
+      "visual": "3-11/Steps",
+      "props": {"steps": ["Unique", "Sort"]},
+      "beats": [
+        {"text": "=UNIQUE(B2:B13)", "narration": "{=UNIQUE( )|Equals UNIQUE} of the Crop column. Twelve rows collapse into three: Maize, Beans, Tomatoes. One formula fills many cells. We say the answer spills."},
+        {"text": "=SORT(UNIQUE(B2:B13))", "narration": "Wrap it in SORT, and the list is A to Z: Beans, Maize, Tomatoes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "FILTER is a sieve",
+      "visual": "3-11/Steps",
+      "props": {"steps": ["Filter", "Grow"]},
+      "beats": [
+        {"text": "Paid = \"No\" → 3 rows", "narration": "FILTER is a sieve. Show the whole table, but only where Paid is No. Three unpaid sales fall through: one thousand two hundred, one thousand two hundred and fifty, and one thousand seven hundred and fifty."},
+        {"text": "New unpaid sale → 4 rows", "narration": "Add a new unpaid sale and widen the range. The list grows by itself to four rows. Keep the cells below empty, so the answer has room. If something is in the way, Excel shows hash SPILL, and Calc shows an error too. Clear those cells, and the list comes back."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "List each buyer once, A to Z.",
+      "picture": {"visual": "3-09/TryCells", "props": {"cols": [{"n": "J", "w": 420}, {"n": "K", "w": 200}], "rows": 3, "first": 2, "target": "J2", "answer": ["Hillside School", "Rose's Shop", "Town Trader"], "formula": "=SORT(UNIQUE(F2:F13))"}},
+      "hint": "No UNIQUE? Use AutoFilter on Buyer.",
+      "seconds": 10,
+      "narration": "Pause the video. If your version has these functions, list each buyer once, A to Z. You should see Hillside School, Rose's Shop, Town Trader. If not, use AutoFilter on the Buyer column."
+    },
+    {
+      "kind": "quiz",
+      "question": "Calc 24.2: can you use FILTER?",
+      "picture": {"visual": "3-11/QuizVersion"},
+      "options": ["No: AutoFilter or a pivot", "Yes"],
+      "correct": 0,
+      "why": "FILTER needs Calc 24.8 or newer.",
+      "narration": "Your Calc is version twenty-four point two. Can you use FILTER?",
+      "reveal": "No. It needs twenty-four point eight. Use AutoFilter or a pivot table instead."
+    },
+    {
+      "kind": "recap",
+      "points": ["UNIQUE: each thing once", "SORT: in order", "FILTER: a sieve", "Keep the cells below empty"],
+      "narration": "UNIQUE lists each thing once. SORT puts it in order. FILTER keeps only what you want. Keep the cells below empty."
+    },
+    {
+      "kind": "next",
+      "title": "Pivot tables",
+      "narration": "Next video: pivot tables. The tally sheet the computer makes for you."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "2.5",
+  "topic": 2,
+  "title": "Scratch tour",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧱",
+      "picture": {"visual": "2-05/BricksToBlocks"},
+      "lines": ["The computer is", "the robot now.", "You don't type."],
+      "takeaway": "Snap blocks like bricks.",
+      "narration": "Remember the cards on the floor? Today the computer is the robot. In Scratch, you don't type. You snap blocks together, like bricks in a wall."
+    },
+    {
+      "kind": "show",
+      "heading": "The Scratch screen",
+      "visual": "2-05/ScratchTour",
+      "beats": [
+        {"text": "Stage · Sprite", "narration": "This is Scratch. On the right is the stage. This is the field where things happen. On the stage is a cat. A character on the stage is called a sprite. Later you can change it to a goat."},
+        {"text": "Blocks sorted by colour", "narration": "On the left are the blocks, sorted by colour, like a market where tomatoes are in one place and onions in another. Blue for motion. Purple for looks. Pink for sound. Yellow for events. Orange for control."},
+        {"text": "Green = start · Red = stop", "narration": "In the middle is the code area, where we build the program. Above the stage, the green flag means start. The red sign means stop."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your first program",
+      "visual": "2-05/FirstProgram",
+      "beats": [
+        {"text": "flag → move (10) steps", "narration": "Click events. Drag when green flag clicked into the code area. Click motion. Drag move ten steps and snap it under. You feel it click into place. Click the green flag. The cat moves."},
+        {"text": "say · repeat", "narration": "From looks, add say hello for two seconds. Type a greeting in your own language. From control, add repeat, around the move block. Now the cat walks again and again."},
+        {"text": "Save to your computer", "narration": "Save your work. File, save to your computer. Pick the Scratch Projects folder and type a name. The file ends in {.sb3|dot s b three}."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make the cat say hello and walk.",
+      "picture": {"visual": "2-05/TryBlocks"},
+      "hint": "Click the green flag. Then save it.",
+      "seconds": 10,
+      "narration": "Pause the video. Open Scratch. Make the cat say hello in your language, then walk ten steps. Click the green flag. Then save it. Press play when it works."
+    },
+    {
+      "kind": "quiz",
+      "question": "What is a sprite?",
+      "picture": {"visual": "2-05/SpriteQuiz"},
+      "options": ["A character on the stage", "The green flag", "A colour of blocks"],
+      "correct": 0,
+      "why": "Each sprite has its own code.",
+      "narration": "What is a sprite? A: a character on the stage, like the cat. B: the green flag. C: a colour of blocks. Five seconds.",
+      "reveal": "A. A sprite is any character or object on the stage. Each sprite has its own code."
+    },
+    {
+      "kind": "recap",
+      "points": ["Stage and sprite", "Snap blocks", "Green flag starts"],
+      "narration": "Remember. Sprites live on the stage. Snap blocks together until they click. The green flag starts the program."
+    },
+    {
+      "kind": "next",
+      "title": "Catch the Mangoes",
+      "narration": "Next video: we build a real game. Catch the Mangoes."
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "id": "2.1",
+  "topic": 2,
+  "title": "What is a program?",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐐",
+      "picture": {
+        "visual": "2-01/HerdBoy"
+      },
+      "lines": [
+        "A new herd boy.",
+        "He has never seen your farm.",
+        "“Take the goats to the water.”"
+      ],
+      "takeaway": "He does exactly what you say. Nothing more.",
+      "narration": "Imagine a new herd boy. He is strong, but he has never seen your farm. If you say, take the goats to the water, he stands still. He does exactly what you say. Nothing more."
+    },
+    {
+      "kind": "show",
+      "heading": "A program",
+      "visual": "2-01/ProgramIs",
+      "beats": [
+        {
+          "text": "Fast, but knows nothing",
+          "narration": "A computer is like this herd boy. It is very fast and never tired, but it knows nothing."
+        },
+        {
+          "text": "Program = exact steps",
+          "narration": "It only follows instructions. A list of exact instructions for a computer is called a program."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The robot game",
+      "visual": "2-01/RobotCommands",
+      "beats": [
+        {
+          "text": "Only four commands",
+          "narration": "Let's play the robot game. Our robot knows only four commands."
+        },
+        {
+          "text": "FORWARD",
+          "narration": "Forward means one step forward."
+        },
+        {
+          "text": "TURN = no step",
+          "narration": "Turn left and turn right mean a quarter turn on the spot, with no step."
+        },
+        {
+          "text": "PICK UP",
+          "narration": "Pick up means pick up the thing in front."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Steps to the borehole",
+      "visual": "2-01/RobotGrid",
+      "props": {
+        "cols": 3,
+        "rows": 3,
+        "goal": [
+          2,
+          2
+        ],
+        "modes": [
+          {
+            "mode": "intro",
+            "program": [
+              "F",
+              "F",
+              "R",
+              "F",
+              "F",
+              "P"
+            ],
+            "len": 157
+          },
+          {
+            "mode": "run",
+            "program": [
+              "F",
+              "F",
+              "R",
+              "F",
+              "F",
+              "P"
+            ],
+            "at": [
+              42,
+              61,
+              82,
+              108,
+              133,
+              155
+            ],
+            "done": 179,
+            "len": 238
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "Goal: the borehole",
+          "narration": "The robot starts at the bottom left, facing up. The borehole is at the top right."
+        },
+        {
+          "text": "The program: 6 cards",
+          "narration": "Here is the program. Forward. Forward. Turn right. Forward. Forward. Pick up. It reaches the borehole."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One wrong card",
+      "visual": "2-01/RobotGrid",
+      "props": {
+        "cols": 3,
+        "rows": 3,
+        "goal": [
+          2,
+          2
+        ],
+        "modes": [
+          {
+            "mode": "run",
+            "program": [
+              "F",
+              "F",
+              "L",
+              "F",
+              "F",
+              "P"
+            ],
+            "bad": 2,
+            "at": [
+              53,
+              72,
+              91,
+              116,
+              150,
+              170
+            ],
+            "len": 211
+          },
+          {
+            "mode": "crashed",
+            "program": [
+              "F",
+              "F",
+              "L",
+              "F",
+              "F",
+              "P"
+            ],
+            "bad": 2,
+            "len": 156
+          },
+          {
+            "mode": "bug",
+            "program": [
+              "F",
+              "F",
+              "L",
+              "F",
+              "F",
+              "P"
+            ],
+            "bad": 2,
+            "len": 159
+          },
+          {
+            "mode": "fix",
+            "program": [
+              "F",
+              "F",
+              "R",
+              "F",
+              "F",
+              "P"
+            ],
+            "bad": 2,
+            "was": "L",
+            "at": [
+              66,
+              82,
+              98,
+              114,
+              130,
+              146
+            ],
+            "done": 169,
+            "len": 231
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "TURN LEFT? CRASH!",
+          "narration": "Now one card is wrong. Forward. Forward. Turn left. Forward. The robot walks off the grid."
+        },
+        {
+          "text": "The cards were wrong",
+          "narration": "Crash! The robot did exactly what the cards said. The cards were wrong."
+        },
+        {
+          "text": "Bug = a mistake",
+          "narration": "A mistake in a program is called a bug. Finding and fixing it is called debugging."
+        },
+        {
+          "text": "Debug = find and fix it",
+          "narration": "We change turn left to turn right, and run it again. Every programmer makes bugs every day. Fixing them is the skill."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "“Go forward a bit”",
+      "visual": "2-01/ABit",
+      "beats": [
+        {
+          "text": "“A bit” → ERROR",
+          "narration": "And if you say, go forward a bit? The robot says error. A bit is not exact. The computer needs exact steps."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Lay the cards:\n2 squares up, 1 square right.",
+      "picture": {
+        "visual": "2-01/TryGrid"
+      },
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. The robot starts facing up. The goal is two squares up and one square right. Lay out the cards, or write them on paper. Then press play and check."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: five cards",
+      "visual": "2-01/RobotGrid",
+      "props": {
+        "cols": 2,
+        "rows": 3,
+        "goal": [
+          1,
+          2
+        ],
+        "modes": [
+          {
+            "mode": "run",
+            "program": [
+              "F",
+              "F",
+              "R",
+              "F",
+              "P"
+            ],
+            "at": [
+              0,
+              18,
+              40,
+              63,
+              85
+            ],
+            "done": 106,
+            "len": 153
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "2 up, 1 right",
+          "narration": "Forward. Forward. Turn right. Forward. Pick up. Five cards."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is a program?",
+      "picture": {
+        "visual": "2-01/QuizPair"
+      },
+      "options": [
+        "Exact steps for a computer",
+        "A computer that guesses what you want"
+      ],
+      "correct": 0,
+      "why": "A computer knows nothing. It only follows exact steps.",
+      "narration": "Quick question. What is a program? A: a list of exact steps for a computer. B: a computer that knows what you want. Five seconds.",
+      "reveal": "A is right. A computer knows nothing. It only follows the exact steps we give it."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Program = exact steps",
+        "Order matters",
+        "Bug = mistake. Fix it."
+      ],
+      "narration": "Remember. A program is exact steps for a machine. The computer does exactly what you say. A mistake is a bug, and we fix it."
+    },
+    {
+      "kind": "next",
+      "title": "☕ Steps in order",
+      "narration": "Next video: steps in order. Why the order of the steps matters."
+    }
+  ]
+}

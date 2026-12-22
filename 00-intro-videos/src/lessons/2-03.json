@@ -1,0 +1,144 @@
+{
+  "id": "2.3",
+  "topic": 2,
+  "title": "Loops",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "💧",
+      "picture": {
+        "visual": "2-03/PumpHook"
+      },
+      "lines": [
+        "Push, pull.",
+        "Push, pull.",
+        "Until the bucket is full."
+      ],
+      "takeaway": "You already know what a loop is.",
+      "narration": "At the borehole you pump. Push, pull. Push, pull. Again and again, until the bucket is full. You already know what a loop is."
+    },
+    {
+      "kind": "show",
+      "heading": "Water ten plants",
+      "visual": "2-03/RepeatCounter",
+      "beats": [
+        {
+          "text": "Written by hand",
+          "narration": "You must water ten plants. Written by hand, the program is long. Water the plant, step. Water the plant, step. Ten times. It takes a whole page."
+        },
+        {
+          "text": "REPEAT 10 TIMES",
+          "narration": "With a loop, we write it once. Repeat ten times: water the plant, step."
+        },
+        {
+          "text": "Watch the counter",
+          "narration": "Watch the counter. One, two, three... ten. Then the loop stops."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fewer cards for the robot",
+      "visual": "2-03/CardCount",
+      "beats": [
+        {
+          "text": "Without a loop: 9 cards",
+          "narration": "Remember the robot. Four steps forward, turn right, three steps forward, pick up. That is nine cards."
+        },
+        {
+          "text": "9 cards → 8 cards",
+          "narration": "With repeat, it is eight."
+        },
+        {
+          "text": "25 cards → still 8",
+          "narration": "Now make it twenty steps forward first. Without a loop, twenty-five cards. With a loop, still eight."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Repeat until",
+      "visual": "2-03/RepeatUntil",
+      "beats": [
+        {
+          "text": "REPEAT UNTIL full",
+          "narration": "Sometimes we don't know how many times. Then we say: repeat until. Pump, until the bucket is full."
+        },
+        {
+          "text": "UNTIL the end of the row",
+          "narration": "Hoe a row: dig, step, dig, step, until the end of the row."
+        },
+        {
+          "text": "Stops when it is true",
+          "narration": "The loop stops when something becomes true."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why “loop”?",
+      "visual": "2-03/GoatLoop",
+      "beats": [
+        {
+          "text": "Loop = do it again",
+          "narration": "It is called a loop because the program goes round and round, like a goat tied to a post."
+        },
+        {
+          "text": "Lazy in a clever way",
+          "narration": "Programmers love loops. They are lazy in a clever way."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make it shorter. Use a loop.",
+      "picture": {
+        "visual": "2-03/FiveForward"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Here are five cards: forward, forward, forward, forward, forward. Write a shorter program with a loop. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: one loop",
+      "visual": "2-03/FoldFive",
+      "beats": [
+        {
+          "text": "REPEAT 5 TIMES",
+          "narration": "Repeat five times: forward. End."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Pump until the bucket is full. Which loop?",
+      "picture": {
+        "visual": "2-03/QuizBucket"
+      },
+      "options": [
+        "REPEAT 10 TIMES",
+        "REPEAT UNTIL full"
+      ],
+      "correct": 1,
+      "why": "We don't know the number of pumps.",
+      "narration": "You don't know how many pumps the bucket needs. Which loop do you use? A: repeat ten times. B: repeat until the bucket is full. Five seconds.",
+      "reveal": "B. We don't know the number, so we repeat until the bucket is full."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Loop = repeat",
+        "REPEAT 10 TIMES",
+        "REPEAT UNTIL something is true"
+      ],
+      "narration": "Remember. A loop repeats steps. Repeat a number of times, or repeat until something is true."
+    },
+    {
+      "kind": "next",
+      "title": "🌧️ Decisions",
+      "narration": "Next video: decisions. How a program chooses what to do."
+    }
+  ]
+}

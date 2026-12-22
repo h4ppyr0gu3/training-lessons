@@ -63,7 +63,7 @@
         ]
       },
       "beats": [
-        {"text": "#DIV/0!", "narration": "A spreadsheet shows hash, D I V, slash zero. Often a cell is empty."}
+        {"text": "#DIV/0!", "narration": "A spreadsheet shows {#DIV/0!|hash, D I V, slash zero}. Often a cell is empty."}
       ]
     },
     {

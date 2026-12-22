@@ -1,0 +1,96 @@
+{
+  "id": "3.4",
+  "topic": 3,
+  "title": "SUM and friends",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧮",
+      "picture": {
+        "visual": "3-04/LongSum"
+      },
+      "lines": [
+        "12 sales",
+        "Total?"
+      ],
+      "takeaway": "With one word, it is a second.",
+      "narration": "At the end of the month the chairperson asks: how much did we sell? Twelve sales. With a pen, that is a long sum. With one word, it is a second."
+    },
+    {
+      "kind": "show",
+      "heading": "One word for the whole column",
+      "visual": "3-04/SumFriends",
+      "beats": [
+        {
+          "text": "E2:E13 = E2 to E13",
+          "narration": "First, a range. {E2:E13|E two, colon, E thirteen} means: from E two down to E thirteen. The colon means 'from … to'. That is the whole Total column."
+        },
+        {
+          "text": "=SUM(E2:E13) → 21500",
+          "narration": "A function is a ready-made formula with a name. {=SUM(E2:E13)|Equals SUM, open bracket, E two to E thirteen, close bracket}. The range glows, and the total counts up: twenty-one thousand five hundred."
+        },
+        {
+          "text": "AVERAGE · MIN · MAX",
+          "narration": "AVERAGE shares the total equally: about one thousand seven hundred and ninety-two. MIN finds the smallest sale, nine hundred. MAX finds the biggest, three thousand two hundred and fifty."
+        },
+        {
+          "text": "COUNT or COUNTA?",
+          "narration": "COUNT counts numbers only. On the Total column it says twelve. On the Crop column it says zero, because crops are words. COUNTA counts every cell that is not empty: twelve."
+        },
+        {
+          "text": "25 → 35 kg",
+          "narration": "Now change one sale. The last beans sale goes from twenty-five kilos to thirty-five. Watch everything ripple: the sale becomes four thousand five hundred and fifty, the total twenty-two thousand eight hundred, and the biggest sale changes too."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Total kg:  =SUM(C2:C13)",
+      "hint": "You should get 345. (First put C13 back to 25.)",
+      "picture": {
+        "visual": "3-04/TornSheet",
+        "props": {
+          "col": "C"
+        }
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Add up all the kilos sold with SUM on the Kg column, C two to C thirteen. You should get three hundred and forty-five."
+    },
+    {
+      "kind": "quiz",
+      "question": "=COUNT(B2:B13) gives 0. Why?",
+      "picture": {
+        "visual": "3-04/TornSheet",
+        "props": {
+          "col": "B",
+          "quiz": true,
+          "share": 0.336
+        }
+      },
+      "options": [
+        "Column B has words",
+        "The sheet is empty"
+      ],
+      "correct": 0,
+      "why": "COUNT only counts numbers. Use COUNTA.",
+      "narration": "COUNT of the Crop column gives zero. Why?",
+      "reveal": "Because column B holds words, and COUNT only counts numbers. Use COUNTA instead."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "E2:E13 = a range, from … to",
+        "SUM, AVERAGE, MIN, MAX",
+        "COUNT: numbers · COUNTA: anything"
+      ],
+      "narration": "A range goes from one cell to another. SUM, AVERAGE, MIN and MAX work on a whole range. COUNT counts numbers; COUNTA counts anything."
+    },
+    {
+      "kind": "next",
+      "title": "Copying formulas and $",
+      "narration": "Next video: copying formulas, and the dollar sign that pins a cell."
+    }
+  ]
+}

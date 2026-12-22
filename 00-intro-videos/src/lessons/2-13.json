@@ -1,0 +1,112 @@
+{
+  "id": "2.13",
+  "topic": 2,
+  "title": "Python: if, loops, lists",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧺",
+      "picture": {"visual": "2-13/BasketReceipt"},
+      "lines": ["Tomatoes,", "and onions,", "and beans."],
+      "takeaway": "Ask again and again. Add it all up.",
+      "narration": "A real customer does not buy one thing. She buys tomatoes, and onions, and beans. Our market calculator must ask again and again, and add it all up."
+    },
+    {
+      "kind": "show",
+      "heading": "Market calculator v2",
+      "visual": "2-13/MarketBuild",
+      "beats": [
+        {"text": "while True:", "narration": "While true, colon. A loop that goes on and on, like forever in Scratch. Inside, pushed in four spaces, ask: how many kilos?"},
+        {"text": "Empty line → break", "narration": "How does she say, that's all? She presses enter on an empty line. {if kg_text == \"\": break|If kay gee text equals equals empty, break}. Break means leave the loop now."},
+        {"text": "total = total + amount", "narration": "Turn the answer into a number, ask the price, and add the amount to the total. Two point five kilos at one hundred and twenty: three hundred. Three kilos at eighty: two hundred and forty. Total so far: five hundred and forty."},
+        {"text": "amounts.append(amount)", "narration": "Amounts is a list, a row of tins. Append adds each item's money to the end of the row. Len of amounts counts the items."},
+        {"text": "try: … except ValueError:", "narration": "If she types two as a word, try and except catch the value error. The program says: please type a number, and continue goes back to ask again. No crash."},
+        {"text": "if total_kg > 0:", "narration": "At the end: the number of items, the total, and the average price per kilo. Eight hundred and forty divided by seven kilos is one hundred and twenty. But first, if total kay gee is more than zero. With no items, there is nothing to divide by."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Run market2.py with no items.",
+      "steps": ["Type:  python market2.py", "How many kg?  Just press Enter ⏎", "Does it crash?"],
+      "seconds": 10,
+      "narration": "Pause the video. Run {market2.py|market two dot p y} from the terminal. When it asks how many kilos, press enter straight away. Does it crash? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: no items",
+      "visual": "2-13/CodeTrace",
+      "props": {
+        "title": "market2.py",
+        "outTitle": "Terminal",
+        "badge": "No crash ✓",
+        "code": [
+          "amounts = []",
+          "total = 0",
+          "total_kg = 0",
+          "while True:",
+          "    kg_text = input(\"How many kg? \")",
+          "    if kg_text == \"\":",
+          "        break",
+          "    try:",
+          "        kg = float(kg_text)",
+          "        price = float(input(\"Price per kg? \"))",
+          "    except ValueError:",
+          "        print(\"Please type a number, like 2.5. Let's do that item again.\")",
+          "        continue",
+          "    amount = kg * price",
+          "    amounts.append(amount)",
+          "    total = total + amount",
+          "    total_kg = total_kg + kg",
+          "    print(\"Total so far:\", round(total, 2))",
+          "print(\"Number of items:\", len(amounts))",
+          "print(\"Total to pay:\", round(total, 2))",
+          "if total_kg > 0:",
+          "    print(\"Average price per kg:\", round(total / total_kg, 2))",
+          "else:",
+          "    print(\"No kg entered, so there is no average price.\")"
+        ],
+        "steps": [
+          [
+            {"line": 3, "at": 0.0, "vars": {"amounts": "[ ]", "total": "0", "total_kg": "0"}},
+            {"line": 5, "at": 0.06, "vars": {"kg_text": "\"\""}, "out": "How many kg? "},
+            {"line": 6, "at": 0.4},
+            {"line": 7, "at": 0.62}
+          ],
+          [
+            {"line": 19, "at": 0.0, "out": "Number of items: 0"},
+            {"line": 20, "at": 0.2, "out": "Total to pay: 0"},
+            {"line": 21, "at": 0.42},
+            {"line": 23, "at": 0.62},
+            {"line": 24, "at": 0.7, "out": "No kg entered, so there is no average price."}
+          ]
+        ]
+      },
+      "beats": [
+        {"text": "Empty line → break", "narration": "Here is the run. The answer is empty, so break leaves the loop."},
+        {"text": "No crash", "narration": "Number of items, zero. Total to pay, zero. Is total kay gee more than zero? No. So it does not divide. No crash."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which line notices “that's all”?",
+      "picture": {"visual": "2-13/LoopDoor", "props": {"revealAt": 0.74}},
+      "options": ["if kg_text == \"\": break", "amounts.append(amount)"],
+      "correct": 0,
+      "why": "An empty answer means that's all.",
+      "narration": "Which line notices that the customer has finished? A: {if kg_text == \"\": break|if kay gee text equals equals empty, then break}. B: {amounts.append( )|amounts dot append}. Five seconds.",
+      "reveal": "A. An empty answer means that's all, and break leaves the loop."
+    },
+    {
+      "kind": "recap",
+      "points": ["while asks again, break leaves", "A list keeps every item", "Check before you divide"],
+      "narration": "Remember. A while loop asks again and again, and break leaves it. A list keeps every item. And check before you divide."
+    },
+    {
+      "kind": "next",
+      "title": "Reading any error message",
+      "narration": "Next video: how to read any error message, step by step."
+    }
+  ]
+}

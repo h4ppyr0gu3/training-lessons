@@ -1,0 +1,121 @@
+{
+  "id": "3.15",
+  "topic": 3,
+  "title": "When a spreadsheet isn't enough",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {
+        "visual": "3-15/OneBook"
+      },
+      "lines": [
+        "One careful writer:",
+        "works well.",
+        "Many writers?"
+      ],
+      "takeaway": "One book, many writers",
+      "narration": "One exercise book works well when one careful person keeps it. But what happens when the whole co-op writes in it, in three different copies?"
+    },
+    {
+      "kind": "show",
+      "heading": "Which file is right?",
+      "visual": "3-15/ThreeCopies",
+      "beats": [
+        {
+          "text": "Three copies, three totals",
+          "narration": "The chairperson has the file on her laptop. The treasurer has a copy on a USB stick. The secretary has one on his phone. Each adds payments. At the meeting, the totals are different. Which one is right? Nobody knows."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Nothing stops a mistake",
+      "visual": "3-15/NoRules",
+      "beats": [
+        {
+          "text": "JOHN BANDA ×2",
+          "narration": "Someone adds JOHN BANDA as a new member. Now John is in the list twice. The spreadsheet does not stop duplicates."
+        },
+        {
+          "text": "No real rules · no links",
+          "narration": "Pasting goes around our drop-downs. And if we delete Samuel's row from Members, his payments stay, with no owner. A database keeps one shared copy, with rules and links that cannot be skipped."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The bridge: a CSV file",
+      "visual": "3-15/CsvMelt",
+      "beats": [
+        {
+          "text": "Comma-Separated Values",
+          "narration": "So we move the register into a database. The bridge is a CSV file: plain text, one line per row, commas between the values. No colours, no formulas, only one tab."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Save one tab as CSV",
+      "visual": "3-15/SaveCsv",
+      "beats": [
+        {
+          "text": "File > Save As > Text CSV",
+          "narration": "Click the tab you want. File, Save As, Text CSV. Choose U T F eight, a comma between fields, and tick Save cell content as shown. Only this one tab is saved."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Look inside",
+      "visual": "3-15/LookInside",
+      "beats": [
+        {
+          "text": "Check the 0 and the dates",
+          "narration": "Open it in a text editor. Check that the phone keeps its zero, and the dates are year, month, day. Close it without saving. Your dot O D S file stays the master book."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Save and read members.csv",
+      "hint": "You should see 9 lines: 1 heading + 8 members.",
+      "steps": [
+        "Click the members tab",
+        "File > Save As > Text CSV",
+        "Open it in a text editor. Count the lines"
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. Save your members tab as members dot C S V, and open it in a text editor. Count the lines. You should see nine: the heading and eight members."
+    },
+    {
+      "kind": "quiz",
+      "question": "A CSV file keeps…",
+      "options": [
+        "The values of one tab",
+        "All tabs, formulas, colours"
+      ],
+      "correct": 0,
+      "why": "It is plain text: only values, only one tab.",
+      "narration": "What does a CSV file keep?",
+      "reveal": "Only the values of one tab. It loses formulas, colours, rules, links and the other tabs."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Copies clash",
+        "Duplicates creep in",
+        "Weak rules → use a database"
+      ],
+      "narration": "Copies clash, duplicates creep in, and rules can be skipped. That is when a co-op needs a database. CSV is the bridge."
+    },
+    {
+      "kind": "next",
+      "title": "Next topic: Databases",
+      "narration": "Next topic: databases. Bring your members and contributions CSV files.",
+      "end": true
+    }
+  ]
+}

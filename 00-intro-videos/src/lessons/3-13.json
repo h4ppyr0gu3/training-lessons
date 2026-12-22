@@ -1,0 +1,113 @@
+{
+  "id": "3.13",
+  "topic": 3,
+  "title": "Protecting the sheet",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📝",
+      "picture": {
+        "visual": "3-13/PaperVsForm"
+      },
+      "lines": [
+        "Blank page:",
+        "4 spellings",
+        "Tick boxes:",
+        "only 3 answers"
+      ],
+      "takeaway": "Blank page or tick boxes?",
+      "narration": "Give ten people a blank page and ask for the crop. You get maize, Maize, MAIZE, mahindi. Give them three tick boxes, and you get only three answers."
+    },
+    {
+      "kind": "show",
+      "heading": "A drop-down list for Crop",
+      "visual": "3-13/CropDropDown",
+      "beats": [
+        {
+          "text": "Data > Validity > Cell range",
+          "narration": "Select the Crop column, B two to B fifty. Choose Data, Validity. Allow: Cell range. The source is the crop list on the Prices tab. Tick Show selection list."
+        },
+        {
+          "text": "Pick from the list ▼",
+          "narration": "Click a cell. A small arrow appears. Pick a crop from the list. No typing, no spelling mistakes."
+        },
+        {
+          "text": "mahindi ✗",
+          "narration": "Type mahindi instead, and press Enter. The cell refuses it, with your own message: Choose a crop from the list."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A number rule for Kg",
+      "visual": "3-13/KgGate",
+      "beats": [
+        {
+          "text": "Whole number, 1 to 1000",
+          "narration": "A number rule for kilos: whole numbers from one to one thousand. Zero is refused. Twelve point five is refused. Twenty-five is accepted."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Colours show problems",
+      "visual": "3-13/PaidColours",
+      "beats": [
+        {
+          "text": "Paid = \"No\" → red",
+          "narration": "Now colours. Format, Conditional, Condition. Cell value is equal to No, in quotes. Style: Bad. The three unpaid sales turn red. When one is paid, the red goes away by itself."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "How strong are these rules?",
+      "visual": "3-13/PasteAround",
+      "beats": [
+        {
+          "text": "Paste goes around the rule",
+          "narration": "A warning. If someone copies a word and pastes it, the rule is skipped. Spreadsheet rules are polite signs on the door. A database, next topic, checks every sack."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Paid: a Yes / No drop-down",
+      "steps": [
+        "Select G2:G50, then Data > Validity",
+        "Allow: List. Type Yes and No, one per line",
+        "Now type maybe in a Paid cell. Refused?"
+      ],
+      "seconds": 10,
+      "narration": "Pause the video. Make a drop-down for the Paid column with two entries, Yes and No, one per line. Then try typing maybe. It should be refused."
+    },
+    {
+      "kind": "quiz",
+      "question": "Can someone get around a drop-down?",
+      "options": [
+        "Yes, by pasting",
+        "Never"
+      ],
+      "correct": 0,
+      "why": "Pasting, or deleting the rule, goes around it.",
+      "narration": "Can someone still put a wrong crop name in a cell with a drop-down?",
+      "reveal": "Yes. By pasting over it, or by deleting the rule. That is why databases have stronger rules."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Drop-downs stop typos",
+        "Colours show problems",
+        "Paste can break rules"
+      ],
+      "narration": "Drop-down lists and number rules stop bad data. Colour rules show problems by themselves. But pasting can go around them."
+    },
+    {
+      "kind": "next",
+      "title": "When a spreadsheet isn't enough",
+      "narration": "Next video: when a spreadsheet is not enough."
+    }
+  ]
+}

@@ -6,7 +6,11 @@ A free course for people who have never used a computer. You start with numbers 
 
 Learn at your own speed. There are no dates and no exams.
 
-**[Start here: Topic 0, step 1](#topic-0-basic-maths)**
+## ▶ [Open the course website](https://h4ppyr0gu3.github.io/training-lessons/)
+
+The videos play right on the page, with the practice under each one. It works on a phone.
+
+Or use the list on this page: [Topic 0, step 1](#topic-0-basic-maths).
 
 ## How to use this page
 
@@ -48,7 +52,7 @@ The numbers behind every program and spreadsheet.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | ▶ [0.1 Order of operations](00-basic-maths/videos/0-01-order-of-operations.mp4) (2:43)<br>▶ [0.2 Negative numbers](00-basic-maths/videos/0-02-negative-numbers.mp4) (2:28) | [Which sum comes first? Below zero](00-basic-maths/lesson-plans/session-01-order-of-operations-and-negatives.md) |
+| 1 | ▶ [0.1 Order of operations](00-basic-maths/videos/0-01-order-of-operations.mp4) (2:43)<br>▶ [0.2 Negative numbers](00-basic-maths/videos/0-02-negative-numbers.mp4) (2:28) | [Which sum comes first, and numbers below zero](00-basic-maths/lesson-plans/session-01-order-of-operations-and-negatives.md) |
 | 2 | ▶ [0.3 Percentages](00-basic-maths/videos/0-03-percentages.mp4) (2:39) | [Percentages](00-basic-maths/lesson-plans/session-02-fractions-decimals-percentages.md) |
 | 3 | ▶ [0.4 Three kinds of division](00-basic-maths/videos/0-04-three-kinds-of-division.mp4) (2:41)<br>▶ [0.5 Remainders at work](00-basic-maths/videos/0-05-remainders-at-work.mp4) (2:32) | [Division and remainders](00-basic-maths/lesson-plans/session-03-three-kinds-of-division-and-remainders.md) |
 | 4 | ▶ [0.6 You can't divide by zero](00-basic-maths/videos/0-06-you-cant-divide-by-zero.mp4) (2:42)<br>▶ [0.7 Rounding](00-basic-maths/videos/0-07-rounding.mp4) (2:38) | [Dividing by zero, and rounding](00-basic-maths/lesson-plans/session-04-dividing-by-zero-and-rounding.md) |
@@ -336,4 +340,5 @@ Fly safely, program a flight, and know the parts.
 - [Curriculum](CURRICULUM.md): stages, hours, timetables, equipment and assessment.
 - [Learning plan](LEARNING-PLAN.md): what each topic teaches, and how it is checked.
 - Each topic's `lesson-plans/00-overview.md` has the materials list and a tick-sheet.
+- [Website builder](site/README.md): how the course website is made.
 - [Video builder](00-intro-videos/README.md): change a video, or record it in your own language.

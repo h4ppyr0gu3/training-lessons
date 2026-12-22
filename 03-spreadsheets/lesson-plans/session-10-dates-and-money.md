@@ -73,7 +73,7 @@ Driver changes at each ⟳.
    - Excel: **Home > Number format** box → **Number**. Google Sheets: **Format > Number > Number**.
 4. In **A2** type `Real today`, in **B2** `=TODAY()`. It shows the real date. (We will use B1 in exercises.)
 5. **Days until:** in **A3** type `Vaccination`, in **B3** `2027-01-12`. In **A4** type `Days to wait`, in **B4** `=B3-B1` → **21**.
-6. **If you see a date instead of 21** (like `1900-01-21` or `21/01/1900`): the cell copied a date format. Fix: Format > Cells > Numbers > **Number**. This happens a lot. It is not a wrong answer, just the wrong format.
+6. **If you see a date instead of 21** (like `1900-01-20` or `20/01/1900`): the cell copied a date format. Fix: Format > Cells > Numbers > **Number**. This happens a lot. It is not a wrong answer, just the wrong format.
 7. **Add days:** goats vaccinated today, next dose after 21 days: in **B5** `=B1+21` → **2027-01-12**.
 8. **Day of the week:** `=WEEKDAY(B1)` → **3**. Default counting: 1 = Sunday, 2 = Monday, 3 = Tuesday. So 22 Dec 2026 is a **Tuesday**.
    - `=WEEKDAY(B1,2)` → **2**: now 1 = Monday, so Tuesday = 2.

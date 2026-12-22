@@ -1,0 +1,74 @@
+{
+  "id": "3.10",
+  "topic": 3,
+  "title": "Dates and money",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐐",
+      "picture": {"visual": "3-10/VetCalendar"},
+      "lines": ["Goats: vaccinated today", "Next dose: in 3 weeks", "The loan: when?"],
+      "takeaway": "How many days until…?",
+      "narration": "The goats were vaccinated today. The next dose is in three weeks. When is that? And how many days until the loan is due? A calendar helps. So does the spreadsheet."
+    },
+    {
+      "kind": "show",
+      "heading": "Count the days",
+      "visual": "3-10/Steps",
+      "props": {"steps": ["DayNumber", "Subtract", "WrongFormat"]},
+      "beats": [
+        {"text": "2026-12-22 = day 46378", "narration": "Inside the computer, every date is a number of days. Twenty-second December twenty twenty-six is day forty-six thousand three hundred and seventy-eight. So we can add and subtract dates."},
+        {"text": "=B3-B1 → 21 days", "narration": "Today is in B one. The vaccination date, twelfth January twenty twenty-seven, is in B three. B three minus B one: twenty-one days to wait."},
+        {"text": "Shows a date? → Number", "narration": "If the answer looks like a date, it is only the wrong format. Choose Format, Cells, Number. The answer is still twenty-one."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Jump by months",
+      "visual": "3-10/Steps",
+      "props": {"steps": ["Edate"]},
+      "beats": [
+        {"text": "=EDATE(C2,6) → 2027-04-01", "narration": "EDATE gives the same day, some months later. A loan starts on the first of October twenty twenty-six, for six months. It is due on the first of April twenty twenty-seven."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Round the money",
+      "visual": "3-10/Steps",
+      "props": {"steps": ["Round", "Loan"]},
+      "beats": [
+        {"text": "Correct to the cent", "narration": "Money needs rounding. ROUND of one thousand two hundred thirty-four point five six seven, to two places, gives one thousand two hundred thirty-four point five seven. Correct to the cent."},
+        {"text": "5600 ÷ 6 → 934 a month", "narration": "A practice loan: five thousand at two percent a month, flat, for six months. Interest six hundred. Total five thousand six hundred. Divide by six and round up: nine hundred and thirty-four a month. Real loans have their own terms. Always read them."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "How many days?",
+      "picture": {"visual": "3-09/TryCells", "props": {"cols": [{"n": "A", "w": 200}, {"n": "B", "w": 300}, {"n": "C", "w": 200}], "rows": 2, "cells": {"A1": "From", "B1": "2026-12-22", "A2": "To", "B2": "2027-01-31"}, "target": "C2", "answer": "40", "formula": "=B2-B1"}},
+      "seconds": 10,
+      "narration": "Pause the video. Type both dates in cells, then subtract the earlier one from the later one. You should get forty days."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why ROUNDUP for the monthly payment?",
+      "picture": {"visual": "3-10/QuizLoan"},
+      "options": ["So payments cover the total", "Bigger numbers look better"],
+      "correct": 0,
+      "why": "Round down, and the loan is never fully paid.",
+      "narration": "Why do we use ROUNDUP for the monthly payment, and not ROUND?",
+      "reveal": "So that the payments add up to at least the total. Round down, and the loan is never fully paid."
+    },
+    {
+      "kind": "recap",
+      "points": ["Dates are days: subtract to count", "EDATE: months later", "ROUND to the cent"],
+      "narration": "Dates are numbers of days, so subtract to count them. EDATE finds a date months later. ROUND makes money correct to the cent."
+    },
+    {
+      "kind": "next",
+      "title": "Live lists",
+      "narration": "Next video: live lists that build themselves."
+    }
+  ]
+}

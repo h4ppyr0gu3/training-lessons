@@ -27,6 +27,7 @@ export const bundleLesson = async (key) => {
 	return bundle({
 		entryPoint: path.join(ROOT, 'src/index.ts'),
 		symlinkPublicDir: true,
+		enableCaching: false, // parallel builds with different lessons must not share a cache
 		webpackOverride: (c) => ({
 			...c,
 			plugins: [

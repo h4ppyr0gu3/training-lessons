@@ -1,0 +1,72 @@
+{
+  "id": "2.7",
+  "topic": 2,
+  "title": "Build: market calculator in Scratch",
+  "accent": "#3F5BA9",
+  "soft": "#DFE5F5",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍅",
+      "picture": {"visual": "2-07/MarketScale"},
+      "lines": ["2.5 kg of tomatoes", "120 per kg", "How much to pay?"],
+      "takeaway": "Let's make Scratch work it out.",
+      "narration": "At the market, a customer wants two point five kilos of tomatoes at one hundred and twenty per kilo. How much does she pay? Let's make Scratch work it out."
+    },
+    {
+      "kind": "show",
+      "heading": "Build the calculator",
+      "visual": "2-07/CalcBuild",
+      "beats": [
+        {"text": "Two tins: kg · price", "narration": "Start a new project. Make two variables: K G, and price. Two tins, one for each answer."},
+        {"text": "ask … and wait", "narration": "When green flag clicked. Ask: how many kilos? And wait. The cat asks, and a box opens for the answer."},
+        {"text": "set [kg] to (answer)", "narration": "Whatever the person types goes into a special tin called answer. We copy it into our own tin: set K G to answer. Then ask the price per kilo, and set price to answer."},
+        {"text": "(kg) * (price)", "narration": "Now the computer thinks. K G times price. The star means times."},
+        {"text": "say (join [Total: ] …)", "narration": "Then it tells. Say, join, total colon, and the answer. Click the green flag. Type two point five, then one hundred and twenty. The cat says: Total: three hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every useful program",
+      "visual": "2-07/AskThinkTell",
+      "beats": [
+        {"text": "Ask → Think → Tell", "narration": "Ask, think, tell. Every useful program does these three things. Save it. Next week we write the same program in Python."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "4 kg at 50 per kg",
+      "steps": ["Run your calculator.", "What does the cat say?", "Check with a phone calculator."],
+      "seconds": 10,
+      "narration": "Pause the video. Run your calculator with four kilos at fifty per kilo. What does the cat say? Check with a phone calculator. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 4 kg at 50 per kg",
+      "visual": "2-07/RunAgain",
+      "beats": [
+        {"text": "4 × 50 = 200", "narration": "Type four, then fifty. The cat says: Total: two hundred. The phone says the same."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why set kg to answer before the next ask?",
+      "picture": {"visual": "2-07/AnswerQuiz"},
+      "options": ["The next ask changes answer", "To slow Scratch down"],
+      "correct": 0,
+      "why": "Copy it first, so it is not lost.",
+      "narration": "Why do we set K G to answer before we ask the price? A: the next ask puts a new answer in the answer tin. B: Scratch needs it to be slow. Five seconds.",
+      "reveal": "A. The next question replaces answer. We copy the first answer into its own tin, so it is not lost."
+    },
+    {
+      "kind": "recap",
+      "points": ["ask → answer", "Keep it in a tin", "Ask, think, tell"],
+      "narration": "Remember. Ask puts the reply in answer. Keep it in your own tin. Then think, and tell."
+    },
+    {
+      "kind": "next",
+      "title": "Meet the terminal",
+      "narration": "Next video: meet the terminal. Talking to the computer by typing."
+    }
+  ]
+}

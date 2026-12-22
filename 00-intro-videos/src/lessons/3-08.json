@@ -1,0 +1,128 @@
+{
+  "id": "3.8",
+  "topic": 3,
+  "title": "Lookups",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🪧",
+      "picture": {
+        "visual": "3-08/BoardFinger"
+      },
+      "lines": [
+        "Find the word",
+        "Read across",
+        "130!"
+      ],
+      "takeaway": "“How much are beans?” is a lookup.",
+      "narration": "A customer asks: how much are beans? The seller looks at her price board, finds the word Beans, and reads the number next to it. That is a lookup."
+    },
+    {
+      "kind": "show",
+      "heading": "VLOOKUP needs four things",
+      "visual": "3-08/FourSlots",
+      "beats": [
+        {
+          "text": "What · where · column · FALSE",
+          "narration": "VLOOKUP needs four things. What am I looking for. Where is the list. Which column has the answer. And FALSE, which means: exact match only."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "From Order to Prices and back",
+      "visual": "3-08/LookupDemo",
+      "beats": [
+        {
+          "text": "Find Maize",
+          "narration": "On the Order tab, A2 says Maize. The list is on the Prices tab, A2 to B six, pinned with dollar signs. The answer is in column two. And FALSE."
+        },
+        {
+          "text": "Maize → 45",
+          "narration": "It finds Maize, moves across to column two, and brings back forty-five. Fill it down: Beans one hundred and thirty, Groundnuts one hundred and fifty."
+        },
+        {
+          "text": "Rice → #N/A",
+          "narration": "Rice is not on the price board. The answer is hash N slash A: not available. I looked, and it is not in the list. It is an honest answer, not a broken computer."
+        },
+        {
+          "text": "Maiz → #N/A",
+          "narration": "A spelling mistake does the same. M, A, I, Z, without the E, is not Maize. Check the spelling, and watch for extra spaces."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The trap: no FALSE",
+      "visual": "3-08/LazyClerk",
+      "beats": [
+        {
+          "text": "Cassava → 130 ✗",
+          "narration": "Now the trap. Leave out FALSE, or write TRUE, and look up Cassava. Calc says one hundred and thirty. That is the beans price! Cassava is thirty. A wrong price with no warning. So names always need FALSE."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A friendly message",
+      "visual": "3-08/IferrorCover",
+      "beats": [
+        {
+          "text": "IFERROR → Not in list",
+          "narration": "To show a friendly message instead of hash N slash A, wrap the lookup in IfError. Rice now shows: Not in list."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "12 kg of Groundnuts: total?",
+      "steps": [
+        "Look up the price with VLOOKUP",
+        "Multiply it by 12 kg"
+      ],
+      "hint": "You should get 1800.",
+      "seconds": 10,
+      "narration": "Pause the video. On your Order tab, look up the price of groundnuts, and multiply by twelve kilos. You should get one thousand eight hundred."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 12 kg of Groundnuts",
+      "visual": "3-08/OrderAnswer",
+      "beats": [
+        {
+          "text": "12 × 150 = 1800",
+          "narration": "The lookup brings back one hundred and fifty. Twelve times one hundred and fifty is one thousand eight hundred."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does #N/A mean in a lookup?",
+      "options": [
+        "Not in the list",
+        "The computer is broken",
+        "Divided by zero"
+      ],
+      "correct": 0,
+      "why": "it was not found. Check the spelling, or add it.",
+      "narration": "What does hash N slash A mean in a lookup?",
+      "reveal": "The thing was not found in the list. Check the spelling, or add it to the list."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "What · where · which column · FALSE",
+        "Always FALSE for names",
+        "#N/A = not found"
+      ],
+      "narration": "VLOOKUP: what, where, which column, FALSE. Always FALSE for names. And hash N slash A means: not found."
+    },
+    {
+      "kind": "next",
+      "title": "Cleaning messy text",
+      "narration": "Next video: cleaning messy text, so lookups find every name."
+    }
+  ]
+}

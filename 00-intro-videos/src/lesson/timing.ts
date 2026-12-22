@@ -15,7 +15,7 @@ export type SceneTiming = {
 	revealFrom?: number;
 };
 
-const words = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
+const words = (t: string) => t.replace(/\{[^|{}]*\|([^{}]*)\}/g, '$1').trim().split(/\s+/).filter(Boolean).length;
 
 /** Audio length in frames, or an estimate (≈ 2.3 words/s) when no audio exists yet. */
 export const clipFrames = (manifest: AudioManifest, lessonKey: string, key: string, text: string) => {

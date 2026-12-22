@@ -1,0 +1,120 @@
+{
+  "id": "3.1",
+  "topic": 3,
+  "title": "From exercise book to spreadsheet",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {
+        "visual": "3-01/BookPage"
+      },
+      "lines": [
+        "You already keep",
+        "a sales book"
+      ],
+      "takeaway": "Today the book moves onto the computer.",
+      "narration": "You already know this. At the market you write every sale in an exercise book. The date, the crop, the kilos, the price, the buyer. Today that book moves onto the computer."
+    },
+    {
+      "kind": "show",
+      "heading": "The book becomes a sheet",
+      "visual": "3-01/BookToSheet",
+      "beats": [
+        {
+          "text": "Row = one sale",
+          "narration": "Each line across the page is one sale. On the computer, a line across is called a row. Rows have numbers: one, two, three."
+        },
+        {
+          "text": "Column = one kind of thing",
+          "narration": "Going down, each column holds one kind of thing. All the dates. All the crops. All the kilos. Columns have letters: A, B, C."
+        },
+        {
+          "text": "Cell = one box, one thing",
+          "narration": "Where a row and a column meet, there is one small box. It is called a cell. One cell holds one thing."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every cell has an address",
+      "visual": "3-01/CellAddress",
+      "beats": [
+        {
+          "text": "B3 · letter, then number",
+          "narration": "Every cell has an address, like a plot number in the village. Column letter first, then row number. Column B, row three: B three. In B three we find the word Beans."
+        },
+        {
+          "text": "Name Box → H20 → Enter",
+          "narration": "The Name Box, at the top left, shows the address of the cell you clicked. You can also type an address there and press Enter. Calc jumps straight to that cell."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Where is Rose's Shop?",
+      "hint": "Say its address: letter first, then number.",
+      "picture": {
+        "visual": "3-01/SalesSheet"
+      },
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Look at the sales book on the screen. Find the words Rose's Shop. Say its address out loud: letter first, then number."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: Rose's Shop",
+      "visual": "3-01/SalesSheet",
+      "props": {
+        "find": [
+          "E3",
+          "E5"
+        ],
+        "at": [
+          0.32,
+          0.42
+        ],
+        "big": true
+      },
+      "beats": [
+        {
+          "text": "E3 and E5",
+          "narration": "Rose's Shop is in two cells: E three, and E five. Column E, row three. Column E, row five."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In D7, which part is the column?",
+      "picture": {
+        "visual": "3-01/AddressParts",
+        "props": {
+          "share": 0.549
+        }
+      },
+      "options": [
+        "D",
+        "7"
+      ],
+      "correct": 0,
+      "why": "the letter is the column, the number is the row.",
+      "narration": "Question. In the address D seven, which part is the column? Is it D, or seven?",
+      "reveal": "It is D. The letter is always the column, and the number is always the row."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Row = across, has a number",
+        "Column = down, has a letter",
+        "B3 = letter, then number"
+      ],
+      "narration": "Remember. Rows go across and have numbers. Columns go down and have letters. A cell's address is letter first, then number, like B three."
+    },
+    {
+      "kind": "next",
+      "title": "Text, numbers and dates",
+      "narration": "Next video: text, numbers and dates, and the phone number that lost its zero."
+    }
+  ]
+}

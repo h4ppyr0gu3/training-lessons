@@ -1,0 +1,116 @@
+{
+  "id": "3.2",
+  "topic": 3,
+  "title": "Text, numbers and dates",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏷️",
+      "picture": {
+        "visual": "3-02/TwoBaskets"
+      },
+      "lines": [
+        "A price?",
+        "Or a name?"
+      ],
+      "takeaway": "The computer must know the difference.",
+      "narration": "A price is a number. We add prices. But a phone number is not for adding. It is a name made of digits. The computer must know the difference."
+    },
+    {
+      "kind": "show",
+      "heading": "Which side does it go?",
+      "visual": "3-02/SideSlide",
+      "beats": [
+        {
+          "text": "Text ← left · right → Number",
+          "narration": "Watch which side Calc pushes your typing. The word Maize sits on the left. That means text. The number fifty sits on the right. That means a number."
+        },
+        {
+          "text": "2026-01-05 → right",
+          "narration": "Type dates as year, dash, month, dash, day. Two thousand twenty-six, dash, zero one, dash, zero five. The date goes to the right. Inside, a date is a number of days, so we can count with it."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The phone number that lost its 0",
+      "visual": "3-02/LostZero",
+      "beats": [
+        {
+          "text": "0700000101 → 700000101 ✗",
+          "narration": "Now a phone number. Type zero seven zero zero, zero zero zero, one zero one, and press Enter. Look. The zero is gone. Calc thought it was a number, and numbers do not start with zero. The phone number is now wrong."
+        },
+        {
+          "text": "'0700000101 ✓",
+          "narration": "Fix one: type a small apostrophe first. The apostrophe is not shown. It only tells Calc: this is text. Now the zero stays, and the number sits on the left."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fix a whole column",
+      "visual": "3-02/FormatText",
+      "beats": [
+        {
+          "text": "Format Cells → Text",
+          "narration": "Fix two, for a whole column: click the column letter, right-click, Format Cells, choose Text, then OK. Do this before you type. Every phone number in that column keeps its zero."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A rule for life",
+      "visual": "3-02/SortLabels",
+      "beats": [
+        {
+          "text": "Is it for adding?",
+          "narration": "A rule for life. Phone numbers, ID numbers and member numbers are text. Money, kilos and counts are numbers."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type 0700000105\nso the first 0 stays",
+      "picture": {
+        "visual": "3-02/TypeTarget"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. On your laptop, type the phone number zero seven zero zero, zero zero zero, one zero five, so that the first zero stays. Check that it sits on the left."
+    },
+    {
+      "kind": "quiz",
+      "question": "A number went to the LEFT. Why?",
+      "picture": {
+        "visual": "3-02/LeftNumber",
+        "props": {
+          "share": 0.393
+        }
+      },
+      "options": [
+        "Calc reads it as text",
+        "It is a big number"
+      ],
+      "correct": 0,
+      "why": "a space or an apostrophe makes it text.",
+      "narration": "You typed a number, but it went to the left side. Why?",
+      "reveal": "Calc reads it as text. Maybe a space slipped inside it, or it was typed with an apostrophe."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Text goes left",
+        "Numbers go right",
+        "Dates: 2026-01-05",
+        "Phone numbers are text"
+      ],
+      "narration": "Text sits left. Numbers sit right. Dates are year, month, day. And phone numbers are text, so the zero stays."
+    },
+    {
+      "kind": "next",
+      "title": "Your first formula",
+      "narration": "Next video: your first formula. The book starts doing its own sums."
+    }
+  ]
+}

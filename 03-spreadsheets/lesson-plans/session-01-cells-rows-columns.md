@@ -158,5 +158,5 @@ If a date stays on the left, Calc did not understand it (for example `5/1/26` in
 - Say the address **letter first** every time. "B3, not 3B." Learners from maths classes sometimes say the row first.
 - If Calc opens with a "Tip of the day" or "What's new" window, close it.
 - Calc in some language settings shows dates differently (for example `05/01/2026`). That is only how it is **shown**. Typing `2026-01-05` still works.
-- If a learner's number sits left, ask them to click it and look at the formula bar: often there is a space before the number. Retype it.
+- If a learner's number sits left, ask them to click it and look at the formula bar: often there is an apostrophe, or a space or letter inside the number. Retype it.
 - Keep the learners' `market-sales.ods` files: sessions 2-13 build on them. Also keep a trainer copy on a USB stick for groups who lose theirs.

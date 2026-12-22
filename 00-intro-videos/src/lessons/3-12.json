@@ -1,0 +1,74 @@
+{
+  "id": "3.12",
+  "topic": 3,
+  "title": "Pivot tables",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📋",
+      "picture": {"visual": "3-12/TallySheet"},
+      "lines": ["End of the season", "A tally sheet", "A total in every box"],
+      "takeaway": "Months down · crops across",
+      "narration": "At the end of the season, the store keeper makes a tally sheet. Months down the side, crops across the top, and a total in every box."
+    },
+    {
+      "kind": "show",
+      "heading": "Make a pivot table",
+      "visual": "3-12/Steps",
+      "props": {"steps": ["Month", "Layout"]},
+      "beats": [
+        {"text": "=TEXT(A2,\"yyyy-mm\")", "narration": "First, a helper column. In {H2|H two}, {=TEXT( )|equals TEXT} of the date, with the pattern {YYYY-MM|year, year, year, year, dash, month, month}. January sales say {2026-01|twenty twenty-six dash zero one}."},
+        {"text": "Insert > Pivot Table", "narration": "Select the table, A one to H thirteen. Choose Insert, Pivot Table, Current selection. Drag Month to Row Fields, Crop to Column Fields, and Total to Data Fields."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The computer fills the boxes",
+      "visual": "3-12/Steps",
+      "props": {"steps": ["Slide", "Totals"]},
+      "beats": [
+        {"text": "Rows slide into boxes", "narration": "Watch each sale slide into its box. The January maize box gets two sales: two thousand and one thousand two hundred."},
+        {"text": "Grand total = 21500", "narration": "The totals appear. March sold the most: eight thousand and fifty. February maize: four thousand five hundred. And the grand total is twenty-one thousand five hundred, the same as our SUM. Always check that."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Refresh, then chart",
+      "visual": "3-12/Steps",
+      "props": {"steps": ["Refresh", "Chart"]},
+      "beats": [
+        {"text": "Right-click → Refresh", "narration": "A pivot table does not update by itself in Calc or Excel. Change a price, then right-click the pivot and choose Refresh."},
+        {"text": "Pivot → chart", "narration": "Select the crop totals and insert a column chart. Now everyone at the meeting can see which crop earned the most."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make a pivot of Kg by month and crop.",
+      "picture": {"visual": "3-12/KgPivot"},
+      "seconds": 10,
+      "narration": "Pause the video. Make a second pivot, but put Kg in Data Fields instead of Total. January maize should be eighty kilos, and the grand total three hundred and forty-five. Check the grand total against SUM of the Kg column."
+    },
+    {
+      "kind": "quiz",
+      "question": "You changed a price. The pivot shows the old total.",
+      "picture": {"visual": "3-12/QuizOld"},
+      "options": ["Right-click → Refresh", "Make a new file"],
+      "correct": 0,
+      "why": "A pivot updates only when you refresh it.",
+      "narration": "You changed a price, but the pivot still shows the old total. What do you do?",
+      "reveal": "Right-click the pivot and choose Refresh."
+    },
+    {
+      "kind": "recap",
+      "points": ["Add a Month column", "Choose rows, columns, data", "Check the grand total", "Refresh after changes"],
+      "narration": "Add a Month column. Choose rows, columns and data. Check the grand total, and refresh after changes."
+    },
+    {
+      "kind": "next",
+      "title": "Protecting the sheet",
+      "narration": "Next video: protecting the sheet from bad data."
+    }
+  ]
+}

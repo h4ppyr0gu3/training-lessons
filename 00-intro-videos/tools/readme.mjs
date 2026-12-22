@@ -71,7 +71,11 @@ A free course for people who have never used a computer. You start with numbers 
 
 Learn at your own speed. There are no dates and no exams.
 
-**[Start here: Topic 0, step 1](#topic-0-basic-maths)**
+## ▶ [Open the course website](https://h4ppyr0gu3.github.io/training-lessons/)
+
+The videos play right on the page, with the practice under each one. It works on a phone.
+
+Or use the list on this page: [Topic 0, step 1](#topic-0-basic-maths).
 
 ## How to use this page
 
@@ -99,6 +103,7 @@ ${body.join('\n')}
 - [Curriculum](CURRICULUM.md): stages, hours, timetables, equipment and assessment.
 - [Learning plan](LEARNING-PLAN.md): what each topic teaches, and how it is checked.
 - Each topic's \`lesson-plans/00-overview.md\` has the materials list and a tick-sheet.
+- [Website builder](site/README.md): how the course website is made.
 - [Video builder](00-intro-videos/README.md): change a video, or record it in your own language.
 `;
 fs.writeFileSync(path.join(COURSE, 'README.md'), readme);

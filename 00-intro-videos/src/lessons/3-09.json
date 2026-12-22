@@ -1,0 +1,74 @@
+{
+  "id": "3.9",
+  "topic": 3,
+  "title": "Cleaning messy text",
+  "accent": "#1B7F79",
+  "soft": "#D3EEEB",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "3-09/ThreeClerks"},
+      "lines": ["3 clerks", "3 ways to write", "1 man"],
+      "takeaway": "One man, three spellings",
+      "narration": "Three clerks write in the co-op book. One writes john banda with spaces in front. One writes it in capitals. One puts two spaces in the middle. To us, it is one man. To the computer, three."
+    },
+    {
+      "kind": "show",
+      "heading": "Spaces fool the computer",
+      "visual": "3-09/Steps",
+      "props": {"steps": ["Count", "Len"]},
+      "beats": [
+        {"text": "COUNTIF → 1 ✗ (should be 3)", "narration": "Count John Banda with COUNTIF. The answer is one. Capitals do not matter to COUNTIF, but spaces do. The computer misses two of his rows."},
+        {"text": "=LEN(A2) → 12", "narration": "LEN counts the characters, spaces too. John Banda, cleanly written, has ten. The messy one in A two has twelve. Two hidden spaces."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The cleaning tools",
+      "visual": "3-09/Steps",
+      "props": {"steps": ["Trim", "Case"]},
+      "beats": [
+        {"text": "TRIM = broom", "narration": "TRIM is a broom. It sweeps away spaces at the start and the end, and makes double spaces in the middle single."},
+        {"text": "PROPER = First Letter Big", "narration": "PROPER makes the first letter of each word big, like names in a register. UPPER makes all capitals. LOWER makes all small."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Put them together",
+      "visual": "3-09/Steps",
+      "props": {"steps": ["Funnels", "Paste"]},
+      "beats": [
+        {"text": "John Banda × 3", "narration": "Put them together: PROPER of TRIM of A two. All three messy versions pass through and come out the same: John Banda."},
+        {"text": "Paste values only", "narration": "To keep the clean names, copy them, and paste values only with Control, Shift, V. Now COUNTIF says three. Remember the capitals video: John and JOHN look different to some programs. Clean first."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Clean this name:",
+      "picture": {"visual": "3-09/TryCells", "props": {"cols": [{"n": "A", "w": 340}, {"n": "B", "w": 340}], "rows": 1, "first": 6, "cells": {"A6": "peter phiri  "}, "target": "B6", "answer": "Peter Phiri", "formula": "=PROPER(TRIM(A6))"}},
+      "seconds": 10,
+      "narration": "Pause the video. In a cell next to peter phiri with two spaces at the end, write PROPER of TRIM. You should see Peter Phiri, with capitals and no extra spaces."
+    },
+    {
+      "kind": "quiz",
+      "question": "=LEN(\"John Banda\")",
+      "picture": {"visual": "3-09/QuizLen"},
+      "options": ["10", "9"],
+      "correct": 0,
+      "why": "9 letters + 1 space = 10.",
+      "narration": "What is LEN of John Banda? Ten, or nine?",
+      "reveal": "Ten. Nine letters, and the space counts too."
+    },
+    {
+      "kind": "recap",
+      "points": ["TRIM sweeps extra spaces", "PROPER tidies names", "LEN finds hidden spaces"],
+      "narration": "TRIM sweeps away extra spaces. PROPER makes names tidy. LEN shows hidden spaces. Clean data counts right."
+    },
+    {
+      "kind": "next",
+      "title": "Dates and money",
+      "narration": "Next video: dates and money. Counting days and rounding to the cent."
+    }
+  ]
+}
