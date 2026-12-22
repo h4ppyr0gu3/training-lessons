@@ -1,0 +1,221 @@
+{
+  "id": "12.1",
+  "topic": 12,
+  "title": "Safety and the law",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚁",
+      "picture": {
+        "visual": "12-01/RoadAndSky",
+        "props": {
+          "cues": [
+            [
+              0.2142,
+              0.3397,
+              0.5153,
+              0.5881,
+              0.8284
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "A goat walks onto the road.",
+        "A lorry is coming.",
+        "A drone in the wrong place?"
+      ],
+      "takeaway": "The sky is a road",
+      "narration": "Think of the main road through the village. A goat walks onto the road. A lorry is coming. What happens? An accident. The sky is also a road. A drone in the wrong place is like that goat."
+    },
+    {
+      "kind": "show",
+      "heading": "Who makes the rules?",
+      "visual": "12-01/RuleOffice",
+      "props": {
+        "cues": [
+          [
+            0.1632,
+            0.248,
+            0.3795,
+            0.6164,
+            0.9308
+          ],
+          [
+            0.2214,
+            0.3758,
+            0.5228,
+            0.7728
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Civil aviation authority",
+          "narration": "Every country has an office that makes the rules for the sky. It is called the civil aviation authority. In your country it has its own name. Your trainer will tell you. Always check its rules before you fly. Rules are different in every country, and they change."
+        },
+        {
+          "text": "Register? Check.",
+          "narration": "In many countries you must register yourself or the drone, or get a pilot certificate, before you fly. Check what your country asks."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where you must not fly",
+      "visual": "12-01/FlyZoneMap",
+      "props": {
+        "cues": [
+          [
+            0.2703,
+            0.6303
+          ],
+          [
+            0.1133,
+            0.3146,
+            0.395,
+            0.548,
+            0.6687
+          ],
+          [
+            0.2102,
+            0.3641,
+            0.5181,
+            0.7952
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "No-fly zones",
+          "narration": "Some places are no-fly zones. Never near an airport or an airstrip."
+        },
+        {
+          "text": "No-fly zones",
+          "narration": "Never near restricted sites, like a prison, a military area or a power station, unless you have written permission."
+        },
+        {
+          "text": "No-fly zones",
+          "narration": "Never over crowds: a market, a football match, a funeral."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Line of sight",
+      "visual": "12-01/SightLine",
+      "props": {
+        "cues": [
+          [
+            0.3574,
+            0.5334,
+            0.7424
+          ],
+          [
+            0.1515,
+            0.1935,
+            0.4523,
+            0.6608
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Keep it in sight",
+          "narration": "When you herd cattle, you keep the animals where you can see them. If one goes over the hill, you cannot see the danger."
+        },
+        {
+          "text": "Keep it in sight",
+          "narration": "A drone is the same. You must see it with your own eyes, not only on the phone screen. This is called visual line of sight."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Privacy",
+      "visual": "12-01/PrivacyView",
+      "props": {
+        "cues": [
+          [
+            0.1277,
+            0.3734,
+            0.5697,
+            0.7036
+          ],
+          [
+            0.134,
+            0.3769,
+            0.623
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Ask first",
+          "narration": "A drone camera can see over a wall. Imagine a stranger filming your house and your children. How would you feel? So never film people or homes without permission."
+        },
+        {
+          "text": "Ask first",
+          "narration": "Over a field, point the camera at the crops, not at the houses next door. And ask the landowner before you fly over their land."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw your home area.\nRed = no fly.  Green = maybe.",
+      "seconds": 10,
+      "narration": "Pause the video now. On paper, draw a small map of the area around your home. Is there an airstrip, a restricted site, a school or a market? Colour those red. Colour open fields green. Then press play.",
+      "picture": {
+        "visual": "12-01/FlyZoneMap",
+        "props": {
+          "mode": "try",
+          "cues": [
+            [
+              0.25,
+              0.4258,
+              0.5608
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "Film uncle's maize. Can I fly here?",
+      "options": [
+        "Yes, it is my uncle's field",
+        "Not now: a crowd is next to it"
+      ],
+      "correct": 1,
+      "why": "Never fly over or near a crowd.",
+      "narration": "Your uncle asks you to film his maize field. A football match is on in the next field. Can you fly now? Choose.",
+      "reveal": "The answer is: not now. The match is a crowd. Wait until it ends, check the rules, ask your uncle, and keep the drone in sight.",
+      "picture": {
+        "visual": "12-01/FieldAndMatch",
+        "props": {
+          "cues": [
+            [
+              0.5598
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Check the rules",
+        "No airports, restricted sites or crowds",
+        "Keep it in sight. Ask first."
+      ],
+      "narration": "Remember. Check your civil aviation authority's rules. No airports, restricted sites or crowds. Keep the drone in sight, and ask before you film or fly over someone's land."
+    },
+    {
+      "kind": "next",
+      "title": "Battery safety",
+      "narration": "Next video: the drone's battery, and how to keep it safe."
+    }
+  ]
+}

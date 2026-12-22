@@ -1,0 +1,74 @@
+{
+  "id": "12.6",
+  "topic": 12,
+  "title": "Parts of a drone",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐂",
+      "picture": {"visual": "12-06/CartHook"},
+      "lines": ["An ox-cart:", "body, wheels,", "ox and driver.", "One missing? Stuck."],
+      "takeaway": "Every part has a job.",
+      "narration": "An ox-cart has a body, wheels, the ox and a driver. If one part is missing, it does not move. A drone is the same. Every part has a job."
+    },
+    {
+      "kind": "show",
+      "heading": "Every part has a job",
+      "visual": "12-06/PartsTour",
+      "beats": [
+        {"text": "Frame · Motors", "narration": "The frame holds everything. It is the body of the cart. The four motors spin the propellers. They are the wheels."},
+        {"text": "Propellers: CW and CCW", "narration": "The propellers push air down, like a bird's wings. Two are made for clockwise, two for counter-clockwise. A mark on each prop tells you which."},
+        {"text": "ESC = reins", "narration": "The {ESCs|E S seas}, the electronic speed controllers, tell each motor how fast to go. They are the reins."},
+        {"text": "Flight controller = brain", "narration": "The flight controller is the brain. It feels if the drone tilts, and fixes it many times every second. Its arrow must point to the front."},
+        {"text": "Receiver = ears", "narration": "The receiver is the ears. It hears the radio transmitter, the box with two sticks in the pilot's hands. On a small Tello, the phone or laptop talks to it over Wi-Fi."},
+        {"text": "Battery = power", "narration": "The battery gives the power. It is the ox."},
+        {"text": "Camera = eyes", "narration": "The camera and sensors are the eyes. They see the world and help keep the drone steady."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "All together",
+      "visual": "12-06/Exploded",
+      "beats": [
+        {"text": "Follow the lines", "narration": "Here they are, pulled apart. Battery to {ESCs|E S seas}, {ESCs|E S seas} to motors. Receiver to flight controller, flight controller to {ESCs|E S seas}. Put them back, and you have a drone."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw a drone. Label 6 parts.",
+      "picture": {"visual": "12-06/DrawIt"},
+      "seconds": 12,
+      "narration": "Pause the video. Draw a drone from the top. Label six parts: frame, motors, propellers, battery, flight controller, and receiver. Mark the front. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Check your drawing",
+      "visual": "12-06/SixLabels",
+      "beats": [
+        {"text": "6 parts + the front", "narration": "Check your drawing. Frame, motors, propellers, battery, flight controller, and receiver. And the front is marked."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which part is the brain of the drone?",
+      "picture": {"visual": "12-06/BrainQuiz"},
+      "options": ["Battery", "Flight control", "Receiver"],
+      "correct": 1,
+      "why": "It decides how fast each motor spins.",
+      "narration": "Which part is the brain of the drone? A: the battery. B: the flight controller. C: the receiver.",
+      "reveal": "The flight controller. It decides how fast each motor spins. The battery gives power, and the receiver hears the pilot."
+    },
+    {
+      "kind": "recap",
+      "points": ["Motors spin the props", "ESCs set each motor's speed", "Flight controller = brain"],
+      "narration": "Remember. Motors spin the propellers. The {ESCs|E S seas} set each motor's speed. The flight controller is the brain."
+    },
+    {
+      "kind": "next",
+      "title": "The controls",
+      "narration": "Next video: the controls. What the two sticks do."
+    }
+  ]
+}

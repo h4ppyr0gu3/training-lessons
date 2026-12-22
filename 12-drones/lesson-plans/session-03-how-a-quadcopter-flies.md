@@ -46,7 +46,7 @@ By the end, learners can:
 > - **All four faster** → more push → **climb**. All four slower → **descend**. Same speed as weight → **hover**.
 > - **Back two faster than front two** → nose dips → drone moves **forward**. That is **pitch**.
 > - **Left two faster than right two** → drone tips right → moves **right**. That is **roll**.
-> - **The two clockwise motors faster than the two counter-clockwise** → the body is pushed the other way, so the drone **turns on the spot to the left** (counter-clockwise), like turning your head. Speed up the counter-clockwise pair instead and it turns right. That is **yaw**. Remember the ugali pot: stir harder one way and the pot turns the other way.
+> - **The two clockwise motors faster than the two counter-clockwise** → the body is pushed the other way, so the drone **turns on the spot to the left** (counter-clockwise), like turning your head. Speed up the counter-clockwise pair instead and it turns right. That is **yaw**. The two pairs no longer cancel out. (This is not like the ugali pot, which turns the same way as the stirring. A motor pushes its propeller one way, and the propeller pushes the drone body back the other way.).
 > Like a bird: tip forward to fly forward, tip a wing to go sideways."
 
 ## Hands-on activity 1: Paper propeller (15 min)
@@ -114,7 +114,7 @@ Everything above is unplugged. No drone to show? Draw one on the board with the 
 | What happens if you put a CW propeller on a CCW motor? | It pushes air the wrong way; the drone will flip or not lift |
 | Who decides the motor speeds? | The flight controller (the brain), from the pilot's commands |
 | Name three parts and their jobs. (DR7) | Any three: frame holds everything; motors spin the props; propellers push air down; battery gives power; flight controller is the brain; ESC tells each motor how fast; receiver hears the pilot; camera/sensors see |
-| The CW pair spins faster. Which way does the drone turn? | The other way: counter-clockwise (to the left), like the ugali pot |
+| The CW pair spins faster. Which way does the drone turn? | The other way: counter-clockwise (to the left), because the two pairs no longer cancel out |
 
 ## Practice / homework
 

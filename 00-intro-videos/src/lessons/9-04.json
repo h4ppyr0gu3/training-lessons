@@ -1,0 +1,89 @@
+{
+  "id": "9.4",
+  "topic": 9,
+  "title": "Ports",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚪",
+      "picture": {"visual": "9-04/Compound"},
+      "lines": ["The flat has a door", "The fence has a gate", "How does a visitor get in?"],
+      "takeaway": "Open a counter that leads to the door.",
+      "narration": "A flat inside a fenced compound has its own door. But a visitor from the road cannot reach it, unless the gate has a counter that leads to that door."
+    },
+    {
+      "kind": "show",
+      "heading": "Open the gate with -p",
+      "visual": "9-04/GateStory",
+      "beats": [
+        {"text": "No -p → no visitors", "narration": "Start {nginx|engine x} with no port. It runs, at its own door {80|eighty} inside the box. But the browser on the laptop cannot reach it. The gate is closed."},
+        {"text": "Add -p 8080:80", "narration": "Now add {-p 8080:80|dash P, eight zero eight zero, colon, eighty}."},
+        {"text": "outside 8080 → inside 80", "narration": "Read it like this: outside {8080|eight zero eight zero} goes to inside {80|eighty}. The left number is the laptop's gate counter. The right number is the door inside the box."},
+        {"text": "-p LAPTOP:CONTAINER", "narration": "Say it with me: laptop first, container second."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Visit the box",
+      "visual": "9-04/OpenBrowser",
+      "beats": [
+        {"text": "http://localhost:8080", "narration": "Open the browser and type: {localhost:8080|local host, colon, eight zero eight zero}. {Localhost|Local host} means this same laptop. Welcome to {nginx|engine x}! The visitor came through the gate."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Serve your own farm page",
+      "visual": "9-04/LendFolder",
+      "beats": [
+        {"text": "Lend your folder: -v", "narration": "Now our own farm page. We lend our {farm-site|farm site} folder to the box, with {-v|dash V}. {nginx|Engine x} shows what is in that folder."},
+        {"text": "Change · save · refresh", "narration": "Change a price, save, refresh. The change shows at once, because the box reads straight from our folder."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Visit from a phone",
+      "visual": "9-04/PhoneVisit",
+      "beats": [
+        {"text": "localhost = the phone itself", "narration": "On a phone on the same Wi-Fi, {localhost|local host} means the phone itself."},
+        {"text": "laptop's address : 8080", "narration": "So the phone types the laptop's address, for example {192.168.1.23:8080|one nine two, dot, one six eight, dot, one, dot, two three, colon, eight zero eight zero}."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Send counter 8090 to door 80.",
+      "picture": {"visual": "9-04/TryPort"},
+      "seconds": 12,
+      "narration": "Pause the video. On paper, write the {-p|dash P} that sends laptop counter {8090|eight zero nine zero} to the box's door {80|eighty}. Then write the address you open in the browser."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: counter 8090",
+      "visual": "9-04/PortAnswer",
+      "beats": [
+        {"text": "8090 → 80", "narration": "{-p 8090:80|Dash P, eight zero nine zero, colon, eighty}. Laptop first, container second. In the browser, open {localhost:8090|local host, colon, eight zero nine zero}."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In -p 8080:80, which number is the laptop?",
+      "picture": {"visual": "9-04/QuizPort"},
+      "options": ["8080", "80"],
+      "correct": 0,
+      "why": "Laptop first, container second.",
+      "narration": "Question. In {-p 8080:80|dash P, eight zero eight zero, colon, eighty}, which number is the laptop? A: {8080|eight zero eight zero}. B: {80|eighty}.",
+      "reveal": "The answer is A. Laptop first, container second. {80|Eighty} is the door inside the box."
+    },
+    {
+      "kind": "recap",
+      "points": ["-p LAPTOP:CONTAINER", "Same laptop: localhost", "Phone: the laptop's IP address"],
+      "narration": "Remember. {-p|Dash P}, laptop first, container second. On the same laptop, use {localhost|local host}. From a phone, use the laptop's address on the Wi-Fi."
+    },
+    {
+      "kind": "next",
+      "title": "Volumes: keeping data",
+      "narration": "Next video: how to keep your data when a box is thrown away."
+    }
+  ]
+}

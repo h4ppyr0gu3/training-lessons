@@ -195,7 +195,7 @@ Scripts for the Topic 12 video series. Each video follows the lesson shape from 
 
 **Beat 6: Yaw: turn on the spot (15 s)**
 - **ON-SCREEN TEXT:** Clockwise pair faster = turn left
-- **NARRATION:** Now the clockwise pair spins faster than the counter-clockwise pair. Like the ugali pot, the body turns the other way. The drone turns on the spot to the left. Speed up the other pair, and it turns right. This is called yaw.
+- **NARRATION:** Now the clockwise pair spins faster than the counter-clockwise pair. The two pairs no longer cancel out, so the body turns the other way. The drone turns on the spot to the left. Speed up the other pair, and it turns right. This is called yaw.
 - **VISUAL:** `DroneMotors`: the two ↻ bars rise; the top-view drone rotates counter-clockwise. Then the two ↺ bars rise and it rotates clockwise. Label "yaw".
 
 ### Try it (25 s)

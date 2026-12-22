@@ -423,7 +423,7 @@ Seven short videos, one idea each, following the lesson shape in [LEARNING-PLAN.
   - **VISUAL:** `MockDesktop` browser with the order form; on Send, a paper row flies along the arrow to `db` and into the `dbdata` tin; the photo flies to `storage` and into the `photodata` tin; a key tag on the row points to the photo.
 - **Beat 7 (22 s)**
   - **ON-SCREEN TEXT:** "down keeps data · down -v deletes it"
-  - **NARRATION:** Now docker compose down. The three boxes are removed. The two volumes stay. Up again, and the orders and the photo are still there. But docker compose down dash v also deletes the volumes. Everything is gone. Say it aloud before you press Enter.
+  - **NARRATION:** Now docker compose down. The three boxes are removed. The two volumes stay. Up again, and the orders and the photo are still there. But docker compose down dash v also deletes the volumes. Everything is gone. On your own laptop, say it aloud before you press Enter.
   - **VISUAL:** `ComposeStack`: boxes fade out, the two tins stay; boxes return and the order list shows the same rows with the photo. Then `down -v`: tins drop into a bin with a red warning.
 
 ### Scene 3 · Try it (30 s)

@@ -1,0 +1,73 @@
+{
+  "id": "9.2",
+  "topic": 9,
+  "title": "Images and containers",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📖",
+      "picture": {"visual": "9-02/RecipeBatches"},
+      "lines": ["The recipe stays in the book", "The batches get eaten", "Cook again, any time"],
+      "takeaway": "One recipe. Many batches.",
+      "narration": "You already know this. One mandazi recipe can make many batches. The recipe stays in the book. The batches get cooked, eaten, and cooked again."
+    },
+    {
+      "kind": "show",
+      "heading": "The recipe and the batch",
+      "visual": "9-02/ShelfStory",
+      "beats": [
+        {"text": "IMAGE = the recipe", "narration": "In Docker, the recipe is called an image. An image is the box design with everything packed inside, ready to copy. It does not run. It waits on the shelf."},
+        {"text": "CONTAINER = a running box", "narration": "A container is a real box made from the image, and running. The program inside is working. We start one with docker run."},
+        {"text": "1 image → many containers", "narration": "From one image, we can make many containers. Here are two shops, {shop1|shop one} and {shop2|shop two}, both made from the same {nginx|engine x} image."},
+        {"text": "Box gone. Image stays.", "narration": "Throw one container away, and the image is still on the shelf. You can make a new box in a second."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where do images come from?",
+      "visual": "9-02/Depot",
+      "beats": [
+        {"text": "Registry = the depot", "narration": "Where do images come from? From a registry: a depot where box designs are kept. The biggest public one is Docker Hub."},
+        {"text": "First time: a pull", "narration": "The first time, Docker collects the image from the depot. That is called a pull."},
+        {"text": "Next time: no download", "narration": "Next time, it uses the copy on your laptop. No download, so no data bundle used."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Point and say: which is the IMAGE? Which are CONTAINERS?",
+      "picture": {"visual": "9-02/TryPoint"},
+      "seconds": 12,
+      "narration": "Pause the video. Look at the picture. Point to the image, and say \"recipe\". Point to each container, and say \"running box\". How many containers came from this one image?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: one image, three containers",
+      "visual": "9-02/PointAnswer",
+      "beats": [
+        {"text": "1 image, 3 containers", "narration": "This is the image: the recipe. And these are the containers: running boxes. One, two, three."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You delete a container. And its image?",
+      "picture": {"visual": "9-02/QuizImage"},
+      "options": ["The image is deleted too", "The image stays on the shelf", "It moves to Docker Hub"],
+      "correct": 1,
+      "why": "One batch gone. The recipe stays.",
+      "narration": "Question. You delete a container. What happens to its image? A: the image is deleted too. B: the image stays on the shelf. C: the image moves to Docker Hub.",
+      "reveal": "The answer is B. Throwing away one batch does not tear up the recipe."
+    },
+    {
+      "kind": "recap",
+      "points": ["Image = the recipe", "Container = the running box", "Registry = the depot (Docker Hub)"],
+      "narration": "Remember. The image is the recipe. The container is the running box. Images come from a registry, like Docker Hub, and stay on your laptop after the first pull."
+    },
+    {
+      "kind": "next",
+      "title": "First commands",
+      "narration": "Next video: our first Docker commands."
+    }
+  ]
+}

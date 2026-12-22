@@ -1,0 +1,97 @@
+{
+  "id": "12.9",
+  "topic": 12,
+  "title": "Drones on the farm",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "⛰️",
+      "picture": {"visual": "12-09/HillYouCarry"},
+      "lines": ["Climb a hill:", "you see far.", "A drone: a hill", "you can carry."],
+      "takeaway": "It is a tool. You are the farmer.",
+      "narration": "When cattle wander off, a herder climbs a hill to see far. A drone is a hill you can carry. It lets you see a whole field from above. But it is a tool, like binoculars. It does not replace the farmer."
+    },
+    {
+      "kind": "show",
+      "heading": "Crop checks",
+      "visual": "12-09/CropCheck",
+      "beats": [
+        {"text": "Fly over, take photos", "narration": "Fly over the field and take photos."},
+        {"text": "Spot the bad patch", "narration": "You can see patches where plants are yellow, dry, waterlogged or eaten."},
+        {"text": "Then walk there", "narration": "Then walk to that patch and check with your own eyes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Look, and count",
+      "visual": "12-09/LookAndCount",
+      "beats": [
+        {"text": "Fences · Water", "narration": "Look along fences, water troughs, dams and irrigation lines."},
+        {"text": "Animals", "narration": "Count animals."},
+        {"text": "After a storm", "narration": "After a storm, see which fields, roads and bridges are damaged without walking into danger."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make a map",
+      "visual": "12-09/MapSurvey",
+      "beats": [
+        {"text": "Many photos → one map", "narration": "Special software can join many photos into one map of the farm."},
+        {"text": "Measure and plan", "narration": "You can measure a field or plan drainage."},
+        {"text": "Bigger drone, more training", "narration": "This needs bigger drones and more training."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Spraying is special",
+      "visual": "12-09/Spraying",
+      "beats": [
+        {"text": "Not for beginners", "narration": "Some big drones spray pesticide or fertiliser. This is not for beginners."},
+        {"text": "Licensed operators only", "narration": "In many countries it needs special licences, training and permissions, for flying and for the chemicals."},
+        {"text": "Chemicals can harm", "narration": "Chemicals can harm people, animals, water and bees."},
+        {"text": "Ask both authorities", "narration": "Check with your civil aviation authority and agriculture authority."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A helper, not magic",
+      "visual": "12-09/Limits",
+      "beats": [
+        {"text": "Strong wind ✗ · Rain ✗", "narration": "Drones do not fly well in strong wind or rain."},
+        {"text": "Short battery life", "narration": "Batteries last a short time."},
+        {"text": "Special permission", "narration": "Night flying and flying out of sight usually need special permission."},
+        {"text": "Is a drone the best tool?", "narration": "And sometimes walking, binoculars or a ladder is cheaper and safer."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Plan a farm job.",
+      "picture": {"visual": "12-09/ThreeQuestions"},
+      "seconds": 12,
+      "narration": "Pause the video. Think of one job on a farm you know. Answer three questions. What is the job? Is a drone really the best tool? What could go wrong? Tell a friend. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "“Spray my tomatoes with your small drone!”",
+      "picture": {"visual": "12-09/TomatoQuiz"},
+      "options": ["Yes, if the field is small", "No: refer him to a licensed operator"],
+      "correct": 1,
+      "why": "It can harm people, animals, water and bees.",
+      "narration": "A farmer asks you to spray his tomatoes with your small drone. What do you say? A: yes, if the field is small. B: no, refer him to a licensed operator.",
+      "reveal": "No. Spraying needs a special licence, training, the right equipment and permissions. Send him to a qualified operator."
+    },
+    {
+      "kind": "recap",
+      "points": ["Look, count, map", "Spraying = licence", "A helper, not magic"],
+      "narration": "Remember. Drones help you look, count and map. Spraying needs a special licence. And a drone is a helper, not magic."
+    },
+    {
+      "kind": "next",
+      "title": "Practise safely",
+      "end": true,
+      "narration": "That is the end of the drone series, and of the whole course. Well done! Keep practising on the simulator, keep your logbook, and always check the rules first."
+    }
+  ]
+}

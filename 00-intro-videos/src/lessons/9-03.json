@@ -1,0 +1,77 @@
+{
+  "id": "9.3",
+  "topic": 9,
+  "title": "First commands",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏪",
+      "picture": {"visual": "9-03/StoreRoom"},
+      "lines": ["What is open?", "What is closed?", "What to throw away?"],
+      "takeaway": "Know every box in your store.",
+      "narration": "A good shopkeeper knows every box in the store: what is open, what is closed, and what to throw away. Today you learn to look after your Docker boxes."
+    },
+    {
+      "kind": "show",
+      "heading": "Your first container",
+      "visual": "9-03/HelloWorld",
+      "beats": [
+        {"text": "docker run hello-world", "narration": "Open the terminal. Type: {docker run hello-world|docker, space, run, space, hello dash world}. Press Enter."},
+        {"text": "Not an error", "narration": "The first time, Docker says: unable to find image locally. That is not an error. It means: not on my shelf yet, I will fetch it. Then you see: Hello from Docker!"},
+        {"text": "Say hello, then stop", "narration": "{hello-world|Hello world} had one job: print a message. When the job is done, the container stops by itself."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A box that keeps running",
+      "visual": "9-03/ShopLife",
+      "beats": [
+        {"text": "Start a shop", "narration": "Some boxes must keep running, like a shop that stays open. Type: {docker run -d --name shop1 nginx:alpine|docker run, dash D, dash dash name shop one, engine x colon alpine}."},
+        {"text": "-d and --name", "narration": "{-d|Dash D} means: run in the background. {--name|Dash dash name} gives it an easy name."},
+        {"text": "docker ps", "narration": "{docker ps|Docker P S} lists the boxes running now. {shop1|Shop one} is up."},
+        {"text": "docker ps -a", "narration": "{docker ps -a|Docker P S dash A} lists all boxes, also the stopped ones, like our {hello-world|hello world} box."},
+        {"text": "docker logs shop1", "narration": "{docker logs shop1|Docker logs shop one} shows the box's diary. When something does not work, read the logs first."},
+        {"text": "docker exec -it shop1 sh", "narration": "{docker exec -it shop1 sh|Docker exec, dash I T, shop one, S H}. This takes you inside a running box, like walking into the store room. Type {exit|exit} to leave. The shop keeps running."},
+        {"text": "stop, then rm", "narration": "{docker stop|Docker stop} closes the shop. The box still exists. {docker rm|Docker R M} throws the box away. Stop first, then remove."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Look after a box named market.",
+      "picture": {"visual": "9-03/TryList"},
+      "hint": "No laptop? Write the 5 commands on paper.",
+      "seconds": 12,
+      "narration": "Pause the video. On your laptop, start {nginx|engine x} in the background with the name market. List it. Read its logs. Stop it. Remove it. Use the cheat sheet if you need it. No laptop? Write the five commands on paper."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the five commands",
+      "visual": "9-03/FiveCommands",
+      "beats": [
+        {"text": "start · list · read · stop · remove", "narration": "Check your five commands. Run. {ps|P S}. Logs. Stop. And {rm|R M}."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "docker ps shows nothing. But you ran a container. Why?",
+      "picture": {"visual": "9-03/QuizPs"},
+      "options": ["Docker is broken", "It stopped: docker ps -a"],
+      "correct": 1,
+      "why": "docker ps only shows running boxes.",
+      "narration": "Question. {docker ps|Docker P S} shows nothing, but you are sure you ran a container. Why? A: Docker is broken. B: the container has stopped, so use {docker ps -a|docker P S dash A}.",
+      "reveal": "The answer is B. {docker ps|Docker P S} only shows running boxes. {-a|Dash A} shows them all."
+    },
+    {
+      "kind": "recap",
+      "points": ["run · ps · logs · exec", "stop, then rm", "Problem? Read the logs"],
+      "narration": "Remember. {run|Run} starts a box. {ps|P S} lists boxes. {logs|Logs} is the diary. {exec|Exec} goes inside. {stop|Stop} closes the box, {rm|R M} throws it away. When something is wrong, read the logs first."
+    },
+    {
+      "kind": "next",
+      "title": "Ports",
+      "narration": "Next video: opening the gate, so visitors can reach your box."
+    }
+  ]
+}

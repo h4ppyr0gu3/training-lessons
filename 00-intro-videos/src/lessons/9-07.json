@@ -1,0 +1,102 @@
+{
+  "id": "9.7",
+  "topic": 9,
+  "title": "Compose: the whole system",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧺",
+      "picture": {"visual": "9-07/MarketDay"},
+      "lines": ["One runs the stall", "One keeps the order book", "One keeps the photos"],
+      "takeaway": "Market day needs all three.",
+      "narration": "Market day at the co-op needs three people. One runs the stall. One keeps the order book. One keeps the store of photos. All three must come, and each must know how to reach the others."
+    },
+    {
+      "kind": "show",
+      "heading": "One plan, one command",
+      "visual": "9-07/PlanSheet",
+      "beats": [
+        {"text": "One plan: compose.yaml", "narration": "Docker Compose lets us write one plan for all the boxes, in a file called {compose.yaml|compose dot yammel}. Then one command starts the whole market."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Three boxes that work together",
+      "visual": "9-07/ThreeBoxes",
+      "beats": [
+        {"text": "web = the stall", "narration": "Three services. {web|Web} is our Flask app, the stall, on door {5000|five thousand}."},
+        {"text": "db = the order book", "narration": "{db|D B} is PostgreSQL, the order book."},
+        {"text": "storage = the photo store", "narration": "{storage|Storage} is {RustFS|Rust F S}, the same storage server as in topic five. It is the photo store, on door {9000|nine thousand}, with its console on {9001|nine thousand and one}."},
+        {"text": "It asks by NAME", "narration": "How does web find the database? It does not need a number. It just asks for {db|D B}."},
+        {"text": "The boxes' own phonebook", "narration": "Compose gives the boxes their own phonebook, like DNS in topic seven. Ask for {db|D B}, get the database. Ask for storage, get {RustFS|Rust F S}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Passwords and doors",
+      "visual": "9-07/SafePlan",
+      "beats": [
+        {"text": "Passwords: the .env envelope", "narration": "The passwords are not in the code, and not in the image. They are in a file called {.env|dot E N V}, a sealed envelope that stays on our laptop. Compose opens the envelope and fills in the plan."},
+        {"text": "db: no door at the gate", "narration": "And {db|D B} has no door at the gate: only web can reach it."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Start the whole market",
+      "visual": "9-07/ComposeUp",
+      "beats": [
+        {"text": "docker compose up -d --build", "narration": "Type: {docker compose up -d --build|docker compose up, dash D, dash dash build}. Docker builds the web image, makes the network and two volumes, and starts all three boxes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Place an order",
+      "visual": "9-07/OrderFlow",
+      "beats": [
+        {"text": "http://localhost:5000", "narration": "Open {localhost:5000|local host, colon, five thousand}. Fill the form: a name, a phone, maize, fifty kilograms, and a photo. Send."},
+        {"text": "Order → db · Photo → bucket", "narration": "The order goes into the database. The photo goes into the bucket {produce-photos|produce photos}."},
+        {"text": "The row keeps the key", "narration": "The database keeps only the photo's key, its label. Just like topic five."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Pack up the market",
+      "visual": "9-07/UpDown",
+      "beats": [
+        {"text": "down keeps the data", "narration": "Now {docker compose down|docker compose down}. The three boxes are removed. The two volumes stay."},
+        {"text": "up again: still there", "narration": "Up again, and the orders and the photo are still there."},
+        {"text": "down -v deletes it", "narration": "But {docker compose down -v|docker compose down, dash V,} also deletes the volumes. Everything is gone. On your own laptop, say it aloud before you press Enter."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Is your order still there?",
+      "steps": ["Start the co-op system", "Place one order with a photo", "docker compose down, then up -d", "Open all orders, click view"],
+      "seconds": 30,
+      "narration": "Pause the video. Start the co-op system. Place one order with a photo. Run {docker compose down|docker compose down}, then {docker compose up -d|docker compose up, dash D}. Open all orders. Is your order still there? Click view. Is your photo still there?"
+    },
+    {
+      "kind": "quiz",
+      "question": "Which command deletes all orders and photos?",
+      "picture": {"visual": "9-07/QuizTins"},
+      "options": ["docker compose down", "docker compose down -v", "docker compose ps"],
+      "correct": 1,
+      "why": "-v deletes the volumes. Plain down keeps them.",
+      "narration": "Question. Which command deletes all orders and photos? A: {docker compose down|docker compose down}. B: {docker compose down -v|docker compose down, dash V}. C: {docker compose ps|docker compose P S}.",
+      "reveal": "The answer is B. {-v|Dash V} deletes the volumes, the store rooms. Plain down keeps them."
+    },
+    {
+      "kind": "recap",
+      "points": ["One plan, one command", "Boxes find each other by name: db, storage", "Passwords stay in .env"],
+      "narration": "Remember. One plan, {compose.yaml|compose dot yammel}, and one command start web, database and storage together. The boxes find each other by name. Passwords stay in the {.env|dot E N V} envelope."
+    },
+    {
+      "kind": "next",
+      "end": true,
+      "title": "Next topic: AI and Algorithms",
+      "narration": "Well done. You have run the whole co-op system. Next topic: AI and algorithms."
+    }
+  ]
+}

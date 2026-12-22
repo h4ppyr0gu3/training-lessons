@@ -1,0 +1,94 @@
+{
+  "id": "12.7",
+  "topic": 12,
+  "title": "Building and setting up",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛠️",
+      "picture": {"visual": "12-07/PropsOffHook"},
+      "lines": ["A fast propeller", "can cut a finger.", "On the bench:", "propellers off."],
+      "takeaway": "Props off on the bench.",
+      "narration": "A propeller spinning fast can cut a finger badly. So on the bench, while we build and test, the propellers are always off. Say it with me: props off on the bench."
+    },
+    {
+      "kind": "show",
+      "heading": "Build it, step by step",
+      "visual": "12-07/BuildSteps",
+      "beats": [
+        {"text": "1. Frame", "narration": "Follow your kit's own instructions. The general order: screw the frame together and mark the front with tape."},
+        {"text": "2. Motors", "narration": "Then screw one motor on each arm, with the screws the kit gives. Screws that are too long can damage the motor."},
+        {"text": "3. ESCs", "narration": "Connect the motors to the {ESCs|E S seas}."},
+        {"text": "Red = +  ·  Black = −", "narration": "The trainer solders the battery lead if needed. Red to plus, black to minus. Check twice. Soldering is trainer-led, with safety glasses, and never with a battery plugged in."},
+        {"text": "4. Arrow to the FRONT", "narration": "Mount the flight controller with its arrow pointing to the front. Otherwise it corrects the wrong way, and the drone crashes."},
+        {"text": "5. Receiver · tidy wires", "narration": "Then connect the receiver, and tie the wires so nothing can touch a propeller."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Test before power",
+      "visual": "12-07/PowerTest",
+      "beats": [
+        {"text": "No long beep = no short", "narration": "With a multimeter, test the battery lead. A beep that keeps going means a short. Stop and find it."},
+        {"text": "Smoke stopper first", "narration": "For the very first power-up, plug the battery in through a smoke stopper. If something is wrong, it limits the power, so parts do not burn."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Set up on the laptop",
+      "visual": "12-07/LaptopSetup",
+      "beats": [
+        {"text": "USB + a free program", "narration": "Connect the flight controller to the laptop with {USB.|U S B.} Open a free program, like Betaflight Configurator, or Mission Planner or {QGroundControl|Q Ground Control} for ArduPilot."},
+        {"text": "Tilts the same way?", "narration": "Tilt the drone. The picture on the screen should tilt the same way."},
+        {"text": "Correct bar moves?", "narration": "Move each stick. The right bar should move."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Motor test: props OFF",
+      "visual": "12-07/MotorTest",
+      "beats": [
+        {"text": "One motor at a time", "narration": "Now the motor test. Props off! Spin one motor at a time, slowly."},
+        {"text": "Right motor? Right way?", "narration": "Is it the right motor? Is it turning the right way? A small piece of tape on the motor shows it."},
+        {"text": "Wrong way? Two fixes", "narration": "Wrong way? Change it in the {ESC|E S C} settings, or swap any two of its three wires."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Put the steps in order.",
+      "picture": {"visual": "12-07/OrderCards"},
+      "seconds": 10,
+      "narration": "Pause the video. Put these steps in order: motor test, mount the flight controller, short test, frame. Say them out loud. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "The right order",
+      "visual": "12-07/OrderAnswer",
+      "beats": [
+        {"text": "Build → test → spin", "narration": "The order is: frame, mount the flight controller, short test, motor test."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "A motor spins the wrong way. What do you do?",
+      "picture": {"visual": "12-07/WrongWayQuiz"},
+      "options": ["Fit a different propeller", "Swap two motor wires, or change the ESC setting"],
+      "correct": 1,
+      "why": "The motor itself must turn the right way.",
+      "narration": "In the motor test, a motor spins the wrong way. What do you do? A: put a different propeller on it. B: swap two motor wires, or change the {ESC|E S C} setting.",
+      "reveal": "Change it in the {ESC|E S C} settings, or swap any two of the three motor wires. A different prop would push air up and flip the drone."
+    },
+    {
+      "kind": "recap",
+      "points": ["Props off on the bench", "Arrow to the front", "Smoke stopper first"],
+      "narration": "Remember. Props off on the bench. Flight controller arrow to the front. And the first power-up goes through a smoke stopper."
+    },
+    {
+      "kind": "next",
+      "title": "Drones on the farm",
+      "narration": "Next video: how drones help on the farm, and what they cannot do."
+    }
+  ]
+}

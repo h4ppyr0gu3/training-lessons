@@ -1,0 +1,103 @@
+{
+  "id": "12.8",
+  "topic": 12,
+  "title": "Programming a drone",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐈",
+      "picture": {"visual": "12-08/CatAndDrone"},
+      "lines": ["Blocks move a cat.", "Code moves a drone.", "Wrong code?", "A real wall!"],
+      "takeaway": "Same idea, real drone. Check first.",
+      "narration": "In Scratch, you joined blocks to make a cat move. Today the same idea moves a real drone. And if the code is wrong, a real drone hits a real wall. So we check it first."
+    },
+    {
+      "kind": "show",
+      "heading": "From blocks to Python",
+      "visual": "12-08/BlocksToPython",
+      "beats": [
+        {"text": "A square, in blocks", "narration": "Here is a square in blocks: take off, repeat four times, fly forward fifty centimetres, turn right ninety degrees, then land."},
+        {"text": "repeat 4 → for side in range(4)", "narration": "In Python it is the same program. Only the writing changes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The first lines",
+      "visual": "12-08/FirstLines",
+      "beats": [
+        {"text": "import = bring the toolbox", "narration": "To repair a bicycle, you borrow a toolbox. The first line brings in a toolbox for the Tello. It is called {djitellopy|D J I tello pie}."},
+        {"text": "connect over Wi-Fi", "narration": "Then we make a drone called tello, and connect to it over Wi-Fi."},
+        {"text": "Battery < 30 → do not fly", "narration": "Next we ask the drone: how full is your battery? We print it. If it is less than thirty percent, our class rule says: do not fly. Change the battery."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fly the square",
+      "visual": "12-08/TopDownPath",
+      "beats": [
+        {"text": "4 times: forward, turn", "narration": "Take off. Then, four times: move forward fifty, and rotate clockwise ninety."},
+        {"text": "50 = 50 cm", "narration": "Fifty means fifty centimetres, about from your elbow to your fingertips."},
+        {"text": "From 20 to 500 cm", "narration": "The Tello takes a move from twenty to five hundred centimetres."},
+        {"text": "90 = quarter turn", "narration": "Ninety degrees is a quarter turn. Then land."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Run it from the terminal",
+      "visual": "12-08/RunIt",
+      "beats": [
+        {"text": "First: the drone's Wi-Fi", "narration": "Join the drone's Wi-Fi. Open the terminal, like in Programming session six."},
+        {"text": "cd = go into the folder", "narration": "Go into the drone code folder with {cd.|C D.}"},
+        {"text": "python square.py", "narration": "Type {python square.py,|python square dot pie,} and press Enter."},
+        {"text": "[INFO] is normal", "narration": "Lines starting with {[INFO]|info} are the toolbox talking. They are normal. Our own message comes last."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Know how to stop it",
+      "visual": "12-08/StopButton",
+      "beats": [
+        {"text": "Ctrl + C", "narration": "Keep a hand near the keyboard. If the spotter shouts “Land!”, press {Ctrl + C|Control and C} to stop the program."},
+        {"text": "try … finally: land", "narration": "In the safer version, with {try|try} and {finally|finally}, the program then lands the drone."},
+        {"text": "Hands away!", "narration": "Never grab near the propellers."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Finger test! Trace the path.",
+      "picture": {"visual": "12-08/FingerTrace"},
+      "seconds": 12,
+      "narration": "Pause the video. On the floor or on paper, move your finger along the path while a friend reads each line of the square program. Does your finger come back to the start? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Back at the start?",
+      "visual": "12-08/PathAnswer",
+      "beats": [
+        {"text": "4 sides, 4 quarter turns", "narration": "Yes. Four sides and four quarter turns bring you back to the start."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "tello.move_forward(5): what happens?",
+      "picture": {"visual": "12-08/TooSmall"},
+      "options": ["It flies 5 cm", "Error: 20 is the minimum"],
+      "correct": 1,
+      "why": "The Tello takes moves from 20 to 500 cm.",
+      "narration": "A learner writes {move_forward(5).|move forward, five.} What happens? A: it flies five centimetres. B: an error. Too small, the minimum is twenty.",
+      "reveal": "The drone refuses, and the program stops with an error. The Tello needs at least twenty centimetres."
+    },
+    {
+      "kind": "recap",
+      "points": ["Check the battery first", "for = repeat", "Ctrl + C to stop"],
+      "narration": "Remember. Check the battery before take-off. A for loop repeats the moves, like the repeat block. And {Ctrl + C|Control C} stops the program."
+    },
+    {
+      "kind": "next",
+      "title": "Building and setting up",
+      "narration": "Next video: building a drone from a kit, safely."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "9.5",
+  "topic": 9,
+  "title": "Volumes: keeping data",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {"visual": "9-05/BoxAndStore"},
+      "lines": ["Ledger in the box?", "Box thrown away…", "…ledger thrown away!"],
+      "takeaway": "Throw away the box, keep the ledger.",
+      "narration": "If the co-op's ledger is kept inside a cardboard box, and the box is thrown away, the ledger goes too. Keep the ledger in a locked store room instead."
+    },
+    {
+      "kind": "show",
+      "heading": "Where does the data live?",
+      "visual": "9-05/LostData",
+      "beats": [
+        {"text": "It dies with the box", "narration": "Data written inside a container lives only in that container. Remove the container, and the data is gone. That is fine for a test note. Not for the co-op's orders."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "-e: a delivery note",
+      "visual": "9-05/DeliveryNote",
+      "beats": [
+        {"text": "-e NAME=value", "narration": "First, a delivery note. An environment variable gives a box a setting when it starts: {-e NAME=value|dash E, name equals value}."},
+        {"text": "No password, no start", "narration": "The PostgreSQL image insists on one note: the password, {POSTGRES_PASSWORD|postgres underscore password}. Without it, it refuses to start."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "-v: a store room outside",
+      "visual": "9-05/TinStory",
+      "beats": [
+        {"text": "Connect a volume", "narration": "Now the store room. {-v coopdata:/var/lib/postgresql/data|Dash V, coop data, colon, slash var, slash lib, slash postgresql, slash data}."},
+        {"text": "volume name : place inside", "narration": "{coopdata|Coop data} is the volume's name: the store room. The right side is the place inside the box where PostgreSQL keeps its data."},
+        {"text": "Add farmers", "narration": "We go inside with {psql|P S Q L} and make a farmers table. Amina from Kilima. Juma from Mto. The rows go into the tin, outside the box."},
+        {"text": "Box gone. Tin stays.", "narration": "Now remove the container. Gone. But {docker volume ls|docker volume L S} still shows {coopdata|coop data}."},
+        {"text": "New box, same tin", "narration": "Start a new box, {coopdb2|coop D B two}, with the same volume. Ask for the farmers. Amina and Juma are still there. The box changed. The data stayed."},
+        {"text": "docker volume rm = data gone", "narration": "One warning. {docker volume rm|Docker volume R M} deletes the store room and everything inside it, for good. Only do it when you are sure."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Write it: start PostgreSQL",
+      "steps": ["in the background, named marketdb", "password practice-only-456", "volume marketdata"],
+      "seconds": 25,
+      "narration": "Pause the video. Write the command to start PostgreSQL in the background, named {marketdb|market D B}, with the password {practice-only-456|practice dash only dash four five six}, and a volume called {marketdata|market data}."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: marketdb",
+      "visual": "9-05/CommandAnswer",
+      "beats": [
+        {"text": "One command, five parts", "narration": "Check yours. Run it in the background. Give it the name {marketdb|market D B}. Then the delivery note: the password. Then the store room, {marketdata|market data}, and the place inside the box. Last, the image."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Remove coopdb. Start coopdb2 with the same volume. Is the farmers table there?",
+      "picture": {"visual": "9-05/QuizTin"},
+      "options": ["Yes", "No, it was in the old box"],
+      "correct": 0,
+      "why": "The data lives in the volume, not in the box.",
+      "narration": "Question. You remove {coopdb|coop D B}, and start {coopdb2|coop D B two} with the same volume. Is the farmers table there? A: yes. B: no, it was in the old box.",
+      "reveal": "The answer is A. The data lives in the volume, the store room, not in the box."
+    },
+    {
+      "kind": "recap",
+      "points": ["Volume = store room outside the box", "-e = delivery note with a setting", "docker volume rm deletes the data"],
+      "narration": "Remember. A volume is a store room outside the box: the data survives. {-e|Dash E} is a delivery note with a setting. {docker volume rm|Docker volume R M} really deletes the data."
+    },
+    {
+      "kind": "next",
+      "title": "Your own image",
+      "narration": "Next video: write the recipe for your own image."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "12.3",
+  "topic": 12,
+  "title": "How a drone flies",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚁",
+      "picture": {
+        "visual": "12-03/HawkAndDrone",
+        "props": {
+          "cues": [
+            [
+              0.2378,
+              0.3172,
+              0.4019,
+              0.6802,
+              0.7999
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "A hawk flaps hard.",
+        "It pushes air down.",
+        "A drone has 4 propellers."
+      ],
+      "takeaway": "Push air down, go up",
+      "narration": "Watch a hawk over the fields. To go up, it flaps hard and pushes air down. A drone has no flapping wings. It has four spinning propellers. Each one pushes air down, so the drone goes up."
+    },
+    {
+      "kind": "show",
+      "heading": "Why two spin each way",
+      "visual": "12-03/UgaliPot",
+      "props": {
+        "cues": [
+          [
+            0.0183,
+            0.2249,
+            0.3852,
+            0.593,
+            0.8476
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "One pot, two sticks",
+          "narration": "Two people stir a big pot of ugali. If both stir the same way, the pot starts turning on the fire. If one stirs one way and one the other way, the pot stays still."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two spin each way",
+      "visual": "12-03/TwoEachWay",
+      "props": {
+        "cues": [
+          [
+            0.1775,
+            0.4366,
+            0.6365
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "2 clockwise · 2 counter",
+          "narration": "A drone is the same. Two propellers spin clockwise, and two spin counter-clockwise. The ones on the same diagonal spin the same way."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The motor speeds",
+      "visual": "12-03/DroneMotors",
+      "props": {
+        "moves": [
+          "brain",
+          "climb",
+          "pitch",
+          "roll",
+          "yaw"
+        ],
+        "cues": [
+          [
+            0.0662,
+            0.4232,
+            0.7157
+          ],
+          [
+            0.0199,
+            0.423,
+            0.6522
+          ],
+          [
+            0.0602,
+            0.3982,
+            0.554,
+            0.7509
+          ],
+          [
+            0.0489,
+            0.3289,
+            0.5357,
+            0.6171
+          ],
+          [
+            0.0447,
+            0.4318,
+            0.7174,
+            0.8869
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Flight controller = brain",
+          "narration": "The flight controller is the drone's brain. It changes the speed of each motor many times every second."
+        },
+        {
+          "text": "All 4 faster = climb",
+          "narration": "All four motors faster: more push, so the drone climbs. All four slower: it comes down. Just enough push to hold its weight: it hovers."
+        },
+        {
+          "text": "Back 2 faster = forward",
+          "narration": "The back two motors faster than the front two. The nose dips, and the drone moves forward. This is called pitch."
+        },
+        {
+          "text": "Left 2 faster = move right",
+          "narration": "The left two motors faster than the right two. The drone tips to the right, and slides right. This is called roll. Like a bird tipping one wing."
+        },
+        {
+          "text": "Yaw = turn on the spot",
+          "narration": "Now the clockwise pair spins faster than the counter-clockwise pair. The two pairs no longer cancel out, so the body turns the other way. The drone turns on the spot to the left. Speed up the other pair, and it turns right. This is called yaw."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Be the drone with your hand.",
+      "seconds": 10,
+      "narration": "Pause the video. Hold your flat hand out like a drone. Show me climb: lift it up. Forward: tip the front down. Move right: tip it to the right. Turn: twist it on the spot. Say each word out loud. Then press play.",
+      "picture": {
+        "visual": "12-03/HandMoves",
+        "props": {
+          "cues": [
+            [
+              0.1644,
+              0.2177,
+              0.3009,
+              0.381,
+              0.5757
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "Go forward. Which motors speed up?",
+      "options": [
+        "The front two",
+        "The back two",
+        "All four"
+      ],
+      "correct": 1,
+      "why": "The back lifts, the nose dips, the push goes forward.",
+      "narration": "You want the drone to go forward. Which motors speed up? Choose.",
+      "reveal": "The back two. The nose dips forward and the drone moves forward.",
+      "picture": {
+        "visual": "12-03/ForwardQuiz",
+        "props": {
+          "cues": [
+            [
+              0.6465
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Propellers push air down",
+        "Two spin each way",
+        "Motor speeds = climb, pitch, roll, yaw"
+      ],
+      "narration": "Remember. Propellers push air down. Two spin each way, so the body does not spin. And changing the four motor speeds makes the drone climb, pitch, roll and yaw."
+    },
+    {
+      "kind": "next",
+      "title": "Parts of a drone",
+      "narration": "Next video: the parts of a drone, and what each one does."
+    }
+  ]
+}

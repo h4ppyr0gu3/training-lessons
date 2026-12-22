@@ -1,0 +1,80 @@
+{
+  "id": "9.1",
+  "topic": 9,
+  "title": "\"It works on my computer\"",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍩",
+      "picture": {"visual": "9-01/Kitchens"},
+      "lines": ["The same recipe", "Different flour", "Different oil", "A different cooker"],
+      "takeaway": "“But it works in MY kitchen!”",
+      "narration": "Amina makes the best mandazi in the village. Her cousin in town follows the same recipe. It fails. Different flour. Different oil. A gas cooker, not charcoal. Amina says: but it works in my kitchen!"
+    },
+    {
+      "kind": "show",
+      "heading": "Programs have the same problem",
+      "visual": "9-01/TwoLaptops",
+      "beats": [
+        {"text": "Works here. Fails there.", "narration": "Programs have the same problem. Our co-op app works on our laptop. We give the folder to a friend. On their laptop: error."},
+        {"text": "Missing parts", "narration": "Why? Their laptop has a different Python. Or Flask is missing. Or a different version. Programmers call this: it works on my computer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The fix: one box",
+      "visual": "9-01/PackBox",
+      "beats": [
+        {"text": "Pack it ALL in one box", "narration": "The fix: pack the program together with everything it needs, into one box. The program, the right Python, Flask, all of it. Then send the whole box."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Think of shipping containers",
+      "visual": "9-01/ShipYard",
+      "beats": [
+        {"text": "Long ago: all shapes", "narration": "Think of shipping containers. Long ago, ships carried sacks, barrels and bicycles, all different shapes. Loading was slow and things got lost."},
+        {"text": "Any box. Any ship.", "narration": "Then everything went into steel boxes of the same size. Now any crane, any ship and any lorry can carry any box."},
+        {"text": "Docker = the ship", "narration": "The ship does not care what is inside. Docker is the same. It runs any container the same way: a website, a database or a storage server."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "House or flat?",
+      "visual": "9-01/HouseOrFlat",
+      "beats": [
+        {"text": "Virtual machine = a house", "narration": "Some people use a virtual machine instead. That is like building a whole house for each family: own walls, own roof, own water tank."},
+        {"text": "Container = a flat", "narration": "A container is like a flat in one building. Each family has its own locked rooms, but they share the roof and the foundation. Lighter and quicker."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Tell a partner: why did the cousin's mandazi fail? How would a box fix it?",
+      "picture": {"visual": "9-01/TryKitchens"},
+      "seconds": 12,
+      "narration": "Pause the video. Turn to a partner. Say why the cousin's mandazi failed, and how sending everything in one box would fix it. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Does the ship need to know what is inside the box?",
+      "picture": {"visual": "9-01/QuizShip"},
+      "options": ["Yes, it must open every box", "No, it needs a standard box"],
+      "correct": 1,
+      "why": "A standard box fits every ship.",
+      "narration": "Question. Does the ship need to know what is inside the box? A: yes, it must open every box. B: no, it only needs a standard box.",
+      "reveal": "The answer is B. A standard box fits every ship. Docker runs every container the same way."
+    },
+    {
+      "kind": "recap",
+      "points": ["📦 Program + all it needs = one box", "🚢 The box runs the same everywhere", "🏢 Container = flat, VM = whole house"],
+      "narration": "Remember. A container holds the program and everything it needs. The box runs the same on every computer with Docker. A container is a flat; a virtual machine is a whole house."
+    },
+    {
+      "kind": "next",
+      "title": "Images and containers",
+      "narration": "Next video: the recipe and the meal. Images and containers."
+    }
+  ]
+}

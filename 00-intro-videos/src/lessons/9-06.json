@@ -1,0 +1,99 @@
+{
+  "id": "9.6",
+  "topic": 9,
+  "title": "Your own image",
+  "accent": "#0F6E8C",
+  "soft": "#D3EAF0",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📝",
+      "picture": {"visual": "9-06/RecipeCard"},
+      "lines": ["Which flour?", "Which oil?", "Which cooker?"],
+      "takeaway": "Write down the WHOLE recipe.",
+      "narration": "To make sure her cousin's mandazi comes out right, Amina writes the whole recipe: which flour, which oil, which cooker, every step. Docker has a file for that."
+    },
+    {
+      "kind": "show",
+      "heading": "The recipe file",
+      "visual": "9-06/RecipeFile",
+      "beats": [
+        {"text": "Dockerfile = the recipe", "narration": "A Dockerfile is the written recipe Docker follows to build an image. It is a plain text file called Dockerfile, with a capital D and nothing at the end."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Seven lines",
+      "visual": "9-06/SevenLines",
+      "beats": [
+        {"text": "FROM: start from a box", "narration": "Line one: {FROM python:3.12-slim|from python three point twelve slim}. Start from a small box that already has Python. Like starting with ready-made dough."},
+        {"text": "WORKDIR: the work folder", "narration": "Line two: {WORKDIR /app|work dir, slash app}. Work in a folder called app."},
+        {"text": "COPY the shopping list", "narration": "Line three: copy the shopping list, {requirements.txt|requirements dot T X T}."},
+        {"text": "RUN: go shopping", "narration": "Line four: {RUN pip install|run pip install}. Buy everything on the list, so Flask goes into the box."},
+        {"text": "COPY our app", "narration": "Line five: copy all our app files in."},
+        {"text": "EXPOSE = only a label", "narration": "Line six: {EXPOSE 5000|expose five thousand}. Only a label: the app uses door {5000|five thousand}. It does not open the gate."},
+        {"text": "CMD: when the box starts", "narration": "Line seven: {CMD|C M D}. What to do when the box starts: run Flask on door {5000|five thousand}, listening on {0.0.0.0|zero dot zero dot zero dot zero}, so visitors from outside the box are welcome."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Build it, then run it",
+      "visual": "9-06/BuildRun",
+      "beats": [
+        {"text": "docker build -t coop-app .", "narration": "Build it: {docker build -t coop-app|docker build, dash T, coop app}, then a dot. The dot means: use this folder. Docker builds the image brick by brick."},
+        {"text": "docker run -p 5000:5000", "narration": "Then {docker run -p 5000:5000 coop-app|docker run, dash P, five thousand, colon, five thousand, coop app}. Open {localhost:5000|local host, colon, five thousand}. The order form!"}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Change one word, build again",
+      "visual": "9-06/CachedBuild",
+      "beats": [
+        {"text": "CACHED = reused", "narration": "Change one word in {app.py|app dot P Y} and build again. The lower bricks say CACHED: reused. Only the top brick is rebuilt. Fast, and no data bundle used."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One rule",
+      "visual": "9-06/NoSecrets",
+      "beats": [
+        {"text": "No passwords in images!", "narration": "One rule. Never write a password in a Dockerfile. It stays in the image, and everyone who gets the image can read it. Passwords go in a separate {.env|dot E N V} file."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Put the 7 lines in order.",
+      "picture": {"visual": "9-06/MixedStrips"},
+      "seconds": 20,
+      "narration": "Pause the video. Here are the seven lines, mixed up. Put them in order on paper, or say them aloud. Remember: you cannot shop without the list, and {CMD|C M D} goes last."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the right order",
+      "visual": "9-06/SortedStrips",
+      "beats": [
+        {"text": "C G E A B F D", "narration": "Here is the right order. First, the box to start from, and the folder. Then the list, before the shopping. Then our app files. Then the label. And last, what to do when the box starts."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Does EXPOSE 5000 open the laptop's gate?",
+      "picture": {"visual": "9-06/QuizExpose"},
+      "options": ["Yes", "No, only a label. Use -p"],
+      "correct": 1,
+      "why": "EXPOSE is a note. -p 5000:5000 opens the gate.",
+      "narration": "Question. Does {EXPOSE 5000|expose five thousand} open the laptop's gate? A: yes. B: no, it is only a label, and {-p|dash P} opens the gate.",
+      "reveal": "The answer is B. {EXPOSE|Expose} is a note for people. {-p 5000:5000|Dash P, five thousand, colon, five thousand} does the opening."
+    },
+    {
+      "kind": "recap",
+      "points": ["Dockerfile = the recipe for an image", "Shopping list before code: fast builds", "No passwords inside an image"],
+      "narration": "Remember. A Dockerfile is the recipe for an image. Install the shopping list before copying the code, so builds are fast. Never put a password inside an image."
+    },
+    {
+      "kind": "next",
+      "title": "Compose: the whole system",
+      "narration": "Next video: the whole co-op system with one command."
+    }
+  ]
+}

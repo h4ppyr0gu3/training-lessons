@@ -1,0 +1,214 @@
+{
+  "id": "12.2",
+  "topic": 12,
+  "title": "Battery safety",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚁",
+      "picture": {
+        "visual": "12-02/LampAndBattery",
+        "props": {
+          "cues": [
+            [
+              0.2428,
+              0.3948,
+              0.5044,
+              0.5712,
+              0.7169
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "A lamp gives light and heat.",
+        "Knock it over: fire.",
+        "A drone battery is the same."
+      ],
+      "takeaway": "Power in a small packet",
+      "narration": "A paraffin lamp or a gas cylinder gives light and heat. Very useful. But knock it over, and there is fire. A drone battery is the same: a lot of power in a small packet."
+    },
+    {
+      "kind": "show",
+      "heading": "What is a LiPo battery?",
+      "visual": "12-02/LipoLayers",
+      "props": {
+        "cues": [
+          [
+            0.2603,
+            0.3515,
+            0.4755,
+            0.6976,
+            0.873,
+            0.9401
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "LiPo = Lithium Polymer",
+          "narration": "Drone batteries are called {LiPo|lie poh}. That means lithium polymer. Inside are thin layers, like the pages of a book. If the layers are damaged, the battery can get hot, swell up and burn."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Good or puffed?",
+      "visual": "12-02/GoodPuffed",
+      "props": {
+        "cues": [
+          [
+            0.0675,
+            0.3095,
+            0.5207,
+            0.6987,
+            0.7804,
+            0.8584
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Puffed = finished",
+          "narration": "When milk goes bad in a closed packet, the packet swells. A swollen battery is the same. We call it puffed. A puffed battery is finished. Do not charge it. Do not fly it. Put it away safely."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Check five things",
+      "visual": "12-02/FiveChecks",
+      "props": {
+        "cues": [
+          [
+            0.2596,
+            0.3784,
+            0.5137,
+            0.6451,
+            0.7686
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Check five things",
+          "narration": "Before every charge and every flight, check five things. Shape: flat and firm. Skin: no cuts or dents. Wires: no bare copper. Heat: cool when resting. Smell: no sweet or chemical smell."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The golden rules of charging",
+      "visual": "12-02/ChargeStation",
+      "props": {
+        "cues": [
+          [
+            0.238,
+            0.528,
+            0.7541,
+            0.8885
+          ],
+          [
+            0.0239,
+            0.348,
+            0.4816,
+            0.7674
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Say them with me",
+          "narration": "Now charging. Say the golden rules with me. Right charger: only the one made for this battery. In the bag: a {LiPo-safe|lie poh safe} bag. On the floor or concrete, never on a bed."
+        },
+        {
+          "text": "Never charge it and leave it",
+          "narration": "Never alone: stay in the room and check it. Never puffed. And let a hot battery cool before you charge it. Never charge it and leave it."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "If it smokes",
+      "visual": "12-02/BatteryFire",
+      "props": {
+        "cues": [
+          [
+            0.1136,
+            0.23,
+            0.3147,
+            0.4517,
+            0.623,
+            0.7286,
+            0.8021,
+            0.9009
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "\"Battery fire!\" Move away.",
+          "narration": "If a battery smokes, shout \"Battery fire!\" and move everyone away. If it is safe, use tongs to put it in the sand bucket, outside. If it is burning hard, do not touch it. Get people out, and call for help."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Check your phone battery.",
+      "seconds": 10,
+      "narration": "Pause the video. Find a phone or a power bank at home. Look at it from the side. Is it flat, or is it swelling? Is the back cover lifting? If it is swollen, stop using it and tell someone. Then press play.",
+      "hint": "Swollen? Stop using it and tell someone.",
+      "picture": {
+        "visual": "12-02/PhoneEdge",
+        "props": {
+          "cues": [
+            [
+              0.1541,
+              0.2487,
+              0.5578
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "It looks like a small pillow. Charge it?",
+      "options": [
+        "Yes, slowly",
+        "No, it is puffed"
+      ],
+      "correct": 1,
+      "why": "Something bad is inside. Charging could start a fire.",
+      "narration": "A battery looks like a small pillow. Can you charge it? Choose.",
+      "reveal": "No. It is puffed. Set it aside in sand or a {LiPo|lie poh} bag, away from people, and dispose of it properly.",
+      "picture": {
+        "visual": "12-02/PillowBattery",
+        "props": {
+          "cues": [
+            [
+              0.5243,
+              0.6228
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Check before use",
+        "Puffed = finished",
+        "Never charge it and leave it"
+      ],
+      "narration": "Remember. Check every battery before you use it. Puffed means finished. And never charge it and leave it."
+    },
+    {
+      "kind": "next",
+      "title": "How a drone flies",
+      "narration": "Next video: how four propellers make a drone fly."
+    }
+  ]
+}

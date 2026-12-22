@@ -1,0 +1,232 @@
+{
+  "id": "12.5",
+  "topic": 12,
+  "title": "Pre-flight checklist",
+  "accent": "#1F6FB2",
+  "soft": "#D7E8F6",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚁",
+      "picture": {
+        "visual": "12-05/TractorAndPilot",
+        "props": {
+          "cues": [
+            [
+              0.3967,
+              0.4224,
+              0.4736,
+              0.4993,
+              0.7477
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "A farmer checks the tractor.",
+        "Oil, tyres and fuel.",
+        "A pilot checks the drone."
+      ],
+      "takeaway": "Check before you go",
+      "narration": "A farmer does not drive a tractor into the field without checking oil, tyres and fuel. A pilot does not fly without checking the drone. Every single time."
+    },
+    {
+      "kind": "show",
+      "heading": "Two people check",
+      "visual": "12-05/ReadAndCheck",
+      "props": {
+        "cues": [
+          [
+            0.1484,
+            0.5566,
+            0.8496
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "One reads. Pilot: \"Check!\"",
+          "narration": "One person reads the checklist out loud. The pilot does each step and answers, \"Check!\""
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Before you go",
+      "visual": "12-05/BeforeYouGo",
+      "props": {
+        "cues": [
+          [
+            0.0988,
+            0.1939,
+            0.3384,
+            0.5749,
+            0.7794,
+            0.8707
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Rules · Permission · Weather",
+          "narration": "Before you go: I know the rules. I have permission from the landowner. No airport, restricted site or crowd nearby. No strong wind, no rain, enough light. Batteries charged and spare propellers packed."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "At the flying place",
+      "visual": "12-05/AtThePlace",
+      "props": {
+        "cues": [
+          [
+            0.2074,
+            0.5713
+          ],
+          [
+            0.0262,
+            0.5433,
+            0.7005
+          ],
+          [
+            0.0217,
+            0.3012,
+            0.5456,
+            0.6346
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Area",
+          "narration": "At the flying place: area clear, no people or animals close by. A spotter chosen, everyone behind the pilot."
+        },
+        {
+          "text": "Props",
+          "narration": "Propellers: no cracks, tight, the right ones on the right motors. Prop guards on. Body: nothing loose."
+        },
+        {
+          "text": "Battery · Connected",
+          "narration": "Battery: not puffed, clicked in. Battery level enough for the whole flight. Connected. Drone on flat ground, back towards the pilot."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "\"Area clear!\" and \"Land!\"",
+      "visual": "12-05/AreaClear",
+      "props": {
+        "cues": [
+          [
+            0.1434,
+            0.3087,
+            0.3913,
+            0.5523,
+            0.6865,
+            0.7231
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "\"Area clear!\" · \"LAND!\"",
+          "narration": "Last, the spotter looks around and says, \"Area clear!\" Only then do we take off. And anyone can shout \"Land!\" The pilot lands at once. No arguing."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The logbook",
+      "visual": "12-05/Logbook",
+      "props": {
+        "cues": [
+          [
+            0.2644,
+            0.3034,
+            0.3488,
+            0.4073,
+            0.4527,
+            0.5566,
+            0.6021,
+            0.68,
+            0.7644,
+            0.8553
+          ],
+          [
+            0.1969,
+            0.2668,
+            0.3205,
+            0.5645,
+            0.6986
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "One line every flight",
+          "narration": "After the flight, write one line in the logbook. Date, pilot, spotter, drone, battery number, place, start time, flight time, what you did, and any problems."
+        },
+        {
+          "text": "It shows problems early",
+          "narration": "A herder counts the animals that went out and came back. The logbook remembers every flight, and shows problems early, like one battery that always runs out fast."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Read the checklist out loud.",
+      "seconds": 12,
+      "narration": "Pause the video. Take your checklist handout. Read the \"At the flying place\" part out loud, and answer \"Check!\" to each line, even with no drone. Then press play.",
+      "picture": {
+        "visual": "12-05/ReadAloud",
+        "props": {
+          "cues": [
+            [
+              0.253,
+              0.4523
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "Flew 5 minutes ago. Checklist again?",
+      "options": [
+        "No, I just did it",
+        "Yes, every flight"
+      ],
+      "correct": 1,
+      "why": "Things change: a new battery, a knock on a propeller.",
+      "narration": "You flew five minutes ago. Now you change the battery and fly again. Do you do the checklist again? Choose.",
+      "reveal": "Yes. Every flight, every time. A propeller can crack, and a new battery can be puffed.",
+      "picture": {
+        "visual": "12-05/SwapBattery",
+        "props": {
+          "cues": [
+            [
+              0.6223,
+              0.127,
+              0.7637,
+              0.8449
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Read it out loud",
+        "\"Area clear!\" before take-off",
+        "Logbook every flight"
+      ],
+      "narration": "Remember. Read the checklist out loud, every flight. Take off only after \"Area clear\". And write the logbook after every flight."
+    },
+    {
+      "kind": "next",
+      "title": "Programming a drone",
+      "narration": "Next video: programming a drone, so the code does the flying."
+    }
+  ]
+}
