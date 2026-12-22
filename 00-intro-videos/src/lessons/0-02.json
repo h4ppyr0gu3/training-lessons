@@ -1,0 +1,128 @@
+{
+  "id": "0.2",
+  "topic": 0,
+  "title": "Negative numbers",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📓",
+      "lines": ["Bought on credit?", "The shop book says: owes", "Less than nothing?"],
+      "takeaway": "Owing is real. It has a name: negative numbers.",
+      "narration": "Have you ever owed someone money? Then you already know numbers below zero. Owing is real. Today we give it a name: negative numbers."
+    },
+    {
+      "kind": "show",
+      "heading": "The money line",
+      "visual": "0-02/MoneyLine",
+      "props": {
+        "walks": [
+          {"start": 0, "arrows": true},
+          {
+            "start": 0,
+            "moves": [
+              {"by": 300, "icon": "🥚", "label": "eggs +300", "at": 0.12},
+              {"by": -500, "icon": "🛍️", "label": "fertiliser −500", "at": 0.5}
+            ],
+            "result": {"text": "−200", "tag": "owe 200", "tone": "bad", "at": 0.74},
+            "eq": {"text": "300 − 500 = −200", "at": 0.8}
+          }
+        ]
+      },
+      "beats": [
+        {"text": "earn →  ·  ← owe", "narration": "This is a money line. Zero means I have nothing and I owe nothing. Walking right means I earn. Walking left means I spend, or I owe."},
+        {"text": "300 − 500 = −200", "narration": "I sell eggs for three hundred. I walk right to three hundred. Then I buy fertiliser for five hundred, on credit. I walk left five hundred. I pass zero and stop at minus two hundred. Minus two hundred means I owe two hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A loss",
+      "visual": "0-02/CoinPiles",
+      "props": {"costs": 1500, "sales": 1200, "unit": 100, "at": [0.03, 0.22, 0.45, 0.78, 0.68]},
+      "beats": [
+        {"text": "1,200 − 1,500 = −300", "narration": "The co-op bought seed for one thousand five hundred. It sold the crop for one thousand two hundred. Profit is one thousand two hundred minus one thousand five hundred. That is minus three hundred. A negative profit is a loss of three hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Cold weather",
+      "visual": "0-02/Thermometer",
+      "props": {"from": -3, "to": 2, "at": [0.1, 0.58, 0.85], "startIcon": "🌄 morning", "endIcon": "☀️ midday", "eq": "−3 + 5 = 2"},
+      "beats": [
+        {"text": "−3 + 5 = 2", "narration": "On a cold morning in the hills it is minus three degrees. By midday it is five degrees warmer. Start at minus three and walk five steps up. You pass zero and stop at two degrees."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Owing several people",
+      "visual": "0-02/DebtNotes",
+      "props": {"each": -200, "at": [0.04, 0.5, 0.72]},
+      "beats": [
+        {"text": "3 × −200 = −600", "narration": "Owe two hundred to each of three people? Three times minus two hundred is minus six hundred."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "On the computer",
+      "visual": "0-01/SheetGrid",
+      "props": {
+        "formula": "=200-350",
+        "result": "-150",
+        "keys": [{"k": "-", "label": "minus"}],
+        "keysAt": 0.12,
+        "typeAt": 0.42,
+        "typeEnd": 0.68,
+        "enterAt": 0.75
+      },
+      "beats": [
+        {"text": "=200-350 → -150", "narration": "A spreadsheet shows a debt with a minus sign too. Two hundred minus three hundred and fifty shows minus one hundred and fifty."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "You owe 400. You sell a goat for 600.",
+      "hint": "Where do you stop on the money line? Walk it with your finger.",
+      "seconds": 10,
+      "narration": "Pause the video. You owe four hundred. You sell a goat for six hundred. Where do you stop on the money line? Draw a line on paper and walk it with your finger."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: owe 400, sell a goat",
+      "visual": "0-02/MoneyLine",
+      "props": {
+        "walks": [
+          {
+            "start": -400,
+            "startTag": "owe 400",
+            "moves": [{"by": 600, "icon": "🐐", "label": "goat +600", "at": 0.3}],
+            "result": {"text": "200", "tag": "have 200 ✓", "tone": "good", "at": 0.72},
+            "eq": {"text": "−400 + 600 = 200", "at": 0.78}
+          }
+        ]
+      },
+      "beats": [
+        {"text": "−400 + 600 = 200 ✓", "narration": "Start at minus four hundred. Walk six hundred to the right. You pass zero and stop at two hundred."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "It is 4 degrees. The night gets 6 degrees colder. Now?",
+      "options": ["2°", "−2°", "10°"],
+      "correct": 1,
+      "why": "Start at 4 and walk 6 down: 4 − 6 = −2.",
+      "narration": "It is four degrees. The night gets six degrees colder. Is it two, minus two, or ten degrees?",
+      "reveal": "Minus two. Start at four and walk six steps down. You pass zero and stop at minus two."
+    },
+    {
+      "kind": "recap",
+      "points": ["Below zero = owe, loss, cold", "Earn → walk right", "Spend → walk left, even past 0"],
+      "narration": "Remember. Below zero means a debt, a loss, or cold. Earning walks right. Spending walks left, even past zero."
+    },
+    {
+      "kind": "next",
+      "title": "Percentages",
+      "narration": "Next video: percentages. Fees, discounts, and interest."
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "0.8",
+  "topic": 0,
+  "title": "Powers and doubling",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✉️",
+      "lines": ["A month of work", "A: 10,000 every day", "B: 1, 2, 4, 8 … doubling"],
+      "takeaway": "Which do you choose?",
+      "narration": "A farmer offers you a month of work. A: ten thousand every day. B: one on day one, then doubling every day. Which do you choose?"
+    },
+    {
+      "kind": "show",
+      "heading": "Doubling on the board",
+      "visual": "0-08/DoublingGrains",
+      "props": {"cols": 6, "rows": 5, "firstDays": 6, "modes": ["first", "explode"]},
+      "beats": [
+        {"text": "1 · 2 · 4 · 8 · 16 · 32", "narration": "Put grains on a board, one square for each day. One. Two. Four. Eight. Sixteen. Thirty-two. Each square doubles the one before."},
+        {"text": "It explodes", "narration": "Day ten pays five hundred and twelve. Day twenty pays over half a million. Day thirty alone pays more than five hundred million."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A or B?",
+      "visual": "0-08/PayRace",
+      "props": {"days": 30, "flat": 10000},
+      "beats": [
+        {"text": "A: 300,000 · B: 1,073,741,823", "narration": "A gives three hundred thousand. B gives more than one thousand million. For two weeks, B looks terrible. Then it explodes. That is exponential growth: doubling again and again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A short way to write it",
+      "visual": "0-08/PowerWrite",
+      "props": {"base": 2, "exp": 3},
+      "beats": [
+        {"text": "2³ = 2 × 2 × 2 = 8", "narration": "Two times two times two is written two to the power three: a small three up high. It is eight. The power says how many twos we multiply."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Powers of ten",
+      "visual": "0-08/TensZeros",
+      "props": {"powers": [1, 2, 3, 6], "at": [0.04, 0.16, 0.36, 0.6]},
+      "beats": [
+        {"text": "10³ = 1,000 · 10⁶ = 1,000,000", "narration": "With ten, the power is just the number of zeros. Ten to the power three is one thousand. Ten to the power six is one million: one, with six zeros."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Squares",
+      "visual": "0-08/SquarePlots",
+      "props": {"sides": [5, 10, 20], "at": [0.02, 0.36, 0.56, 0.8]},
+      "beats": [
+        {"text": "5² = 25 · side × 2 → area × 4", "narration": "Five to the power two is five squared: a plot five by five has twenty-five patches. Ten by ten has one hundred. Double the side to twenty: four hundred patches. Double the side, four times the area."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A loan that grows",
+      "visual": "0-08/LoanBars",
+      "props": {"start": 1000, "rate": 0.1, "months": 12},
+      "beats": [
+        {"text": "10% a month → 3,138.43", "narration": "Loans grow this way too. One thousand at ten per cent a month, with nothing paid back, is over three thousand after a year."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Start with 1 bean. Double it 5 times.",
+      "hint": "Or fold a sheet of paper in half 5 times and count the layers.",
+      "seconds": 10,
+      "narration": "Pause the video. Start with one bean. Double it five times. How many beans? Or fold a sheet of paper in half five times and count the layers."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: double 5 times",
+      "visual": "0-08/DoubleChain",
+      "props": {"start": 1, "times": 5},
+      "beats": [
+        {"text": "2⁵ = 32", "narration": "One, two, four, eight, sixteen, thirty-two. Two to the power five is thirty-two."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is 2⁴?",
+      "options": ["8", "16", "6"],
+      "correct": 1,
+      "why": "2 × 2 × 2 × 2 = 16. A power multiplies.",
+      "narration": "What is two to the power four? Eight, sixteen, or six?",
+      "reveal": "Sixteen. Two times two times two times two is sixteen. Six would be two plus two plus two. A power multiplies."
+    },
+    {
+      "kind": "recap",
+      "points": ["Power = how many times we multiply", "10⁶ = a million", "Doubling starts slow, then explodes"],
+      "narration": "Remember. A power says how many times we multiply. Ten to the power six is a million. Doubling starts slow, then explodes."
+    },
+    {
+      "kind": "next",
+      "title": "Logarithms: halving",
+      "narration": "Next video: doubling run backwards. How many times can you halve?"
+    }
+  ]
+}

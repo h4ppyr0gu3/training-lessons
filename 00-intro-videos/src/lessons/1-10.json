@@ -1,0 +1,70 @@
+{
+  "id": "1.10",
+  "topic": 1,
+  "title": "Capitals and searching",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "lines": ["John", "JOHN", "john + a hidden space"],
+      "takeaway": "To you, one man. To the computer, three words.",
+      "narration": "Three clerks write the same customer three ways: with a capital J, in all capitals, and in small letters with a hidden space. To you, one man. To the computer, three different words."
+    },
+    {
+      "kind": "show",
+      "heading": "Big and small letters",
+      "visual": "1-10/BigSmall",
+      "beats": [
+        {"text": "A ≠ a", "narration": "To the computer, a big A and a small a are different letters. Like a goat and a sheep: similar, but not the same animal."},
+        {"text": "Passwords: YES · Email: NO", "narration": "In passwords, capitals matter. Market five with a capital M is a different password from market five with a small m. In email addresses, capitals usually don't matter. Still, type them in small letters."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Find in Writer",
+      "visual": "1-10/WriterFind",
+      "beats": [
+        {"text": "Ctrl + F · Match Case", "narration": "In Writer, Control F opens the Find bar. Search for john: it finds all three, because Find ignores capitals. Tick Match Case, and only the small john is found."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Searching a database",
+      "visual": "1-10/QueryCards",
+      "props": {"modes": ["eq", "like", "under"]},
+      "beats": [
+        {"text": "= 'John' → John", "narration": "A database is a big register kept by a computer. Equals asks for an exact match. Name equals John, with a capital, finds only John."},
+        {"text": "LIKE 'Jo%' · ILIKE 'jo%'", "narration": "The percent sign means: any letters after this. Like J o percent finds names starting with J o, and capitals still matter. I like ignores capitals. I like j o percent finds all three Johns, and Joan, and Josephine."},
+        {"text": "_ = one letter", "narration": "An underscore means exactly one letter: J underscore h n finds John. Many forms don't check what people type. So type carefully, and search ignoring capitals."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Ctrl + F, type john, click Find All.",
+      "hint": "Open names.odt in Writer. How many? Then tick Match Case and Find All again.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Open names dot O D T in Writer. Press Control F, type john, and click Find All. How many? Now tick Match Case and click Find All again. How many now? Press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which search finds John, JOHN and john?",
+      "options": ["name = 'John'", "name ILIKE 'jo%'"],
+      "correct": 1,
+      "why": "ILIKE ignores capitals. % allows any letters after, even a hidden space.",
+      "narration": "Which search finds John, JOHN and john? A: name equals John. B: name I like j o percent.",
+      "reveal": "B. I like ignores capitals, and the percent sign allows any letters after, even the hidden space."
+    },
+    {
+      "kind": "recap",
+      "points": ["A ≠ a", "Passwords: capitals matter", "ILIKE ignores capitals"],
+      "narration": "To the computer, A is not a. Capitals matter in passwords. To find every spelling, search ignoring capitals."
+    },
+    {
+      "kind": "next",
+      "title": "The internet and searching",
+      "narration": "Next video: the internet and searching."
+    }
+  ]
+}

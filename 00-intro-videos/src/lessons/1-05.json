@@ -1,0 +1,55 @@
+{
+  "id": "1.5",
+  "topic": 1,
+  "title": "The control keys",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚲",
+      "lines": ["Pedals: go", "Brakes: stop", "Each part has one job"],
+      "takeaway": "Special keys, special jobs",
+      "narration": "A bicycle has pedals to go and brakes to stop. Each part has one job. The keyboard has special keys, and each one has a job too."
+    },
+    {
+      "kind": "show",
+      "heading": "The special keys",
+      "visual": "1-05/ControlKeys",
+      "beats": [
+        {"text": "Esc = get out", "narration": "Escape, top left. It means: get out. A menu opened that you don't want? Escape. A video is full screen? Escape."},
+        {"text": "Tab = next box", "narration": "Tab jumps to the next box in a form, like moving to the next column in a register book."},
+        {"text": "F1 · F5 · F11", "narration": "The top row has F one to F twelve, the function keys. Remember three. F one: help. F five: load the page again. F eleven: full screen. On some laptops you also hold a key called F n."},
+        {"text": "Ctrl · Alt = helpers", "narration": "Control and Alt do nothing alone. They are helpers. You hold them, then tap another key, to do a job fast. Those are shortcuts, in the next videos."},
+        {"text": "Super ⊞ = apps menu", "narration": "The Super key, with the window picture, opens the menu of all your programs. Press it, type a name, press Enter."},
+        {"text": "Num Lock: light on", "narration": "Big keyboards have a number pad on the right. Num Lock switches it. Light on: the keys type numbers. Light off: they move the cursor. Many laptops have no number pad. That is fine."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "File menu → Esc.  Super → Esc.",
+      "hint": "In Writer, click File, then press Esc. Press Super, then Esc. Number pad? Try Num Lock.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. In Writer, click the File menu, then press Escape. Press the Super key, then Escape. If you have a number pad, try Num Lock. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "A menu opened. You don't want it.",
+      "options": ["Esc", "Enter", "Delete"],
+      "correct": 0,
+      "why": "Esc means get out. Enter would choose something.",
+      "narration": "A menu opened, and you don't want it. Which key? A: Escape. B: Enter. C: Delete.",
+      "reveal": "A. Escape means get out. Enter would choose something from the menu."
+    },
+    {
+      "kind": "recap",
+      "points": ["Esc = out", "Tab = next box", "Ctrl, Alt = helpers", "Super ⊞ = your programs"],
+      "narration": "Escape gets you out. Tab goes to the next box. Control and Alt are helpers for shortcuts. Super opens your programs."
+    },
+    {
+      "kind": "next",
+      "title": "Shortcuts",
+      "narration": "Next video: shortcuts."
+    }
+  ]
+}

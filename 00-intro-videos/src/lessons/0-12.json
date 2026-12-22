@@ -1,0 +1,94 @@
+{
+  "id": "0.12",
+  "topic": 0,
+  "title": "Binary and bytes",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "💡",
+      "lines": ["A light switch: on or off", "A computer: billions of tiny switches", "Photos · money · messages"],
+      "takeaway": "Only on and off. That is enough.",
+      "narration": "A light switch has only two answers: on or off. Inside a computer there are billions of tiny switches. With only on and off, it stores your photos, your money and your messages."
+    },
+    {
+      "kind": "show",
+      "heading": "Counting with bottle tops",
+      "visual": "0-12/BinaryLights",
+      "props": {"modes": ["labels", "count", "read", "patterns"], "values": [0, 0, 13, 15]},
+      "beats": [
+        {"text": "8 · 4 · 2 · 1", "narration": "Four bottle tops. Face up is on, or one. Face down is off, or zero. Under them we write eight, four, two, one. Each is double the one on its right."},
+        {"text": "Add the labels that are on", "narration": "All off is zero. Turn on the one: one. For two, turn on the two only. Three is two plus one. Add the labels of the tops that are on."},
+        {"text": "1101 = 8 + 4 + 1 = 13", "narration": "Read one, one, zero, one. Eight is on. Four is on. Two is off. One is on. Eight plus four plus one is thirteen."},
+        {"text": "4 lights → 16 patterns", "narration": "All four on is fifteen. Zero to fifteen is sixteen patterns: two to the power four. Each new light doubles the patterns."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Bit and byte",
+      "visual": "0-12/ByteBox",
+      "beats": [
+        {"text": "bit = one 0 or 1", "narration": "One switch, one zero or one, is called a bit."},
+        {"text": "byte = 8 bits = 1 letter", "narration": "Eight bits together make a byte. One byte can hold one letter, like A."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Kilo, mega, giga",
+      "visual": "0-12/SizeNest",
+      "props": {"modes": ["kb", "mb", "gb", "bB"]},
+      "beats": [
+        {"text": "KB ≈ 1,000 bytes", "narration": "A kilobyte is about a thousand bytes."},
+        {"text": "MB ≈ 1,000 KB", "narration": "A megabyte is about a thousand kilobytes; a photo is two to five."},
+        {"text": "GB ≈ 1,000 MB", "narration": "A gigabyte is about a thousand megabytes."},
+        {"text": "B = byte · b = bit", "narration": "Big B is bytes, small b is bits."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your data bundle",
+      "visual": "0-12/BundleTank",
+      "props": {"modes": ["photos", "video"]},
+      "beats": [
+        {"text": "1 GB ≈ 5,000 small photos", "narration": "A one gigabyte bundle sends about five thousand small chat photos."},
+        {"text": "Video: 50 to 100 MB", "narration": "But a ten-minute video can be fifty to one hundred megabytes. Videos eat bundles."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Show 10 with 8 · 4 · 2 · 1",
+      "hint": "Use four bottle tops, or four fingers. Start with the biggest: does 8 fit in 10?",
+      "seconds": 10,
+      "narration": "Pause the video. Lay out four bottle tops, or four fingers. Show the number ten. Start with the biggest. Does eight fit in ten?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: ten is 1010",
+      "visual": "0-12/BinaryLights",
+      "props": {"modes": ["solve"], "values": [10]},
+      "beats": [
+        {"text": "1010 = 8 + 2 = 10 ✓", "narration": "Eight fits in ten: turn it on. Two is left. Four is too big: off. Two fits: on. Nothing is left, so one is off. One, zero, one, zero. Eight plus two is ten."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "1 GB bundle. Each video is 50 MB. About how many videos?",
+      "options": ["2", "20", "200"],
+      "correct": 1,
+      "why": "1 GB ≈ 1,000 MB, and 1,000 ÷ 50 = 20.",
+      "narration": "You have a bundle of one gigabyte. Each video is fifty megabytes. About how many videos can you watch? Two, twenty, or two hundred?",
+      "reveal": "About twenty. One gigabyte is about one thousand megabytes. One thousand divided by fifty is twenty."
+    },
+    {
+      "kind": "recap",
+      "points": ["0 = off · 1 = on", "byte = 8 bits", "KB → MB → GB: × 1,000"],
+      "narration": "Remember. Computers count with zero and one. A byte is eight bits. Kilo, mega, giga: each is about a thousand times bigger."
+    },
+    {
+      "kind": "next",
+      "title": "Market day!",
+      "narration": "That is the end of Basic Maths. Next: market day, where you show what you can do."
+    }
+  ]
+}

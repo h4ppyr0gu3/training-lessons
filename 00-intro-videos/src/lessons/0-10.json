@@ -1,0 +1,86 @@
+{
+  "id": "0.10",
+  "topic": 0,
+  "title": "Who grows fastest?",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "lines": ["The co-op's book grows every year", "More members, more records", "Some jobs grow slowly, some explode"],
+      "takeaway": "4 runners · 1 race",
+      "narration": "The co-op's book grows every year. More members, more records. Some jobs grow slowly as the book grows. Some grow so fast they become impossible. Let's race them."
+    },
+    {
+      "kind": "show",
+      "heading": "The growth race",
+      "visual": "0-10/GrowthRace",
+      "props": {
+        "ns": [1, 2, 4, 8, 16, 32],
+        "series": ["log", "n", "n2", "exp"],
+        "labels": {},
+        "logScale": false,
+        "steps": [
+          {"view": "intro", "at": [0.3, 0.52, 0.59, 0.73]},
+          {"view": "bars", "from": 0, "rows": 3, "at": [0.05, 0.15, 0.25], "yMax": [300]},
+          {"view": "bars", "from": 3, "rows": 5, "at": [0.03, 0.42], "yMax": [300, 300, 1200], "yAt": [0, 0.74, 0.86]},
+          {"view": "compare", "from": 5, "rows": 6, "at": [0.03], "compare": [16, 32], "tagAt": {"n": 0.27, "n2": 0.36, "exp": 0.56, "log": 0.88}},
+          {"view": "lines", "xMax": 10, "yMax": [50], "window": [0.04, 0.8]},
+          {"view": "pin", "at": [0.3, 0.6, 0.82], "notes": [
+            {"icon": "🐢", "text": "log₂ n: a million records, about 20 steps", "tone": "good"},
+            {"icon": "🚀", "text": "2ⁿ: stuck", "tone": "bad"},
+            {"icon": "📌", "text": "We meet this race again in Topic 11"}
+          ]}
+        ]
+      },
+      "beats": [
+        {"text": "log₂ n · n · n² · 2ⁿ", "narration": "Let n be the number of records. Four runners. Log two of n: how many halvings. n itself. n squared: n times n. And two to the power n: doubling n times."},
+        {"text": "n = 1, 2, 4", "narration": "When n is one, two or four, the numbers stay small. At n equals four: log is two, n squared is sixteen, two to the n is sixteen. Nobody is far ahead yet."},
+        {"text": "n = 8 · n = 16", "narration": "At n equals eight: log is three, n squared sixty-four, two to the n two hundred and fifty-six. At sixteen: log is four, n squared two hundred and fifty-six, two to the n sixty-five thousand, five hundred and thirty-six. The rocket has left."},
+        {"text": "16 → 32", "narration": "Now double n, from sixteen to thirty-two. n doubles. n squared becomes four times bigger. Two to the n jumps to over four thousand million. And log? It goes up by just one."},
+        {"text": "🐢 log · 🚶🏾 n · 🏃🏾 n² · 🚀 2ⁿ", "narration": "So in the race, log is a tortoise, hardly moving. n walks steadily. n squared runs. Two to the n is a rocket."},
+        {"text": "Remember this race", "narration": "Computer programs grow like these runners. Log n stays fast with a million records. Two to the n gets stuck. We will meet this race again."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Fill in n², 2ⁿ and log₂ n for n = 1, 2, 4, 8.",
+      "hint": "Use the Growth Table handout. Your phone calculator is allowed.",
+      "seconds": 10,
+      "narration": "Pause the video. Take the Growth Table handout. Fill in n squared, two to the n, and log two of n, for n equals one, two, four and eight. Your phone calculator is allowed."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the Growth Table",
+      "visual": "0-10/GrowthRace",
+      "props": {
+        "ns": [1, 2, 4, 8],
+        "series": ["log", "n", "n2", "exp"],
+        "steps": [{"view": "answer", "rows": 4, "fill": ["log", "n2", "exp"], "at": [0.22, 0.48, 0.74]}]
+      },
+      "beats": [
+        {"text": "Check your table", "narration": "Here are the answers. Log two of n: zero, one, two, three. n squared: one, four, sixteen, sixty-four. Two to the n: two, four, sixteen, two hundred and fifty-six."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "n goes from 8 to 16. What does n² do?",
+      "options": ["doubles", "4 times bigger", "goes up by 1"],
+      "correct": 1,
+      "why": "64 → 256. Double the side, four times the area.",
+      "narration": "n goes from eight to sixteen. What happens to n squared? Does it double, become four times bigger, or go up by one?",
+      "reveal": "Four times bigger. Sixty-four becomes two hundred and fifty-six. Double the side, four times the area. Going up by one is the log."
+    },
+    {
+      "kind": "recap",
+      "points": ["Fastest: 2ⁿ 🚀", "Slowest: log₂ n 🐢", "Double n → n² × 4"],
+      "narration": "Remember. Two to the n grows fastest. Log two of n grows slowest. When n doubles, n squared becomes four times bigger."
+    },
+    {
+      "kind": "next",
+      "title": "Averages and charts",
+      "narration": "Next video: one number for a whole week of prices."
+    }
+  ]
+}

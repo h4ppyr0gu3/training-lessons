@@ -1,0 +1,68 @@
+{
+  "id": "1.7",
+  "topic": 1,
+  "title": "Typing practice",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚲",
+      "lines": ["Learning to ride a bicycle?", "First slow and steady", "Speed comes later, by itself"],
+      "takeaway": "Slow and correct first",
+      "narration": "Learning to type is like learning to ride a bicycle. First slow and steady. Speed comes later, by itself."
+    },
+    {
+      "kind": "show",
+      "heading": "Fingers home",
+      "visual": "1-07/HomeRow",
+      "beats": [
+        {"text": "F and J have bumps", "narration": "Find the F key and the J key. Feel them: they have small bumps. Put your left first finger on F, and your right first finger on J. The other fingers rest next to them. This is home."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Type along",
+      "visual": "1-07/TypeAlong",
+      "beats": [
+        {"text": "My name is Amina.", "narration": "Now look at the target words. Type them. Each right letter turns green. A wrong letter turns red. Then press Backspace and type it again."},
+        {"text": "Shift for capitals · .", "narration": "Use Shift for the capital at the start of the sentence and the start of a name. End the sentence with a full stop."},
+        {"text": "Phone · email", "narration": "A phone number uses the number row. An email address has no spaces, and it has an at sign and a dot. Check every letter."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Correct first",
+      "visual": "1-07/Accuracy",
+      "beats": [
+        {"text": "✓ Correct > fast", "narration": "Slow and correct is better than fast with mistakes. One finger is fine for now. Keep your eyes on the words you copy, and look down only when you need to. Ten minutes every day helps more than one long hour each week."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type these 3 lines in Writer:",
+      "hint": "1. My name is ____. I live in ____.   2. I sell tomatoes at the market on Saturday.   3. My phone number is ____.",
+      "seconds": 60,
+      "narration": "Your turn. Pause the video, open Writer, and type these three lines. Put your own name, your village, and your phone number in the gaps. Check each line before you go on. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Where do your first fingers rest?",
+      "options": ["On F and J", "On A and L", "On the Space bar"],
+      "correct": 0,
+      "why": "Feel the small bumps on F and J: home, without looking.",
+      "narration": "Where do your first fingers rest? A: on F and J. B: on A and L. C: on the Space bar.",
+      "reveal": "A. F and J. Feel the small bumps, and you can find home without looking."
+    },
+    {
+      "kind": "recap",
+      "points": ["Home: F and J", "Shift for capitals", "Correct first", "10 minutes a day"],
+      "narration": "Fingers home on F and J. Shift for capitals. Slow and correct first. Practise ten minutes a day."
+    },
+    {
+      "kind": "next",
+      "title": "Files and folders",
+      "narration": "Next video: files and folders."
+    }
+  ]
+}

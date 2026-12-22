@@ -1,0 +1,64 @@
+{
+  "id": "1.4",
+  "topic": 1,
+  "title": "Letters, numbers, Shift and Caps Lock",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "⌨️",
+      "lines": ["Phone keyboard:  Q W E R T Y", "Computer keyboard:  Q W E R T Y", "Always there, with some extra keys"],
+      "takeaway": "You already know these letters",
+      "narration": "Look at your phone keyboard. The letters start Q, W, E, R, T, Y. The computer keyboard is the same! It is just always there, with some extra keys."
+    },
+    {
+      "kind": "show",
+      "heading": "Letters, Space and Enter",
+      "visual": "1-04/KeysDemo",
+      "props": {"modes": ["space", "cursor", "erase"]},
+      "beats": [
+        {"text": "Space = gap · Enter ↵", "narration": "Letters are in the middle. Numbers are on the top row. The long key at the bottom is Space: it makes a gap between words. Enter starts a new line."},
+        {"text": "| = where letters go", "narration": "The blinking line is the text cursor. It shows where the next letter will go, like your finger pointing in a book."},
+        {"text": "⌫ left  ·  Delete right", "narration": "Backspace eats the letter on the left of the cursor, like a goat walking backwards eating grass. Delete eats the letter on the right."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Capital letters",
+      "visual": "1-04/KeysDemo",
+      "props": {"modes": ["shift", "symbol", "caps"]},
+      "beats": [
+        {"text": "Shift + a = A", "narration": "Shift is a quick lift. Hold Shift, tap a letter, let go. One capital letter. Use it for the start of your name."},
+        {"text": "Shift + 2 = @", "narration": "Shift also gives the top symbol on a key. On many keyboards, Shift and two gives the at sign, for email addresses."},
+        {"text": "Caps Lock = locked gate", "narration": "Caps Lock is like a lock on a gate. Press it once, and the gate is locked: everything is capitals. A small light shows it is on. Press it again to open the gate. Always open it when you finish!"}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type your name and an email.",
+      "hint": "Shift for the first letter: Amina. Then amina@example.com. Fix one mistake with Backspace.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Open Writer. Type your first name, with Shift for the first letter. Then type amina at example dot com. Fix one mistake with Backspace. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which key for ONE capital letter?",
+      "options": ["Caps Lock", "Shift", "Enter"],
+      "correct": 1,
+      "why": "Hold Shift, tap the letter, let go. Caps Lock is for many.",
+      "narration": "Which key do you use for one capital letter? A: Caps Lock. B: Shift. C: Enter.",
+      "reveal": "B, Shift. Hold, tap, let go. Caps Lock is for many capitals, and you must turn it off again."
+    },
+    {
+      "kind": "recap",
+      "points": ["Backspace eats left ←", "Delete eats right →", "Shift = one capital", "Caps Lock = many · check its light"],
+      "narration": "Backspace eats to the left, Delete to the right. Shift for one capital. Caps Lock for many, and check its light."
+    },
+    {
+      "kind": "next",
+      "title": "The control keys",
+      "narration": "Next video: the control keys."
+    }
+  ]
+}

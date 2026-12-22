@@ -1,0 +1,86 @@
+{
+  "id": "0.4",
+  "topic": 0,
+  "title": "Three kinds of division",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥭",
+      "lines": ["7 mangoes", "2 children", "How many each?"],
+      "takeaway": "Three right answers. It depends on the question.",
+      "narration": "You have seven mangoes. You share them fairly between two children. How many does each child get? There are three right answers. It depends on the question."
+    },
+    {
+      "kind": "show",
+      "heading": "Share the mangoes",
+      "visual": "0-04/MangoShare",
+      "props": {"total": 7, "kids": 2, "modes": ["deal", "cut", "whole", "mod", "check"]},
+      "beats": [
+        {"text": "3 each · 1 left", "narration": "Give them out one at a time. One for you, one for you. Each child has three. One mango is left in your hand."},
+        {"text": "Exact: can cut", "narration": "Question one: can we cut the last mango? Then each child gets three and a half. Seven divided by two is three point five. This is exact division. Use it for things you can cut: money, kilograms, litres."},
+        {"text": "Whole: no cutting", "narration": "Question two: how many whole mangoes each? Three. No cutting. Computers write this with two slashes. Use it for goats, sacks and people."},
+        {"text": "Left over: mod", "narration": "Question three: how many are left over? One. This is the remainder, called modulo, or mod. Seven mod two is one. Python writes it with the per cent sign. There it means left over, not per cent."},
+        {"text": "Check it", "narration": "Here is a check. Whole each, times children, plus the left-over, gives back what we started with. Three times two, plus one, is seven."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sometimes you round up",
+      "visual": "0-04/LorryTrips",
+      "props": {"total": 50, "cap": 12},
+      "beats": [
+        {"text": "50 sacks · 12 per trip", "narration": "Careful. Fifty sacks, and a lorry carries twelve. That is four full trips, and two sacks left. We cannot leave them behind. So we need five trips."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "On the computer",
+      "visual": "0-04/TerminalDemo",
+      "props": {
+        "lines": [{"cmd": "7 / 2", "out": "3.5"}, {"cmd": "7 // 2", "out": "3"}, {"cmd": "7 % 2", "out": "1"}],
+        "notes": ["exact", "whole groups", "left over"]
+      },
+      "beats": [
+        {"text": "/   //   %", "narration": "On a computer, one slash is exact. Two slashes is whole groups. The per cent sign is what is left."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Share 17 beans into 5 piles.",
+      "hint": "How many in each pile? How many left over? Then the exact answer on your phone.",
+      "seconds": 10,
+      "narration": "Pause the video. Share seventeen beans into five piles. How many whole beans in each pile? How many left over? Then use your phone calculator for the exact answer."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 17 beans, 5 piles",
+      "visual": "0-04/MangoShare",
+      "props": {"total": 17, "kids": 5, "item": "🫘", "modes": ["deal", "check"]},
+      "beats": [
+        {"text": "3 each · 2 left", "narration": "Three beans in each pile, and two left over. Exactly, it is three point four."},
+        {"text": "3 × 5 + 2 = 17", "narration": "Check. Three times five, plus two, is seventeen."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "100 eggs. A crate holds 30. How many full crates?",
+      "options": ["3.33", "3", "10"],
+      "correct": 1,
+      "why": "You can't sell part of a crate. 10 eggs are left over.",
+      "narration": "One hundred eggs. A crate holds thirty. How many full crates? Three point three three, three, or ten?",
+      "reveal": "Three. You cannot sell part of a crate, so this is whole groups. Ten eggs are left over. That is the remainder."
+    },
+    {
+      "kind": "recap",
+      "points": ["Can cut → ÷  exact", "Whole things → //", "Left over → mod  (%)"],
+      "narration": "Remember. Ask the question first. Can we cut? Divide exactly. Whole things? Whole groups. What is left? The remainder."
+    },
+    {
+      "kind": "next",
+      "title": "Remainders at work",
+      "narration": "Next video: the remainder at work. Clocks, goats and days of the week."
+    }
+  ]
+}

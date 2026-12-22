@@ -1,0 +1,120 @@
+{
+  "id": "1.12",
+  "topic": 1,
+  "title": "Staying safe",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🎣",
+      "lines": [
+        "A worm on a hook 🪱",
+        "The fish bites, and is caught 🐟",
+        "Thieves do this with messages 📱"
+      ],
+      "takeaway": "Don't bite the hook! It is called phishing.",
+      "narration": "A fisherman puts a worm on a hook. The fish sees food, bites, and is caught. Thieves do the same with messages. It is called phishing, said like fishing."
+    },
+    {
+      "kind": "show",
+      "heading": "Passwords are keys",
+      "visual": "1-12/KeyRing",
+      "beats": [
+        {
+          "text": "Never share · Different · Hard",
+          "narration": "A password is a key, like your mobile money PIN. Three rules. Never give it to anyone. Real companies never ask for it. Use a different one for each account. And make it hard to guess."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Build a passphrase",
+      "visual": "1-12/PassphraseBuilder",
+      "beats": [
+        {
+          "text": "Brown goat eats mango 7!",
+          "narration": "Take three or four words that make a picture only you know. Add a number and a sign. Long, easy for you, hard for others. Capitals matter. And don't use this example: make your own."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A fake message",
+      "visual": "1-12/MessageCard",
+      "beats": [
+        {
+          "text": "Spot the signs",
+          "narration": "Look at this message. Congratulations! You have won fifty thousand. Send your PIN now. A prize you never entered. It asks for your PIN. It says hurry. And it comes from a normal phone number. It is fake."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Warning signs",
+      "visual": "1-12/WarningCards",
+      "beats": [
+        {
+          "text": "Hurry · Prize · PIN · Link",
+          "narration": "Watch for these signs. Hurry. A prize that is too good to be true. A request for your PIN, password or code. Please send back money sent by mistake. A strange link or number."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "When in doubt",
+      "visual": "1-12/DoubtSteps",
+      "beats": [
+        {
+          "text": "Stop · Check · Call",
+          "narration": "When in doubt, stop. Do not click or reply. Check your real balance yourself. Call the company on the number you know, not the number in the message."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Lock it",
+      "visual": "1-12/LockDemo",
+      "beats": [
+        {
+          "text": "Super + L",
+          "narration": "And when you walk away from a computer, even for one minute, lock it. Super and L."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Think of your own passphrase. Then press Super + L.",
+      "hint": "Keep it in your head: do not write it here. Then unlock the computer again.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Think of your own passphrase, in your head. Do not write it here. Then press Super and L, and unlock the computer again. Press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "📞 “I'm from the phone company. Tell me the code we sent you.”",
+      "options": [
+        "Tell them the code",
+        "Don't tell. Hang up"
+      ],
+      "correct": 1,
+      "why": "Real companies never ask for your code, PIN or password.",
+      "narration": "Someone calls: I am from the phone company, tell me the code we sent you. A: tell them the code. B: don't tell, and hang up.",
+      "reveal": "B. Real companies never ask for your code, PIN or password."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Long passphrase, different for each",
+        "Nobody real asks for your PIN",
+        "Walk away? Super + L"
+      ],
+      "narration": "Use a long passphrase, different for each account. Nobody real asks for your PIN. Walk away? Super and L."
+    },
+    {
+      "kind": "next",
+      "title": "Next topic: Programming",
+      "narration": "Well done. That is the end of Computer Basics. Next topic: programming.",
+      "end": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "1.9",
+  "topic": 1,
+  "title": "Text vs numbers",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📞",
+      "lines": ["Prices: 50 + 30 = 80", "Two phone numbers: add them?", "Never!"],
+      "takeaway": "A phone number is not really a number.",
+      "narration": "At the market, you add prices: fifty and thirty make eighty. But do you ever add two phone numbers together? Never! So a phone number is not really a number."
+    },
+    {
+      "kind": "show",
+      "heading": "Two kinds of data",
+      "visual": "1-09/StonesAndSigns",
+      "beats": [
+        {"text": "Number = stones · Text = sign", "narration": "A number is like a pile of stones. You can count it, add it, take away. Text is like letters painted on a sign. A one painted on a sign is just a shape."},
+        {"text": "1 + 1 = 2 · \"1\" & \"1\" = \"11\"", "narration": "Add one and one as numbers, and you get two. But join the text one and the text one, and you get eleven. The computer ties the two signs together like two ropes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A phone number in a spreadsheet",
+      "visual": "1-09/CalcPhone",
+      "beats": [
+        {"text": "0712345678 → 712345678 ✗", "narration": "Type a phone number in a spreadsheet as a number. The computer says: a number never starts with zero. And it throws the zero away. Now the phone number is wrong."},
+        {"text": "'0712345678 ✓", "narration": "Type an apostrophe first. It tells the spreadsheet: this is text. The zero stays. Look: numbers sit on the right of the cell, text sits on the left."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sorting is different",
+      "visual": "1-09/SortCards",
+      "beats": [
+        {"text": "Size vs first character", "narration": "Sorting is different too. Numbers are sorted by size: two, nine, ten, twenty-one, one hundred. Text is sorted like names in a register, by the first character. One comes before nine, so the text ten comes before the text nine."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "In Calc, type a phone number in A1 and in A2.",
+      "hint": "A1: 0712345678   A2: '0712345678   Which one kept the zero?",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Open LibreOffice Calc. In cell A one, type a phone number starting with zero. In A two, type it again with an apostrophe first. Which one kept the zero? Press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "A phone number is…",
+      "options": ["Text", "A number"],
+      "correct": 0,
+      "why": "We never add it, and as a number it loses its first 0.",
+      "narration": "A phone number is: A, text, or B, a number?",
+      "reveal": "A, text. We never add phone numbers, and as a number it would lose its first zero. ID numbers and number plates are text too."
+    },
+    {
+      "kind": "recap",
+      "points": ["You add it → a number", "Name made of digits → text", "Text joins and sorts by 1st character"],
+      "narration": "If you add it, it is a number. If it is a name made of digits, like a phone number, keep it as text. Text joins and sorts by the first character."
+    },
+    {
+      "kind": "next",
+      "title": "Capitals and searching",
+      "narration": "Next video: capitals and searching."
+    }
+  ]
+}

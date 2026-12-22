@@ -1,0 +1,70 @@
+{
+  "id": "1.11",
+  "topic": 1,
+  "title": "The internet and searching",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛣️",
+      "lines": ["Roads join villages and towns", "Lorries carry goods along them", "The internet carries messages"],
+      "takeaway": "The internet: roads for messages.",
+      "narration": "Roads join the villages and towns of the country, and other countries. The internet is like those roads, but it carries messages and pictures instead of lorries."
+    },
+    {
+      "kind": "show",
+      "heading": "Websites and addresses",
+      "visual": "1-11/RoadMap",
+      "beats": [
+        {"text": "Website = shop · Address = sign", "narration": "Along the roads are shops. On the internet they are websites. Each one has an address, like a shop sign. For example, wikipedia dot org."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The browser",
+      "visual": "1-11/BrowserDemo",
+      "props": {"modes": ["bike", "address", "search", "results"]},
+      "beats": [
+        {"text": "Browser = your motorbike", "narration": "To travel, you need a vehicle. To visit websites, you need a browser, like Firefox or Chrome. It is your motorbike for the internet."},
+        {"text": "Address bar → Enter", "narration": "Click the long box at the top. This is the address bar. Type the address and press Enter. The page opens. Back takes you to the page before. F five loads it again."},
+        {"text": "✓ goat sick not eating", "narration": "Don't know the address? Type a few good words in the same box. Not a long sentence. Three to five key words, like goat sick not eating. A search engine shows a list of places."},
+        {"text": "Read the address · Ad = paid", "narration": "Not every answer is true, just like not every seller is honest. Read the address of each result. A name you know, like a government site, a university or Wikipedia, is usually good. Ad or Sponsored means a paid advert."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Data is fuel",
+      "visual": "1-11/FuelGauge",
+      "beats": [
+        {"text": "Video = lots of data", "narration": "Every page uses data from your bundle, like fuel for the motorbike. Videos use a lot. Text uses little. Close what you don't need."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Search: weather + your town + tomorrow",
+      "hint": "Read the address before you click. No internet? Open the saved weather page.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Search for tomorrow's weather in your town. Before you click a result, read its address. No internet? Open the saved weather page instead. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which search is better?",
+      "options": ["my goat is sick what can I do please help", "goat sick not eating"],
+      "correct": 1,
+      "why": "A few key words work best. No luck? Change the words.",
+      "narration": "Which search is better? A: my goat is sick, what can I do, please help. B: goat sick not eating.",
+      "reveal": "B. A few key words work best. If you don't find it, change the words and try again."
+    },
+    {
+      "kind": "recap",
+      "points": ["Address bar: address or key words", "Read the address before you trust it", "Save data: close what you don't need"],
+      "narration": "Type an address or a few key words in the address bar. Read the address of a result before you trust it. Save data: close what you don't need."
+    },
+    {
+      "kind": "next",
+      "title": "Hyperlinks",
+      "narration": "Next video: hyperlinks."
+    }
+  ]
+}

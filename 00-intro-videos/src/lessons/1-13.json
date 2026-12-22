@@ -1,0 +1,101 @@
+{
+  "id": "1.13",
+  "topic": 1,
+  "title": "What the cursor is telling you",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🧑🏾‍🌾",
+      "lines": [
+        "😀 Happy",
+        "💰 Busy",
+        "✋🏾 Don't touch that!"
+      ],
+      "takeaway": "Read the cursor's face",
+      "narration": "At the market, you can read a seller's face before they speak. Happy. Busy. Or, don't touch that! The mouse pointer has faces too. Let's learn to read them."
+    },
+    {
+      "kind": "show",
+      "heading": "Read the pointer",
+      "visual": "1-13/CursorGallery",
+      "props": {
+        "steps": [
+          "arrow",
+          "hand",
+          "ibeam",
+          "busy",
+          "resize",
+          "notallowed",
+          "hover"
+        ]
+      },
+      "beats": [
+        {
+          "text": "Arrow = point and choose",
+          "narration": "This is the normal arrow, the pointer. It means: point and choose. Nothing special here."
+        },
+        {
+          "text": "Hand = you can click",
+          "narration": "Over a link or a button, the arrow becomes a hand. The hand means: you can click here. You will see it a lot on websites."
+        },
+        {
+          "text": "I-beam = type here",
+          "narration": "Over a place for writing, it becomes a tall thin I. This is the I-beam. It means: you can type or choose words here. Click, and a blinking line appears. The blinking line is where your letters will go."
+        },
+        {
+          "text": "Busy = WAIT",
+          "narration": "A spinning circle means the computer is busy. Wait. Don't click again and again. Like a shopkeeper counting money: if you shout, he only gets slower."
+        },
+        {
+          "text": "Resize · Move",
+          "narration": "On the edge of a window, you see a double arrow. Press and drag to make it bigger or smaller. A four-way arrow means you can move the thing, for example a picture in Writer."
+        },
+        {
+          "text": "⊘ Not allowed",
+          "narration": "A circle with a line through it means no. You can't drop that here. Let go somewhere else, or press Escape."
+        },
+        {
+          "text": "Hover = rest, don't click",
+          "narration": "Hover means: rest the mouse on something without clicking. Often a small box appears with a hint. It is free and safe. Not sure what a button does? Hover first."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find the arrow, the I-beam and the double arrow.",
+      "hint": "Then hover on the B button in Writer and read its name.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Move your mouse slowly. Find the arrow on the desktop, the I-beam on a Writer page, and the double arrow on a window's edge. Then hover on the B button in Writer and read its name. Press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "The pointer is a spinning circle. What do you do?",
+      "options": [
+        "Click again and again",
+        "Wait",
+        "Switch off"
+      ],
+      "correct": 1,
+      "why": "The computer is busy. Extra clicks make it slower.",
+      "narration": "The pointer is a spinning circle. What do you do? A: click again and again. B: wait. C: switch off.",
+      "reveal": "B, wait. The computer is busy. Extra clicks only make it slower, or open many copies."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Hand = click",
+        "I-beam = type",
+        "Spinner = wait",
+        "Not sure? Hover first"
+      ],
+      "narration": "The pointer changes shape to tell you what you can do. Hand: click. I-beam: type. Spinner: wait. Not sure? Hover first."
+    },
+    {
+      "kind": "next",
+      "title": "Windows and the taskbar",
+      "narration": "Next video: windows and the taskbar."
+    }
+  ]
+}

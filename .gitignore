@@ -1,0 +1,15 @@
+# Rebuilt by the tools (see 00-intro-videos/README.md)
+node_modules/
+out/
+00-intro-videos/tts/venv/
+00-intro-videos/tts/voices/
+00-intro-videos/public/audio/
+
+# Full-quality videos: for YouTube, too big for git
+_masters/
+youtube-upload/
+
+*.part.mp4
+__pycache__/
+.DS_Store
+.~lock.*

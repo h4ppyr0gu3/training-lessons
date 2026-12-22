@@ -1,0 +1,73 @@
+{
+  "id": "1.1",
+  "topic": 1,
+  "title": "Parts of a computer; on, off, log in",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "lines": ["Your phone is a small computer", "A laptop: a bigger screen", "A keyboard and a mouse"],
+      "takeaway": "You already use a computer",
+      "narration": "You already use a small computer every day. It is your phone. A laptop is the same idea, with a bigger screen, a keyboard, and a mouse. Let's meet it."
+    },
+    {
+      "kind": "show",
+      "heading": "Meet the laptop",
+      "visual": "1-01/LaptopParts",
+      "props": {"modes": ["parts", "power", "wait"]},
+      "beats": [
+        {"text": "Screen · Keyboard · Mouse", "narration": "This is the screen. It shows you everything. This is the keyboard, for letters and numbers. And this is the mouse. You move it on the table, and an arrow moves on the screen."},
+        {"text": "⏻ Press once", "narration": "This is the power button. It has this sign. Press it once. Only once."},
+        {"text": "Wait…", "narration": "Now wait. A computer is like a cow in the morning. It needs time to wake up. Do not press the button again and again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Log in",
+      "visual": "1-01/LoginScreen",
+      "beats": [
+        {"text": "Name → Password → Enter", "narration": "When you see the screen with your name, click your name. Type the password, like the PIN on your phone. Then press Enter."},
+        {"text": "Wrong? Check Caps Lock", "narration": "If the password fails, look at the Caps Lock light. If it is on, press Caps Lock once and try again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Switch off properly",
+      "visual": "1-01/ShutDown",
+      "props": {"modes": ["windows", "ubuntu", "plug"]},
+      "beats": [
+        {"text": "Start → ⏻ → Shut down", "narration": "When you finish, tell the computer to sleep properly. Click Start, then the power sign, then Shut down."},
+        {"text": "Ubuntu: ⏻ → Power Off", "narration": "On Ubuntu, click the power sign, then Power Off. Wait until the screen is black. Then close the lid."},
+        {"text": "✗ Never pull the plug", "narration": "Never just pull the plug. That is like dropping a full water pot. Things can break inside."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Switch on and log in.",
+      "hint": "Press the power button once, and wait. Click your name. Type the practice password. Press Enter.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Press the power button once and wait. Click your name, type the practice password, and press Enter. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "You finished work. What do you do?",
+      "options": ["Pull the plug", "Shut down from the menu", "Press the power button again and again"],
+      "correct": 1,
+      "why": "Shutting down closes everything safely.",
+      "narration": "You finished work for the day. What do you do? A: pull the plug. B: shut down from the menu. C: press the power button again and again.",
+      "reveal": "B. Shutting down closes everything safely, like putting the water pot down gently."
+    },
+    {
+      "kind": "recap",
+      "points": ["⏻ Press once, then wait", "Password not working? Check Caps Lock", "Always shut down from the menu"],
+      "narration": "Press the power button once, and wait. Password not working? Check Caps Lock. And always shut down from the menu."
+    },
+    {
+      "kind": "next",
+      "title": "The mouse",
+      "narration": "Next video: the mouse."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "1.16",
+  "topic": 1,
+  "title": "Hyperlinks",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚐",
+      "lines": ["Any name on the minibus…", "…but the driver decides", "where it really goes"],
+      "takeaway": "The words can lie. The address can't.",
+      "narration": "Anyone can paint any name on the side of a minibus. But the driver decides where it really goes. Links on the internet are the same. The words can lie. The address can't."
+    },
+    {
+      "kind": "show",
+      "heading": "Links",
+      "visual": "1-16/LinkDemo",
+      "props": {"steps": ["what", "spot", "address", "lie", "newtab", "writer"]},
+      "beats": [
+        {"text": "Link = a signpost", "narration": "A hyperlink, or link, is words or a picture that take you to another page. Like a signpost on the road. Follow it, and you arrive."},
+        {"text": "Blue · underlined · hand", "narration": "How do you spot a link? It is often blue, and underlined. And the best clue: hover on it, and the pointer becomes a hand."},
+        {"text": "Look bottom-left", "narration": "Now look at the bottom-left corner of the browser. While you hover, it shows the real address of the link. Keep the mouse still, and read it before you click."},
+        {"text": "Says one thing, goes another", "narration": "This link says Co-op Bank. Hover. The address is co-op bank login dot example. That is not the bank. Don't click. On your phone, press and hold a link to see its address."},
+        {"text": "Ctrl + click = new tab", "narration": "Hold Control and click: the link opens in a new tab, and your page stays. Look for the new tab at the top. To share a link, right-click it and choose Copy Link."},
+        {"text": "Select → Ctrl + K → OK", "narration": "In Writer, select a word, press Control K, type or paste the address, and click OK. To open it in Writer, hold Control and click."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Hover on all 4 links. Find the 2 that lie.",
+      "hint": "Open links-practice in your Practice folder. Read each address bottom-left.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Open links practice in your Practice folder. Hover on all four links, and read each address at the bottom-left. Which two links lie? Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "A link says “Co-op Bank”. Its address is co-op-bank-login.example",
+      "options": ["Click it: it says Co-op Bank", "Don't click: the address is not the bank"],
+      "correct": 1,
+      "why": "The words can lie. The address can't.",
+      "narration": "A link says Co-op Bank, but the address is co-op bank login dot example. A: click it. B: don't click it.",
+      "reveal": "B. The address is not the bank. The words can lie. The address can't."
+    },
+    {
+      "kind": "recap",
+      "points": ["Hover first: read the address", "Ctrl + click = new tab", "Ctrl + K = make a link"],
+      "narration": "Hover first, and read the real address. Control click opens a new tab. Control K makes a link in Writer. The words can lie. The address can't."
+    },
+    {
+      "kind": "next",
+      "title": "Staying safe",
+      "narration": "Next video: staying safe."
+    }
+  ]
+}

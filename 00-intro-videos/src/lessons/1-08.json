@@ -1,0 +1,69 @@
+{
+  "id": "1.8",
+  "topic": 1,
+  "title": "Files and folders",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🗄️",
+      "lines": ["📄 Each paper has a name", "✉️ Envelopes with labels", "🗄️ Envelopes in a cupboard"],
+      "takeaway": "Paper · Envelope · Cupboard",
+      "narration": "At the co-op office, each paper has a name. Papers go in envelopes with labels, and the envelopes go in a cupboard. The computer keeps your work the same way."
+    },
+    {
+      "kind": "show",
+      "heading": "Files and folders",
+      "visual": "1-08/FilesFolders",
+      "beats": [
+        {"text": "File=paper · Folder=envelope", "narration": "One piece of work, with a name, is a file. Like one paper. A folder holds files, like an envelope. A folder can be inside another folder, like a small bag in a big bag."},
+        {"text": "✗ doc1 · ✓ a good name", "narration": "The name is the most important thing. Doc one says nothing. Goat sales March twenty twenty-five says what and when. Calling every file document is like calling all your goats goat."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your folder, your file",
+      "visual": "1-08/SaveWork",
+      "beats": [
+        {"text": "Right-click → New Folder", "narration": "Open the file manager. Go into Practice. Right-click an empty space, choose New Folder, and type your name. Press Enter."},
+        {"text": "Save As: Where? Name?", "narration": "The first time you save, the Save As window asks two things. Where? Go into your folder, and read its name at the top. What name? Type a good name. Click Save. After that, Control S saves again, in the same place."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Find it, get it back",
+      "visual": "1-08/FindRestore",
+      "beats": [
+        {"text": "Open folders · or search", "narration": "To find it, open the file manager and go into your folder. Or type part of the name in the search box."},
+        {"text": "Delete → Bin → Restore", "narration": "Deleted by mistake? It goes to the Recycle Bin, or Trash, like a rubbish basket. Open it, right-click the file, and choose Restore. Only emptying the bin loses it for ever."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Folder · Save As · close · find · open",
+      "hint": "📁 Make a folder with your name in Practice → 📝 type two lines → 💾 Save As “my goats” in your folder → ✕ close Writer → 🔍 find it and open it.",
+      "seconds": 15,
+      "narration": "Your turn. Pause the video. Make a folder with your name inside Practice. In Writer, type two lines about your goats, and save them in your folder as my goats. Close Writer. Then find the file and open it. Press play when you finish."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which is the best file name?",
+      "options": ["doc1", "goat-sales-march-2025", "new"],
+      "correct": 1,
+      "why": "It says what is inside and when.",
+      "narration": "Which is the best file name? A: doc one. B: goat sales March twenty twenty-five. C: new.",
+      "reveal": "B. It says what is inside and when. You will find it again easily."
+    },
+    {
+      "kind": "recap",
+      "points": ["Good names", "Save As: read the folder name", "Deleted? Bin → Restore"],
+      "narration": "Give every file a good name. In Save As, read the folder name before you click Save. Deleted by mistake? Restore it from the bin."
+    },
+    {
+      "kind": "next",
+      "title": "Writer: your first document",
+      "narration": "Next video: Writer, your first document."
+    }
+  ]
+}

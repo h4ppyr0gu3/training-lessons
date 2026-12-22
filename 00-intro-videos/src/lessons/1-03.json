@@ -1,0 +1,75 @@
+{
+  "id": "1.3",
+  "topic": 1,
+  "title": "Windows and the taskbar",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏪",
+      "lines": ["A trader's table at the market", "Things lie on it", "A shelf for everyday things"],
+      "takeaway": "The desktop is a table",
+      "narration": "Think of a trader's table at the market. Things lie on it, and a shelf holds what you use every day. The computer has a table too. It is called the desktop."
+    },
+    {
+      "kind": "show",
+      "heading": "The desktop",
+      "visual": "1-03/WindowDesk",
+      "props": {"modes": ["parts", "open", "book"]},
+      "beats": [
+        {"text": "Desktop · Icon · Taskbar", "narration": "The screen after you log in is the desktop. The small pictures are icons, like tools on the table. The long bar at the bottom is the taskbar, like the shelf."},
+        {"text": "Super → writer → Enter", "narration": "To open a program, press the Super key, or click Start. Then type its name, like asking the shopkeeper for sugar. Press Enter."},
+        {"text": "Window = an open book", "narration": "The program opens in a window, like an exercise book open on the table."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The window buttons",
+      "visual": "1-03/WindowDesk",
+      "props": {"modes": ["hide", "bigclose", "move", "resize"]},
+      "beats": [
+        {"text": "—  hides it", "narration": "Every window has buttons in its corner. The line hides the window on the taskbar. It is not closed. Click its picture on the taskbar to bring it back."},
+        {"text": "☐ big  ·  X close", "narration": "The square makes it fill the screen. Press again for normal size. The X closes it."},
+        {"text": "Move: drag the top bar", "narration": "To move a window, drag its top bar."},
+        {"text": "Resize: corner ⤡", "narration": "To change its size, move slowly to the corner until the pointer becomes a double arrow. Then drag."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Switch windows",
+      "visual": "1-03/WindowDesk",
+      "props": {"modes": ["switch", "alttab"]},
+      "beats": [
+        {"text": "Click it on the taskbar", "narration": "Two windows open? Click the one you want on the taskbar."},
+        {"text": "or Alt + Tab", "narration": "Or use the keyboard: hold Alt, tap Tab, let go. You jump to the other window."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Open · hide · bring back · switch · close",
+      "hint": "Open Calculator and Writer. Hide Calculator with the line button, and bring it back from the taskbar. Switch with Alt + Tab. Close both.",
+      "seconds": 15,
+      "narration": "Your turn. Pause the video. Open Calculator and Writer. Hide Calculator with the line button, and bring it back from the taskbar. Switch with Alt and Tab. Then close both. Press play when you finish."
+    },
+    {
+      "kind": "quiz",
+      "question": "You clicked — and the window vanished. Is it closed?",
+      "options": ["Yes, it is closed", "No, it is on the taskbar"],
+      "correct": 1,
+      "why": "The line only hides it. Click its picture on the taskbar.",
+      "narration": "You clicked the line button and the window vanished. Is it closed? A: yes. B: no, it is waiting on the taskbar.",
+      "reveal": "B. The line only hides it, like putting a book on the shelf. Click its picture to bring it back."
+    },
+    {
+      "kind": "recap",
+      "points": ["Open: Super key, type the name", "—  hides  ·  ☐  fills  ·  X  closes", "Switch: taskbar, or Alt + Tab"],
+      "narration": "Open a program: Super key, type its name. Line hides, square fills, X closes. Switch with the taskbar, or Alt and Tab."
+    },
+    {
+      "kind": "next",
+      "title": "Letters, numbers, Shift and Caps Lock",
+      "narration": "Next video: letters, numbers, Shift and Caps Lock."
+    }
+  ]
+}

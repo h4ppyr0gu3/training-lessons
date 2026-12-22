@@ -1,0 +1,56 @@
+{
+  "id": "1.14",
+  "topic": 1,
+  "title": "Writer: your first document",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✍🏾",
+      "lines": ["Letters by hand", "One mistake…", "…start again"],
+      "takeaway": "Writer: fix mistakes anywhere. And it is free.",
+      "narration": "At the co-op office, letters used to be written by hand. One mistake, and you started again. LibreOffice Writer lets you fix a mistake anywhere. And it is free."
+    },
+    {
+      "kind": "show",
+      "heading": "Your first letter",
+      "visual": "1-14/WriterLetter",
+      "props": {"steps": ["window", "type", "select", "undo", "format", "save"]},
+      "beats": [
+        {"text": "Menus · Toolbar · Page", "narration": "This is Writer. At the top, the menus: every job is in one of them. Under them, the toolbar, with pictures for everyday jobs. And the big white page, where you type."},
+        {"text": "Enter = end of paragraph", "narration": "Type your letter. At the end of a line, don't press Enter. The words flow to the next line by themselves, like water into the next furrow. Press Enter only at the end of a paragraph."},
+        {"text": "Drag · 2 clicks · 3 clicks", "narration": "Before you change words, select them. Drag across them. Or double-click: one word. Or click three times: one sentence. Click four times for the whole paragraph."},
+        {"text": "Oops? Ctrl + Z", "narration": "If words are selected and you type, the new letters replace them. Oops? Control Z brings them back."},
+        {"text": "Heading · Bold · • List", "narration": "Click in the title and press Control one. It becomes a heading. Select your name and press Control B for bold. Select the seed lines and click the bullet list button. Each line gets a dot."},
+        {"text": "Ctrl + S → seed-order.odt", "narration": "Press Control S. Go into your folder, type the name seed order, and click Save. Writer saves its own type of file: dot O D T. For a friend with Microsoft Word, Save As can also make a dot docx copy."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type Request for seed and three seed lines. Make a heading and a list. Save.",
+      "hint": "Heading: Ctrl + 1 · List: the bullet button · Save as seed-order",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. In Writer, type Request for seed, and make it a heading with Control one. Type three seed lines and make them a bullet list. Save it in your folder as seed order. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "How do you select ONE word quickly?",
+      "options": ["Double-click it", "Click three times", "Right-click it"],
+      "correct": 0,
+      "why": "Three clicks select a sentence. Right-click shows a list.",
+      "narration": "How do you select one word quickly? A: double-click it. B: click three times. C: right-click it.",
+      "reveal": "A. Double-click selects a word. Three clicks select a whole sentence. Right-click shows a list."
+    },
+    {
+      "kind": "recap",
+      "points": ["Enter = end of paragraph", "Select first, then format", "Save as .odt"],
+      "narration": "Press Enter only at the end of a paragraph. Select first, then format. Save in your folder as dot O D T."
+    },
+    {
+      "kind": "next",
+      "title": "Writer: tables, pictures and PDF",
+      "narration": "Next video: Writer, tables, pictures and P D F."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "1.2",
+  "topic": 1,
+  "title": "The mouse",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🖱️",
+      "lines": ["Phone: your finger taps and swipes", "Computer: the mouse does it", "Same jobs, new tool"],
+      "takeaway": "The mouse = your finger",
+      "narration": "On your phone, your finger taps and swipes. On the computer, this is your finger: the mouse. Same jobs, new tool."
+    },
+    {
+      "kind": "show",
+      "heading": "Hold the mouse",
+      "visual": "1-02/MouseDesk",
+      "props": {"modes": ["hold", "lift"]},
+      "beats": [
+        {"text": "Soft, like an egg", "narration": "Hold the mouse softly, like an egg. First finger on the left button. Middle finger on the right button. The wheel is in the middle."},
+        {"text": "Edge of the table? Lift it", "narration": "Mouse at the edge of the table? Lift it up and put it back in the middle. In the air, the arrow does not move."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Five things a mouse does",
+      "visual": "1-02/MouseDesk",
+      "props": {"modes": ["click", "double", "right", "drag", "scroll"]},
+      "beats": [
+        {"text": "Click = choose", "narration": "Click: one quick tap with the first finger. It means: choose this. Like one tap on your phone."},
+        {"text": "Double-click = open", "narration": "Double-click: two quick taps, tak-tak, like knocking on a door. It means: open this. Too hard? Click once, then press Enter. Same result."},
+        {"text": "Right-click = choices", "narration": "Right-click: one tap with the middle finger. A list of choices comes out. Like press and hold on your phone. Don't want the list? Press Escape."},
+        {"text": "Drag: hold, move, let go", "narration": "Drag: press and hold the left button, move, then let go. Like carrying a bucket and putting it down. Drag a file onto a folder, and it goes inside."},
+        {"text": "Scroll = roll the wheel", "narration": "Scroll: roll the wheel. Roll it towards you, and the page moves down. Roll it away, and the page moves up. Like swiping on your phone."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Drag the chicken into Practice.",
+      "hint": "Press, hold, move, let go. Then double-click Practice. Is the chicken inside?",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Drag the chicken icon onto the Practice folder and let go. Then double-click Practice. Is the chicken inside? Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "You want to OPEN the goat file.",
+      "options": ["Click once", "Double-click", "Right-click"],
+      "correct": 1,
+      "why": "Double-click opens. One click only chooses.",
+      "narration": "You want to open the goat file. What do you do? A: click once. B: double-click. C: right-click.",
+      "reveal": "B. Double-click opens. One click only chooses. Right-click shows a list."
+    },
+    {
+      "kind": "recap",
+      "points": ["Click = choose", "Double-click = open", "Right-click = choices · Esc closes", "Drag: press, hold, move, let go"],
+      "narration": "Click to choose. Double-click to open. Right-click for choices, and Escape to close them. To drag: press, hold, move, let go."
+    },
+    {
+      "kind": "next",
+      "title": "What the cursor is telling you",
+      "narration": "Next video: what the cursor is telling you."
+    }
+  ]
+}

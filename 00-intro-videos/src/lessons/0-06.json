@@ -1,0 +1,116 @@
+{
+  "id": "0.6",
+  "topic": 0,
+  "title": "You can't divide by zero",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥭",
+      "lines": ["6 mangoes", "0 people", "How many each?"],
+      "takeaway": "Many say 0. Let's see why that is not right.",
+      "narration": "Six mangoes. Nobody to share them with. How many does each person get? Many people say zero. Let's find out why that is not right."
+    },
+    {
+      "kind": "show",
+      "heading": "Smaller share, bigger answer",
+      "visual": "0-06/RunawayBars",
+      "props": {
+        "cues": [
+          [0.0, 0.4, 0.67],
+          [0.22, 0.41, 0.55, 0.71],
+          [0.17, 0.55, 0.91]
+        ]
+      },
+      "beats": [
+        {"text": "6 ÷ 3 · 6 ÷ 2 · 6 ÷ 1", "narration": "Share six mangoes among three people. Each gets two. Among two people, each gets three. Among one person, that person gets all six."},
+        {"text": "6 ÷ 0.5 · 0.1 · 0.01", "narration": "Now pack six kilograms of sugar into packets. Half a kilogram each? Twelve packets. Zero point one each? Sixty. Zero point zero one? Six hundred. The smaller the share, the bigger the answer. It runs away."},
+        {"text": "6 ÷ 0 = ?", "narration": "Now each packet holds nothing at all. Zero kilograms. How many empty packets do you need to pack six kilograms of sugar? You could fill packets all day and night, and the sugar is still on the table. There is no answer."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The multiplication check",
+      "visual": "0-06/ZeroCheck",
+      "props": {"tries": ["5", "1,000", "1,000,000"]},
+      "beats": [
+        {"text": "6 ÷ 2 = 3 ✓", "narration": "Every division has a check. Six divided by two is three, because three times two is six."},
+        {"text": "? × 0 = 6 ✗", "narration": "So six divided by zero needs a number that, times zero, makes six. But anything times zero is zero. No number works."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Zero on top is fine",
+      "visual": "0-06/ZeroTop",
+      "beats": [
+        {"text": "0 ÷ 6 = 0 ✓", "narration": "Zero on top is fine. No mangoes shared among six people. Each gets zero. Zero on the bottom is the problem."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What the computer says",
+      "visual": "0-06/SheetGrid",
+      "props": {
+        "cols": ["A", "B", "C"],
+        "rows": 3,
+        "colWidth": 340,
+        "steps": [
+          {"cell": "A1", "input": "=6/0", "value": "#DIV/0!", "tone": "bad", "at": 0.03},
+          {"cell": "A2", "value": "6", "at": 0.6},
+          {"cell": "B2", "value": "", "mark": "empty", "at": 0.66},
+          {"cell": "C2", "input": "=A2/B2", "value": "#DIV/0!", "tone": "bad", "at": 0.7}
+        ]
+      },
+      "beats": [
+        {"text": "#DIV/0!", "narration": "A spreadsheet shows hash, D I V, slash zero. Often a cell is empty."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What the computer says",
+      "visual": "0-04/TerminalDemo",
+      "props": {
+        "lines": [{"cmd": "6 / 0", "out": "ZeroDivisionError: division by zero", "err": true}]
+      },
+      "beats": [
+        {"text": "ZeroDivisionError", "narration": "Python shows Zero Division Error. The computer is not broken. It is saying: this question has no answer."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Phone calculator: 6 ÷ 0 =",
+      "hint": "What does your phone say? Then finish: we cannot divide by zero because…",
+      "seconds": 10,
+      "narration": "Pause the video. Open the calculator on your phone. Type six, divide, zero, equals. What does your phone say? Then say one sentence: we cannot divide by zero because…"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: what phones say",
+      "visual": "0-06/PhoneScreens",
+      "props": {"messages": ["Error", "Can't divide by zero", "Not a number"]},
+      "beats": [
+        {"text": "All of them are right", "narration": "Phones say error, or cannot divide by zero, or not a number. All of them are right. No number times zero makes six."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What is 6 ÷ 0?",
+      "options": ["0", "6", "No answer"],
+      "correct": 2,
+      "why": "No number × 0 makes 6. 0 × 0 is 0, not 6.",
+      "narration": "What is six divided by zero? Zero, six, or no answer?",
+      "reveal": "No answer. No number times zero makes six. Zero times zero is zero, not six."
+    },
+    {
+      "kind": "recap",
+      "points": ["0 on the bottom → no answer", "0 on top → 0", "#DIV/0! = divided by 0 (or an empty cell)"],
+      "narration": "Remember. Dividing by zero has no answer. Zero on top is fine. If you see hash div zero, look for a zero or an empty cell."
+    },
+    {
+      "kind": "next",
+      "title": "Rounding",
+      "narration": "Next video: rounding. Up, down, and money to the cent."
+    }
+  ]
+}

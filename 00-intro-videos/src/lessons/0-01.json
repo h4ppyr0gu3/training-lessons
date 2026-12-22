@@ -1,0 +1,159 @@
+{
+  "id": "0.1",
+  "topic": 0,
+  "title": "Order of operations",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛵",
+      "lines": ["3 bags of maize × 450", "Motorbike: 200", "200 + 3 × 450 = ?"],
+      "takeaway": "You already do this.",
+      "narration": "Mama Grace buys three bags of maize at four hundred and fifty each. She pays two hundred for the motorbike to carry them home. How much does she pay? You can work this out already."
+    },
+    {
+      "kind": "show",
+      "heading": "Mama Grace's sum",
+      "visual": "0-01/BrickSum",
+      "props": {
+        "sums": [
+          {
+            "tokens": ["200", "+", "3", "×", "450"],
+            "steps": [{"from": 0, "to": 2, "value": "203"}, {"from": 0, "to": 2, "value": "91,350"}],
+            "at": [0.32, 0.62],
+            "verdict": "bad",
+            "verdictAt": 0.72,
+            "pile": "203 bags?",
+            "pileAt": 0.74
+          },
+          {
+            "tokens": ["200", "+", "3", "×", "450"],
+            "steps": [{"from": 2, "to": 4, "value": "1,350"}, {"from": 0, "to": 2, "value": "1,550"}],
+            "at": [0.32, 0.6],
+            "verdict": "good",
+            "verdictAt": 0.72,
+            "side": ["👩🏾", "🌾🌾🌾", "🛵"],
+            "sideAt": 0.03
+          }
+        ]
+      },
+      "beats": [
+        {"text": "200 + 3 × 450", "narration": "Some people go from left to right. Two hundred plus three is two hundred and three. Times four hundred and fifty is ninety-one thousand, three hundred and fifty. But Mama Grace did not buy two hundred and three bags!"},
+        {"text": "× first → 1,550 ✓", "narration": "Three bags times four hundred and fifty is one thousand three hundred and fifty. Add the two hundred. The answer is one thousand five hundred and fifty. Times is done first."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Build in the right order",
+      "visual": "0-01/BuildOrder",
+      "props": {"at": [0.12, 0.45, 0.52, 0.59, 0.68, 0.79, 0.88]},
+      "beats": [
+        {"text": "( ) → powers → × ÷ → + −", "narration": "Think of building a house. You cannot put the roof on before the walls. In maths the order is: brackets first. Then powers. Then times and divide. Then add and take away. Some schools call this BODMAS. Others say PEMDAS. Same rule."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Brackets change the order",
+      "visual": "0-01/BrickSum",
+      "props": {
+        "sums": [
+          {
+            "tokens": ["2", "+", "3", "×", "4"],
+            "steps": [{"from": 2, "to": 4, "value": "12"}, {"from": 0, "to": 2, "value": "14"}],
+            "at": [0.5, 0.76],
+            "verdict": "good",
+            "verdictAt": 0.84,
+            "ghost": "20"
+          },
+          {
+            "tokens": ["(", "2", "+", "3", ")", "×", "4"],
+            "barrow": [0, 4],
+            "steps": [{"from": 0, "to": 4, "value": "5"}, {"from": 0, "to": 2, "value": "20"}],
+            "at": [0.6, 0.76],
+            "verdict": "good",
+            "verdictAt": 0.84
+          }
+        ]
+      },
+      "beats": [
+        {"text": "2 + 3 × 4 = 14", "narration": "Try two plus three times four. Times first: three times four is twelve. Then two plus twelve is fourteen. Not twenty."},
+        {"text": "(2 + 3) × 4 = 20", "narration": "Now put brackets round two plus three. Brackets are like a wheelbarrow. What is inside is carried first. Two plus three is five. Five times four is twenty. When in doubt, use brackets."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The computer uses the same rule",
+      "visual": "0-01/SheetGrid",
+      "props": {
+        "formula": "=2+3*4",
+        "result": "14",
+        "keys": [{"k": "*", "label": "×"}, {"k": "/", "label": "÷"}],
+        "keysAt": 0.25,
+        "typeAt": 0.58,
+        "typeEnd": 0.8,
+        "enterAt": 0.86
+      },
+      "beats": [
+        {"text": "* = ×  ·  / = ÷", "narration": "A computer uses the same rule. The keyboard has no times key, so we use a star. In a spreadsheet, equals two plus three star four shows fourteen."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "4 + 2 × 3 = ?     (4 + 2) × 3 = ?",
+      "hint": "Use beans if you have them.",
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Work out four plus two times three. Then work out four plus two, in brackets, times three. Use beans if you have them."
+    },
+    {
+      "kind": "show",
+      "heading": "Answers",
+      "visual": "0-01/BrickSum",
+      "props": {
+        "sums": [
+          {
+            "tokens": ["4", "+", "2", "×", "3"],
+            "steps": [{"from": 2, "to": 4, "value": "6"}, {"from": 0, "to": 2, "value": "10"}],
+            "at": [0.5, 0.82],
+            "verdict": "good",
+            "verdictAt": 0.88,
+            "side": ["🫘🫘🫘", "🫘🫘🫘", "+ 🫘🫘🫘🫘"],
+            "sideAt": 0.5
+          },
+          {
+            "tokens": ["(", "4", "+", "2", ")", "×", "3"],
+            "steps": [{"from": 0, "to": 4, "value": "6"}, {"from": 0, "to": 2, "value": "18"}],
+            "at": [0.6, 0.86],
+            "verdict": "good",
+            "verdictAt": 0.9,
+            "side": ["🫘🫘🫘🫘🫘🫘", "🫘🫘🫘🫘🫘🫘", "🫘🫘🫘🫘🫘🫘"],
+            "sideAt": 0.75
+          }
+        ]
+      },
+      "beats": [
+        {"text": "4 + 2 × 3 = 10", "narration": "Four plus two times three. Times first: two times three is six. Four plus six is ten."},
+        {"text": "(4 + 2) × 3 = 18", "narration": "Four plus two, in brackets, times three. Brackets first: four plus two is six. Six times three is eighteen."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "10 − 6 ÷ 2 = ?",
+      "options": ["2", "7", "8"],
+      "correct": 1,
+      "why": "Divide first: 6 ÷ 2 = 3. Then 10 − 3 = 7.",
+      "narration": "Ten minus six divided by two. Is it two, seven, or eight?",
+      "reveal": "Seven. Divide comes first: six divided by two is three. Then ten minus three is seven."
+    },
+    {
+      "kind": "recap",
+      "points": ["Brackets first", "× ÷ before + −", "When in doubt, use ( )"],
+      "narration": "Remember. Brackets first. Times and divide before add and take away. When in doubt, use brackets."
+    },
+    {
+      "kind": "next",
+      "title": "Negative numbers",
+      "narration": "Next video: numbers below zero, and what they mean for your money."
+    }
+  ]
+}

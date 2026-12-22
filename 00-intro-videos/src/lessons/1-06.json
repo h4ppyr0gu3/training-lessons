@@ -1,0 +1,69 @@
+{
+  "id": "1.6",
+  "topic": 1,
+  "title": "Shortcuts",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛤️",
+      "lines": ["Long road to the market", "Short path across the field", "Both get you there"],
+      "takeaway": "The short path = a shortcut",
+      "narration": "To reach the market, there is the long road, and a short path across the field. Both get you there. On the computer, the short path is called a shortcut."
+    },
+    {
+      "kind": "show",
+      "heading": "Hold, tap, let go",
+      "visual": "1-06/HoldTap",
+      "beats": [
+        {"text": "Hold… tap… let go", "narration": "A shortcut uses two keys. Hold Control with one finger, and keep holding. Tap the letter once. Then let go of both. Say it with me: hold, tap, let go."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Copy, cut, paste, undo",
+      "visual": "1-06/MarketList",
+      "beats": [
+        {"text": "Ctrl+C copy · Ctrl+V paste", "narration": "First, select the words: drag over them, or double-click a word. Control C copies. It is like taking a photo of a paper. The paper stays. Control V pastes the copy. You can paste again and again."},
+        {"text": "Ctrl+X cut", "narration": "Control X cuts. The words leave this place, and you paste them somewhere else."},
+        {"text": "Ctrl+Z undo · Ctrl+Y redo", "narration": "Control Z is your best friend. It undoes a mistake, like a rubber for pencil. Control Y redoes, if you undid too much."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "More shortcuts",
+      "visual": "1-06/MoreShortcuts",
+      "beats": [
+        {"text": "Ctrl + S · A · F · P", "narration": "More with Control. S saves. A selects everything. F finds a word. P opens print. You do not have to print: press Escape or Cancel."},
+        {"text": "Alt+Tab · Alt+F4 · Super+L", "narration": "Alt and Tab switch windows. Alt and F four close a window. Careful: with no window open, it asks to shut down. And Super and L locks the computer when you walk away."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Copy onions · paste 3 times · undo once",
+      "hint": "Open market list. Double-click onions. Ctrl+C, then Ctrl+V three times at the end. Then Ctrl+Z.",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Open market list. Double-click onions. Copy it, and paste it three times at the end. Then undo once. Press play when you finish."
+    },
+    {
+      "kind": "quiz",
+      "question": "You deleted a word by mistake!",
+      "options": ["Ctrl + C", "Ctrl + Z", "Ctrl + V"],
+      "correct": 1,
+      "why": "Ctrl+Z is undo. It can undo many steps, one at a time.",
+      "narration": "You deleted a word by mistake. Which shortcut brings it back? A: Control C. B: Control Z. C: Control V.",
+      "reveal": "B, Control Z. Undo. It can undo many steps, one at a time."
+    },
+    {
+      "kind": "recap",
+      "points": ["Hold, tap, let go", "Ctrl+C copy · Ctrl+V paste", "Ctrl+Z undo", "Walk away? Super + L"],
+      "narration": "Hold, tap, let go. Control C copies, Control V pastes, Control Z undoes. Walk away? Super and L."
+    },
+    {
+      "kind": "next",
+      "title": "Typing practice",
+      "narration": "Next video: typing practice."
+    }
+  ]
+}

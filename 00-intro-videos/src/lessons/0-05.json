@@ -1,0 +1,122 @@
+{
+  "id": "0.5",
+  "topic": 0,
+  "title": "Remainders at work",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🕑",
+      "lines": ["Phone: 14:00", "You say: 2 o'clock", "How did you know?"],
+      "takeaway": "You used a remainder.",
+      "narration": "Your phone says fourteen hundred. You say two o'clock. How did you know? You used a remainder. Let's see where else it helps."
+    },
+    {
+      "kind": "show",
+      "heading": "Even or odd?",
+      "visual": "0-05/GoatPairs",
+      "props": {"small": [6, 7], "total": 37},
+      "beats": [
+        {"text": "0 left even · 1 left odd", "narration": "Goats walk to the borehole in pairs. If one goat is left without a partner, the number is odd. If none is left, it is even. So we use mod two."},
+        {"text": "37 mod 2 = 1 → odd", "narration": "Thirty-seven goats: thirty-seven mod two is one. Odd."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every third sack",
+      "visual": "0-05/SackCheck",
+      "props": {"count": 12, "every": 3},
+      "beats": [
+        {"text": "Check every 3rd sack", "narration": "The co-op checks every third sack for weevils. Which sacks?"},
+        {"text": "sack mod 3 = 0 → check", "narration": "The ones where the sack number mod three is zero. Three, six, nine, twelve."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The clock wraps round",
+      "visual": "0-05/ClockWrap",
+      "props": {
+        "n": 12,
+        "steps": [
+          {"start": 0, "steps": 14, "walk": [0.04, 0.42], "lines": [{"at": 0.46, "text": "14 mod 12 = 2"}, {"at": 0.72, "text": "14:00 = 2 o'clock", "good": true}]},
+          {"start": 9, "steps": 5, "walk": [0.15, 0.4], "lines": [{"at": 0.45, "text": "9 + 5 = 14"}, {"at": 0.67, "text": "14 mod 12 = 2"}, {"at": 0.9, "text": "2 o'clock", "good": true}]}
+        ]
+      },
+      "beats": [
+        {"text": "14 mod 12 = 2", "narration": "A clock only goes up to twelve, then it starts again. Fourteen mod twelve is two. So fourteen hundred is two o'clock."},
+        {"text": "9 + 5 hours → 2 o'clock", "narration": "It is nine o'clock and the market opens in five hours. Nine plus five is fourteen. Fourteen mod twelve is two. Two o'clock."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The week wraps round",
+      "visual": "0-05/ClockWrap",
+      "props": {
+        "n": 7,
+        "labels": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "marker": "🩺",
+        "steps": [
+          {"start": 0, "steps": 0, "intro": [0.27, 0.5], "lines": [{"at": 0.36, "text": "Monday = 0"}, {"at": 0.52, "text": "Sunday = 6"}, {"at": 0.68, "text": "remainder = day", "good": true}]},
+          {"start": 0, "steps": 10, "walk": [0.15, 0.38], "lines": [{"at": 0.4, "text": "0 + 10 = 10"}, {"at": 0.6, "text": "10 mod 7 = 3"}, {"at": 0.8, "text": "Day 3 = Thursday", "good": true}]}
+        ]
+      },
+      "beats": [
+        {"text": "Mon 0 … Sun 6", "narration": "A week also wraps round, every seven days. Number the days from zero: Monday is zero, and Sunday is six. Starting at zero means the remainder is the day number."},
+        {"text": "(day + days) mod 7", "narration": "Today is Monday. The vet comes in ten days. Zero plus ten is ten. Ten mod seven is three. Day three is Thursday."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "In Python",
+      "visual": "0-04/TerminalDemo",
+      "props": {
+        "lines": [{"cmd": "14 % 12", "out": "2"}, {"cmd": "(0 + 10) % 7", "out": "3"}],
+        "notes": ["clock", "days"]
+      },
+      "beats": [
+        {"text": "% = left over", "narration": "In Python, the per cent sign gives the remainder. Fourteen per cent twelve is two. Zero plus ten, in brackets, per cent seven, is three."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "It is 10 o'clock. The bus comes in 7 hours. What time will it be?",
+      "hint": "Use mod 12, or move your finger round a clock.",
+      "seconds": 10,
+      "narration": "Pause the video. It is ten o'clock. The bus comes in seven hours. What time will it be? Use mod twelve, or move your finger round a clock."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 10 o'clock + 7 hours",
+      "visual": "0-05/ClockWrap",
+      "props": {
+        "n": 12,
+        "steps": [
+          {"start": 10, "steps": 7, "walk": [0.0, 0.32], "lines": [{"at": 0.2, "text": "10 + 7 = 17"}, {"at": 0.42, "text": "17 mod 12 = 5"}, {"at": 0.82, "text": "5 o'clock ✓", "good": true}]}
+        ]
+      },
+      "beats": [
+        {"text": "17 mod 12 = 5", "narration": "Ten plus seven is seventeen. Seventeen mod twelve is five. Five o'clock."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Wednesday (day 2). What day in 9 days?",
+      "options": ["Thursday", "Friday", "Sunday"],
+      "correct": 1,
+      "why": "2 + 9 = 11. 11 mod 7 = 4. Day 4 is Friday.",
+      "narration": "Today is Wednesday, day two. What day is it in nine days? Thursday, Friday, or Sunday?",
+      "reveal": "Friday. Two plus nine is eleven. Eleven mod seven is four. Day four is Friday."
+    },
+    {
+      "kind": "recap",
+      "points": ["🐐  mod 2 → even or odd", "🕑  mod 12 → the clock", "📅  mod 7 → days of the week"],
+      "narration": "Remember. Mod two tells even or odd. Mod twelve wraps the clock. Mod seven wraps the days of the week."
+    },
+    {
+      "kind": "next",
+      "title": "You can't divide by zero",
+      "narration": "Next video: why you can never share among nobody."
+    }
+  ]
+}

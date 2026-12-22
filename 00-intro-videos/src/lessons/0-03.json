@@ -1,0 +1,302 @@
+{
+  "id": "0.3",
+  "topic": 0,
+  "title": "Percentages",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "lines": [
+        "Send money by phone",
+        "Fee: 3%",
+        "What does it really mean?"
+      ],
+      "takeaway": "You will know in three minutes.",
+      "narration": "When you send money by phone, there is a fee. The agent may say: three per cent. What does that really mean? You will know in three minutes."
+    },
+    {
+      "kind": "show",
+      "heading": "Out of 100",
+      "visual": "0-03/PercentBar",
+      "props": {
+        "grids": [
+          {
+            "fill": [
+              0.27,
+              0.52
+            ],
+            "light": 3,
+            "lightAt": 0.62,
+            "notes": [
+              {
+                "text": "per cent = out of 100",
+                "at": 0.04,
+                "color": "accent",
+                "size": 64
+              },
+              {
+                "text": "3 of 100 = 3%",
+                "at": 0.74,
+                "color": "blue",
+                "size": 88
+              }
+            ]
+          },
+          {
+            "light": 50,
+            "lightAt": 0.04,
+            "lightLen": 45,
+            "notes": [
+              {
+                "text": "half = 50 cobs",
+                "at": 0.12,
+                "color": "ink",
+                "size": 60
+              },
+              {
+                "text": "½",
+                "at": 0.55,
+                "color": "blue",
+                "size": 96
+              },
+              {
+                "text": "= 0.5",
+                "at": 0.66,
+                "color": "blue",
+                "size": 96
+              },
+              {
+                "text": "= 50%",
+                "at": 0.78,
+                "color": "blue",
+                "size": 96
+              }
+            ]
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "per cent = out of 100",
+          "narration": "Per cent means out of one hundred. Here are one hundred maize cobs. Three per cent is three cobs out of every hundred."
+        },
+        {
+          "text": "½ = 0.5 = 50%",
+          "narration": "Half of the cobs is fifty cobs. We write it three ways. A half. Zero point five. Fifty per cent. Same amount, different clothes."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Per cent of what?",
+      "visual": "0-03/OfWhat",
+      "props": {
+        "pct": "3%",
+        "big": "2,000",
+        "small": "20",
+        "bigRes": "60",
+        "smallRes": "0.6",
+        "at": [
+          0.04,
+          0.45,
+          0.72,
+          0.88
+        ]
+      },
+      "beats": [
+        {
+          "text": "% of WHAT?",
+          "narration": "Before every percentage sum, ask: per cent of what? Three per cent of two thousand is very different from three per cent of twenty."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The method",
+      "visual": "0-03/Method",
+      "props": {
+        "amount": "2,000",
+        "hundreds": 20,
+        "pct": 3,
+        "result": "60",
+        "at": [
+          0.18,
+          0.55,
+          0.7,
+          0.8,
+          0.92,
+          0.5,
+          0.62,
+          0.9
+        ]
+      },
+      "beats": [
+        {
+          "text": "amount × % ÷ 100",
+          "narration": "Here is the method for every job. Amount, times the percentage, divided by one hundred. The fee on two thousand is two thousand times three, divided by one hundred. That is sixty."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Discount and interest",
+      "visual": "0-03/PriceChange",
+      "props": {
+        "items": [
+          {
+            "emoji": "🌱",
+            "title": "Fertiliser · 10% off",
+            "from": "850",
+            "delta": "−85",
+            "to": "765",
+            "result": "pay 765",
+            "at": [
+              0.0,
+              0.2,
+              0.38
+            ],
+            "work": "850 × 10 ÷ 100 = 85"
+          },
+          {
+            "emoji": "🏦",
+            "title": "Loan · 20% interest",
+            "from": "10,000",
+            "delta": "+2,000",
+            "to": "12,000",
+            "result": "pay back 12,000",
+            "at": [
+              0.5,
+              0.74,
+              0.86
+            ],
+            "work": "10,000 × 20 ÷ 100 = 2,000"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "10% off · 20% interest",
+          "narration": "Fertiliser costs eight hundred and fifty. Ten per cent off is eighty-five, so you pay seven hundred and sixty-five. A loan of ten thousand at twenty per cent: the interest is two thousand. You pay back twelve thousand."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Profit as a percentage",
+      "visual": "0-03/ProfitBlocks",
+      "props": {
+        "buy": 4,
+        "sell": 5,
+        "unit": 100,
+        "item": "🍅",
+        "at": [
+          0.02,
+          0.18,
+          0.38,
+          0.5,
+          0.8
+        ]
+      },
+      "beats": [
+        {
+          "text": "buy 400 · sell 500 → 25%",
+          "narration": "Buy tomatoes for four hundred, sell for five hundred. Profit is one hundred. One hundred divided by four hundred, times one hundred: twenty-five per cent of what you paid."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The spreadsheet knows %",
+      "visual": "0-01/SheetGrid",
+      "props": {
+        "formula": "=2000*3%",
+        "result": "60",
+        "keys": [
+          {
+            "k": "*",
+            "label": "×"
+          },
+          {
+            "k": "%",
+            "label": "per cent"
+          }
+        ],
+        "keysAt": 0.08,
+        "typeAt": 0.45,
+        "typeEnd": 0.76,
+        "enterAt": 0.84
+      },
+      "beats": [
+        {
+          "text": "=2000*3% → 60",
+          "narration": "A spreadsheet understands the per cent sign. Equals two thousand, star, three per cent, shows sixty."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "A goat costs 6,000. 5% off. How much do you pay?",
+      "hint": "amount × % ÷ 100. Use your phone calculator.",
+      "seconds": 10,
+      "narration": "Pause the video. A goat costs six thousand. The seller gives five per cent off. How much do you pay? Use your phone calculator."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the goat",
+      "visual": "0-03/PriceChange",
+      "props": {
+        "items": [
+          {
+            "emoji": "🐐",
+            "title": "Goat · 5% off",
+            "from": "6,000",
+            "delta": "−300",
+            "to": "5,700",
+            "result": "discount 300 → pay 5,700 ✓",
+            "at": [
+              0.0,
+              0.38,
+              0.8
+            ],
+            "work": "6,000 × 5 ÷ 100 = 300"
+          }
+        ]
+      },
+      "beats": [
+        {
+          "text": "pay 5,700 ✓",
+          "narration": "Six thousand times five, divided by one hundred, is three hundred. Six thousand minus three hundred is five thousand seven hundred."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "You send 1,500. The fee is 2%. How much is the fee?",
+      "options": [
+        "3",
+        "30",
+        "300"
+      ],
+      "correct": 1,
+      "why": "1,500 × 2 ÷ 100 = 30",
+      "narration": "You send one thousand five hundred. The fee is two per cent. Is the fee three, thirty, or three hundred?",
+      "reveal": "Thirty. One thousand five hundred times two, divided by one hundred, is thirty."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "% = out of 100",
+        "Always ask: % of what?",
+        "amount × % ÷ 100"
+      ],
+      "narration": "Remember. Per cent means out of one hundred. Always ask: per cent of what? Then amount, times percentage, divided by one hundred."
+    },
+    {
+      "kind": "next",
+      "title": "Three kinds of division",
+      "narration": "Next video: seven mangoes, two children, and three different answers."
+    }
+  ]
+}

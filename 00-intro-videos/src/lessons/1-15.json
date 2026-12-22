@@ -1,0 +1,56 @@
+{
+  "id": "1.15",
+  "topic": 1,
+  "title": "Writer: tables, pictures and PDF",
+  "accent": "#2E7D4F",
+  "soft": "#DCEFE3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📋",
+      "lines": ["One price notice", "📌 One copy for the wall", "📱 One for members' phones"],
+      "takeaway": "One notice: wall + WhatsApp",
+      "narration": "The co-op needs a price notice. One copy for the wall, and one for members' phones. Today we make it in Writer, and send it as a P D F."
+    },
+    {
+      "kind": "show",
+      "heading": "Make a price notice",
+      "visual": "1-15/WriterNotice",
+      "props": {"steps": ["table", "picture", "spell", "preview", "pdf", "why"]},
+      "beats": [
+        {"text": "Table → Insert Table", "narration": "Open the Table menu and choose Insert Table. Two columns, four rows. Insert. Type in a cell, and press Tab to jump to the next one, like walking along the stalls. Tab in the last cell adds a new row."},
+        {"text": "Insert → Image", "narration": "Open Insert, then Image, and choose your photo. It is often too big. Click it, and drag a corner square towards the middle. Watch the pointer: double arrow to resize, four-way arrow to move."},
+        {"text": "Red wavy line → right-click", "narration": "A red wavy line means: Writer doesn't know this word. Right-click it, and Writer suggests spellings. You choose the right one. Writer suggests; you decide. F seven checks the whole document."},
+        {"text": "File → Print Preview", "narration": "Before you print, look. Print preview shows the page exactly as it will come out. Portrait stands tall. Landscape lies on its side. Paper and ink cost money: check first, print once."},
+        {"text": "File → Export As → PDF", "narration": "Save your work first. Then open File, Export As, Export as P D F. Click Export, choose your folder, and Save."},
+        {"text": "PDF = same on every phone", "narration": "A P D F is like a photocopy. It looks the same on every phone and computer, and nobody changes it by mistake. Keep the dot O D T to make changes."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make a table, fix a spelling, export a PDF.",
+      "hint": "Three things you sell · right-click a red word · File → Export As · open the PDF",
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Make a small table of three things you sell. Fix one spelling mistake. Export it as a P D F in your folder, and open the P D F. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Send the notice to members' phones. Which file?",
+      "options": ["prices-notice.odt", "prices-notice.pdf"],
+      "correct": 1,
+      "why": "A PDF looks the same on every phone. Keep the .odt for changes.",
+      "narration": "Which file do you send to members' phones? A: the dot O D T. B: the P D F.",
+      "reveal": "B, the P D F. It looks the same on every phone. Keep the dot O D T for your changes."
+    },
+    {
+      "kind": "recap",
+      "points": ["Tab = next cell", "Right-click red words", "Print preview, then send the PDF"],
+      "narration": "In a table, Tab takes you to the next cell. Right-click a red wavy word to fix it. Look at print preview, then send the P D F."
+    },
+    {
+      "kind": "next",
+      "title": "Text vs numbers",
+      "narration": "Next video: text versus numbers."
+    }
+  ]
+}

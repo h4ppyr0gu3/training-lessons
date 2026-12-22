@@ -1,0 +1,97 @@
+{
+  "id": "0.7",
+  "topic": 0,
+  "title": "Rounding",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏷️",
+      "lines": ["Price: 47", "Seller: “about 50”"],
+      "takeaway": "Rounding: simpler, but close.",
+      "narration": "At the market, nobody says this costs forty-seven. They say: about fifty. That is rounding. Making a number simpler, but close to the real one."
+    },
+    {
+      "kind": "show",
+      "heading": "Round to the nearest ten",
+      "visual": "0-07/RoundingLine",
+      "props": {
+        "lines": [
+          {"lo": 40, "hi": 50, "v": 47, "drop": 0.0, "arrows": [0.32, 0.5], "snap": 0.7},
+          {"lo": 40, "hi": 50, "v": 43, "drop": 0.0, "arrows": [0.15, 0.15], "snap": 0.5},
+          {"lo": 40, "hi": 50, "v": 45, "drop": 0.0, "arrows": [0.12, 0.12], "rule": 0.36, "snap": 0.72}
+        ]
+      },
+      "beats": [
+        {"text": "47 → 50", "narration": "Where is forty-seven? Between forty and fifty. Fifty is three steps away. Forty is seven steps away. Fifty is nearer, so forty-seven rounds to fifty."},
+        {"text": "43 → 40", "narration": "Forty-three is nearer to forty."},
+        {"text": "5 and above → up", "narration": "Forty-five is exactly in the middle. Our rule is: five and above goes up. So forty-five rounds to fifty."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sometimes the job decides",
+      "visual": "0-07/JobDecides",
+      "props": {"modes": ["up", "down"]},
+      "beats": [
+        {"text": "4.17 trips → 5", "narration": "Sometimes the job decides. Fifty sacks, a lorry takes twelve. That is about four point one seven trips. You need five, or sacks are left behind. Round up when you would be short."},
+        {"text": "3.33 bags → 3", "narration": "You have one thousand. Cement costs three hundred a bag. That is about three point three three bags. You can only buy three. You cannot buy part of a bag."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Money: two places",
+      "visual": "0-07/MoneyRound",
+      "props": {"value": "70.368", "result": "70.37"},
+      "beats": [
+        {"text": "70.368 → ?", "narration": "Money has two places after the point. Seventy point three six eight is not real money. Look at the third place. It is eight."},
+        {"text": "70.368 → 70.37", "narration": "Five or more, so the second place goes up. Seventy point three seven."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The 0.1 + 0.2 surprise",
+      "visual": "0-07/FloatSurprise",
+      "beats": [
+        {"text": "0.1 + 0.2 → 0.30000000000000004", "narration": "A surprise. Computers cannot store some decimals exactly. So Python says zero point one plus zero point two is a tiny bit more than zero point three."},
+        {"text": "Round money to show it", "narration": "That is why we round money before we show it."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "30 learners. 4 learners share each laptop. How many laptops?",
+      "hint": "Do you round up, or down?",
+      "seconds": 10,
+      "narration": "Pause the video. Thirty learners. Four learners share each laptop. How many laptops do you need? Do you round up, or down?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 30 learners, 4 per laptop",
+      "visual": "0-07/LaptopShare",
+      "props": {"learners": 30, "per": 4},
+      "beats": [
+        {"text": "7.5 → up → 8", "narration": "Thirty divided by four is seven point five. Seven laptops leave two learners out. So round up: eight laptops."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Round 47.409 to two decimal places.",
+      "options": ["47.40", "47.41", "47.5"],
+      "correct": 1,
+      "why": "The 3rd place is 9 (5 or more), so the 2nd place goes up: 0 → 1.",
+      "narration": "Round forty-seven point four zero nine to two decimal places. Is it forty-seven point four zero, forty-seven point four one, or forty-seven point five?",
+      "reveal": "Forty-seven point four one. The third place is nine. Five or more, so the second place goes up."
+    },
+    {
+      "kind": "recap",
+      "points": ["Nearest: 5 and above goes up", "Up or down: the job decides", "Money: 2 places after the point"],
+      "narration": "Remember. To the nearest: five and above goes up. Up or down: the job decides. Money: two places after the point."
+    },
+    {
+      "kind": "next",
+      "title": "Powers and doubling",
+      "narration": "Next video: one grain, then two, then four. How big can doubling get?"
+    }
+  ]
+}

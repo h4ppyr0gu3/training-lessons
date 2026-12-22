@@ -1,0 +1,339 @@
+<!-- Built by 00-intro-videos/tools/readme.mjs. Change course.mjs or readme.mjs, not this file. -->
+
+# Learn technology from the beginning
+
+A free course for people who have never used a computer. You start with numbers and the mouse. You finish with your own spreadsheet, database, phone app and website, and you know how AI and drones work.
+
+Learn at your own speed. There are no dates and no exams.
+
+**[Start here: Topic 0, step 1](#topic-0-basic-maths)**
+
+## How to use this page
+
+1. **Go in order**, one step at a time. Each step has short videos of 2 to 4 minutes.
+2. **Watch.** When a video says *pause and try it*, pause, and try it.
+3. **Practise.** Open the page beside the video and do the hands-on part.
+4. **Check.** Answer the questions at the end of that page. The answers are there too. If you miss some, watch again.
+5. **Move on** when you can do it without looking.
+
+The practice pages are written for a trainer with a group. If you are learning alone, do the hands-on steps and the check questions, and play the group games with family or friends.
+
+**Little data?** Each video file is about 2 to 3 MB. Download them once and watch them offline.
+
+## The topics
+
+| | Topic | Why learn it | Videos |
+|---|---|---|---|
+| 0 | [Basic Maths](#topic-0-basic-maths) | The numbers behind every program and spreadsheet. | 12 |
+| 1 | [Computer Basics](#topic-1-computer-basics) | Mouse, keyboard, files, writing a document, and staying safe. | 16 |
+| 2 | [Programming](#topic-2-programming) | Make a game, then the same calculator in blocks and in Python. | 14 |
+| 3 | [Spreadsheets](#topic-3-spreadsheets) | Let formulas do the work of the record book. | 17 |
+| 4 | [Databases](#topic-4-databases) | Keep records that many people can use, with no repeats and no mess. | 12 |
+| 5 | [Storage Buckets](#topic-5-storage-buckets) | Where photos and files live, and how to keep them safe. | 6 |
+| 6 | [Apps](#topic-6-apps) | Build a phone app that keeps records. | 7 |
+| 7 | [How the Internet Works](#topic-7-how-the-internet-works) | What really happens when a phone goes online. | 7 |
+| 8 | [How Websites Work](#topic-8-how-websites-work) | Build a page for the co-op, and learn what makes it easy to use. | 11 |
+| 9 | [Docker](#topic-9-docker) | Pack your whole system so it runs the same everywhere. | 7 |
+| 10 | [AI and Algorithms](#topic-10-ai-and-algorithms) | How machines learn from examples, and when not to trust them. | 11 |
+| 11 | [Speed and Big O](#topic-11-speed-and-big-o) | Why some programs crawl when the data grows, and how to fix them. | 11 |
+| 12 | [Drones](#topic-12-drones) | Fly safely, program a flight, and know the parts. | 9 |
+
+Topics 0 and 1 are for everyone, and you can do them side by side. After Topic 2 you may skip ahead to Drones for fun.
+
+## Topic 0: Basic Maths
+
+The numbers behind every program and spreadsheet.
+
+**You need:** Paper, a pencil, and beans or stones for counting.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | ▶ [0.1 Order of operations](00-basic-maths/videos/0-01-order-of-operations.mp4) (2:43)<br>▶ [0.2 Negative numbers](00-basic-maths/videos/0-02-negative-numbers.mp4) (2:28) | [Which sum comes first? Below zero](00-basic-maths/lesson-plans/session-01-order-of-operations-and-negatives.md) |
+| 2 | ▶ [0.3 Percentages](00-basic-maths/videos/0-03-percentages.mp4) (2:39) | [Percentages](00-basic-maths/lesson-plans/session-02-fractions-decimals-percentages.md) |
+| 3 | ▶ [0.4 Three kinds of division](00-basic-maths/videos/0-04-three-kinds-of-division.mp4) (2:41)<br>▶ [0.5 Remainders at work](00-basic-maths/videos/0-05-remainders-at-work.mp4) (2:32) | [Division and remainders](00-basic-maths/lesson-plans/session-03-three-kinds-of-division-and-remainders.md) |
+| 4 | ▶ [0.6 You can't divide by zero](00-basic-maths/videos/0-06-you-cant-divide-by-zero.mp4) (2:42)<br>▶ [0.7 Rounding](00-basic-maths/videos/0-07-rounding.mp4) (2:38) | [Dividing by zero, and rounding](00-basic-maths/lesson-plans/session-04-dividing-by-zero-and-rounding.md) |
+| 5 | ▶ [0.8 Powers and doubling](00-basic-maths/videos/0-08-powers-and-doubling.mp4) (2:37) | [Doubling](00-basic-maths/lesson-plans/session-05-powers-and-doubling.md) |
+| 6 | ▶ [0.9 Logarithms: halving](00-basic-maths/videos/0-09-logarithms-halving.mp4) (2:46)<br>▶ [0.10 Who grows fastest?](00-basic-maths/videos/0-10-who-grows-fastest.mp4) (2:40) | [Halving, and the growth race](00-basic-maths/lesson-plans/session-06-halving-logarithms-and-the-growth-race.md) |
+| 7 | ▶ [0.11 Averages and charts](00-basic-maths/videos/0-11-averages-and-charts.mp4) (2:44) | [Averages and charts](00-basic-maths/lesson-plans/session-07-averages-and-charts.md) |
+| 8 | ▶ [0.12 Binary and bytes](00-basic-maths/videos/0-12-binary-and-bytes.mp4) (2:45) | [Binary and bytes](00-basic-maths/lesson-plans/session-08-binary-and-bytes.md) |
+| 9 | — | [Check yourself: market day](00-basic-maths/lesson-plans/session-09-market-day-station-test.md) |
+
+**Keep beside you:** [Maths cheat sheet](00-basic-maths/handouts/maths-cheat-sheet.md) · [Division and remainders practice](00-basic-maths/handouts/division-and-remainders-practice.md) · [Growth table](00-basic-maths/handouts/growth-table.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 1: Computer Basics
+
+Mouse, keyboard, files, writing a document, and staying safe.
+
+**You need:** A computer with LibreOffice (free).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | ▶ [1.1 Parts of a computer; on, off, log in](01-computer-basics/videos/1-01-parts-on-off.mp4) (2:14)<br>▶ [1.2 The mouse](01-computer-basics/videos/1-02-the-mouse.mp4) (2:16) | [Switching on, and the mouse](01-computer-basics/lesson-plans/session-01-switching-on-and-the-mouse.md) |
+| 2 | ▶ [1.13 What the cursor is telling you](01-computer-basics/videos/1-13-cursor-shapes.mp4) (2:23)<br>▶ [1.3 Windows and the taskbar](01-computer-basics/videos/1-03-windows-taskbar.mp4) (2:23) | [Cursor shapes and windows](01-computer-basics/lesson-plans/session-02-cursor-shapes-and-windows.md) |
+| 3 | ▶ [1.4 Letters, numbers, Shift and Caps Lock](01-computer-basics/videos/1-04-shift-and-caps.mp4) (2:08)<br>▶ [1.5 The control keys](01-computer-basics/videos/1-05-control-keys.mp4) (2:08) | [The keyboard](01-computer-basics/lesson-plans/session-03-keyboard-keys.md) |
+| 4 | ▶ [1.6 Shortcuts](01-computer-basics/videos/1-06-shortcuts.mp4) (2:19)<br>▶ [1.7 Typing practice](01-computer-basics/videos/1-07-typing-practice.mp4) (2:51) | [Shortcuts and typing](01-computer-basics/lesson-plans/session-04-shortcuts-and-typing.md) |
+| 5 | ▶ [1.8 Files and folders](01-computer-basics/videos/1-08-files-folders.mp4) (2:28) | [Files and folders](01-computer-basics/lesson-plans/session-05-files-and-folders.md) |
+| 6 | ▶ [1.14 Writer: your first document](01-computer-basics/videos/1-14-writer-first-document.mp4) (2:23) | [Writer: your first document](01-computer-basics/lesson-plans/session-06-writer-first-document.md) |
+| 7 | ▶ [1.15 Writer: tables, pictures and PDF](01-computer-basics/videos/1-15-writer-tables-pdf.mp4) (2:23) | [Writer: tables, pictures, PDF](01-computer-basics/lesson-plans/session-07-writer-tables-pictures-pdf.md) |
+| 8 | ▶ [1.9 Text vs numbers](01-computer-basics/videos/1-09-text-vs-numbers.mp4) (2:15)<br>▶ [1.10 Capitals and searching](01-computer-basics/videos/1-10-capitals-and-searching.mp4) (2:30) | [Text, numbers and capitals](01-computer-basics/lesson-plans/session-08-text-numbers-and-capitals.md) |
+| 9 | ▶ [1.11 The internet and searching](01-computer-basics/videos/1-11-internet-and-searching.mp4) (2:22)<br>▶ [1.16 Hyperlinks](01-computer-basics/videos/1-16-hyperlinks.mp4) (2:12) | [The internet and links](01-computer-basics/lesson-plans/session-09-internet-search-and-links.md) |
+| 10 | ▶ [1.12 Staying safe](01-computer-basics/videos/1-12-staying-safe.mp4) (2:32) | [Staying safe](01-computer-basics/lesson-plans/session-10-staying-safe.md) |
+
+**Keep beside you:** [Cursor shapes](01-computer-basics/handouts/cursor-shapes.md) · [Mouse and desktop basics](01-computer-basics/handouts/mouse-and-desktop-basics.md) · [Keyboard and text cheat sheet](01-computer-basics/handouts/keyboard-and-text-cheat-sheet.md) · [Files and folders](01-computer-basics/handouts/files-and-folders.md) · [Libreoffice writer basics](01-computer-basics/handouts/libreoffice-writer-basics.md) · [Safe internet and passwords](01-computer-basics/handouts/safe-internet-and-passwords.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 2: Programming
+
+Make a game, then the same calculator in blocks and in Python.
+
+**You need:** Scratch and Thonny (both free, both work offline).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 2.1 What is a program? *(coming soon)* | [What is a program?](02-programming/lesson-plans/session-01-robot-game.md) |
+| 2 | 2.2 Steps in order *(coming soon)* | [Steps in order](02-programming/lesson-plans/session-02-algorithms-recipes.md) |
+| 3 | 2.3 Loops *(coming soon)*<br>2.4 Decisions *(coming soon)* | [Loops and decisions](02-programming/lesson-plans/session-03-loops-and-decisions-unplugged.md) |
+| 4 | 2.5 Scratch tour *(coming soon)* | [First steps in Scratch](02-programming/lesson-plans/session-04-scratch-first-steps.md) |
+| 5 | 2.6 Build: Catch the Mangoes *(coming soon)*<br>2.7 Build: market calculator in Scratch *(coming soon)* | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
+| 6 | 2.8 Meet the terminal *(coming soon)* | [The terminal](02-programming/lesson-plans/session-06-the-terminal.md) |
+| 7 | 2.9 Same program, two ways *(coming soon)*<br>2.10 Variables and types *(coming soon)*<br>2.11 Text vs numbers in code *(coming soon)* | [First steps in Python](02-programming/lesson-plans/session-07-python-first-steps.md) |
+| 8 | 2.13 Python: if, loops, lists *(coming soon)* | [If, loops and lists](02-programming/lesson-plans/session-08-python-decisions-loops-lists.md) |
+| 9 | 2.12 Common errors and how to fix them *(coming soon)*<br>2.14 Reading any error message *(coming soon)* | [Types and errors](02-programming/lesson-plans/session-09-types-division-errors.md) |
+| 10 | — | [Your own projects](02-programming/lesson-plans/session-10-python-projects.md) |
+| 11 | — | [Extra: micro:bit](02-programming/lesson-plans/session-11-optional-microbit.md) |
+| 12 | — | [Check yourself](02-programming/lesson-plans/final-check.md) |
+
+**Keep beside you:** [Programming words and robot game](02-programming/handouts/programming-words-and-robot-game.md) · [Terminal cheat sheet](02-programming/handouts/terminal-cheat-sheet.md) · [Python cheat sheet](02-programming/handouts/python-cheat-sheet.md) · [Common errors and fixes](02-programming/handouts/common-errors-and-fixes.md) · [Python practice projects](02-programming/handouts/python-practice-projects.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 3: Spreadsheets
+
+Let formulas do the work of the record book.
+
+**You need:** LibreOffice Calc (free).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 3.1 From exercise book to spreadsheet *(coming soon)*<br>3.2 Text, numbers and dates *(coming soon)* | [Cells, rows and columns](03-spreadsheets/lesson-plans/session-01-cells-rows-columns.md) |
+| 2 | 3.3 Your first formula *(coming soon)* | [Your first formulas](03-spreadsheets/lesson-plans/session-02-first-formulas-and-formatting.md) |
+| 3 | 3.4 SUM and friends *(coming soon)*<br>3.5 Copying formulas and $ *(coming soon)* | [SUM, copying and $](03-spreadsheets/lesson-plans/session-03-functions-fill-handle-references.md) |
+| 4 | — | [Sort, filter and charts](03-spreadsheets/lesson-plans/session-04-sort-filter-freeze-charts.md) |
+| 5 | 3.16 Sheet tabs *(coming soon)*<br>3.17 Links in a workbook *(coming soon)* | [Sheet tabs and links](03-spreadsheets/lesson-plans/session-05-sheet-tabs-and-links.md) |
+| 6 | 3.6 Making decisions with IF *(coming soon)*<br>3.14 When formulas break *(coming soon)* | [IF, and error messages](03-spreadsheets/lesson-plans/session-06-logic-if-and-errors.md) |
+| 7 | 3.7 Totals with conditions *(coming soon)* | [Totals with conditions](03-spreadsheets/lesson-plans/session-07-conditional-totals.md) |
+| 8 | 3.8 Lookups *(coming soon)* | [Lookups](03-spreadsheets/lesson-plans/session-08-lookups.md) |
+| 9 | 3.9 Cleaning messy text *(coming soon)* | [Cleaning messy text](03-spreadsheets/lesson-plans/session-09-cleaning-text.md) |
+| 10 | 3.10 Dates and money *(coming soon)* | [Dates and money](03-spreadsheets/lesson-plans/session-10-dates-and-money.md) |
+| 11 | 3.11 Live lists: UNIQUE, SORT, FILTER *(coming soon)*<br>3.12 Pivot tables *(coming soon)* | [Live lists and pivot tables](03-spreadsheets/lesson-plans/session-11-dynamic-arrays-and-pivot-tables.md) |
+| 12 | 3.13 Protecting the sheet *(coming soon)* | [Protecting the sheet](03-spreadsheets/lesson-plans/session-12-validation-and-conditional-formatting.md) |
+| 13 | 3.15 When a spreadsheet isn't enough *(coming soon)* | [Project: the co-op ledger](03-spreadsheets/lesson-plans/session-13-capstone-coop-ledger-and-csv.md) |
+
+**Keep beside you:** [Spreadsheet basics step by step](03-spreadsheets/handouts/spreadsheet-basics-step-by-step.md) · [Formula cheat sheet](03-spreadsheets/handouts/formula-cheat-sheet.md) · [Practice exercises with answers](03-spreadsheets/handouts/practice-exercises-with-answers.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 4: Databases
+
+Keep records that many people can use, with no repeats and no mess.
+
+**You need:** DB Browser for SQLite (free).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 4.1 Why databases? *(coming soon)* | [Why databases?](04-databases/lesson-plans/session-01-why-databases.md) |
+| 2 | 4.2 Tables, rows and columns *(coming soon)* | [Tables and keys](04-databases/lesson-plans/session-02-tables-keys-and-types.md) |
+| 3 | 4.4 Asking questions with SELECT *(coming soon)*<br>4.5 Finding text: =, LIKE, ILIKE *(coming soon)* | [Asking questions](04-databases/lesson-plans/session-03-asking-questions-select.md) |
+| 4 | 4.6 Counting and totals *(coming soon)* | [Counting and totals](04-databases/lesson-plans/session-04-counting-and-totals.md) |
+| 5 | 4.10 Why duplication hurts *(coming soon)*<br>4.11 Normalisation: one fact, one place *(coming soon)* | [One fact, one place](04-databases/lesson-plans/session-05-normalisation-one-fact-one-place.md) |
+| 6 | 4.12 The normal forms in plain words *(coming soon)* | [The normal forms](04-databases/lesson-plans/session-06-normalisation-2nf-3nf-and-build.md) |
+| 7 | 4.3 Keys and links *(coming soon)*<br>4.7 Joining tables *(coming soon)* | [Joining tables](04-databases/lesson-plans/session-07-links-between-tables-join.md) |
+| 8 | 4.8 Changing data safely *(coming soon)*<br>4.9 Rules that protect data *(coming soon)* | [Rules, changes and backups](04-databases/lesson-plans/session-08-rules-changes-and-backups.md) |
+| 9 | — | [From spreadsheet to database](04-databases/lesson-plans/session-09-import-csv-and-python.md) |
+| 10 | — | [PostgreSQL and project](04-databases/lesson-plans/session-10-postgresql-and-project.md) |
+
+**Keep beside you:** [Db browser step by step](04-databases/handouts/db-browser-step-by-step.md) · [Sql cheat sheet](04-databases/handouts/sql-cheat-sheet.md) · [Normalisation worked example](04-databases/handouts/normalisation-worked-example.md) · [Practice exercises with answers](04-databases/handouts/practice-exercises-with-answers.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 5: Storage Buckets
+
+Where photos and files live, and how to keep them safe.
+
+**You need:** RustFS and rclone (free).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 5.1 Where do photos live? *(coming soon)* | [Where do files live?](05-storage-buckets/lesson-plans/session-01-where-files-live.md) |
+| 2 | 5.2 Buckets, objects and keys *(coming soon)* | [Buckets, objects and keys](05-storage-buckets/lesson-plans/session-02-buckets-objects-keys.md) |
+| 3 | 5.4 RustFS, hands on *(coming soon)* | [Run your own storage](05-storage-buckets/lesson-plans/session-03-run-rustfs-and-console.md) |
+| 4 | 5.5 Private, public and share links *(coming soon)* | [Private, public and share links](05-storage-buckets/lesson-plans/session-04-private-public-links-versions.md) |
+| 5 | 5.6 Keeping files safe *(coming soon)* | [Copies and backups](05-storage-buckets/lesson-plans/session-05-rclone-and-backups.md) |
+| 6 | 5.3 The database and the bucket together *(coming soon)* | [Photo in the bucket, key in the database](05-storage-buckets/lesson-plans/session-06-photo-key-database.md) |
+| 7 | — | [Project and check](05-storage-buckets/lesson-plans/session-07-project-cloud-privacy-assessment.md) |
+
+**Keep beside you:** [Object storage words and key naming](05-storage-buckets/handouts/object-storage-words-and-key-naming.md) · [Rustfs and rclone step by step](05-storage-buckets/handouts/rustfs-and-rclone-step-by-step.md) · [Practice with answers](05-storage-buckets/handouts/practice-with-answers.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 6: Apps
+
+Build a phone app that keeps records.
+
+**You need:** An Android phone and MIT App Inventor (free, needs internet).
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 6.1 What is an app? *(coming soon)* | [What is an app?](06-apps/lesson-plans/session-01-what-is-an-app.md) |
+| 2 | 6.2 Draw it first *(coming soon)* | [Draw it first](06-apps/lesson-plans/session-02-paper-prototypes.md) |
+| 3 | 6.3 App Inventor tour *(coming soon)*<br>6.4 First app: say hello *(coming soon)* | [Your first app](06-apps/lesson-plans/session-03-app-inventor-setup-and-greeting-app.md) |
+| 4 | 6.5 Records app *(coming soon)* | [Livestock register, part 1](06-apps/lesson-plans/session-04-livestock-register-part-1.md) |
+| 5 | — | [Livestock register: keep the data](06-apps/lesson-plans/session-05-livestock-register-tinydb.md) |
+| 6 | — | [Water-point log](06-apps/lesson-plans/session-06-water-point-log-app.md) |
+| 7 | 6.6 Test and share *(coming soon)* | [Test and share](06-apps/lesson-plans/session-07-testing-and-sharing-apk.md) |
+| 8 | 6.7 Apps for everyone *(coming soon)* | [Apps for everyone](06-apps/lesson-plans/session-08-designing-for-low-literacy.md) |
+
+**Keep beside you:** [App inventor quick guide](06-apps/handouts/app-inventor-quick-guide.md) · [Paper prototype templates](06-apps/handouts/paper-prototype-templates.md) · [Water point log build card](06-apps/handouts/water-point-log-build-card.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 7: How the Internet Works
+
+What really happens when a phone goes online.
+
+**You need:** A computer with a terminal.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 7.1 What is a network? *(coming soon)* | [What is a network?](07-internet/lesson-plans/session-01-what-is-a-network.md) |
+| 2 | 7.2 Addresses *(coming soon)* | [Addresses](07-internet/lesson-plans/session-02-ip-addresses.md) |
+| 3 | 7.3 Packets *(coming soon)*<br>7.4 Routers *(coming soon)* | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
+| 4 | 7.5 DNS: the phonebook *(coming soon)* | [DNS: the phonebook](07-internet/lesson-plans/session-04-dns-the-phonebook.md) |
+| 5 | 7.6 Ports *(coming soon)* | [Clients, servers and ports](07-internet/lesson-plans/session-05-clients-servers-and-ports.md) |
+| 6 | 7.7 Speed: bandwidth vs latency *(coming soon)* | [Speed and data](07-internet/lesson-plans/session-06-protocols-speed-and-data.md) |
+| 7 | — | [Wi-Fi, mobile data and safety](07-internet/lesson-plans/session-07-wifi-mobile-data-and-staying-safe.md) |
+
+**Keep beside you:** [Internet words and pictures](07-internet/handouts/internet-words-and-pictures.md) · [Network commands cheat sheet](07-internet/handouts/network-commands-cheat-sheet.md) · [Role play cards](07-internet/handouts/role-play-cards.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 8: How Websites Work
+
+Build a page for the co-op, and learn what makes it easy to use.
+
+**You need:** A text editor and a browser.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 8.1 From address to page *(coming soon)*<br>8.2 Reading a URL *(coming soon)* | [From address to page](08-websites/lesson-plans/session-01-what-happens-when-you-type-an-address.md) |
+| 2 | 8.3 HTML: the walls *(coming soon)*<br>8.6 Look inside any page *(coming soon)* | [HTML: your first page](08-websites/lesson-plans/session-02-html-first-page.md) |
+| 3 | 8.9 Links *(coming soon)* | [Lists, pictures, links, tables](08-websites/lesson-plans/session-03-lists-images-links-tables.md) |
+| 4 | 8.4 CSS: the paint *(coming soon)* | [CSS: the paint](08-websites/lesson-plans/session-04-css-paint-and-decoration.md) |
+| 5 | 8.5 JavaScript: the electricity *(coming soon)* | [JavaScript: a calculator](08-websites/lesson-plans/session-05-javascript-price-calculator.md) |
+| 6 | 8.10 Hover, focus, active, disabled *(coming soon)*<br>8.11 Why the cursor changes *(coming soon)* | [Hover, focus and cursors](08-websites/lesson-plans/session-06-states-cursors-and-links.md) |
+| 7 | 8.7 Front end and back end *(coming soon)* | [Front end and back end](08-websites/lesson-plans/session-07-static-and-dynamic-sites.md) |
+| 8 | — | [A small back end](08-websites/lesson-plans/session-08-flask-back-end-forms.md) |
+| 9 | 8.8 Putting it online *(coming soon)* | [Going online](08-websites/lesson-plans/session-09-going-online-fast-and-for-everyone.md) |
+
+**Keep beside you:** [Web page cheat sheet](08-websites/handouts/web-page-cheat-sheet.md) · [Farm site build card](08-websites/handouts/farm-site-build-card.md) · [Flask coop app build card](08-websites/handouts/flask-coop-app-build-card.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 9: Docker
+
+Pack your whole system so it runs the same everywhere.
+
+**You need:** Docker (free) and 8 GB of memory.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 9.1 "It works on my computer" *(coming soon)*<br>9.2 Images and containers *(coming soon)* | [Why containers?](09-docker/lesson-plans/session-01-why-containers.md) |
+| 2 | 9.3 First commands *(coming soon)* | [First commands](09-docker/lesson-plans/session-02-installing-docker-and-hello-world.md) |
+| 3 | — | [Images and containers](09-docker/lesson-plans/session-03-images-and-containers.md) |
+| 4 | 9.4 Ports *(coming soon)* | [Ports](09-docker/lesson-plans/session-04-ports-and-serving-your-website.md) |
+| 5 | 9.5 Volumes: keeping data *(coming soon)* | [Volumes: keeping data](09-docker/lesson-plans/session-05-volumes-and-environment-variables.md) |
+| 6 | 9.6 Your own image *(coming soon)* | [Your own image](09-docker/lesson-plans/session-06-writing-a-dockerfile.md) |
+| 7 | 9.7 Compose: the whole system *(coming soon)* | [Compose: the whole system](09-docker/lesson-plans/session-07-compose-the-whole-course.md) |
+| 8 | — | [Good habits](09-docker/lesson-plans/session-08-good-habits-and-review.md) |
+
+**Keep beside you:** [Docker words and pictures](09-docker/handouts/docker-words-and-pictures.md) · [Docker cheat sheet](09-docker/handouts/docker-cheat-sheet.md) · [Compose project build card](09-docker/handouts/compose-project-build-card.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 10: AI and Algorithms
+
+How machines learn from examples, and when not to trust them.
+
+**You need:** A browser with internet, and Python.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 10.1 What is an algorithm? *(coming soon)* | [What is an algorithm?](10-ai/lesson-plans/session-01-what-is-an-algorithm.md) |
+| 2 | 10.2 Rules vs learning *(coming soon)*<br>10.3 What is AI? *(coming soon)* | [Rules or learning?](10-ai/lesson-plans/session-02-rules-vs-learning.md) |
+| 3 | 10.4 How a machine learns *(coming soon)* | [How a machine learns](10-ai/lesson-plans/session-03-how-a-machine-learns.md) |
+| 4 | 10.4b Predict from examples: w, x, y → z *(coming soon)* | [Predict from examples](10-ai/lesson-plans/session-04-predict-from-examples.md) |
+| 5 | 10.6 Teachable Machine *(coming soon)* | [Train your first model](10-ai/lesson-plans/session-05-teachable-machine-first-model.md) |
+| 6 | — | [Leaf health project](10-ai/lesson-plans/session-06-leaf-health-project.md) |
+| 7 | 10.5 Good examples, bad examples *(coming soon)* | [Good and bad examples](10-ai/lesson-plans/session-07-data-quality-and-bias.md) |
+| 8 | 10.7 How a chatbot writes *(coming soon)* | [How chatbots write](10-ai/lesson-plans/session-08-how-chatbots-write.md) |
+| 9 | 10.8 Asking a chatbot well *(coming soon)* | [Asking good questions](10-ai/lesson-plans/session-09-chatbots-good-questions.md) |
+| 10 | 10.10 Staying safe with AI *(coming soon)* | [Limits and privacy](10-ai/lesson-plans/session-10-chatbot-limits-and-privacy.md) |
+| 11 | 10.9 AI writes code; you check it *(coming soon)* | [AI writes code; you check it](10-ai/lesson-plans/session-11-ai-writes-code.md) |
+| 12 | — | [AI in our world](10-ai/lesson-plans/session-12-ai-in-our-world.md) |
+
+**Keep beside you:** [How ai works fundamentals](10-ai/handouts/how-ai-works-fundamentals.md) · [Ai basics and teachable machine guide](10-ai/handouts/ai-basics-and-teachable-machine-guide.md) · [Chatbots good questions and safety](10-ai/handouts/chatbots-good-questions-and-safety.md) · [Spot the ai scam](10-ai/handouts/spot-the-ai-scam.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 11: Speed and Big O
+
+Why some programs crawl when the data grows, and how to fix them.
+
+**You need:** Python.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 11.1 Why speed changes with size *(coming soon)*<br>11.2 Counting steps *(coming soon)* | [Counting steps](11-advanced-programming/lesson-plans/session-01-why-speed-and-counting-steps.md) |
+| 2 | 11.3 Big O in plain words *(coming soon)* | [Big O in plain words](11-advanced-programming/lesson-plans/session-02-big-o-in-plain-words.md) |
+| 3 | 11.4 Loops inside loops *(coming soon)*<br>11.5 Hidden loops *(coming soon)* | [Loops inside loops](11-advanced-programming/lesson-plans/session-03-nested-and-hidden-loops.md) |
+| 4 | 11.6 Binary search *(coming soon)* | [Binary search](11-advanced-programming/lesson-plans/session-04-linear-and-binary-search.md) |
+| 5 | 11.7 Sorting race *(coming soon)* | [Sorting race](11-advanced-programming/lesson-plans/session-05-sorting-race.md) |
+| 6 | 11.8 Dictionaries and sets *(coming soon)* | [Dictionaries and sets](11-advanced-programming/lesson-plans/session-06-dictionaries-and-sets.md) |
+| 7 | 11.9 Database indexes *(coming soon)* | [Database indexes](11-advanced-programming/lesson-plans/session-07-database-indexes-and-n-plus-one.md) |
+| 8 | 11.10 The exponential trap *(coming soon)* | [The exponential trap](11-advanced-programming/lesson-plans/session-08-recursion-and-memoisation.md) |
+| 9 | 11.11 Measure first *(coming soon)* | [Measure first: final project](11-advanced-programming/lesson-plans/session-09-measure-first-capstone.md) |
+
+**Keep beside you:** [Big o cheat sheet](11-advanced-programming/handouts/big-o-cheat-sheet.md) · [Speed lab code](11-advanced-programming/handouts/speed-lab-code.md) · [Find the slow part practice](11-advanced-programming/handouts/find-the-slow-part-practice.md)
+
+[Back to the topics](#the-topics)
+
+## Topic 12: Drones
+
+Fly safely, program a flight, and know the parts.
+
+**You need:** A small trainer drone, with an experienced adult beside you for batteries, building and flying.
+
+| Step | Watch | Then practise |
+|---|---|---|
+| 1 | 12.1 Safety and the law *(coming soon)* | [Safety and the law](12-drones/lesson-plans/session-01-safety-and-the-law.md) |
+| 2 | 12.2 Battery safety *(coming soon)* | [Battery safety](12-drones/lesson-plans/session-02-lipo-battery-safety.md) |
+| 3 | 12.3 How a drone flies *(coming soon)*<br>12.6 Parts of a drone *(coming soon)* | [How a drone flies](12-drones/lesson-plans/session-03-how-a-quadcopter-flies.md) |
+| 4 | 12.4 The controls *(coming soon)* | [The controls](12-drones/lesson-plans/session-04-controls-and-simulator.md) |
+| 5 | 12.5 Pre-flight checklist *(coming soon)* | [First flights](12-drones/lesson-plans/session-05-programming-tello-blocks.md) |
+| 6 | 12.8 Programming a drone *(coming soon)* | [Program a flight](12-drones/lesson-plans/session-06-programming-tello-python.md) |
+| 7 | 12.7 Building and setting up *(coming soon)* | [Building a kit](12-drones/lesson-plans/session-07-building-a-quad-kit.md) |
+| 8 | 12.9 Drones on the farm *(coming soon)* | [Drones on the farm](12-drones/lesson-plans/session-08-uses-maintenance-logbook.md) |
+
+**Keep beside you:** [Controls and safety card](12-drones/handouts/controls-and-safety-card.md) · [Lipo battery safety](12-drones/handouts/lipo-battery-safety.md) · [Preflight checklist and logbook](12-drones/handouts/preflight-checklist-and-logbook.md)
+
+[Back to the topics](#the-topics)
+
+## For trainers
+
+- [Curriculum](CURRICULUM.md): stages, hours, timetables, equipment and assessment.
+- [Learning plan](LEARNING-PLAN.md): what each topic teaches, and how it is checked.
+- Each topic's `lesson-plans/00-overview.md` has the materials list and a tick-sheet.
+- [Video builder](00-intro-videos/README.md): change a video, or record it in your own language.

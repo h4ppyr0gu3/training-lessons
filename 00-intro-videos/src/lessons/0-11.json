@@ -1,0 +1,84 @@
+{
+  "id": "0.11",
+  "topic": 0,
+  "title": "Averages and charts",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍅",
+      "lines": ["A new price every day", "40 · 45 · 50 · 45 · 60 · 45 · 80", "Price of tomatoes this week?"],
+      "takeaway": "One number for all of them: an average.",
+      "narration": "Tomatoes cost a different price every day. Your neighbour asks: what is the price this week? You give one number that stands for all of them. That is an average."
+    },
+    {
+      "kind": "show",
+      "heading": "Tomato prices this week",
+      "visual": "0-11/PriceBars",
+      "props": {"values": [40, 45, 50, 45, 60, 45, 80], "modes": ["grow", "mean", "median", "moderange", "fair"]},
+      "beats": [
+        {"text": "40 · 45 · 50 · 45 · 60 · 45 · 80", "narration": "Here are the prices for one kilogram, Monday to Sunday. Forty. Forty-five. Fifty. Forty-five. Sixty. Forty-five. Eighty."},
+        {"text": "Mean: 365 ÷ 7 ≈ 52", "narration": "The mean is the fair-share average. Add them all: three hundred and sixty-five. Share between seven days: about fifty-two. Like pouring all into one pot and sharing it out."},
+        {"text": "Median: 45", "narration": "The median is the middle. Put the prices in order, smallest to biggest. Forty, forty-five, forty-five, forty-five, fifty, sixty, eighty. The one in the middle is forty-five. Three prices on each side."},
+        {"text": "Mode: 45 · Range: 40", "narration": "The mode is the most common price. Forty-five came three times. The range is biggest minus smallest. Eighty minus forty is forty. A big range means prices jumped around."},
+        {"text": "One big number pulls", "narration": "The mean is fifty-two, but the usual price was forty-five. Sunday's eighty pulled the mean up. When one number is very different, the median tells the truth about a normal day."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Reading charts",
+      "visual": "0-11/ChartReading",
+      "props": {"modes": ["read", "line", "scale"]},
+      "beats": [
+        {"text": "Top → across", "narration": "To read a bar chart, go to the top of the bar, then across to the numbers on the side."},
+        {"text": "Line: up = rising", "narration": "A line chart shows change over time: up means rising."},
+        {"text": "Start at 0?", "narration": "Always check the side numbers start at zero, or small differences look big."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "In the spreadsheet",
+      "visual": "0-11/SheetCalc",
+      "props": {"values": [40, 45, 50, 45, 60, 45, 80]},
+      "beats": [
+        {"text": "=AVERAGE =MEDIAN =MODE", "narration": "A spreadsheet does it in a moment: average, median and mode."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Eggs: 12, 9, 15, 10, 11, 8, 14. Median?",
+      "hint": "Put them in order first. Then find the middle one.",
+      "seconds": 10,
+      "narration": "Pause the video. Eggs collected this week: twelve, nine, fifteen, ten, eleven, eight, fourteen. Put them in order. What is the median?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the middle egg count",
+      "visual": "0-11/SortNumbers",
+      "props": {"values": [12, 9, 15, 10, 11, 8, 14], "item": "🥚"},
+      "beats": [
+        {"text": "Median 11 ✓", "narration": "In order: eight, nine, ten, eleven, twelve, fourteen, fifteen. The middle one is eleven. The median is eleven."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "20, 22, 21, 23, 200. Which shows the normal price?",
+      "options": ["mean 57.2", "median 22"],
+      "correct": 1,
+      "why": "The one price of 200 pulls the mean far up.",
+      "narration": "Prices: twenty, twenty-two, twenty-one, twenty-three, and two hundred. Which tells you the normal price better? The mean, fifty-seven point two? Or the median, twenty-two?",
+      "reveal": "The median, twenty-two. The one price of two hundred pulls the mean far up."
+    },
+    {
+      "kind": "recap",
+      "points": ["Mean = fair share", "Median = middle (sort first!)", "Check the chart's scale"],
+      "narration": "Remember. The mean is the fair share. The median is the middle, so sort first. On a chart, check the numbers on the side."
+    },
+    {
+      "kind": "next",
+      "title": "Binary and bytes",
+      "narration": "Next video: how a computer counts with only zero and one."
+    }
+  ]
+}

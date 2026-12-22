@@ -1,0 +1,94 @@
+{
+  "id": "0.9",
+  "topic": 0,
+  "title": "Logarithms: halving",
+  "accent": "#C2410C",
+  "soft": "#FBE3D3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🤫",
+      "lines": ["A number from 1 to 1,000", "I only say: higher or lower", "How many guesses?"],
+      "takeaway": "Not hundreds. About ten!",
+      "narration": "I am thinking of a number between one and one thousand. You guess. I only say higher or lower. How many guesses do you need? Most people say hundreds. The real answer is about ten."
+    },
+    {
+      "kind": "show",
+      "heading": "Halve the pile",
+      "visual": "0-09/HalvingCards",
+      "props": {
+        "seqs": [[1000, 500, 250, 125], [125, 62, 31, 16, 8, 4, 2, 1], [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]],
+        "counterStart": [0, 3, 0],
+        "window": [[0.42, 0.98], [0.06, 0.58], [0.15, 0.72]],
+        "flipLast": [false, true, false]
+      },
+      "beats": [
+        {"text": "1,000 → 500 → 250 → 125", "narration": "One thousand receipt cards. We want one. Split the pile in half and put one half away. Five hundred. Halve again. Two hundred and fifty. Again. One hundred and twenty-five."},
+        {"text": "… 62 → 31 → 16 → … → 1", "narration": "Keep halving. About sixty-two. Thirty-one. About sixteen. Eight. Four. Two. One. Count the steps. Ten halvings. From one thousand to one, in only ten steps."},
+        {"text": "2¹⁰ = 1,024", "narration": "Now go backwards. Start with one and double ten times. You reach one thousand and twenty-four. Halving is doubling run backwards."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The name: logarithm",
+      "visual": "0-09/LogPair",
+      "props": {"n": 8, "extraN": 1000, "window": [0.34, 0.52], "at": [0.55, 0.62, 0.7]},
+      "beats": [
+        {"text": "log₂ 8 = 3", "narration": "The number of halvings has a name. It is called the logarithm, or log for short. Eight to four to two to one is three halvings. So log two of eight is three. Log two of one thousand is about ten. That is all a logarithm is: counting halvings."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Guess my number",
+      "visual": "0-09/GuessLine",
+      "props": {"lo": 1, "hi": 1000, "target": 637, "revealAt": 0.36, "at": [0.53, 0.64, 0.75, 0.78, 0.81, 0.84, 0.87, 0.9, 0.93, 0.96], "ticks": [1, 250, 500, 750, 1000]},
+      "beats": [
+        {"text": "Always guess the middle", "narration": "Back to the game. Always guess the middle, and each answer throws away half. My number is six hundred and thirty-seven. Five hundred? Higher. Seven hundred and fifty? Lower. Keep guessing the middle, and you find it on guess ten."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Bigger games",
+      "visual": "0-09/BigGames",
+      "props": {"sizes": [100, 1000, 1000000], "at": [0.03, 0.33, 0.52, 0.75]},
+      "beats": [
+        {"text": "7 · 10 · 20 guesses", "narration": "One to one hundred takes at most seven guesses. One to one thousand, at most ten. One to a million, at most twenty. A million numbers, only twenty guesses."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Play 1 to 100 with a partner. Always guess the middle.",
+      "hint": "Start with 50. Count your guesses.",
+      "seconds": 10,
+      "narration": "Pause the video. Play with a partner. One person thinks of a number from one to one hundred. The other always guesses the middle. Start with fifty. Count your guesses. You should never need more than seven."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 7 or fewer",
+      "visual": "0-09/GuessLine",
+      "props": {"lo": 1, "hi": 100, "target": 64, "revealAt": 0.04, "window": [0.2, 0.7], "ticks": [1, 25, 50, 75, 100]},
+      "beats": [
+        {"text": "7 or fewer ✓", "narration": "Say the number is sixty-four. Fifty. Seventy-five. Sixty-two. Sixty-eight. Sixty-five. Sixty-three. Sixty-four. Seven guesses. You never need more than seven."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How many halvings take 16 cards to 1? log₂ 16 = ?",
+      "options": ["8", "4", "2"],
+      "correct": 1,
+      "why": "16 → 8 → 4 → 2 → 1: four halvings.",
+      "narration": "How many halvings take sixteen cards down to one? Is log two of sixteen eight, four, or two?",
+      "reveal": "Four. Sixteen, eight, four, two, one. That is four halvings. Eight is only the first half."
+    },
+    {
+      "kind": "recap",
+      "points": ["log = count the halvings", "1,000 → 1 in about 10 steps", "Guess the middle"],
+      "narration": "Remember. A logarithm counts halvings. One thousand halves to one in about ten steps. In guess my number, always guess the middle."
+    },
+    {
+      "kind": "next",
+      "title": "Who grows fastest?",
+      "narration": "Next video: a race between four ways of growing."
+    }
+  ]
+}
