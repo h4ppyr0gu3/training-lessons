@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL and project · Databases</title>
+<meta name="description" content="Step 10 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>PostgreSQL and project</h1><p class="where">Step 10 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-current="page" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Say what is the same and what is different between SQLite and PostgreSQL. </li>
+<li>Read a PostgreSQL <code>CREATE TABLE</code> with real <code>DATE</code>, <code>BOOLEAN</code>, <code>NUMERIC</code> and an automatic ID. </li>
+<li>Use <code>ILIKE</code> (or <code>LOWER()</code>) in PostgreSQL to ignore capitals. </li>
+<li>Build a small database for a livelihood project, with 2 linked tables, rules, and 5 useful queries. </li>
+<li>Pass the practical test: the overview&#39;s assessment tasks 1-15 and the final check. <em>(all)</em></li>
+<li>Explain where photos go: not in the database, but in a storage bucket, with the database keeping the file&#39;s key. <em>(bridge to topic 05)</em></li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><ol>
+<li><strong>Assessment tasks 1-15</strong> in <a href="../../databases/#assessment-practical-tasks">00-overview.md</a>: most can be ticked during sessions 1-9. Use this session for the ones still missing. Give each learner a fresh copy of <code>coop.db</code>. Learners work alone (one at a time on a shared laptop while the others work on paper or on the project). Tick each task done without help.</li>
+<li><strong>The final check</strong> in <a href="../../databases/#final-check-normalise-and-query-the-co-op-data-from-how-we-check">00-overview.md</a>: the plan&#39;s end-of-topic test. Pairs normalise <code>coop-test-flat.csv</code> on paper, build the four tables with keys and rules, import the data and fix the one bad phone, add Samuel, then each learner answers five spoken questions with SQL (&quot;Who paid nothing in March?&quot;). It needs about 60 minutes: if the project was not done as homework, give the final check its own session.</li>
+<li>Fill in the tick-sheet in the overview.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3 id="warm-up-laptops-10-min">Warm-up (laptops, 10 min)</h3>
+<p>Open <code>coop.db</code>, <strong>Execute SQL</strong>. First group to finish all 5 correctly wins.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>How many members live in Riverside?</td>
+<td><code>SELECT COUNT(*) FROM members WHERE village = &#39;Riverside&#39;;</code> → 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Total paid in February 2026?</td>
+<td><code>SELECT SUM(amount) FROM contributions WHERE paid_on BETWEEN &#39;2026-02-01&#39; AND &#39;2026-02-28&#39;;</code> → 1200</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Name of the member who paid the biggest single amount?</td>
+<td><code>SELECT m.full_name FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no ORDER BY c.amount DESC LIMIT 1;</code> → Peter Phiri</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Members whose name contains <code>ach</code> (any capitals)?</td>
+<td><code>SELECT full_name FROM members WHERE full_name LIKE &#39;%ach%&#39;;</code> → Mary Achieng</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Who has not paid?</td>
+<td>LEFT JOIN query from session 7 → Samuel Mensah</td>
+</tr>
+</tbody></table>
+</div><h3 id="postgresql-the-big-shared-database-20-min">PostgreSQL: the big shared database (20 min)</h3>
+<blockquote>
+<p>&quot;SQLite is a database in <strong>one file</strong>. Perfect for one laptop, one phone, one small program. Your phone has many SQLite files inside it right now: apps use it to keep their data.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;But a cooperative app with 50 clerks typing at the same time, or a mobile money company, needs a database that runs on a <strong>server</strong>, a computer that is always on, and that many people use <strong>at the same time</strong> over a network. <strong>PostgreSQL</strong> (say &#39;post-gress&#39;) is a free one used by very many real apps and websites. Others you may hear of: MySQL, MariaDB, Microsoft SQL Server, Oracle. They all speak SQL, with small differences.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where it lives</td>
+<td>One file (<code>coop.db</code>)</td>
+<td>A server program; you connect to it</td>
+</tr>
+<tr>
+<td>Users at once</td>
+<td>One writer at a time</td>
+<td>Many people writing at the same time</td>
+</tr>
+<tr>
+<td>How you open it</td>
+<td>DB Browser, Python <code>sqlite3</code></td>
+<td><code>psql</code> (typing window), <strong>pgAdmin</strong> (with menus), Python <code>psycopg</code></td>
+</tr>
+<tr>
+<td>Login</td>
+<td>None, whoever has the file</td>
+<td>User name and password</td>
+</tr>
+<tr>
+<td>Dates</td>
+<td>TEXT <code>&#39;2026-03-15&#39;</code></td>
+<td>Real <code>DATE</code> type; it refuses <code>&#39;2026-02-30&#39;</code></td>
+</tr>
+<tr>
+<td>Yes/No</td>
+<td>INTEGER 0/1</td>
+<td>Real <code>BOOLEAN</code>: <code>true</code> / <code>false</code></td>
+</tr>
+<tr>
+<td>Money with cents</td>
+<td>INTEGER cents or REAL</td>
+<td><code>NUMERIC(10,2)</code>: exact</td>
+</tr>
+<tr>
+<td>Automatic number</td>
+<td><code>INTEGER PRIMARY KEY</code></td>
+<td><code>GENERATED ALWAYS AS IDENTITY</code> (older: <code>SERIAL</code>)</td>
+</tr>
+<tr>
+<td><code>LIKE</code></td>
+<td>Ignores capitals (A-Z)</td>
+<td><strong>Checks</strong> capitals</td>
+</tr>
+<tr>
+<td><code>ILIKE</code></td>
+<td>Does not exist</td>
+<td>Ignores capitals</td>
+</tr>
+<tr>
+<td>Types</td>
+<td>Flexible (unless <code>STRICT</code>)</td>
+<td>Strict: wrong type is refused</td>
+</tr>
+<tr>
+<td>Grouping</td>
+<td>Lets you be sloppy</td>
+<td>Every plain column in SELECT must be in GROUP BY (or you group by that table&#39;s primary key)</td>
+</tr>
+<tr>
+<td><code>7 / 2</code> and <code>7 % 2</code></td>
+<td>3 and 1</td>
+<td>3 and 1 (the same)</td>
+</tr>
+<tr>
+<td><code>7 / 0</code></td>
+<td>NULL (empty), no error</td>
+<td><strong>Error:</strong> <code>division by zero</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Demo on the trainer laptop (pgAdmin):</strong></p>
+<ol>
+<li>Open <strong>pgAdmin 4</strong>. On the left: <strong>Servers → PostgreSQL</strong> (enter the password the trainer chose at install).</li>
+<li>Right-click <strong>Databases → Create → Database...</strong> Name: <code>coop</code> → <strong>Save</strong>.</li>
+<li>Click <code>coop</code>, then menu <strong>Tools → Query Tool</strong>.</li>
+<li>Paste and run (▶ or <strong>F5</strong>):</li>
+</ol>
+<pre><code class="language-sql">-- PostgreSQL
+CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT,
+  phone     TEXT,
+  joined    DATE
+);
+
+CREATE TABLE contributions (
+  contribution_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   DATE NOT NULL,
+  amount    NUMERIC(10,2) CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+
+INSERT INTO members (member_no, full_name, village, phone, joined) VALUES
+(&#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;),
+(&#39;M002&#39;, &#39;John Banda&#39;,   &#39;Hillside&#39;,  &#39;0700000102&#39;, &#39;2024-01-15&#39;),
+(&#39;M006&#39;, &#39;Joseph Tembo&#39;, &#39;Valley&#39;,    &#39;0700000106&#39;, &#39;2024-05-21&#39;);
+
+INSERT INTO contributions (member_no, paid_on, amount, method) VALUES
+(&#39;M001&#39;, &#39;2026-01-10&#39;, 500, &#39;cash&#39;),
+(&#39;M002&#39;, &#39;2026-01-12&#39;, 500, &#39;mobile money&#39;);
+</code></pre>
+<ol start="5">
+<li>A real yes/no type. Paste and run:</li>
+</ol>
+<pre><code class="language-sql">CREATE TABLE water_points (
+  point_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name     TEXT NOT NULL UNIQUE,
+  working  BOOLEAN NOT NULL DEFAULT true
+);
+
+INSERT INTO water_points (name) VALUES (&#39;Riverside borehole&#39;);
+INSERT INTO water_points (name, working) VALUES (&#39;Hillside tap&#39;, false);
+
+SELECT name FROM water_points WHERE working;
+</code></pre>
+<p>Result: <strong>Riverside borehole</strong>. &quot;No <code>= 1</code> needed: <code>working</code> is already true or false. The borehole got <code>true</code> by itself (DEFAULT).&quot; Then try <code>INSERT INTO water_points (name, working) VALUES (&#39;Valley well&#39;, 2);</code> → error: <code>column &quot;working&quot; is of type boolean but expression is of type integer</code>. &quot;In SQLite we needed a CHECK rule for this. Here the type itself is the rule.&quot; (pgAdmin shows <code>true</code>/<code>false</code>; <code>psql</code> shows <code>t</code>/<code>f</code>.)</p>
+<ol start="6">
+<li>Show the differences live:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Run this (PostgreSQL)</th>
+<th>Result</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SELECT full_name FROM members WHERE full_name LIKE &#39;jo%&#39;;</code></td>
+<td><strong>0 rows</strong></td>
+<td>&quot;In PostgreSQL, LIKE checks capitals. <code>jo</code> is not <code>Jo</code>.&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT full_name FROM members WHERE full_name ILIKE &#39;jo%&#39;;</code></td>
+<td>John Banda, Joseph Tembo</td>
+<td>&quot;ILIKE: I for <em>insensitive</em>, it ignores capitals.&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT full_name FROM members WHERE LOWER(full_name) LIKE &#39;jo%&#39;;</code></td>
+<td>John Banda, Joseph Tembo</td>
+<td>&quot;LOWER works in every database.&quot;</td>
+</tr>
+<tr>
+<td><code>INSERT INTO members (member_no, full_name, joined) VALUES (&#39;M020&#39;, &#39;Test&#39;, &#39;2026-02-30&#39;);</code></td>
+<td>Error: date/time field value out of range</td>
+<td>&quot;A real DATE type knows February has no 30th. SQLite would have accepted the text.&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT member_no, paid_on, amount FROM contributions;</code></td>
+<td>amounts show as <code>500.00</code></td>
+<td>&quot;NUMERIC(10,2): always 2 decimal places, exact.&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT 7 / 2, 7 % 2, 7 / 2.0;</code></td>
+<td><code>3</code>, <code>1</code>, <code>3.5000000000000000</code></td>
+<td>&quot;Same as SQLite: whole numbers give a whole answer (Basic Maths).&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT 7 / 0;</code></td>
+<td>Error: <code>division by zero</code></td>
+<td>&quot;SQLite quietly gave NULL. PostgreSQL stops and tells you. A spreadsheet shows <code>#DIV/0!</code>.&quot;</td>
+</tr>
+</tbody></table>
+</div><ol start="7">
+<li>Also show <code>psql</code> if time allows (Windows: <strong>SQL Shell (psql)</strong> from the Start menu; Ubuntu: <code>sudo -u postgres psql</code>). Useful commands: <code>\l</code> list databases, <code>\c coop</code> connect, <code>\dt</code> list tables, <code>\d members</code> describe a table, <code>\q</code> quit.</li>
+</ol>
+<p><strong>Optional (trainer, if time allows): the same CSV files go into PostgreSQL (DB12).</strong> In <code>psql</code>, make a new database (<code>CREATE DATABASE coop_full;</code> then <code>\c coop_full</code>), run the two <code>CREATE TABLE</code> commands from step 4 (not the INSERTs), then:</p>
+<pre><code class="language-sql">\copy members FROM &#39;members.csv&#39; WITH (FORMAT csv, HEADER true)
+
+CREATE TABLE contributions_import (contribution_id TEXT, member_no TEXT, paid_on TEXT, amount TEXT, method TEXT);
+\copy contributions_import FROM &#39;contributions.csv&#39; WITH (FORMAT csv, HEADER true)
+
+INSERT INTO contributions (member_no, paid_on, amount, method)
+SELECT member_no, paid_on::date, amount::numeric, method
+FROM contributions_import
+ORDER BY contribution_id::integer;
+
+DROP TABLE contributions_import;
+SELECT COUNT(*), SUM(amount) FROM contributions;
+</code></pre>
+<p>Result: <code>COPY 8</code>, <code>COPY 15</code>, <code>INSERT 0 15</code>, and then <strong>15, 6500.00</strong>. &quot;The same two CSV files from the spreadsheet, the same waiting-room idea, now in the big database.&quot; Notes: start <code>psql</code> in the folder that holds the CSV files, or write the full path in the quotes (on Windows use <code>/</code>, for example <code>&#39;C:/Users/trainer/Documents/coop/members.csv&#39;</code>). On Ubuntu, <code>sudo -u postgres psql</code> runs as the <code>postgres</code> user, who may not be allowed to read your Documents folder: copy the two CSV files to <code>/tmp</code> first and use <code>&#39;/tmp/members.csv&#39;</code>. <code>\copy</code> is a <code>psql</code> command, so it has no <code>;</code> and does not work in pgAdmin&#39;s Query Tool (pgAdmin has its own <strong>Import/Export Data...</strong> window on a table&#39;s right-click menu). We leave out <code>contribution_id</code> because the table makes its own numbers (<code>GENERATED ALWAYS</code>); in a new, empty table they come out 1 to 15 again, in the same order.</p>
+<blockquote>
+<p>&quot;The SQL you learned works here: SELECT, WHERE, ORDER BY, GROUP BY, JOIN, UPDATE, DELETE. Only small things change. In the Docker topic (09), you will start PostgreSQL in one command, and an app will talk to it.&quot;</p>
+</blockquote>
+<p><strong>No PostgreSQL laptop?</strong> Draw the comparison table on the board and run the LIKE / ILIKE example with the name cards: &quot;PostgreSQL rules: capitals count.&quot;</p>
+<h3 id="where-do-photos-go-10-min-bridge-to-topic-05">Where do photos go? (10 min, bridge to topic 05)</h3>
+<blockquote>
+<p>&quot;The cooperative now wants a photo of each farmer&#39;s crop, to see disease early. And scanned delivery receipts (PDF). And voice notes from farmers who don&#39;t write. Shall we put the photos <strong>inside</strong> the database?&quot;</p>
+</blockquote>
+<p>Let learners guess. Then:</p>
+<blockquote>
+<p>&quot;A database row is small, like one line in the register. A phone photo is big: hundreds or thousands of times bigger than a whole member row. A video is much bigger still. If we stuff photos into the register book, the book becomes too heavy to carry, slow to search, and slow to back up.
+So we do what the cooperative already does with maize. The sacks are <strong>not</strong> kept inside the register book. They are kept in the <strong>store room</strong>, the silo. Each sack has a <strong>label number</strong> painted on it. The register writes: &#39;Peter Phiri, M004, sack number 42, maize, 22 December&#39;. To find the sack, read the register, then walk to the store and look for label 42.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cooperative</th>
+<th>Computer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Register book</td>
+<td>Database (<code>coop.db</code>)</td>
+</tr>
+<tr>
+<td>Store room / silo</td>
+<td><strong>Storage bucket</strong> (topic 05)</td>
+</tr>
+<tr>
+<td>Sack</td>
+<td>The photo file</td>
+</tr>
+<tr>
+<td>Label number painted on the sack</td>
+<td>The file&#39;s <strong>key</strong>, like <code>farmers/M004/2026-12-22-maize.jpg</code></td>
+</tr>
+<tr>
+<td>Line in the register with the label number</td>
+<td>A row in a <strong>photos</strong> table</td>
+</tr>
+</tbody></table>
+</div><p>On the board, the table we will make in topic 05 (SQLite):</p>
+<pre><code class="language-sql">CREATE TABLE photos (
+  photo_id   INTEGER PRIMARY KEY,
+  member_no  TEXT NOT NULL REFERENCES members(member_no),
+  object_key TEXT NOT NULL UNIQUE,
+  taken_on   TEXT,
+  crop       TEXT,
+  note       TEXT
+);
+
+INSERT INTO photos (member_no, object_key, taken_on, crop, note)
+VALUES (&#39;M004&#39;, &#39;farmers/M004/2026-12-22-maize.jpg&#39;, &#39;2026-12-22&#39;, &#39;maize&#39;, &#39;Leaves turning yellow&#39;);
+</code></pre>
+<blockquote>
+<p>&quot;One member, many photos: one-to-many again, with a foreign key. The photo itself lives in the bucket called <code>coop-photos</code>. The database only keeps its key, its &#39;label number&#39;. Next topic: we build the store room.&quot;</p>
+</blockquote>
+<h3 id="project-groups-35-min-continue-as-homework-or-in-an-extra-session">Project (groups, 35 min; continue as homework or in an extra session)</h3>
+<p>Each group chooses one project from their lives. They design on paper first, then build in DB Browser in a new file (e.g. <code>Documents/coop/market.db</code>).</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Table 1 (the &quot;one&quot;)</th>
+<th>Table 2 (the &quot;many&quot;)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Market sales</strong> (from the spreadsheet topic)</td>
+<td><code>crops</code> (crop_id, name, unit)</td>
+<td><code>sales</code> (sale_id, sale_date, crop_id, kg, price_per_kg, buyer)</td>
+</tr>
+<tr>
+<td><strong>Cooperative deliveries</strong></td>
+<td><code>members</code> (use coop.db)</td>
+<td><code>deliveries</code> (delivery_id, member_no, delivered_on, crop, kg, grade)</td>
+</tr>
+<tr>
+<td><strong>Water points</strong></td>
+<td><code>water_points</code> (point_id, name, village, working)</td>
+<td><code>repairs</code> (repair_id, point_id, repaired_on, problem, cost)</td>
+</tr>
+<tr>
+<td><strong>School fees</strong></td>
+<td><code>pupils</code> (pupil_no, full_name, class, guardian_phone)</td>
+<td><code>fee_payments</code> (payment_id, pupil_no, paid_on, amount, method)</td>
+</tr>
+</tbody></table>
+</div><p><strong>Every project must have:</strong></p>
+<ol>
+<li>Two tables, each with a primary key.</li>
+<li>A foreign key from the &quot;many&quot; table to the &quot;one&quot; table.</li>
+<li>At least three rules: <code>NOT NULL</code>, a <code>CHECK</code> (e.g. <code>kg &gt; 0</code>, <code>method IN (...)</code>, <code>working IN (0, 1)</code>), and <code>UNIQUE</code> or a foreign key.</li>
+<li>Dates as <code>YYYY-MM-DD</code>; phones as TEXT.</li>
+<li>At least 5 rows in the first table and 10 in the second.</li>
+<li>Five saved queries that answer real questions, including at least one <code>GROUP BY</code> and one <code>JOIN</code>. Keep them in <strong>Execute SQL</strong> and save them with the <strong>Save SQL file</strong> button (as <code>project-queries.sql</code>).</li>
+<li>A backup copy with the date in its name.</li>
+</ol>
+<p><strong>Example for market sales</strong> (works in SQLite; groups can copy and extend):</p>
+<pre><code class="language-sql">CREATE TABLE crops (
+  crop_id INTEGER PRIMARY KEY,
+  name    TEXT NOT NULL UNIQUE,
+  unit    TEXT NOT NULL DEFAULT &#39;kg&#39;
+);
+
+CREATE TABLE sales (
+  sale_id      INTEGER PRIMARY KEY,
+  sale_date    TEXT NOT NULL,
+  crop_id      INTEGER NOT NULL REFERENCES crops(crop_id),
+  kg           REAL NOT NULL CHECK (kg &gt; 0),
+  price_per_kg INTEGER NOT NULL CHECK (price_per_kg &gt; 0),
+  buyer        TEXT
+);
+
+INSERT INTO crops (name) VALUES (&#39;maize&#39;), (&#39;beans&#39;), (&#39;tomatoes&#39;);
+
+INSERT INTO sales (sale_date, crop_id, kg, price_per_kg, buyer) VALUES
+(&#39;2026-12-05&#39;, 1, 50,  40, &#39;Village shop&#39;),
+(&#39;2026-12-05&#39;, 2, 20,  90, &#39;School kitchen&#39;),
+(&#39;2026-12-12&#39;, 3, 15,  60, &#39;Market trader&#39;),
+(&#39;2026-12-12&#39;, 1, 100, 40, &#39;Miller&#39;),
+(&#39;2026-12-19&#39;, 2, 10,  95, &#39;Market trader&#39;);
+
+-- Money from each crop
+SELECT c.name, SUM(s.kg) AS total_kg, SUM(s.kg * s.price_per_kg) AS money
+FROM sales AS s
+JOIN crops AS c ON s.crop_id = c.crop_id
+GROUP BY c.name
+ORDER BY money DESC;
+</code></pre>
+<p>Result of the last query: <strong>maize 150.0 kg, 6000.0</strong>; <strong>beans 30.0 kg, 2750.0</strong>; <strong>tomatoes 15.0 kg, 900.0</strong>. (They show <code>.0</code> because <code>kg</code> is REAL, a number with decimals. The prices are made-up practice numbers, not real market prices.)</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Name 2 differences between SQLite and PostgreSQL.&quot;</summary><div class="answer">Any two: one file vs server; one writer vs many users at once; no login vs user/password; TEXT dates vs real DATE; no BOOLEAN vs BOOLEAN; LIKE ignores capitals vs checks them; no ILIKE vs ILIKE; <code>7/0</code> gives NULL vs an error.</div></details></li><li><details class="qa"><summary>&quot;In PostgreSQL, how do you find <code>John Banda</code> by typing <code>john%</code>?&quot;</summary><div class="answer"><code>WHERE full_name ILIKE &#39;john%&#39;</code> (or <code>WHERE LOWER(full_name) LIKE &#39;john%&#39;</code>).</div></details></li><li><details class="qa"><summary>&quot;Which way works in both SQLite and PostgreSQL?&quot;</summary><div class="answer"><code>LOWER(full_name) LIKE &#39;john%&#39;</code></div></details></li><li><details class="qa"><summary>&quot;Do we keep crop photos inside the members table?&quot;</summary><div class="answer">No. The photo goes in a storage bucket; the database keeps its key in a photos table.</div></details></li><li><details class="qa"><summary>&quot;What is the &#39;label number&#39; of a photo called?&quot;</summary><div class="answer">Its key, e.g. <code>farmers/M004/2026-12-22-maize.jpg</code>.</div></details></li><li><details class="qa"><summary>&quot;One member, many photos: which column links them?&quot;</summary><div class="answer"><code>photos.member_no</code>, a foreign key to <code>members.member_no</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Finish the project. Bring the backup on a USB stick (or show it on the laptop).</li>
+<li>Practice exercises handout: do any set you did not finish; check with the answers at the end.</li>
+<li>Take 3 photos of your crops, animals or market stall with your phone. Keep them for topic 05. Think of a good name for each: who, date, what (<code>M004-2026-12-22-maize.jpg</code>).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Learner laptops with DB Browser and <code>coop.db</code></li>
+<li>Trainer laptop with <strong>PostgreSQL</strong> and <strong>pgAdmin 4</strong> installed (free, from postgresql.org; install before class, with internet or from a USB stick), projector if possible</li>
+<li>Paper for project designs; the row cards and string</li>
+<li>Assessment tasks and tick-sheet (from the overview), one copy per learner</li>
+<li>For the final check: <code>coop-test-flat.csv</code> on every laptop in <strong>Documents/coop</strong> (text in the overview), and the <strong>move script</strong> printed on cards</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (hands on): 5 quick SQL questions on coop.db, against the clock</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>PostgreSQL demo at the front (or on the board)</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>Talk: where do photos go? (bridge to topic 05)</td>
+</tr>
+<tr>
+<td>40-75 min</td>
+<td>Project work in groups (or practical test, if the project was done as homework)</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Groups show their database; check for understanding</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>PostgreSQL comparison: the board table plus the name cards played twice, &quot;SQLite rules&quot; and &quot;PostgreSQL rules&quot;.</li>
+<li>Photos: a real sack (or a paper bag) with a big number on it, kept in a &quot;store room&quot; corner; the register book has a line with that number. A learner must find the sack from the register line.</li>
+<li>Project: design both tables on paper (headings, types, rules, the string between them), fill 5 and 10 row cards, and write the 5 queries on paper with the answers worked out by hand.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The PostgreSQL commands and results in this session were tested on PostgreSQL 17. The pgAdmin menu steps were not tested: menu names can differ a little between pgAdmin versions.</li>
+<li><code>GENERATED ALWAYS AS IDENTITY</code> refuses a number you type yourself (<code>cannot insert a non-DEFAULT value into column &quot;contribution_id&quot;</code>). If you must keep the numbers from an old file, use <code>GENERATED BY DEFAULT AS IDENTITY</code> instead. For this course, let the database count.</li>
+<li>Do not install PostgreSQL on every learner laptop. It needs more setup and memory. One demo laptop is enough at this stage; in the Docker topic (09) it becomes easy to run.</li>
+<li>Keep the PostgreSQL password on paper with the trainer, not on the wall.</li>
+<li>If pgAdmin is slow on an old laptop, use <code>psql</code> instead; it is light.</li>
+<li>The Python library for PostgreSQL is <code>psycopg</code>. It uses <code>%s</code> placeholders instead of <code>?</code>, but the idea is the same: never glue values into SQL text.</li>
+<li>Celebrate the projects. A learner who can show &quot;total money per crop&quot; for their own market stall has learned the most important thing in this topic: <strong>the data answers my questions</strong>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.10" href="../../storage-buckets/step-1/"><span>I can do this. Next: <b>Where do files live?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-9/">Back to From spreadsheet to database</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Card: Water-Point Log App · Apps</title>
+<meta name="description" content="Build Card: Water-Point Log App. A help page for Apps.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../apps/">Apps</a></nav><h1>Build Card: Water-Point Log App</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Tick each box ☐ when it is done.</p>
+<blockquote>
+<p>One line for every check of a borehole, tap or well.
+Same names. Same 3 words: <strong>Working · Slow · Broken</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="a-good-note-answers">A good note answers</h2>
+<p><strong>What did you SEE?</strong> · <strong>What did you HEAR?</strong> · <strong>What did you DO?</strong></p>
+<p>Example:</p>
+<blockquote>
+<p><em>Many pumps needed before water comes. Handle is loose. Told the committee.</em></p>
+</blockquote>
+<hr>
+<h2 id="step-1-new-project">Step 1: New project</h2>
+<p>☐ Open <strong>ai2.appinventor.mit.edu</strong></p>
+<p>☐ <strong>Projects → Start new project</strong> → name: <code>WaterPointLog</code></p>
+<p>☐ Click <strong>Screen1</strong>. Set <strong>Title</strong>: <code>Water Point Log</code></p>
+<hr>
+<h2 id="step-2-add-the-parts-designer">Step 2: Add the parts (Designer)</h2>
+<p>Drag in, top to bottom. Then <strong>Rename</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Part</th>
+<th>New name</th>
+<th>Set this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>☐</td>
+<td>Label</td>
+<td><code>LabelNow</code></td>
+<td>FontSize <strong>20</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Spinner</td>
+<td><code>SpinnerPoint</code></td>
+<td>ElementsFromString: <code>Borehole 1,Borehole 2,Village tap,School well,Water kiosk</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Spinner</td>
+<td><code>SpinnerStatus</code></td>
+<td>ElementsFromString: <code>Working,Slow,Broken</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>TextBox</td>
+<td><code>TextBoxChecker</code></td>
+<td>Hint: <code>Who checked? (name or initials)</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>TextBox</td>
+<td><code>TextBoxNote</code></td>
+<td>Hint: <code>What did you see?</code> · <strong>MultiLine</strong> ✓ · Height <strong>120 pixels</strong> · Width <strong>Fill parent</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Button</td>
+<td><code>ButtonSave</code></td>
+<td>Text: <code>SAVE CHECK</code> · FontSize <strong>20</strong> · Width <strong>Fill parent</strong> · <strong>Green</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Button</td>
+<td><code>ButtonClear</code></td>
+<td>Text: <code>Clear</code> · <strong>Light gray</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Label</td>
+<td><code>LabelCount</code></td>
+<td>Text: <code>Checks: 0</code></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>ListView</td>
+<td><code>ListViewLog</code></td>
+<td>Height <strong>Fill parent</strong></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Clock <em>(Sensors)</em></td>
+<td><code>Clock1</code></td>
+<td>TimerInterval <strong>1000</strong> · TimerEnabled ✓</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>TinyDB <em>(Storage)</em></td>
+<td><code>TinyDB1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Notifier</td>
+<td><code>Notifier1</code></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>☐ Connect the phone: <strong>Connect → AI Companion</strong> → scan the QR code.</p>
+<hr>
+<h2 id="step-3-the-list-blocks">Step 3: The list (Blocks)</h2>
+<p>☐ <strong>Variables</strong> → <code>initialize global checks to</code> → <strong>Lists</strong> → <code>create empty list</code></p>
+<pre><code>initialize global checks to  create empty list
+</code></pre>
+<hr>
+<h2 id="step-4-the-live-clock">Step 4: The live clock</h2>
+<p>☐</p>
+<pre><code>when Clock1.Timer
+do  set LabelNow.Text to  call Clock1.FormatDateTime
+                               instant  call Clock1.Now
+                               pattern  &quot;dd/MM/yyyy HH:mm&quot;
+</code></pre>
+<blockquote>
+<p><strong>MM</strong> = month. <strong>mm</strong> = minutes. Capitals matter!</p>
+</blockquote>
+<p>☐ Look at the phone. Does the time change every minute?</p>
+<p>☐ Is the phone&#39;s own clock correct?</p>
+<hr>
+<h2 id="step-5-show-the-list-a-procedure">Step 5: Show the list (a procedure)</h2>
+<p>☐ <strong>Procedures</strong> → <code>to procedure do</code> → rename: <code>refreshList</code></p>
+<pre><code>to refreshList
+do  set ListViewLog.Elements to  get global checks
+    set LabelCount.Text to  join &quot;Checks: &quot;  length of list  list get global checks
+</code></pre>
+<hr>
+<h2 id="step-6-save-button">Step 6: SAVE button</h2>
+<p>☐</p>
+<pre><code>when ButtonSave.Click
+do  if  and  compare texts  SpinnerStatus.Selection  ≠  &quot;Working&quot;
+             is empty  trim  TextBoxNote.Text
+    then  call Notifier1.ShowAlert  notice &quot;Slow or broken? Please write what you saw&quot;
+    else  insert list item  list   get global checks
+                            index  1
+                            item   join  LabelNow.Text
+                                         &quot; | &quot;
+                                         SpinnerPoint.Selection
+                                         &quot; | &quot;
+                                         SpinnerStatus.Selection
+                                         &quot; | &quot;
+                                         TextBoxChecker.Text
+                                         &quot; | &quot;
+                                         TextBoxNote.Text
+          call TinyDB1.StoreValue  tag &quot;waterlog&quot;  valueToStore get global checks
+          call refreshList
+          set TextBoxNote.Text to &quot;&quot;
+          call Notifier1.ShowAlert  notice &quot;Check saved&quot;
+</code></pre>
+<blockquote>
+<p><code>and</code> is in <strong>Logic</strong>. Click the <code>=</code> on <code>compare texts</code> to choose <code>≠</code>.
+<code>join</code> needs <strong>9</strong> slots. Click its blue <strong>gear</strong> to add more.
+<code>index 1</code> puts the <strong>newest check on top</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="step-7-load-when-the-app-opens">Step 7: Load when the app opens</h2>
+<p>☐</p>
+<pre><code>when Screen1.Initialize
+do  set global checks to  call TinyDB1.GetValue
+                               tag &quot;waterlog&quot;
+                               valueIfTagNotThere  create empty list
+    call refreshList
+</code></pre>
+<blockquote>
+<p>Tag <code>&quot;waterlog&quot;</code> must be the <strong>same</strong> in Step 6 and Step 7.</p>
+</blockquote>
+<hr>
+<h2 id="step-8-read-a-check-in-full">Step 8: Read a check in full</h2>
+<p>☐</p>
+<pre><code>when ListViewLog.AfterPicking
+do  call Notifier1.ShowMessageDialog
+         message     ListViewLog.Selection
+         title       &quot;Water point check&quot;
+         buttonText  &quot;OK&quot;
+</code></pre>
+<hr>
+<h2 id="step-9-clear-button">Step 9: Clear button</h2>
+<p>☐</p>
+<pre><code>when ButtonClear.Click
+do  set TextBoxNote.Text to &quot;&quot;
+</code></pre>
+<blockquote>
+<p>Clear only empties the typing box. Saved checks stay.</p>
+</blockquote>
+<hr>
+<h2 id="step-10-test">Step 10: Test</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>☐</th>
+<th>Test</th>
+<th>Should happen</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>☐</td>
+<td>Choose <strong>Broken</strong>, no note, press SAVE</td>
+<td>&quot;Slow or broken? Please write what you saw&quot;</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Choose <strong>Slow</strong>, type only spaces, press SAVE</td>
+<td>Same message</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Choose <strong>Working</strong>, no note, press SAVE</td>
+<td>&quot;Check saved&quot;</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Save 3 checks</td>
+<td>3 in the list, newest on top, &quot;Checks: 3&quot;</td>
+</tr>
+<tr>
+<td>☐</td>
+<td><strong>Connect → Reset Connection</strong>, connect again</td>
+<td>All 3 are still there</td>
+</tr>
+<tr>
+<td>☐</td>
+<td>Tap a check</td>
+<td>You can read all of it</td>
+</tr>
+</tbody></table>
+</div><p>☐ Back up: <strong>Projects → Export selected project (.aia) to my computer</strong></p>
+<hr>
+<h2 id="practice-checks">Practice checks</h2>
+<p>Type these, one at a time:</p>
+<ol>
+<li><strong>Borehole 2 · Working</strong> – (no note)</li>
+<li><strong>Borehole 2 · Slow</strong> – Many pumps needed before water comes. Handle is loose.</li>
+<li><strong>Borehole 2 · Broken</strong> – No water. Handle moves freely. Told the committee.</li>
+<li><strong>Village tap · Working</strong> – (no note)</li>
+</ol>
+<hr>
+<h2 id="extra-if-you-finish-early">Extra (if you finish early)</h2>
+<p>☐ Make the phone <strong>say</strong> &quot;Check saved&quot; (TextToSpeech).</p>
+<p>☐ Put SAVE and Clear <strong>side by side</strong> (HorizontalArrangement).</p>
+<p>☐ Make the Save button turn <strong>red</strong> when Broken is chosen (<code>when SpinnerStatus.AfterSelecting</code>, <code>set ButtonSave.BackgroundColor</code>).</p>
+<p>☐ Change all words to <strong>our language</strong>.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

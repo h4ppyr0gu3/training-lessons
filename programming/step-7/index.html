@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps in Python · Programming</title>
+<meta name="description" content="Step 7 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>First steps in Python</h1><p class="where">Step 7 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-current="page" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-09.jpg" width="1280" height="720" src="../../v/2-09-same-program-two-ways.mp4" aria-label="Same program, two ways"></video>
+<figcaption><strong>Same program, two ways</strong><span>2:23 · <a href="../../v/2-09-same-program-two-ways.mp4" download>Download, 2.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/2-10.jpg" width="1280" height="720" src="../../v/2-10-variables-and-types.mp4" aria-label="Variables and types"></video>
+<figcaption><strong>Variables and types</strong><span>2:38 · <a href="../../v/2-10-variables-and-types.mp4" download>Download, 2.9 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/2-11.jpg" width="1280" height="720" src="../../v/2-11-text-vs-numbers-in-code.mp4" aria-label="Text vs numbers in code"></video>
+<figcaption><strong>Text vs numbers in code</strong><span>2:29 · <a href="../../v/2-11-text-vs-numbers-in-code.mp4" download>Download, 2.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Read the <strong>market calculator</strong> in Python next to the same program in Scratch, and say which Python line matches which block.</li>
+<li>Open Thonny, type a program, save it in the <code>programs</code> folder and run it, with <strong>Run (F5)</strong> and from the terminal (<code>python market.py</code>).</li>
+<li>Use <code>print()</code> to show words and numbers.</li>
+<li>Use variables (labelled tins) in Python.</li>
+<li>Use <code>input()</code> to ask a question.</li>
+<li>Turn text into a number with <code>int()</code> and explain why <code>&quot;1&quot; + &quot;1&quot;</code> gives <code>&quot;11&quot;</code>.</li>
+<li>Use <code>type()</code> to see that <code>input()</code> gives text (a <strong>string</strong>), and see that <code>&quot;1&quot; + 1</code> is a <code>TypeError</code>.</li>
+<li>Read an error message and find the line with the mistake.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: Driver (types), Navigator (reads from the sheet), Checker (watches for pairs and capitals). Swap every exercise.</p>
+<p><strong>Step 0: The market calculator, two ways</strong> (whole group, 15 minutes)</p>
+<ol>
+<li><p>On one laptop, open the Scratch market calculator (<strong>File &gt; Load from your computer</strong> &gt; <code>Scratch-Projects</code>). Click the green flag. Type <code>2.5</code> and <code>120</code>. The cat says <strong>Total: 300</strong>.</p>
+</li>
+<li><p>Open Thonny (Start menu / Super key, type <code>thonny</code>, Enter). <strong>File &gt; Open</strong> &gt; your home folder &gt; <code>programs</code> &gt; <code>market.py</code> (the file from session 6). If it is not there, type it now and save it as <code>market.py</code> in <code>programs</code>:</p>
+<pre><code class="language-python">kg = float(input(&quot;How many kg? &quot;))
+price = float(input(&quot;Price per kg? &quot;))
+print(&quot;Total:&quot;, kg * price)
+</code></pre>
+</li>
+<li><p>Put the two side by side and read them together, one pair at a time:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Scratch (session 5)</th>
+<th>Python (today)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>when green flag clicked</code></td>
+<td>Press <strong>Run (F5)</strong>, or type <code>python market.py</code></td>
+<td>Start</td>
+</tr>
+<tr>
+<td><code>ask [How many kg?] and wait</code></td>
+<td><code>input(&quot;How many kg? &quot;)</code></td>
+<td><strong>Ask</strong> and wait for the answer</td>
+</tr>
+<tr>
+<td><code>set [kg] to (answer)</code></td>
+<td><code>kg = float(...)</code></td>
+<td>Put the answer in the tin <code>kg</code></td>
+</tr>
+<tr>
+<td><code>ask [Price per kg?] and wait</code> + <code>set [price] to (answer)</code></td>
+<td><code>price = float(input(&quot;Price per kg? &quot;))</code></td>
+<td>Ask, then put the answer in the tin <code>price</code></td>
+</tr>
+<tr>
+<td><code>((kg) * (price))</code></td>
+<td><code>kg * price</code></td>
+<td><strong>Think</strong>: multiply</td>
+</tr>
+<tr>
+<td><code>say (join [Total: ] ...)</code></td>
+<td><code>print(&quot;Total:&quot;, ...)</code></td>
+<td><strong>Tell</strong> the answer</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>Say: &quot;Only one thing is new: <code>float( )</code>. Scratch quietly turns <code>2.5</code> into a number for you. Python does not; it waits for us to ask. <code>float</code> means &#39;a number that can have a dot&#39;. In Step 5 we see what happens without it.&quot;</p>
+</blockquote>
+</li>
+<li><p><strong>Run it in Thonny:</strong> press <strong>F5</strong>. In the Shell at the bottom, type <code>2.5</code>, Enter, <code>120</code>, Enter:</p>
+<pre><code>How many kg? 2.5
+Price per kg? 120
+Total: 300.0
+</code></pre>
+<p>Ask: &quot;Scratch said <code>300</code>. Python says <code>300.0</code>. Why the <code>.0</code>?&quot; (We used <code>float</code>, a number with a dot, so Python shows the dot. It is the same amount.)</p>
+</li>
+<li><p><strong>Run it from the terminal:</strong> open the terminal, <code>cd programs</code>, then <code>python market.py</code> (Linux: <code>python3 market.py</code>). Same questions, same answer, in the terminal window. Use ↑ to run it again with the prices from your homework list.</p>
+</li>
+</ol>
+<blockquote>
+<p>Say: &quot;Run (F5) and <code>python market.py</code> do the same thing. Today we mostly press F5. At the end of the session, each group runs <strong>one</strong> of today&#39;s programs from the terminal.&quot;</p>
+</blockquote>
+<p><strong>Step 1: First program</strong></p>
+<ol>
+<li>In Thonny, click <strong>File &gt; New</strong>.</li>
+<li>In the top area type exactly:<pre><code class="language-python">print(&quot;Hello, my name is Amina&quot;)
+</code></pre>
+</li>
+<li>Click <strong>Run</strong> (green button) or press <strong>F5</strong>. Thonny asks you to save. Go to your <code>programs</code> folder, name it <code>hello.py</code>, click Save.</li>
+<li>In the Shell you see:<pre><code>Hello, my name is Amina
+</code></pre>
+</li>
+<li>Change the name to your own. Run again.</li>
+</ol>
+<p><strong>Step 2: Print numbers and sums</strong></p>
+<pre><code class="language-python">print(5 + 3)
+print(&quot;5 + 3&quot;)
+print(10 * 4)
+print(100 / 4)
+</code></pre>
+<p>Output:</p>
+<pre><code>8
+5 + 3
+40
+25.0
+</code></pre>
+<p>Ask: &quot;Why does the second line not do the sum?&quot; (It is in quotes, so it is text. Python just shows it.) &quot;Why <code>25.0</code>?&quot; (Dividing with <code>/</code> always gives a number with a dot in Python.) Learners met three kinds of division in Topic 0 Basic Maths; <code>//</code> and <code>%</code> come in session 9. Do not teach them today.</p>
+<p><strong>Step 3: Variables (tins)</strong></p>
+<pre><code class="language-python">goats = 12
+price = 50
+print(goats)
+goats = goats + 1
+print(goats)
+print(&quot;Goats:&quot;, goats)
+print(&quot;Value:&quot;, goats * price)
+</code></pre>
+<p>Output:</p>
+<pre><code>12
+13
+Goats: 13
+Value: 650
+</code></pre>
+<p>Use the tins: a learner changes the paper as each line runs.</p>
+<blockquote>
+<p>Note: <code>print(&quot;Goats:&quot;, goats)</code> puts a space between the two things automatically.</p>
+</blockquote>
+<p><strong>Step 4: input(), the program asks</strong></p>
+<p>Save as <code>greet.py</code>:</p>
+<pre><code class="language-python">name = input(&quot;What is your name? &quot;)
+print(&quot;Welcome,&quot;, name)
+</code></pre>
+<p>Run it. Click in the Shell, type your name, press <strong>Enter</strong>.</p>
+<pre><code>What is your name? Joseph
+Welcome, Joseph
+</code></pre>
+<p><strong>Step 5: The &quot;1&quot; + &quot;1&quot; surprise</strong></p>
+<p>Save as <code>add.py</code>:</p>
+<pre><code class="language-python">a = input(&quot;First number: &quot;)
+b = input(&quot;Second number: &quot;)
+print(a + b)
+</code></pre>
+<p>Run. Type <code>1</code> and <code>1</code>.</p>
+<pre><code>First number: 1
+Second number: 1
+11
+</code></pre>
+<p>Ask: &quot;Why 11?&quot; (Because <code>input()</code> gives text. Text <code>+</code> text <strong>joins</strong> them, like <code>&quot;1&quot; + &quot;1&quot; = &quot;11&quot;</code> on the Computer Basics cheat sheet.)</p>
+<p>Prove it: add this line at the end and run again.</p>
+<pre><code class="language-python">print(type(a))
+</code></pre>
+<pre><code>First number: 1
+Second number: 1
+11
+&lt;class &#39;str&#39;&gt;
+</code></pre>
+<p>Say: &quot;<code>str</code> is short for <strong>string</strong>. A string is Python&#39;s word for text. Whatever the person types, <code>input()</code> gives a string.&quot;</p>
+<p>Now try mixing text and a number. Type this in the Shell (after <code>&gt;&gt;&gt;</code>):</p>
+<pre><code class="language-python">&quot;1&quot; + 1
+</code></pre>
+<p>The last red line says:</p>
+<pre><code>TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre>
+<p>Say: &quot;<em>Concatenate</em> means <strong>join</strong>. Python can join text to text, or add a number to a number, but not mix them. We will see this error again in session 9.&quot;</p>
+<p>Fix it with <code>int()</code>:</p>
+<pre><code class="language-python">a = int(input(&quot;First number: &quot;))
+b = int(input(&quot;Second number: &quot;))
+print(a + b)
+</code></pre>
+<pre><code>First number: 1
+Second number: 1
+2
+</code></pre>
+<p>Now try <code>2.5</code> as an input. Error! <code>int()</code> only takes whole numbers. Change <code>int</code> to <code>float</code>:</p>
+<pre><code class="language-python">a = float(input(&quot;First number: &quot;))
+b = float(input(&quot;Second number: &quot;))
+print(a + b)
+</code></pre>
+<pre><code>First number: 2.5
+Second number: 1
+3.5
+</code></pre>
+<p><strong>Step 6: Errors are helpers</strong></p>
+<p>Type each broken line one at a time, run it, read the error, fix it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Broken line</th>
+<th>Error you see (last line)</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Print(&quot;Hello&quot;)</code></td>
+<td><code>NameError: name &#39;Print&#39; is not defined. Did you mean: &#39;print&#39;?</code></td>
+<td>Small <code>p</code>: <code>print(&quot;Hello&quot;)</code></td>
+</tr>
+<tr>
+<td><code>print(&quot;Hello)</code></td>
+<td><code>SyntaxError: unterminated string literal (detected at line 1)</code></td>
+<td>Close the quote: <code>print(&quot;Hello&quot;)</code></td>
+</tr>
+<tr>
+<td><code>print(&quot;Hello&quot;</code></td>
+<td><code>SyntaxError: &#39;(&#39; was never closed</code></td>
+<td>Close the bracket</td>
+</tr>
+<tr>
+<td><code>print(&quot;Age: &quot; + 30)</code></td>
+<td><code>TypeError: can only concatenate str (not &quot;int&quot;) to str</code></td>
+<td>Use a comma: <code>print(&quot;Age:&quot;, 30)</code></td>
+</tr>
+</tbody></table>
+</div><p>(These messages come from Python 3.12. Wording can differ a little between Python versions. Look for the key word: NameError, SyntaxError, TypeError. Session 9 has a full &quot;error museum&quot;.)</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: same program, two ways</strong> (open the Scratch market calculator on one laptop; point to the flip chart):</p>
+<blockquote>
+<p>&quot;Last week the cat asked &#39;How many kg?&#39;, then &#39;Price per kg?&#39;, and said the total. In session 6 you ran a file called <code>market.py</code> in the terminal and it did the same job. Today we see why. It is <strong>the same program</strong>, written two ways. Like a song you know, sung in a new language: the tune is the same, only the words change. You already know this program. Only the writing is new.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In Scratch we snapped blocks. Now we will <strong>type</strong> instructions, like grown-up programmers. The language is called <strong>Python</strong>. Python is a real language used by big companies, banks and scientists, and it is free.</p>
+<p>Python is very strict, like a mobile money PIN. Capital letters matter: <code>print</code> works, <code>Print</code> does not. Every bracket you open, you must close. Every quote you open, you must close. Think of a pair of shoes: one left, one right, always together.&quot;</p>
+</blockquote>
+<p><strong>Thonny tour:</strong></p>
+<blockquote>
+<p>&quot;The big white area at the top is where we write the program, like writing a letter. The area at the bottom, called <strong>Shell</strong>, is where the computer answers us. The green <strong>Run</strong> button (or the F5 key) tells the computer to follow our program.&quot;</p>
+</blockquote>
+<p><strong>Variables:</strong></p>
+<blockquote>
+<p>&quot;Remember the tins? In Python we make a tin by writing the label, then <code>=</code>, then the thing to put inside. <code>goats = 12</code> means: take a tin, write <code>goats</code> on it, put 12 inside. Remember, <code>=</code> means <strong>put into</strong>.&quot;</p>
+</blockquote>
+<p><strong>Text vs number:</strong></p>
+<blockquote>
+<p>&quot;In Computer Basics we learned that <code>&quot;1&quot;</code> with quotes is <strong>text</strong> and <code>1</code> without quotes is a <strong>number</strong>. Python is the same. A phone number is text. A price is a number.</p>
+<p>Here is a trap: <code>input()</code> always gives you <strong>text</strong>, even if the person types a number. It is like a market trader who writes every price on a paper slip. The slip says &#39;50&#39;, but it is just a paper. To do maths, we must turn the paper into real money. In Python we use <code>int()</code> for whole numbers and <code>float()</code> for numbers with a dot, like 2.5.&quot;</p>
+</blockquote>
+<p><strong>Errors:</strong></p>
+<blockquote>
+<p>&quot;When Python does not understand, it shows red writing. This is not the computer being angry. It is the computer saying &#39;I did not understand line 3&#39;. Look for the <strong>line number</strong>, go to that line, check the pairs and the capitals.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What does <code>print(&quot;5 + 5&quot;)</code> show? And <code>print(5 + 5)</code>?</li>
+</ol>
+</summary><div class="answer"><code>5 + 5</code> (text) and <code>10</code> (number).</div></details></li><li><details class="qa"><summary><ol start="2">
+<li><code>x = 7</code>, then <code>x = x + 3</code>. What is in <code>x</code>?</li>
+</ol>
+</summary><div class="answer">10</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>Why does <code>input()</code> + <code>input()</code> give <code>11</code> when you type 1 and 1?</li>
+</ol>
+</summary><div class="answer"><code>input()</code> gives text; text + text joins the pieces.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>How do you fix it?</li>
+</ol>
+</summary><div class="answer">Wrap the input in <code>int()</code> (or <code>float()</code> for numbers with a dot).</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>What does <code>type(input(&quot;Age? &quot;))</code> say, whatever you type?</li>
+</ol>
+</summary><div class="answer"><code>&lt;class &#39;str&#39;&gt;</code>: <code>input()</code> always gives a string (text).</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>Practical: write a program that asks for your age and prints your age next year.</li>
+</ol>
+</summary><div class="answer"><code>age = int(input(&quot;Your age? &quot;))</code> then <code>print(&quot;Next year you will be&quot;, age + 1)</code></div></details></li><li><details class="qa"><summary><ol start="7">
+<li>Which Python line does the same job as Scratch&#39;s <code>say (join [Total: ] ((kg) * (price)))</code>?</li>
+</ol>
+</summary><div class="answer"><code>print(&quot;Total:&quot;, kg * price)</code></div></details></li><li><details class="qa"><summary><ol start="8">
+<li>Practical: run <code>greet.py</code> from the terminal.</li>
+</ol>
+</summary><div class="answer"><code>cd programs</code>, then <code>python greet.py</code> (Linux: <code>python3 greet.py</code>); the program asks the name in the terminal.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Run <code>market.py</code> with the 3 items from your session 5 homework list. Do the answers match what you worked out by hand?</li>
+<li>Copy the Python Cheat Sheet section 1-3 examples. Predict the output on paper <strong>before</strong> running.</li>
+<li>Write a program that asks for the number of chickens and the number of eggs per chicken per week, and prints the total eggs per week.</li>
+<li>No computer: write the program on paper and &quot;be Python&quot; with a family member as the user.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <strong>Thonny</strong> installed. Thonny is a free Python editor for beginners. The Windows and macOS installers from thonny.org include Python, so one install is enough. On Linux, install Thonny from the software centre or package manager (it uses the Python that is already on the computer). Download once, copy by USB.</li>
+<li>The <code>programs</code> folder each group made in session 6 (the terminal). If a laptop does not have it, make it now: open the terminal, <code>mkdir programs</code>.</li>
+<li>Each group&#39;s <strong>Scratch market calculator</strong> from session 5 (<code>group-name-market-calculator.sb3</code> in <code>Scratch-Projects</code>), or the trainer&#39;s copy on USB.</li>
+<li>Flip chart: the &quot;same program, two ways&quot; table (below), Scratch blocks on the left, Python lines on the right, each pair in the same colour.</li>
+<li>Printed Python Cheat Sheet and Terminal Cheat Sheet, one per learner.</li>
+<li>Labelled tins from session 3.</li>
+<li>Flip chart with the keys learners need: <code>( ) &quot; : = + - * /</code> and where to find them (Shift for <code>( ) &quot; : + *</code>).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-15 min</td>
+<td>Warm-up: <strong>same program, two ways</strong>: the market calculator in Scratch and in Python; run it in Thonny and from the terminal</td>
+</tr>
+<tr>
+<td>15-22 min</td>
+<td>Thonny tour, first line <code>print(&quot;Hello&quot;)</code></td>
+</tr>
+<tr>
+<td>22-35 min</td>
+<td>Variables: tins in Python</td>
+</tr>
+<tr>
+<td>35-55 min</td>
+<td><code>input()</code>: the program asks a question</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Text vs number: the <code>&quot;1&quot; + &quot;1&quot;</code> surprise, <code>type()</code>, and <code>int()</code></td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Errors are helpers: fix 3 broken lines</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ol>
+<li>Write programs on paper. One learner is &quot;Python&quot;: they read each line and do exactly what it says, writing the &quot;output&quot; on a second paper.</li>
+<li>Use the tins for variables. Use a paper slip for <code>input()</code>: the &quot;user&quot; writes their answer on a slip and hands it to &quot;Python&quot;. Show that the slip is text: two slips &quot;1&quot; and &quot;1&quot; placed side by side read &quot;11&quot;.</li>
+<li>For <code>int()</code>: exchange the slip for real beans/counters. Now you can add them: 1 bean + 1 bean = 2 beans.</li>
+<li>Error game: the trainer writes lines with mistakes on the board; groups race to find them.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Before class, practise finding <code>&quot;</code> <code>(</code> <code>)</code> <code>:</code> on these laptops. Keyboard layouts differ.</li>
+<li>Thonny&#39;s Shell shows <code>&gt;&gt;&gt;</code>. Learners can also type one line there and press Enter to try it out quickly. Good for quick tests, but programs must be written in the top area and saved.</li>
+<li>When the program waits for <code>input()</code>, learners often think it is &quot;stuck&quot;. Tell them: &quot;The cursor is blinking in the Shell. It is waiting for you to type and press Enter.&quot;</li>
+<li>Use names and numbers from the learners&#39; lives: goats, maize bags, local currency, litres of milk.</li>
+<li>Do not teach f-strings yet. Commas in <code>print()</code> are enough for now.</li>
+<li>Celebrate the first red error: &quot;Good! Now you are a real programmer.&quot;</li>
+<li>Keep the Scratch and Python market calculators side by side on the flip chart for the next sessions. In session 10 this same program grows into <strong>market calculator v2</strong>.</li>
+<li>Learners who type into the wrong window: Thonny&#39;s Shell shows <code>&gt;&gt;&gt;</code>; the terminal shows the prompt with the folder (<code>PS C:\Users\...&gt;</code> or <code>...$</code>). Programs run from the <strong>terminal</strong> start with <code>python</code>; lines tried in Thonny&#39;s <strong>Shell</strong> do not.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.7" href="../../programming/step-8/"><span>I can do this. Next: <b>If, loops and lists</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-6/">Back to The terminal</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

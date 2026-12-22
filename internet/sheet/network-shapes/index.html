@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Shapes · How the Internet Works</title>
+<meta name="description" content="Network Shapes. A help page for How the Internet Works.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../internet/">How the Internet Works</a></nav><h1>Network Shapes</h1></header><main id="main" class="lesson"><div class="prose sheet"><h2 id="the-three-boxes">The three boxes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Box</th>
+<th>Its job</th>
+<th>Remember</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Switch</strong></td>
+<td>Joins devices <strong>inside one</strong> network, by cable</td>
+<td>Sends to the right socket only</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>Joins <strong>one network to another</strong></td>
+<td>The way out to the internet</td>
+</tr>
+<tr>
+<td><strong>Access point</strong></td>
+<td>Turns a cable into <strong>Wi-Fi</strong></td>
+<td>For phones and laptops without a cable</td>
+</tr>
+</tbody></table>
+</div><p>Your home Wi-Fi box is usually all three in one.</p>
+<p><strong>From a phone at school to the internet:</strong></p>
+<pre><code>phone  ~ ~ ~  access point ───  switch  ───  router  ───  internet
+       Wi-Fi               cable        cable        cable
+</code></pre>
+<h2 id="the-shapes-topology">The shapes (topology)</h2>
+<p><strong>Star</strong>: one switch in the middle. Most rooms use this.</p>
+<pre><code>  PC      PC
+    \    /
+PC ─ SWITCH ─ PC
+    /    \
+  PC      PC
+</code></pre>
+<p><strong>Tree</strong>: stars joined together. Good for a school with many rooms.</p>
+<pre><code>            router
+              │
+         main switch
+         /         \
+     switch       switch
+     / | \       / | | \
+   PC PC PC    PC PC PC PC
+    office       classroom
+</code></pre>
+<p><strong>Mesh</strong>: many links, so there is another road if one breaks. The internet&#39;s big routers use it.</p>
+<pre><code> R ─── R ─── R
+ │ \   │   / │
+ │   \ │ /   │
+ R ─── R ─── R
+</code></pre>
+<p><strong>Bus</strong> (old): one long cable.</p>
+<pre><code> PC    PC    PC
+ │     │     │
+═══════════════════
+    │     │
+    PC    PC
+</code></pre>
+<p><strong>Ring</strong> (old): a circle.</p>
+<pre><code> PC ─── PC ─── PC
+ │             │
+ PC ─── PC ─── PC
+</code></pre>
+<h2 id="what-stops-when-something-breaks">What stops when something breaks?</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>One cable breaks</th>
+<th>The middle box breaks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Star</strong></td>
+<td>Only that computer</td>
+<td>Everybody on that switch</td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>One computer, or one room</td>
+<td>One room, or the links between rooms</td>
+</tr>
+<tr>
+<td><strong>Mesh</strong></td>
+<td>Nobody: messages take another road</td>
+<td>There is no single middle box</td>
+</tr>
+<tr>
+<td><strong>Bus</strong></td>
+<td>Everybody</td>
+<td>There is no middle box</td>
+</tr>
+<tr>
+<td><strong>Ring</strong> (simple)</td>
+<td>Everybody</td>
+<td>There is no middle box</td>
+</tr>
+</tbody></table>
+</div><p><strong>Single point of failure</strong> = one part that can stop everything. Keep a spare.</p>
+<h2 id="how-many-cables-for-6-computers">How many cables for 6 computers?</h2>
+<ul>
+<li>Star: <strong>6</strong></li>
+<li>Full mesh, everyone joined to everyone: <strong>15</strong> (6 × 5 ÷ 2)</li>
+</ul>
+<h2 id="my-network">My network</h2>
+<p>Draw your home or school here. Circle the router. Put a star next to the single point of failure.</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

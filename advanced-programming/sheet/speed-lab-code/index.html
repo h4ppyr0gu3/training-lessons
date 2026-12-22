@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed Lab Code · Speed and Big O</title>
+<meta name="description" content="Speed Lab Code. A help page for Speed and Big O.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../advanced-programming/">Speed and Big O</a></nav><h1>Speed Lab Code</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>All the Python scripts for Topic 11. Each one runs with plain Python 3 (Thonny is fine). <strong>No internet and no extra installs.</strong></p>
+<p><strong>Trainer:</strong> copy each script into its own file, with exactly the name shown, into a folder called <code>speed-lab</code>. Put the folder on the USB stick and on every laptop. Run <code>make_records.py</code> first: the other scripts that read <code>coop_records.csv</code> need it. Run <code>index_demo.py</code> before <code>n_plus_one.py</code>.</p>
+<p>The fixed <code>random.seed(...)</code> in each script means every laptop makes the same data and gets the same answers. Only the <strong>times</strong> change from laptop to laptop. The times shown in the lesson plans are from <strong>our test laptop</strong>; yours will differ, but the pattern (×2, ×4) will not.</p>
+<p><strong>Two ways to run a script:</strong> press the green ▶ in Thonny, or run it from the terminal (Programming session 6). In the terminal, go into the folder first, then run it (Linux: <code>python3</code> instead of <code>python</code>):</p>
+<pre><code>cd Documents
+cd speed-lab
+python find_duplicates_slow.py
+</code></pre>
+<p>Press ↑ to run the same command again, and Ctrl+C to stop a run that takes too long. The scripts read and write files (<code>coop_records.csv</code>, <code>coop_big.db</code>) in the folder you run them from, so always run them <strong>inside</strong> <code>speed-lab</code>.</p>
+<p>(The fixed capstone script, <code>find_duplicates_fast.py</code>, is not on this sheet. Learners write it themselves in session 9. It is in the session 9 answer key.)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Session</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>count_steps.py</code></td>
+<td>1</td>
+<td>Steps for O(1), O(n), O(n²)</td>
+</tr>
+<tr>
+<td><code>nested_and_hidden.py</code></td>
+<td>3</td>
+<td>Loop in a loop vs hidden loop vs set</td>
+</tr>
+<tr>
+<td><code>hidden_index.py</code></td>
+<td>3</td>
+<td><code>list.index()</code> in a loop vs a dictionary</td>
+</tr>
+<tr>
+<td><code>search_race.py</code></td>
+<td>4</td>
+<td>Linear vs binary search at 1,000 / 100,000 / 1,000,000</td>
+</tr>
+<tr>
+<td><code>sort_race.py</code></td>
+<td>5</td>
+<td>Bubble sort vs <code>sorted()</code></td>
+</tr>
+<tr>
+<td><code>make_records.py</code></td>
+<td>6</td>
+<td>Makes the 50,000 co-op records</td>
+</tr>
+<tr>
+<td><code>dict_demo.py</code></td>
+<td>6</td>
+<td>Group members by phone with a dictionary</td>
+</tr>
+<tr>
+<td><code>timeit_demo.py</code></td>
+<td>6</td>
+<td><code>timeit</code>: list vs set</td>
+</tr>
+<tr>
+<td><code>index_demo.py</code></td>
+<td>7</td>
+<td>SQLite index, <code>EXPLAIN QUERY PLAN</code>, before and after</td>
+</tr>
+<tr>
+<td><code>n_plus_one.py</code></td>
+<td>7</td>
+<td>Query inside a loop vs one <code>GROUP BY</code></td>
+</tr>
+<tr>
+<td><code>recursion_basics.py</code></td>
+<td>8</td>
+<td>Recursion with a stopping rule; Fibonacci with a loop</td>
+</tr>
+<tr>
+<td><code>fib.py</code></td>
+<td>8</td>
+<td>Naive Fibonacci vs <code>lru_cache</code></td>
+</tr>
+<tr>
+<td><code>measure_parts.py</code></td>
+<td>9</td>
+<td>Time each part; find the slow one</td>
+</tr>
+<tr>
+<td><code>find_duplicates_slow.py</code></td>
+<td>9</td>
+<td>The capstone&#39;s slow script</td>
+</tr>
+</tbody></table>
+</div><h2 id="count_stepspy">count_steps.py</h2>
+<pre><code class="language-python"># count_steps.py
+# Count the steps three different jobs take as the list grows.
+
+def total_sacks(sacks):
+    steps = 0
+    total = 0
+    for s in sacks:          # look at every sack once
+        total = total + s
+        steps = steps + 1
+    return steps
+
+def compare_every_pair(sacks):
+    steps = 0
+    for a in sacks:          # every sack...
+        for b in sacks:      # ...against every sack
+            steps = steps + 1
+    return steps
+
+def top_sack(sacks):
+    steps = 1                # just take sacks[0]
+    return steps
+
+for n in [10, 20, 40, 80]:
+    sacks = list(range(n))
+    print(&quot;n =&quot;, n,
+          &quot;| top sack:&quot;, top_sack(sacks),
+          &quot;| total:&quot;, total_sacks(sacks),
+          &quot;| every pair:&quot;, compare_every_pair(sacks))
+</code></pre>
+<h2 id="nested_and_hiddenpy">nested_and_hidden.py</h2>
+<pre><code class="language-python"># nested_and_hidden.py
+# Three ways to find members who are on BOTH the maize list and the goat list.
+import random
+import time
+
+random.seed(1)
+
+def make_lists(n):
+    maize = random.sample(range(1, 10 * n), n)
+    goats = random.sample(range(1, 10 * n), n)
+    return maize, goats
+
+def both_nested(maize, goats):          # a loop you can see inside a loop
+    found = []
+    for m in maize:
+        for g in goats:
+            if m == g:
+                found.append(m)
+    return found
+
+def both_hidden(maize, goats):          # the inner loop is hidden in &quot;in&quot;
+    found = []
+    for m in maize:
+        if m in goats:                  # &#39;in&#39; on a list checks one by one
+            found.append(m)
+    return found
+
+def both_set(maize, goats):             # a set answers in one look
+    goat_set = set(goats)
+    found = []
+    for m in maize:
+        if m in goat_set:
+            found.append(m)
+    return found
+
+for n in [1_000, 2_000, 4_000]:
+    maize, goats = make_lists(n)
+    print(&quot;n =&quot;, n)
+    for job in [both_nested, both_hidden, both_set]:
+        start = time.perf_counter()
+        answer = job(maize, goats)
+        seconds = time.perf_counter() - start
+        print(&quot;   &quot;, job.__name__.ljust(12), len(answer), &quot;found in&quot;,
+              round(seconds, 4), &quot;s&quot;)
+</code></pre>
+<h2 id="hidden_indexpy">hidden_index.py</h2>
+<pre><code class="language-python"># hidden_index.py
+# list.index() is a hidden loop: it walks the list until it finds the name.
+import time
+
+crops = [&quot;crop&quot; + str(i) for i in range(20_000)]     # names of 20,000 crops
+prices = [i % 500 + 50 for i in range(20_000)]       # their prices, same order
+sales = list(reversed(crops))                        # one sale of each crop
+
+start = time.perf_counter()
+total = 0
+for crop in sales:
+    place = crops.index(crop)          # hidden loop: walk the list to find it
+    total = total + prices[place]
+print(&quot;with list.index():&quot;, total, round(time.perf_counter() - start, 3), &quot;s&quot;)
+
+price_of = {}                          # crop name -&gt; price, built once
+for i in range(len(crops)):
+    price_of[crops[i]] = prices[i]
+start = time.perf_counter()
+total = 0
+for crop in sales:
+    total = total + price_of[crop]     # one look in a dictionary
+print(&quot;with a dictionary:&quot;, total, round(time.perf_counter() - start, 4), &quot;s&quot;)
+</code></pre>
+<h2 id="search_racepy">search_race.py</h2>
+<pre><code class="language-python"># search_race.py
+# Linear search vs binary search on sorted lists of sack numbers.
+import time
+
+def linear_search(items, target):
+    steps = 0
+    for i in range(len(items)):
+        steps = steps + 1
+        if items[i] == target:
+            return i, steps
+    return -1, steps
+
+def binary_search(items, target):       # items MUST be sorted
+    low = 0
+    high = len(items) - 1
+    steps = 0
+    while low &lt;= high:
+        steps = steps + 1
+        middle = (low + high) // 2      # whole-number division from Topic 0
+        if items[middle] == target:
+            return middle, steps
+        elif items[middle] &lt; target:
+            low = middle + 1            # throw away the left half
+        else:
+            high = middle - 1           # throw away the right half
+    return -1, steps
+
+for n in [1_000, 100_000, 1_000_000]:
+    sacks = list(range(0, 2 * n, 2))    # sorted: 0, 2, 4, 6, ...
+    target = sacks[-1]                  # the last sack: worst case for linear
+
+    start = time.perf_counter()
+    place, lin_steps = linear_search(sacks, target)
+    lin_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    place2, bin_steps = binary_search(sacks, target)
+    bin_time = time.perf_counter() - start
+
+    assert place == place2              # both must give the same answer
+    print(&quot;n =&quot;, n)
+    print(&quot;   linear:&quot;, lin_steps, &quot;steps,&quot;, round(lin_time * 1000, 3), &quot;ms&quot;)
+    print(&quot;   binary:&quot;, bin_steps, &quot;steps,&quot;, round(bin_time * 1000, 3), &quot;ms&quot;)
+</code></pre>
+<h2 id="sort_racepy">sort_race.py</h2>
+<pre><code class="language-python"># sort_race.py
+# Bubble sort (by hand, O(n squared)) against Python&#39;s sorted() (O(n log n)).
+import random
+import time
+
+random.seed(7)
+
+def bubble_sort(numbers):
+    items = list(numbers)               # work on a copy
+    n = len(items)
+    for end in range(n - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if items[i] &gt; items[i + 1]:
+                items[i], items[i + 1] = items[i + 1], items[i]   # swap
+                swapped = True
+        if not swapped:                 # no swaps: already in order, stop
+            break
+    return items
+
+for n in [1_000, 2_000, 4_000, 8_000]:
+    weights = [random.randint(20, 120) for _ in range(n)]   # sack weights, kg
+
+    start = time.perf_counter()
+    a = bubble_sort(weights)
+    bubble_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    b = sorted(weights)
+    sorted_time = time.perf_counter() - start
+
+    assert a == b                       # same answer, very different speed
+    print(&quot;n =&quot;, n, &quot;| bubble:&quot;, round(bubble_time, 3), &quot;s&quot;,
+          &quot;| sorted():&quot;, round(sorted_time * 1000, 3), &quot;ms&quot;)
+</code></pre>
+<h2 id="make_recordspy">make_records.py</h2>
+<pre><code class="language-python"># make_records.py
+# Makes 50,000 fake co-op member records and saves them to coop_records.csv.
+# The seed is fixed, so every laptop makes exactly the same file.
+import csv
+import random
+
+random.seed(2026)
+
+HOW_MANY = 50_000
+DOUBLE_SIGNUPS = 400   # people who signed up twice by mistake
+
+first_names = [&quot;Amina&quot;, &quot;Joseph&quot;, &quot;Grace&quot;, &quot;Peter&quot;, &quot;Fatuma&quot;, &quot;John&quot;, &quot;Mary&quot;,
+               &quot;Daniel&quot;, &quot;Esther&quot;, &quot;Moses&quot;, &quot;Ruth&quot;, &quot;Samuel&quot;, &quot;Agnes&quot;, &quot;David&quot;,
+               &quot;Halima&quot;, &quot;Isaac&quot;, &quot;Joyce&quot;, &quot;Musa&quot;, &quot;Rose&quot;, &quot;Thomas&quot;]
+last_names = [&quot;Okello&quot;, &quot;Tembo&quot;, &quot;Banda&quot;, &quot;Mwangi&quot;, &quot;Phiri&quot;, &quot;Odhiambo&quot;,
+              &quot;Mensah&quot;, &quot;Nkosi&quot;, &quot;Juma&quot;, &quot;Achieng&quot;, &quot;Moyo&quot;, &quot;Kamau&quot;, &quot;Bello&quot;,
+              &quot;Otieno&quot;, &quot;Zulu&quot;, &quot;Wanjiru&quot;, &quot;Mutua&quot;, &quot;Sesay&quot;, &quot;Kariuki&quot;, &quot;Ali&quot;]
+villages = [&quot;Riverside&quot;, &quot;Hillside&quot;, &quot;Valley&quot;, &quot;Lakeside&quot;, &quot;Market Town&quot;,
+            &quot;Upper Farm&quot;, &quot;Lower Farm&quot;, &quot;Borehole Corner&quot;]
+
+records = []
+used_phones = set()
+for i in range(1, HOW_MANY - DOUBLE_SIGNUPS + 1):
+    phone = &quot;07&quot; + str(random.randint(10_000_000, 99_999_999))
+    while phone in used_phones:          # every real person has their own phone
+        phone = &quot;07&quot; + str(random.randint(10_000_000, 99_999_999))
+    used_phones.add(phone)
+    records.append({
+        &quot;member_no&quot;: &quot;M&quot; + str(i).zfill(5),
+        &quot;full_name&quot;: random.choice(first_names) + &quot; &quot; + random.choice(last_names),
+        &quot;village&quot;: random.choice(villages),
+        &quot;phone&quot;: phone,
+        &quot;joined&quot;: &quot;20&quot; + str(random.randint(18, 26)) + &quot;-&quot;
+                  + str(random.randint(1, 12)).zfill(2) + &quot;-&quot;
+                  + str(random.randint(1, 28)).zfill(2),
+    })
+
+# Some people signed up a second time: same name, village and phone,
+# but a new member number.
+for person in random.sample(records, DOUBLE_SIGNUPS):
+    copy = dict(person)
+    copy[&quot;member_no&quot;] = &quot;M&quot; + str(len(records) + 1).zfill(5)
+    records.append(copy)
+
+random.shuffle(records)   # mix them so the copies are not all at the end
+
+with open(&quot;coop_records.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.DictWriter(f, fieldnames=[&quot;member_no&quot;, &quot;full_name&quot;,
+                                           &quot;village&quot;, &quot;phone&quot;, &quot;joined&quot;])
+    writer.writeheader()
+    writer.writerows(records)
+
+print(&quot;Saved&quot;, len(records), &quot;records to coop_records.csv&quot;)
+</code></pre>
+<h2 id="dict_demopy">dict_demo.py</h2>
+<pre><code class="language-python"># dict_demo.py
+# Group members by phone with a dictionary: which member numbers share a phone?
+import csv
+
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:
+    records = list(csv.DictReader(f))
+
+by_phone = {}                                   # phone -&gt; list of member numbers
+for record in records:
+    phone = record[&quot;phone&quot;]
+    if phone not in by_phone:                   # &#39;in&#39; on a dict: one look
+        by_phone[phone] = []
+    by_phone[phone].append(record[&quot;member_no&quot;])
+
+shared = 0
+for phone in by_phone:
+    members = by_phone[phone]
+    if len(members) &gt; 1:
+        shared = shared + 1
+        if shared &lt;= 3:                         # show only the first 3
+            print(phone, members)
+print(&quot;Phones used by more than one member number:&quot;, shared)
+</code></pre>
+<h2 id="timeit_demopy">timeit_demo.py</h2>
+<pre><code class="language-python"># timeit_demo.py
+# timeit runs a small piece of code many times and gives the total time.
+import timeit
+
+setup = &quot;&quot;&quot;
+phones_list = [str(700000000 + i) for i in range(100_000)]
+phones_set = set(phones_list)
+missing = &quot;999999999&quot;
+&quot;&quot;&quot;
+
+list_time = timeit.timeit(&quot;missing in phones_list&quot;, setup=setup, number=100)
+set_time = timeit.timeit(&quot;missing in phones_set&quot;, setup=setup, number=100)
+
+print(&quot;100 looks in a list of 100,000:&quot;, round(list_time * 1000, 3), &quot;ms&quot;)
+print(&quot;100 looks in a set  of 100,000:&quot;, round(set_time * 1000, 3), &quot;ms&quot;)
+print(&quot;The set was about&quot;, round(list_time / set_time), &quot;times faster&quot;)
+</code></pre>
+<h2 id="index_demopy">index_demo.py</h2>
+<pre><code class="language-python"># index_demo.py
+# A big contributions table: how fast is one member&#39;s total,
+# before and after we add an index?
+import random
+import sqlite3
+import time
+
+random.seed(11)
+
+db = sqlite3.connect(&quot;coop_big.db&quot;)
+db.execute(&quot;DROP TABLE IF EXISTS contributions&quot;)
+db.execute(&quot;&quot;&quot;
+CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL,
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+)&quot;&quot;&quot;)
+
+rows = []
+for i in range(500_000):
+    rows.append((
+        &quot;M&quot; + str(random.randint(1, 50_000)).zfill(5),
+        &quot;2026-&quot; + str(random.randint(1, 12)).zfill(2) + &quot;-&quot;
+                + str(random.randint(1, 28)).zfill(2),
+        random.choice([100, 200, 300, 500, 1000]),
+        random.choice([&quot;cash&quot;, &quot;mobile money&quot;]),
+    ))
+db.executemany(&quot;INSERT INTO contributions (member_no, paid_on, amount, method)&quot;
+               &quot; VALUES (?, ?, ?, ?)&quot;, rows)
+db.commit()
+print(&quot;Rows in contributions:&quot;, len(rows))
+
+QUERY = &quot;SELECT SUM(amount) FROM contributions WHERE member_no = ?&quot;
+ASK_FOR = [&quot;M&quot; + str(random.randint(1, 50_000)).zfill(5) for _ in range(100)]
+
+def show_plan():
+    for line in db.execute(&quot;EXPLAIN QUERY PLAN &quot; + QUERY, (&quot;M00001&quot;,)):
+        print(&quot;   plan:&quot;, line[-1])
+
+def time_100_lookups():
+    start = time.perf_counter()
+    for member in ASK_FOR:
+        db.execute(QUERY, (member,)).fetchone()
+    return time.perf_counter() - start
+
+print(&quot;BEFORE the index&quot;)
+show_plan()
+before = time_100_lookups()
+print(&quot;   100 member totals took&quot;, round(before, 3), &quot;s&quot;)
+
+db.execute(&quot;CREATE INDEX idx_contrib_member ON contributions(member_no)&quot;)
+
+print(&quot;AFTER the index&quot;)
+show_plan()
+after = time_100_lookups()
+print(&quot;   100 member totals took&quot;, round(after, 4), &quot;s&quot;)
+db.close()
+</code></pre>
+<h2 id="n_plus_onepy">n_plus_one.py</h2>
+<pre><code class="language-python"># n_plus_one.py
+# Total paid by every member: one query per member (N+1) vs one GROUP BY query.
+# Run index_demo.py first: it makes coop_big.db and adds the index.
+import sqlite3
+import time
+
+db = sqlite3.connect(&quot;coop_big.db&quot;)
+
+# The &quot;N+1&quot; way: 1 query to get the members, then 1 more query PER member.
+start = time.perf_counter()
+members = [row[0] for row in
+           db.execute(&quot;SELECT DISTINCT member_no FROM contributions&quot;)]
+totals_slow = {}
+for member in members:                          # a query inside a loop!
+    row = db.execute(&quot;SELECT SUM(amount) FROM contributions WHERE member_no = ?&quot;,
+                     (member,)).fetchone()
+    totals_slow[member] = row[0]
+slow = time.perf_counter() - start
+print(&quot;N+1 way:&quot;, len(members) + 1, &quot;queries,&quot;, round(slow, 3), &quot;s&quot;)
+
+# The one-trip way: ask the database to do all the totals at once.
+start = time.perf_counter()
+totals_fast = {}
+for member, total in db.execute(
+        &quot;SELECT member_no, SUM(amount) FROM contributions GROUP BY member_no&quot;):
+    totals_fast[member] = total
+fast = time.perf_counter() - start
+print(&quot;GROUP BY way: 1 query,&quot;, round(fast, 3), &quot;s&quot;)
+
+assert totals_slow == totals_fast               # same answers
+
+# SQLite lives inside our program, so each trip is short. A big database
+# (like PostgreSQL) is often on another computer: every trip then crosses
+# the network. If each trip costs just 2 ms (0.002 s) more:
+print(&quot;Over a network, N+1 would add about&quot;,
+      round((len(members) + 1) * 0.002), &quot;s; GROUP BY adds 0.002 s&quot;)
+db.close()
+</code></pre>
+<h2 id="recursion_basicspy">recursion_basics.py</h2>
+<pre><code class="language-python"># recursion_basics.py
+# A function that calls itself, with a smaller job each time.
+
+def count_down(n):
+    if n == 0:              # the stopping rule (base case)
+        print(&quot;Go to market!&quot;)
+        return
+    print(n)
+    count_down(n - 1)       # the same job, one smaller
+
+def people_in_front(queue):
+    if len(queue) == 0:     # nobody in front of me
+        return 0
+    return 1 + people_in_front(queue[1:])   # 1 + &quot;ask the next person&quot;
+
+def fib_loop(n):            # Fibonacci with a plain loop: O(n), no tree
+    a, b = 0, 1
+    for step in range(n):
+        a, b = b, a + b     # swap trick from session 5: both change at once
+    return a
+
+count_down(3)
+print(people_in_front([&quot;Amina&quot;, &quot;Joseph&quot;, &quot;Grace&quot;, &quot;Peter&quot;]))
+for i in range(10):
+    print(fib_loop(i), end=&quot; &quot;)
+print()
+print(fib_loop(100))
+</code></pre>
+<h2 id="fibpy">fib.py</h2>
+<pre><code class="language-python"># fib.py
+# Naive Fibonacci: the same small sums are worked out again and again.
+import time
+from functools import lru_cache
+
+calls = 0
+
+def fib(n):
+    global calls
+    calls = calls + 1
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+@lru_cache(maxsize=None)        # remember every answer we have worked out
+def fib_memo(n):
+    if n &lt; 2:
+        return n
+    return fib_memo(n - 1) + fib_memo(n - 2)
+
+for n in [10, 20, 25, 30, 32]:
+    calls = 0
+    start = time.perf_counter()
+    answer = fib(n)
+    seconds = time.perf_counter() - start
+    print(&quot;fib(&quot; + str(n) + &quot;) =&quot;, answer, &quot;|&quot;, calls, &quot;calls |&quot;,
+          round(seconds, 3), &quot;s&quot;)
+
+start = time.perf_counter()
+answer = fib_memo(30)
+seconds = time.perf_counter() - start
+print(&quot;fib_memo(30) =&quot;, answer, &quot;|&quot;, round(seconds * 1000, 3), &quot;ms&quot;)
+print(&quot;fib_memo(100) =&quot;, fib_memo(100))
+print(fib_memo.cache_info())
+</code></pre>
+<h2 id="measure_partspy">measure_parts.py</h2>
+<pre><code class="language-python"># measure_parts.py
+# A report with four parts. Which part is slow? Measure each one; don&#39;t guess.
+import csv
+import time
+
+t0 = time.perf_counter()
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:          # part 1: read
+    records = list(csv.DictReader(f))[:20_000]
+t1 = time.perf_counter()
+
+for r in records:                                         # part 2: tidy names
+    r[&quot;full_name&quot;] = r[&quot;full_name&quot;].strip().title()
+t2 = time.perf_counter()
+
+per_village = {}                                          # part 3: count
+for r in records:
+    per_village[r[&quot;village&quot;]] = per_village.get(r[&quot;village&quot;], 0) + 1
+t3 = time.perf_counter()
+
+seen = []                                                 # part 4: duplicates
+dups = []
+for r in records:
+    if r[&quot;phone&quot;] in seen:
+        dups.append(r[&quot;member_no&quot;])
+    else:
+        seen.append(r[&quot;phone&quot;])
+t4 = time.perf_counter()
+
+print(&quot;1 read file      :&quot;, round(t1 - t0, 3), &quot;s&quot;)
+print(&quot;2 tidy names     :&quot;, round(t2 - t1, 3), &quot;s&quot;)
+print(&quot;3 count villages :&quot;, round(t3 - t2, 3), &quot;s&quot;)
+print(&quot;4 find duplicates:&quot;, round(t4 - t3, 3), &quot;s&quot;)
+print(per_village)
+print(&quot;Duplicates:&quot;, len(dups))
+</code></pre>
+<h2 id="find_duplicates_slowpy">find_duplicates_slow.py</h2>
+<pre><code class="language-python"># find_duplicates_slow.py
+# Finds members who signed up twice (same phone number). It is correct, but slow.
+import csv
+import time
+
+SIZE = 50_000   # try 5_000, then 10_000, then 20_000 first
+
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:
+    records = list(csv.DictReader(f))[:SIZE]
+
+start = time.perf_counter()
+
+seen_phones = []          # a LIST of phones we have already met
+duplicates = []
+for record in records:
+    if record[&quot;phone&quot;] in seen_phones:      # &lt;- looks small, but it is a loop!
+        duplicates.append(record[&quot;member_no&quot;])
+    else:
+        seen_phones.append(record[&quot;phone&quot;])
+
+seconds = time.perf_counter() - start
+print(&quot;Records checked:&quot;, len(records))
+print(&quot;Duplicates found:&quot;, len(duplicates))
+print(&quot;First 5:&quot;, duplicates[:5])
+print(&quot;Time:&quot;, round(seconds, 3), &quot;seconds&quot;)
+</code></pre>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FileNotFoundError: ... &#39;coop_records.csv&#39;</code></td>
+<td>The records file isn&#39;t there, or (in the terminal) you are in the wrong folder</td>
+<td>Run <code>make_records.py</code> first, in the same <code>speed-lab</code> folder. In the terminal, check the prompt or type <code>pwd</code>, then <code>cd</code> into <code>speed-lab</code></td>
+</tr>
+<tr>
+<td><code>sqlite3.OperationalError: no such table: contributions</code></td>
+<td><code>coop_big.db</code> wasn&#39;t made</td>
+<td>Run <code>index_demo.py</code> first</td>
+</tr>
+<tr>
+<td><code>sqlite3.OperationalError: database is locked</code></td>
+<td>DB Browser has the database open with unsaved changes</td>
+<td>Click <strong>Write Changes</strong> or close DB Browser, then run again</td>
+</tr>
+<tr>
+<td><code>AssertionError</code></td>
+<td>Two methods gave different answers</td>
+<td>Something was changed by mistake: correct first! Compare with this sheet</td>
+</tr>
+<tr>
+<td>The script runs and runs</td>
+<td>Big O at work (or a loop that never ends)</td>
+<td>Press the red <strong>Stop</strong> button in Thonny, or <strong>Ctrl+C</strong> in the terminal (<code>KeyboardInterrupt</code> just means &quot;you stopped me&quot;). Use a smaller <code>SIZE</code></td>
+</tr>
+</tbody></table>
+</div></div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

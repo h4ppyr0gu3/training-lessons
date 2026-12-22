@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A small back end · How Websites Work</title>
+<meta name="description" content="Step 8 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>A small back end</h1><p class="where">Step 8 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-current="page" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Install Flask (or check it is installed) and run a small Flask app. (WB8)</li>
+<li>Explain a <strong>route</strong>: an address on the server that runs a piece of Python code. (WB8)</li>
+<li>Build an HTML <strong>form</strong> and explain <code>action</code>, <code>method</code> and <code>name</code>. (WB7)</li>
+<li>Explain <strong>GET</strong> (asking; details in the address) and <strong>POST</strong> (handing in a sealed envelope; details hidden in the body). (WB7)</li>
+<li>Save each order as a row in an <strong>SQLite</strong> database with Python&#39;s built-in <code>sqlite3</code>, and show all rows on a page. (WB7, WB8)</li>
+<li>Cause and read a <strong>404</strong>, a <strong>405</strong> and a <strong>500</strong>. (WB7)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap after each part.</p>
+<p><strong>Hands-on 1: Run the app</strong></p>
+<ol>
+<li>Make the folder <code>Documents/coop-app</code> (next to <code>farm-site</code>, <strong>not</strong> inside it).</li>
+<li>Create <code>requirements.txt</code> with one line: <code>flask</code></li>
+<li>Create <code>app.py</code> and type (or copy) the code from the <a href="../../websites/sheet/flask-coop-app-build-card/">build card</a>.</li>
+<li>Open a terminal inside <code>coop-app</code> (same way as session 7). If you use Thonny, open <code>app.py</code> in Thonny and use <strong>Tools → Open system shell...</strong></li>
+<li>Type:<pre><code>python app.py
+</code></pre>
+(Windows: <code>py app.py</code>. Linux/Mac: <code>python3 app.py</code>, with the venv on.)</li>
+<li>You see:<pre><code> * Serving Flask app &#39;app&#39;
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+</code></pre>
+<blockquote>
+<p>&quot;The warning is normal. It means: this small server is for learning, not for a big real shop. And look: <strong>port 5000</strong>. Our shopkeeper sits at door 5000.&quot;</p>
+</blockquote>
+</li>
+<li>Open the browser at <code>http://127.0.0.1:5000</code>. The order form appears.</li>
+<li>Look in the <code>coop-app</code> folder: a new file <code>orders.db</code> appeared. The program made the order book by itself (<code>CREATE TABLE IF NOT EXISTS</code>).</li>
+</ol>
+<p><strong>Read the code together (trainer at the flip chart or projector)</strong></p>
+<p>Walk through <code>app.py</code> from top to bottom. Point and say:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>import sqlite3</code></td>
+<td>&quot;Python&#39;s own SQLite tool, from topic 04. No install needed.&quot;</td>
+</tr>
+<tr>
+<td><code>from flask import ...</code></td>
+<td>&quot;Bring in the Flask tools.&quot;</td>
+</tr>
+<tr>
+<td><code>app = Flask(__name__)</code></td>
+<td>&quot;Make the shop.&quot;</td>
+</tr>
+<tr>
+<td><code>def get_db():</code></td>
+<td>&quot;Open the order book.&quot;</td>
+</tr>
+<tr>
+<td><code>CREATE TABLE IF NOT EXISTS orders (...)</code></td>
+<td>&quot;Make the table, if it is not there yet. Same SQL as topic 04.&quot;</td>
+</tr>
+<tr>
+<td><code>HOME_PAGE = &quot;&quot;&quot;...&quot;&quot;&quot;</code></td>
+<td>&quot;The form page. It is just HTML, inside a Python text.&quot;</td>
+</tr>
+<tr>
+<td><code>&lt;form action=&quot;/order&quot; method=&quot;post&quot;&gt;</code></td>
+<td>&quot;When you press Send, put everything in an envelope (POST) and take it to the <code>/order</code> counter.&quot;</td>
+</tr>
+<tr>
+<td><code>&lt;input name=&quot;name&quot; required&gt;</code></td>
+<td>&quot;<code>name</code> is the label on each part of the form. The server reads the form by these names. <code>required</code> means the browser will not send it empty.&quot;</td>
+</tr>
+<tr>
+<td><code>@app.route(&quot;/&quot;)</code></td>
+<td>&quot;Counter for the front page: give the form.&quot;</td>
+</tr>
+<tr>
+<td><code>@app.route(&quot;/order&quot;, methods=[&quot;POST&quot;])</code></td>
+<td>&quot;Counter for orders. It only accepts envelopes (POST).&quot;</td>
+</tr>
+<tr>
+<td><code>request.form[&quot;name&quot;]</code></td>
+<td>&quot;Open the envelope and read the part labelled <code>name</code>.&quot;</td>
+</tr>
+<tr>
+<td><code>float(request.form[&quot;kg&quot;])</code></td>
+<td>&quot;Turn the text into a number, like <code>int()</code> and <code>float()</code> in Python and <code>Number()</code> in JavaScript.&quot;</td>
+</tr>
+<tr>
+<td><code>INSERT INTO orders ... VALUES (?, ?, ?, ?)</code></td>
+<td>&quot;Write a new row. The <code>?</code> marks are empty spaces that Python fills <strong>safely</strong> with the values. Never glue the customer&#39;s words into the SQL yourself.&quot;</td>
+</tr>
+<tr>
+<td><code>conn.commit()</code></td>
+<td>&quot;Save the page of the order book. Without commit, nothing is kept.&quot;</td>
+</tr>
+<tr>
+<td><code>render_template_string(THANKS_PAGE, name=name, ...)</code></td>
+<td>&quot;Fill the blanks <code>{{ name }}</code> in the thank-you page with this customer&#39;s details. That is the <strong>dynamic</strong> part.&quot;</td>
+</tr>
+<tr>
+<td><code>SELECT * FROM orders ORDER BY id</code></td>
+<td>&quot;Read all rows, in order.&quot;</td>
+</tr>
+<tr>
+<td><code>{% for o in orders %}</code></td>
+<td>&quot;A loop inside the HTML: one table row for each order.&quot;</td>
+</tr>
+<tr>
+<td><code>app.run(debug=True)</code></td>
+<td>&quot;Open the shop. Debug mode shows helpful error pages and restarts when you save.&quot;</td>
+</tr>
+</tbody></table>
+</div><p><strong>Hands-on 2: Send orders</strong></p>
+<ol>
+<li>In the form, type a name, a phone number, choose <strong>Beans</strong>, type <code>5</code>. Click <strong>Send order</strong>.</li>
+<li>The page says: <code>Thank you, Amina! We saved your order: 5.0 kg of Beans.</code></li>
+<li>Click <strong>See all orders</strong>. The table shows the order.</li>
+<li>Each learner in the group sends one order with their own name. Refresh <code>/orders</code> each time.</li>
+<li>Look at the terminal. Each visit is a line, for example:<pre><code>127.0.0.1 - - [22/Dec/2026 11:02:10] &quot;POST /order HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 11:02:14] &quot;GET /orders HTTP/1.1&quot; 200 -
+</code></pre>
+</li>
+<li>Open <code>orders.db</code> in <strong>DB Browser for SQLite</strong> → <strong>Browse Data</strong> → table <code>orders</code>. The same rows are there. (Close DB Browser before sending more orders, or click <strong>Close Database</strong>, so the two programs do not fight over the file.)</li>
+<li>Stop the server (<strong>Ctrl+C</strong>) and start it again (<code>python app.py</code>). Go to <code>/orders</code>. The orders are <strong>still there</strong>. &quot;The database is a file on the disk. It remembers, even when the program stops. That is the order book.&quot;</li>
+</ol>
+<p><strong>Hands-on 3: GET vs POST you can see</strong></p>
+<ol>
+<li>Press <strong>F12</strong> → <strong>Network</strong>. Send one more order.</li>
+<li>Click the <code>order</code> line. In <strong>Headers</strong>: <strong>Request Method: POST</strong>. Click <strong>Payload</strong> (Chrome/Edge) or <strong>Request</strong> (Firefox): you see the form data <code>name</code>, <code>phone</code>, <code>product</code>, <code>kg</code>. Look at the address bar: it says only <code>/order</code>. The details are <strong>inside</strong> the envelope.</li>
+<li>Now an experiment. In <code>app.py</code>, in <code>HOME_PAGE</code>, change <code>method=&quot;post&quot;</code> to <code>method=&quot;get&quot;</code>. Save. (Debug mode restarts the server by itself; watch the terminal say <code>Restarting</code>.)</li>
+<li>Refresh the form page and send an order.</li>
+<li>Look at the address bar:<pre><code>http://127.0.0.1:5000/order?name=Amina&amp;phone=0700000000&amp;product=Beans&amp;kg=5
+</code></pre>
+The details are on the <strong>outside</strong>, like a postcard: in the address, in the browser history, in the server log.</li>
+<li>The page says <strong>405 Method Not Allowed</strong>. &quot;The <code>/order</code> counter only accepts envelopes (POST). We sent a postcard (GET). The server refuses.&quot;</li>
+<li>Change it back to <code>method=&quot;post&quot;</code>. Save. Refresh the form page.</li>
+</ol>
+<blockquote>
+<p>&quot;So: GET for reading pages and searching. POST for sending forms that save things. Never put passwords or private details in a GET address.&quot;</p>
+</blockquote>
+<p><strong>Hands-on 4: 404 and 500</strong></p>
+<ol>
+<li><strong>404:</strong> go to <code>http://127.0.0.1:5000/goats</code>. &quot;Not Found.&quot; The terminal shows <code>404</code>. &quot;There is no <code>/goats</code> counter.&quot;</li>
+<li><strong>500:</strong> go back to the form. Fill in the name and phone, then <strong>delete</strong> everything in the Kg box so it is empty. Click <strong>Send order</strong>.</li>
+<li>A page with red and grey error text appears. This is the <strong>debug page</strong>, because we are in debug mode. Scroll to the <strong>bottom</strong> and read the last line:<pre><code>ValueError: could not convert string to float: &#39;&#39;
+</code></pre>
+Find the line in the error that points to <code>app.py</code>: <code>kg = float(request.form[&quot;kg&quot;])</code>.</li>
+<li>The terminal shows <code>&quot;POST /order HTTP/1.1&quot; 500</code>.<blockquote>
+<p>&quot;500 means the <strong>server</strong> had a problem, not the visitor. Our code tried to turn an empty box into a number and failed. The shopkeeper dropped the order book.&quot;</p>
+</blockquote>
+</li>
+<li>Fix in HTML: in <code>HOME_PAGE</code>, add <code>required</code> to the kg box:<pre><code class="language-html">&lt;p&gt;&lt;label&gt;Kg &lt;input name=&quot;kg&quot; type=&quot;number&quot; min=&quot;1&quot; value=&quot;1&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+</code></pre>
+Save, refresh the form, and try an empty box again: now the <strong>browser</strong> stops you before sending. &quot;Check in the front end to be kind to the customer. A real back end also checks again, because not every request comes from our form.&quot;</li>
+</ol>
+<blockquote>
+<p>Safety: the debug page can run code typed into it. It is only for learning on your own laptop. Real websites never run with <code>debug=True</code>.</p>
+</blockquote>
+<p><strong>Extra for fast groups: open it on a phone</strong></p>
+<p><code>app.run()</code> only listens on this laptop. To test from a phone on the same Wi-Fi, stop the server and run:</p>
+<pre><code>flask --app app run --host 0.0.0.0
+</code></pre>
+<p>Then on the phone open <code>http://&lt;laptop IP&gt;:5000</code> (for example <code>http://192.168.1.23:5000</code>). Send an order from the phone. Stop with <strong>Ctrl+C</strong> when done.</p>
+<h3>Role-play recap (or full paper fallback if there is no power)</h3><p>Roles: <code>BROWSER</code>, <code>FLASK (shopkeeper)</code> sitting at three labelled counters <code>/</code>, <code>/order</code>, <code>/orders</code>, and <code>DATABASE</code> with the order book (columns: id, name, phone, product, kg).</p>
+<ol>
+<li>BROWSER at counter <code>/</code>: &quot;GET /&quot;. FLASK hands over a blank paper order form. &quot;200.&quot;</li>
+<li>BROWSER fills it, seals it in an <strong>envelope</strong> marked <code>POST /order</code>, hands it in. FLASK opens it, reads each labelled box, asks DATABASE to write a row (DATABASE writes the next id number). FLASK writes a thank-you note with the customer&#39;s name filled in. &quot;200.&quot;</li>
+<li>BROWSER at <code>/orders</code>: &quot;GET /orders&quot;. FLASK asks DATABASE to read all rows, copies them onto a fresh paper table, hands it over.</li>
+<li>BROWSER writes an order on a <strong>postcard</strong> marked <code>GET /order?name=...</code>. FLASK refuses: &quot;405, this counter only takes envelopes.&quot; Everyone in the room could read the postcard.</li>
+<li>BROWSER hands in an envelope with the kg box empty. FLASK tries to write &quot;nothing&quot; as a number, gets confused and says &quot;500!&quot;</li>
+<li>BROWSER asks for counter <code>/goats</code>. FLASK: &quot;404, no such counter.&quot;</li>
+</ol>
+<p>Run it twice; the second time, the quietest learners play FLASK and DATABASE.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Last time our laptop was a <strong>notice board</strong> server: it handed out the same files to everyone. Today we build a <strong>shopkeeper</strong>: a small Python program that takes orders and writes them in an order book. This is a real back end.</p>
+<p>We use <strong>Flask</strong>. Flask is a free Python tool for making web servers. You already know Python and SQLite, so you know most of this already.&quot;</p>
+</blockquote>
+<p><strong>GET and POST</strong> (hold up a postcard and a sealed envelope):</p>
+<blockquote>
+<p>&quot;There are two main ways a browser talks to a server.</p>
+<p><strong>GET</strong> is like a <strong>postcard</strong>, or shouting a question across the market: &#39;Do you have maize?&#39; Everything is written on the outside. On the web, GET puts the details in the <strong>address</strong>, after the <code>?</code>. Anyone who sees the address sees the details. GET is for <strong>asking</strong> and reading: show me the page, show me the prices, search.</p>
+<p><strong>POST</strong> is like a <strong>sealed envelope</strong> you hand in at the counter: &#39;Here is my order form.&#39; The details are inside, in the body of the message, not in the address. POST is for <strong>sending</strong> something that changes things on the server: a new order, a new customer, a photo.</p>
+<p>Rule: <strong>reading → GET. Saving → POST.</strong>&quot;</p>
+</blockquote>
+<p><strong>Routes:</strong></p>
+<blockquote>
+<p>&quot;In Flask, each address on the server has a small Python function. <code>@app.route(&quot;/orders&quot;)</code> means: when someone asks for <code>/orders</code>, run the function below. It is like the counters in a big post office: counter 1 for letters, counter 2 for parcels. Each route is a counter.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is Flask?</summary><div class="answer"><p>A free Python tool for making a web server (a back end).</p>
+</div></details></li><li><details class="qa"><summary>What is a route?</summary><div class="answer"><p>An address on the server, like <code>/orders</code>, that runs one Python function.</p>
+</div></details></li><li><details class="qa"><summary>When do we use GET and when POST?</summary><div class="answer"><p>GET for reading or asking (details go in the address). POST for sending data that is saved (details go inside the message body).</p>
+</div></details></li><li><details class="qa"><summary>In <code>&lt;input name=&quot;phone&quot;&gt;</code>, why is <code>name</code> important?</summary><div class="answer"><p>The server reads the form by these names: <code>request.form[&quot;phone&quot;]</code>.</p>
+</div></details></li><li><details class="qa"><summary>Where are the orders kept? What happens to them when the server stops?</summary><div class="answer"><p>In the SQLite file <code>orders.db</code>. They stay; the database remembers.</p>
+</div></details></li><li><details class="qa"><summary>What do the <code>?</code> marks in <code>VALUES (?, ?, ?, ?)</code> do?</summary><div class="answer"><p>They are spaces that Python fills safely with the values. We never glue user words into SQL.</p>
+</div></details></li><li><details class="qa"><summary>You get 405 Method Not Allowed. What happened?</summary><div class="answer"><p>You used the wrong method, like GET on a counter that only accepts POST.</p>
+</div></details></li><li><details class="qa"><summary>A 500 error: whose problem, and where do you look?</summary><div class="answer"><p>The server&#39;s (our code). Look at the last line of the error and the line number in <code>app.py</code>, and the terminal.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Add a new product (for example &quot;Groundnuts&quot;) to the <code>&lt;select&gt;</code> in <code>HOME_PAGE</code>. Restart, order it, check <code>/orders</code>.</li>
+<li>Add the farm page&#39;s look: in <code>HOME_PAGE</code>, inside <code>&lt;head&gt;</code>, add a <code>&lt;style&gt;</code> block with two or three rules from your <code>style.css</code> (for example <code>body { font-family: Arial, sans-serif; font-size: 18px; }</code>).</li>
+<li>Hard: add a new route <code>/count</code> that shows how many orders there are. Hint: <code>SELECT COUNT(*) FROM orders</code> and <code>conn.execute(...).fetchone()[0]</code>.</li>
+<li>Paper: draw the path of one order from the phone to the database: form → POST → Flask route → INSERT → orders.db → thank-you page.</li>
+<li>Think: if customers could also send a <strong>photo</strong> of their maize, where should the photo go? (In a storage bucket, like RustFS in topic 05. The database row keeps only the photo&#39;s name.)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Python 3. <strong>Flask installed before class</strong> (see &quot;Before class&quot; below).</li>
+<li>A folder <code>coop-app</code> on each laptop, with <code>requirements.txt</code> and <code>app.py</code> from the <a href="../../websites/sheet/flask-coop-app-build-card/">Flask Co-op App Build Card</a>. Groups may type <code>app.py</code>, or the trainer copies it by USB if time is short (then groups read it and change it).</li>
+<li>DB Browser for SQLite (from topic 04), or the <code>sqlite3</code> tool.</li>
+<li>Role-play: paper order forms, envelopes, an exercise book (the order book), a postcard.</li>
+<li>Flip chart: the request/response picture from session 1, now with a back office.</li>
+</ul>
+<p><strong>Before class (trainer):</strong></p>
+<ol>
+<li>On each laptop, install Flask while you have internet. Choose one way from part 4 of the build card. Thonny&#39;s <strong>Tools → Manage packages</strong> is the easiest for beginners.</li>
+<li>No internet at the training centre? On any computer with internet, of the same kind (Windows/Linux/Mac) and same Python version as the class laptops, run:<pre><code>pip download flask -d wheels
+</code></pre>
+Copy the <code>wheels</code> folder to a USB stick. On each class laptop, inside <code>coop-app</code>:<pre><code>pip install --no-index --find-links wheels flask
+</code></pre>
+(Windows: <code>py -m pip install --no-index --find-links wheels flask</code>. Linux/Mac: switch on the venv first, see the build card.)</li>
+<li>Run the finished app on your own laptop and test every step below.</li>
+</ol>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: notice board vs shopkeeper, again; GET vs POST with a postcard and an envelope</td>
+</tr>
+<tr>
+<td>8-20 min</td>
+<td>Hands-on 1: run the app, open the form</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>Read the code together: routes, form, database</td>
+</tr>
+<tr>
+<td>35-50 min</td>
+<td>Hands-on 2: send orders; see them in <code>/orders</code> and in DB Browser</td>
+</tr>
+<tr>
+<td>50-62 min</td>
+<td>Hands-on 3: GET vs POST in the address bar and the Network tab</td>
+</tr>
+<tr>
+<td>62-75 min</td>
+<td>Hands-on 4: make a 404, a 405 and a 500, and read them</td>
+</tr>
+<tr>
+<td>75-82 min</td>
+<td>Role-play recap (or paper fallback)</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Install Flask <strong>before</strong> class. Installing during class on slow internet wastes the session.</li>
+<li>On new Linux systems, <code>pip install</code> outside a venv gives <code>externally-managed-environment</code>. Use the venv steps on the build card, or Thonny.</li>
+<li>Most errors are typing: missing <code>:</code> after <code>def</code> or <code>@app.route(...)</code> lines, wrong spaces (<code>IndentationError</code>), or <code>&quot;&quot;&quot;</code> not closed. The debug page and the terminal give the line number.</li>
+<li>If two groups share one laptop, each group should have its own folder (<code>coop-app-group1</code>), or they will share one <code>orders.db</code>.</li>
+<li>Keep <code>coop-app</code> safe on the USB stick. In topic 09 (Docker) we will put this same app, plus its database and a storage bucket, into containers.</li>
+<li>Do not let learners put this app on the public internet. It has no logins and runs in debug mode. It is for learning.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.8" href="../../websites/step-9/"><span>I can do this. Next: <b>Going online</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-7/">Back to Front end and back end</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

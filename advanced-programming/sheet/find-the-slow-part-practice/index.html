@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the Slow Part: Practice Sheet · Speed and Big O</title>
+<meta name="description" content="Find the Slow Part: Practice Sheet. A help page for Speed and Big O.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../advanced-programming/">Speed and Big O</a></nav><h1>Find the Slow Part: Practice Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>For each piece of code:</p>
+<ol>
+<li>Say its <strong>Big O</strong> (O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)).</li>
+<li><strong>Circle the slow part.</strong> Look for: a loop inside a loop, a <strong>hidden loop</strong> (<code>in</code> on a list, <code>.index()</code>, <code>max()</code>, <code>sorted()</code> inside a loop), or a database query inside a loop.</li>
+<li>Write a <strong>faster version that gives the same answer</strong>.</li>
+</ol>
+<p>Answers are at the end. Cover them first. It&#39;s fine to get some wrong: every wrong guess teaches you something.</p>
+<p><code>n</code> means &quot;how many&quot;: members, payments, sacks.</p>
+<hr>
+<p><strong>Question 1.</strong> Find two members with the same age.</p>
+<pre><code class="language-python">for a in members:
+    for b in members:
+        if a != b and a[&quot;age&quot;] == b[&quot;age&quot;]:
+            print(a[&quot;member_no&quot;], b[&quot;member_no&quot;])
+</code></pre>
+<p><strong>Question 2.</strong> Total kilograms harvested.</p>
+<pre><code class="language-python">total = 0
+for sack in sacks:
+    total = total + sack
+print(total)
+</code></pre>
+<p><strong>Question 3.</strong> Find payments made with a member number that doesn&#39;t exist. <code>member_list</code> is a list of 50,000 member numbers.</p>
+<pre><code class="language-python">bad = []
+for p in payments:
+    if p[&quot;member_no&quot;] not in member_list:
+        bad.append(p)
+</code></pre>
+<p><strong>Question 4.</strong> Add up the money from today&#39;s sales. <code>crops</code> and <code>prices</code> are two lists in the same order.</p>
+<pre><code class="language-python">total = 0
+for sale in sales:
+    place = crops.index(sale)
+    total = total + prices[place]
+</code></pre>
+<p><strong>Question 5.</strong> Make a list of items without repeats, keeping the first-seen order.</p>
+<pre><code class="language-python">unique = []
+for x in items:
+    if x not in unique:
+        unique.append(x)
+</code></pre>
+<p><strong>Question 6.</strong> Count members per village.</p>
+<pre><code class="language-python">count = {}
+for v in villages:
+    count[v] = count.get(v, 0) + 1
+</code></pre>
+<p><strong>Question 7.</strong> Keep a sorted list of weights as sacks arrive.</p>
+<pre><code class="language-python">weights = []
+for w in new_sacks:
+    weights.append(w)
+    weights = sorted(weights)
+print(weights)
+</code></pre>
+<p><strong>Question 8.</strong> Show every member&#39;s total. <code>db</code> is a database connection.</p>
+<pre><code class="language-python">for m in db.execute(&quot;SELECT member_no FROM members&quot;).fetchall():
+    row = db.execute(&quot;SELECT SUM(amount) FROM contributions WHERE member_no = ?&quot;,
+                     (m[0],)).fetchone()
+    print(m[0], row[0])
+</code></pre>
+<p><strong>Question 9.</strong> A program has four parts. You measured them:</p>
+<pre><code>1 read the CSV file : 0.20 s
+2 check phone format: 0.03 s
+3 match payments    : 48.10 s
+4 write the report  : 0.40 s
+</code></pre>
+<p>Which part do you fix first? Your friend wants to make part 4 faster &quot;because writing files is slow&quot;. What do you say?</p>
+<p><strong>Question 10.</strong> Find the days with the best price.</p>
+<pre><code class="language-python">best_days = []
+for i in range(len(prices)):
+    if prices[i] == max(prices):
+        best_days.append(i)
+</code></pre>
+<hr>
+<h2 id="answers">Answers</h2>
+<p><strong>1. O(n²).</strong> A loop inside a loop over the same list. Faster: a dictionary from age to the members with that age, one loop, O(n):</p>
+<pre><code class="language-python">by_age = {}
+for m in members:
+    if m[&quot;age&quot;] not in by_age:
+        by_age[m[&quot;age&quot;]] = []
+    by_age[m[&quot;age&quot;]].append(m[&quot;member_no&quot;])
+for age in by_age:
+    if len(by_age[age]) &gt; 1:
+        print(age, by_age[age])
+</code></pre>
+<p>(Bonus: the slow version prints each pair twice, A-B and B-A. The dictionary version lists each group once. Clearer <strong>and</strong> faster.)</p>
+<p><strong>2. O(n).</strong> One loop, each sack once. <strong>Already fine.</strong> Not every loop is a problem. (Python also has <code>sum(sacks)</code>, which is still O(n) but shorter.)</p>
+<p><strong>3. O(n × m), the n² shape.</strong> The slow part is <code>not in member_list</code>: a hidden loop walking 50,000 members, for every payment. Fix: make a set <strong>once</strong>, before the loop.</p>
+<pre><code class="language-python">member_set = set(member_list)
+bad = []
+for p in payments:
+    if p[&quot;member_no&quot;] not in member_set:
+        bad.append(p)
+</code></pre>
+<p><strong>4. O(n²) shape.</strong> <code>crops.index(sale)</code> walks the list: a hidden loop inside the loop. Fix: build a dictionary <strong>once</strong>.</p>
+<pre><code class="language-python">price_of = {}
+for i in range(len(crops)):
+    price_of[crops[i]] = prices[i]
+total = 0
+for sale in sales:
+    total = total + price_of[sale]
+</code></pre>
+<p><strong>5. O(n²).</strong> <code>x not in unique</code> walks the list. Fix: keep a set for &quot;seen?&quot; and the list for the order.</p>
+<pre><code class="language-python">seen = set()
+unique = []
+for x in items:
+    if x not in seen:
+        seen.add(x)
+        unique.append(x)
+</code></pre>
+<p>(Just <code>set(items)</code> would also remove repeats, but a set doesn&#39;t keep the order.)</p>
+<p><strong>6. O(n).</strong> One loop; <code>count.get</code> and <code>count[v] = ...</code> on a dictionary are one look each. <strong>Already fast.</strong> This is the good pattern.</p>
+<p><strong>7. About O(n² log n): even worse than n².</strong> <code>sorted()</code> is called inside the loop, sorting the whole list again for every new sack. Fix: add them all, then sort <strong>once</strong> after the loop (O(n log n)).</p>
+<pre><code class="language-python">weights = []
+for w in new_sacks:
+    weights.append(w)
+weights = sorted(weights)
+</code></pre>
+<p><strong>8. The N+1 problem.</strong> One query for the members, then one more query <strong>per member</strong>: a query inside a loop. Fix: one query.</p>
+<pre><code class="language-python">for member_no, total in db.execute(
+        &quot;SELECT member_no, SUM(amount) FROM contributions GROUP BY member_no&quot;):
+    print(member_no, total)
+</code></pre>
+<p>And if you do need single-member lookups often, add an index: <code>CREATE INDEX idx_contrib_member ON contributions(member_no);</code>.</p>
+<p>(Small difference: the GROUP BY version only lists members who have at least one payment. To include members with 0, use a <code>LEFT JOIN</code> from <code>members</code>, as in the Databases topic.)</p>
+<p><strong>9. Fix part 3.</strong> It takes 48.1 of the 48.73 seconds. Even if part 4 became instant, the program would still take over 48 seconds. Say: &quot;Let&#39;s measure, not guess. Part 3 is where the time goes. It&#39;s probably a loop inside a loop or a hidden loop: let&#39;s look there.&quot;</p>
+<p><strong>10. O(n²) shape.</strong> <code>max(prices)</code> walks the whole list, and it runs <strong>inside</strong> the loop, once for every day. Fix: work out the max <strong>once</strong>.</p>
+<pre><code class="language-python">top = max(prices)
+best_days = []
+for i in range(len(prices)):
+    if prices[i] == top:
+        best_days.append(i)
+</code></pre>
+<p><strong>Score yourself:</strong> the important skill is spotting the slow part. If you found the hidden loop in questions 3, 4, 5, 7 and 10, you have it.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

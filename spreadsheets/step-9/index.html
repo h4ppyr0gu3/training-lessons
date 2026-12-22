@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning messy text · Spreadsheets</title>
+<meta name="description" content="Step 9 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Cleaning messy text</h1><p class="where">Step 9 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-current="page" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-09.jpg" width="1280" height="720" src="../../v/3-09-cleaning-messy-text.mp4" aria-label="Cleaning messy text"></video>
+<figcaption><strong>Cleaning messy text</strong><span>2:07 · <a href="../../v/3-09-cleaning-messy-text.mp4" download>Download, 2.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Explain why <code>&quot; john banda&quot;</code>, <code>&quot;JOHN BANDA&quot;</code> and <code>&quot;John  Banda &quot;</code> cause problems for counting and lookups.</li>
+<li> Use <code>TRIM</code>, <code>UPPER</code>, <code>LOWER</code> and <code>PROPER</code> to clean names: <code>=PROPER(TRIM(A2))</code>.</li>
+<li> Use a <strong>helper column</strong>, then <strong>paste values only</strong> to keep the clean version.</li>
+<li> Use <code>LEN</code> to find phone numbers that lost their first <code>0</code>, and fix them with <code>&quot;0&quot;&amp;</code>.</li>
+<li> Use <code>LEFT</code>, <code>RIGHT</code>, <code>MID</code> to take part of a text, and <code>&amp;</code>, <code>CONCAT</code>, <code>TEXTJOIN</code> to join texts.</li>
+<li> Make member numbers like <code>M005</code> with <code>=&quot;M&quot;&amp;TEXT(5,&quot;000&quot;)</code>.</li>
+<li> Say how spreadsheets and databases treat capitals differently (link to Computer Basics session 8).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<p><strong>A. See the problem (15 min)</strong></p>
+<ol>
+<li>Open a new sheet (or <code>coop-ledger.ods</code>, <strong>Insert Sheet</strong> → name <code>Cleaning</code>). Type the messy table in A1:B6. To type spaces exactly, watch the cell while typing.</li>
+<li>In <strong>D1</strong> type <code>john banda</code>. In <strong>D2</strong> type: <code>=COUNTIF(A2:A6,D1)</code> → <strong>1</strong>. Only <code>JOHN BANDA</code> is counted, because capitals do not matter for COUNTIF, but <strong>spaces do</strong>.</li>
+<li>Ask: &quot;How many times is John Banda really in the list?&quot; (3). &quot;The computer says 1. Why?&quot;</li>
+<li>In <strong>C1</strong> type <code>Length</code>. In <strong>C2</strong> type <code>=LEN(A2)</code> → fill down to C6.</li>
+<li>Results: C2 <strong>12</strong>, C3 <strong>10</strong>, C4 <strong>12</strong>, C5 <strong>12</strong>, C6 <strong>13</strong>. &quot;John Banda&quot; has 10 letters including the one space. Any number bigger than 10 means hidden spaces.</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. Clean names (20 min)</strong></p>
+<ol>
+<li>Insert a new column: right-click the column <strong>C</strong> letter → <strong>Insert Columns Before</strong>. Type <code>Name (clean)</code> in <strong>C1</strong>.</li>
+<li>Try each tool in C2, one at a time, and read the result:<ul>
+<li><code>=TRIM(A2)</code> → <code>john banda</code> (spaces gone)</li>
+<li><code>=UPPER(A2)</code> → <code>  JOHN BANDA</code> (capitals, but spaces still there)</li>
+<li><code>=LOWER(A3)</code> → <code>john banda</code></li>
+<li><code>=PROPER(A5)</code> → <code>Grace Mwangi</code></li>
+</ul>
+</li>
+<li>Now combine the broom and the register style: in <strong>C2</strong> type <code>=PROPER(TRIM(A2))</code> → <strong>John Banda</strong>. Fill down to C6.</li>
+<li>Results: <code>John Banda</code>, <code>John Banda</code>, <code>John Banda</code>, <code>Grace Mwangi</code>, <code>Peter Phiri</code>.</li>
+<li>Check: in a free cell type <code>=COUNTIF(C2:C6,&quot;John Banda&quot;)</code> → <strong>3</strong>. The count is now right.</li>
+<li><strong>Keep the clean version (paste values only):</strong><ul>
+<li>Select <strong>C2:C6</strong> → <strong>Ctrl+C</strong>.</li>
+<li>Click <strong>A2</strong>. Press <strong>Ctrl+Shift+V</strong> (Paste Special). In Calc choose <strong>Values Only</strong>. (Or menu <strong>Edit &gt; Paste Special &gt; Paste Unformatted Text</strong>.)</li>
+<li>Excel: <strong>Home &gt; Paste</strong> (arrow) <strong>&gt; Paste Values</strong> (the clipboard with <strong>123</strong>).</li>
+<li>Google Sheets: <strong>Ctrl+Shift+V</strong> (or <strong>Edit &gt; Paste special &gt; Values only</strong>).</li>
+<li>Now column A has clean names as plain text. Delete column C.</li>
+</ul>
+</li>
+<li>Ask: &quot;Why not just paste normally?&quot; (The formulas would point at themselves and break, giving an error like <code>Err:522</code> in Calc or a circular reference warning in Excel.)</li>
+</ol>
+<p><strong>PROPER is not perfect:</strong> <code>=PROPER(&quot;o&#39;brien mcdonald&quot;)</code> → <code>O&#39;Brien Mcdonald</code>. A person would write McDonald. Always read the result.</p>
+<p>⟳</p>
+<p><strong>C. Phone numbers (15 min)</strong></p>
+<ol>
+<li>In <strong>D1</strong> type <code>Phone length</code>. In <strong>D2</strong>: <code>=LEN(B2)</code> → fill down. Results: <strong>10, 9, 10, 9, 10</strong>.</li>
+<li>Say: &quot;Our phone numbers have 10 digits. A 9 means the first <code>0</code> was lost, maybe when someone typed it as a number (Session 1).&quot;</li>
+<li>In <strong>E1</strong> type <code>Phone (clean)</code>. In <strong>E2</strong>:
+<code>=IF(LEN(B2)=9,&quot;0&quot;&amp;B2,B2)</code> → fill down. All five now have 10 digits.</li>
+<li>Paste values only back into column B, as in B6 above. Make sure column B is formatted as <strong>Text</strong> (Format &gt; Cells &gt; Numbers &gt; Category: <strong>Text</strong>), or the <code>0</code> may vanish again.</li>
+<li>Parts of a text:<ul>
+<li><code>=LEFT(&quot;0700000105&quot;,4)</code> → <code>0700</code> (the first 4)</li>
+<li><code>=RIGHT(&quot;0700000105&quot;,3)</code> → <code>105</code> (the last 3)</li>
+<li><code>=MID(&quot;M004&quot;,2,3)</code> → <code>004</code> (start at letter 2, take 3)</li>
+<li>First name: <code>=LEFT(&quot;Amina Okello&quot;,FIND(&quot; &quot;,&quot;Amina Okello&quot;)-1)</code> → <code>Amina</code> (<code>FIND</code> gives the position of the space; take everything before it).</li>
+</ul>
+</li>
+</ol>
+<p>⟳</p>
+<p><strong>D. Joining text (15 min)</strong></p>
+<ol>
+<li>On the <strong>Members</strong> sheet of <code>coop-ledger.ods</code>, click <strong>G1</strong>, type <code>Card label</code>. In <strong>G2</strong>:
+<code>=A2&amp;&quot; - &quot;&amp;B2</code> → <strong>M001 - Amina Okello</strong>. Fill down. The <code>&amp;</code> joins, like tying two ropes (Computer Basics session 8).</li>
+<li>Same with CONCAT: <code>=CONCAT(A2,&quot; - &quot;,B2)</code> gives the same.</li>
+<li>Village code: <code>=UPPER(LEFT(C2,3))</code> → <strong>RIV</strong> (for Riverside).</li>
+<li>Make a member number from a count: <code>=&quot;M&quot;&amp;TEXT(5,&quot;000&quot;)</code> → <strong>M005</strong>. <code>TEXT(5,&quot;000&quot;)</code> writes 5 with three digits: <code>005</code>.</li>
+<li>TEXTJOIN joins a whole list with a separator: <code>=TEXTJOIN(&quot;, &quot;,TRUE,B2:B4)</code> → <strong>Amina Okello, John Banda, Grace Mwangi</strong>. The <code>TRUE</code> means &quot;skip empty cells&quot;.</li>
+</ol>
+<p><code>CONCAT</code> and <code>TEXTJOIN</code> work in LibreOffice Calc 5.2 and newer, Excel 2019 / Microsoft 365, and Google Sheets. In old Excel, use <code>&amp;</code>, which works everywhere.</p>
+<p><strong>E. Capitals check (5 min, whole class)</strong></p>
+<p>Type in three cells and look at the answers:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=&quot;John&quot;=&quot;JOHN&quot;</code></td>
+<td><code>TRUE</code> in Excel and Google Sheets; <strong><code>FALSE</code> in a LibreOffice <code>.ods</code> file</strong></td>
+<td>Calc&#39;s <code>=</code> checks capitals because of a setting: <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Calculate &gt; Case sensitive</strong> (ticked by default). Different programs, different answers: test it!</td>
+</tr>
+<tr>
+<td><code>=EXACT(&quot;John&quot;,&quot;JOHN&quot;)</code></td>
+<td><code>FALSE</code></td>
+<td><code>EXACT</code> checks capitals</td>
+</tr>
+<tr>
+<td><code>=COUNTIF(A2:A6,&quot;john banda&quot;)</code> (after cleaning)</td>
+<td><code>3</code></td>
+<td>COUNTIF ignores capitals</td>
+</tr>
+</tbody></table>
+</div><p>Then show this table on the board:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th><code>John</code> = <code>JOHN</code>?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Spreadsheet COUNTIF, SUMIF, VLOOKUP, MATCH</td>
+<td>yes, same</td>
+</tr>
+<tr>
+<td>Spreadsheet <code>=</code></td>
+<td>Excel, Sheets: same. LibreOffice <code>.ods</code>: different (setting &quot;Case sensitive&quot;)</td>
+</tr>
+<tr>
+<td>Spreadsheet <code>EXACT</code></td>
+<td>no, different</td>
+</tr>
+<tr>
+<td>SQLite <code>=</code></td>
+<td>no, different</td>
+</tr>
+<tr>
+<td>SQLite <code>LIKE</code></td>
+<td>yes, same (for English letters A-Z)</td>
+</tr>
+<tr>
+<td>PostgreSQL <code>LIKE</code></td>
+<td>no, different</td>
+</tr>
+<tr>
+<td>PostgreSQL <code>ILIKE</code></td>
+<td>yes, same</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Different programs, different rules. The safe habit: <strong>clean the data</strong>, and <strong>test</strong> with <code>John</code> and <code>JOHN</code>.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The three clerks:</strong></p>
+<blockquote>
+<p>&quot;Three clerks write in the co-op book on three days. The first writes <code>john banda</code> with a space at the front. The second writes <code>JOHN BANDA</code> in capitals. The third writes <code>John  Banda</code> with two spaces in the middle. To us, it is one man. To the computer, it is three different texts. When we count &#39;how many times did John Banda pay&#39;, the computer gets it wrong.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Today we learn to <strong>clean</strong>, like sorting and washing beans before you sell them. You remove the stones (extra spaces) and make them all look the same (capitals).&quot;</p>
+</blockquote>
+<p><strong>The functions as tools:</strong></p>
+<blockquote>
+<p>&quot;<code>TRIM</code> is a broom: it sweeps away spaces at the start and the end, and makes double spaces in the middle single.&quot;
+&quot;<code>UPPER</code> makes ALL CAPITALS. <code>LOWER</code> makes all small. <code>PROPER</code> makes the First Letter Of Each Word Big, like names in a register.&quot;
+&quot;<code>LEN</code> counts the letters, <strong>including spaces</strong>. It is like counting the beans one by one: hidden stones also get counted.&quot;</p>
+</blockquote>
+<p><strong>Helper column:</strong></p>
+<blockquote>
+<p>&quot;We never clean on top of the original at first. We write the clean version <strong>next to it</strong>, check it, then copy it back. Like writing a fair copy of a register page: you keep the rough one until the fair copy is checked.&quot;</p>
+</blockquote>
+<p><strong>Capitals: spreadsheet vs database:</strong></p>
+<blockquote>
+<p>&quot;Remember the name cards from Computer Basics? In a <strong>spreadsheet</strong>, COUNTIF, SUMIF and lookups count <code>John</code> and <code>JOHN</code> as the same name. Spreadsheets are mostly kind about capitals (but not always: see the check below). But a <strong>database</strong> may not be kind. In SQLite, <code>=</code> sees <code>John</code> and <code>JOHN</code> as different, while <code>LIKE</code> ignores the capitals. In PostgreSQL, <code>LIKE</code> checks capitals and <code>ILIKE</code> ignores them. So: <strong>clean the names in the spreadsheet before they go into the database.</strong> Clean data saves trouble later.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What does TRIM do?&quot;</summary><div class="answer">Removes spaces at the start and end, and makes double spaces single.</div></details></li><li><details class="qa"><summary><code>=PROPER(TRIM(&quot;  john banda&quot;))</code> gives?</summary><div class="answer"><strong>John Banda</strong></div></details></li><li><details class="qa"><summary><code>=LEN(&quot;John Banda&quot;)</code> gives?</summary><div class="answer"><strong>10</strong> (the space counts)</div></details></li><li><details class="qa"><summary>&quot;A phone number has LEN 9. What is wrong and how do we fix it?&quot;</summary><div class="answer">The first 0 is missing. <code>=&quot;0&quot;&amp;B2</code>, and keep the column as Text.</div></details></li><li><details class="qa"><summary>&quot;Why paste values only after cleaning?&quot;</summary><div class="answer">To keep the clean text and remove the formula, so we can delete the helper column.</div></details></li><li><details class="qa"><summary><code>=&quot;M&quot;&amp;TEXT(5,&quot;000&quot;)</code> gives?</summary><div class="answer"><strong>M005</strong></div></details></li><li><details class="qa"><summary><code>=MID(&quot;M004&quot;,2,3)</code> gives?</summary><div class="answer"><strong>004</strong></div></details></li><li><details class="qa"><summary>&quot;In a spreadsheet, is <code>=&quot;John&quot;=&quot;JOHN&quot;</code> TRUE or FALSE? In SQLite with <code>=</code>?&quot;</summary><div class="answer">Excel and Google Sheets: TRUE. LibreOffice Calc (<code>.ods</code>, normal settings): FALSE. SQLite <code>=</code>: different (false). The lesson: never assume, test with <code>John</code> and <code>JOHN</code>.</div></details></li><li><details class="qa"><summary>Practical: &quot;Clean <code>peter phiri  </code> into a register name.&quot;</summary><div class="answer"><code>=PROPER(TRIM(A6))</code> → <code>Peter Phiri</code></div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>In your phone contacts, find one person saved twice with different spellings or capitals. Write both versions down and write the clean version.</li>
+<li>Write 5 names from your group in messy ways on paper (capitals, spaces). Swap with a partner. Your partner writes the clean version.</li>
+<li>Practice exercises handout, <strong>Set H</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (or Excel / Google Sheets).</li>
+<li>Handout: formula cheat sheet, section 5.</li>
+<li>Name cards from Computer Basics session 8 (<code>John</code>, <code>JOHN</code>, <code>john </code> with a small box for the space).</li>
+<li>A <strong>messy names</strong> sheet. Type it before class, or learners type it in step A:</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Name (messy)</td>
+<td>Phone (messy)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>  john banda</code> (2 spaces before)</td>
+<td>0700000102</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>JOHN BANDA</code></td>
+<td>700000102</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>John  Banda </code> (2 spaces in the middle, 1 at the end)</td>
+<td>0700000102</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>grace MWANGI</code></td>
+<td>700000103</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>peter phiri  </code> (2 spaces at the end)</td>
+<td>0700000104</td>
+</tr>
+</tbody></table>
+</div><p>Type column B <strong>as text</strong> (format the column as Text first, or start with <code>&#39;</code>), so the <code>0</code> stays where it is there and is missing where it is missing. This is how real messy files look.</p>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>The three clerks story. Type the messy sheet.</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Hands on A: count John Banda: the problem. <code>LEN</code> shows hidden spaces.</td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>Hands on B: <code>TRIM</code>, <code>UPPER</code>, <code>LOWER</code>, <code>PROPER</code>; helper column; paste values.</td>
+</tr>
+<tr>
+<td>45-60 min</td>
+<td>Hands on C: phone numbers: <code>LEN</code>, <code>&quot;0&quot;&amp;</code>, <code>LEFT</code>, <code>RIGHT</code>, <code>MID</code>.</td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Hands on D: joining: <code>&amp;</code>, <code>CONCAT</code>, <code>TEXTJOIN</code>, <code>TEXT</code> for M005.</td>
+</tr>
+<tr>
+<td>75-80 min</td>
+<td>Spreadsheets vs databases and capitals.</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Bean sorting:</strong> give each group a &quot;register page&quot; with the five messy names written exactly (draw a small box □ for each extra space). Learners rewrite each name on a clean page: no boxes, First Letter Big. Then they count &quot;how many John Banda&quot;: 3.</li>
+<li><strong>LEN by hand:</strong> learners count the characters of <code>John  Banda </code> including the boxes: 12. Then <code>John Banda</code>: 10.</li>
+<li><strong>Phone check:</strong> a list of 5 phone numbers, some with 9 digits. Learners count digits and write a <code>0</code> in front where needed.</li>
+<li><strong>Joining:</strong> cut paper strips: <code>M001</code>, <code>-</code>, <code>Amina Okello</code>. Tape them together = <code>&amp;</code>.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Typing exact spaces is hard for beginners. Prepare the messy sheet on the trainer laptop and copy it by USB, or let learners type and check with <code>LEN</code>.</li>
+<li><code>TRIM</code> in Calc, Excel and Google Sheets also turns double spaces inside the text into one. Some programs have a different TRIM (for example databases): that one only removes spaces at the ends.</li>
+<li>Non-breaking spaces (from text copied from web pages or WhatsApp) are not removed by <code>TRIM</code>. If <code>LEN</code> still looks too big after TRIM, retype the cell.</li>
+<li>If formulas show as text (you see <code>=PROPER(...)</code> in the cell), the cell is formatted as Text. Format it as <strong>General</strong> (Format &gt; Cells &gt; Numbers &gt; Category: <strong>General</strong>), then retype the formula.</li>
+<li><strong>Separators:</strong> some Calc language settings need <code>;</code> instead of <code>,</code>: <code>=LEFT(B2;4)</code>. Change in <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>.</li>
+<li>Keep the clean <code>coop-ledger.ods</code>. In Session 13 it becomes <code>members.csv</code> for the database topic, and clean names there prevent the John/JOHN/john problem.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.9" href="../../spreadsheets/step-10/"><span>I can do this. Next: <b>Dates and money</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-8/">Back to Lookups</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

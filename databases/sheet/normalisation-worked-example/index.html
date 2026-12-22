@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalisation: A Worked Example · Databases</title>
+<meta name="description" content="Normalisation: A Worked Example. A help page for Databases.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../databases/">Databases</a></nav><h1>Normalisation: A Worked Example</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Answers are at the end. Try first, then check!</em></p>
+<p>See also: <a href="../../../databases/sheet/sql-cheat-sheet/">SQL cheat sheet</a> · <a href="../../../databases/sheet/practice-exercises-with-answers/">Practice exercises</a></p>
+<hr>
+<h2 id="remember">Remember</h2>
+<p><strong>One fact, one place.</strong></p>
+<p><strong>The key, the whole key, and nothing but the key.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1NF</strong></td>
+<td>One value in each cell. No repeating columns (<code>part1</code>, <code>part2</code>).</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>Every column depends on the <strong>whole</strong> key.</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>Every column depends on <strong>nothing but</strong> the key.</td>
+</tr>
+</tbody></table>
+</div><p>Two questions that always help:</p>
+<ul>
+<li><strong>&quot;What is this fact about?&quot;</strong></li>
+<li><strong>&quot;If this fact changes, how many places must I change?&quot;</strong> More than one → split the table.</li>
+</ul>
+<hr>
+<h2 id="the-flat-sheet-water-point-repairs">The flat sheet: water-point repairs</h2>
+<p>The water committee keeps one sheet. One row = one repair. (Names, places and numbers are made up.)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>repair_id</th>
+<th>point_no</th>
+<th>point_name</th>
+<th>village</th>
+<th>district</th>
+<th>caretaker_phone</th>
+<th>part1</th>
+<th>qty1</th>
+<th>part2</th>
+<th>qty2</th>
+<th>repaired_on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>WP01</td>
+<td>Riverside borehole</td>
+<td>Riverside</td>
+<td>North</td>
+<td>0700000101</td>
+<td>pump handle</td>
+<td>1</td>
+<td>bolt</td>
+<td>4</td>
+<td>2026-02-03</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>WP02</td>
+<td>Hillside tap</td>
+<td>Hillside</td>
+<td>North</td>
+<td>0700000102</td>
+<td>tap washer</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td>2026-03-11</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>WP01</td>
+<td>Riverside borehole</td>
+<td>Riverside</td>
+<td>North</td>
+<td>0700000101</td>
+<td>chain</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>2026-05-20</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>WP03</td>
+<td>Valley well</td>
+<td>Valley</td>
+<td>South</td>
+<td>0700000106</td>
+<td>rope</td>
+<td>1</td>
+<td>bucket</td>
+<td>1</td>
+<td>2026-06-02</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>WP02</td>
+<td>Hillside tap</td>
+<td>Hillside</td>
+<td>North</td>
+<td>0700000120</td>
+<td>tap washer</td>
+<td>1</td>
+<td>bolt</td>
+<td>2</td>
+<td>2026-09-14</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>WP01</td>
+<td>Riverside borehole</td>
+<td>Riverside</td>
+<td>North</td>
+<td>0700000101</td>
+<td>bolt</td>
+<td>6</td>
+<td></td>
+<td></td>
+<td>2026-11-30</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="part-1-what-goes-wrong-session-5">Part 1: What goes wrong? (session 5)</h2>
+<p><strong>1.1</strong> How many times is &quot;Riverside borehole, Riverside, North, 0700000101&quot; written?</p>
+<p><strong>1.2</strong> <strong>Update problem:</strong> which water point has two different caretaker phones? On which rows?</p>
+<p><strong>1.3</strong> <strong>Insert problem:</strong> a new <strong>School tap</strong> (WP04) is built in Valley today. It has had no repairs. Can you write it in this sheet? What goes wrong?</p>
+<p><strong>1.4</strong> <strong>Delete problem:</strong> repair R4 was typed by mistake, so the row is deleted. What else is lost?</p>
+<hr>
+<h2 id="part-2-first-normal-form-session-5">Part 2: First normal form (session 5)</h2>
+<p><strong>2.1</strong> Which columns break 1NF? Why?</p>
+<p><strong>2.2</strong> A third part is used in a repair. Where do you write it?</p>
+<p><strong>2.3</strong> Make a new table <strong>repair_parts</strong> with columns <code>repair_id</code>, <code>part</code>, <code>qty</code>: one row per part used. How many rows?</p>
+<hr>
+<h2 id="part-3-relationships-session-5">Part 3: Relationships (session 5)</h2>
+<p><strong>3.1</strong> One water point, many repairs. What kind of relationship?</p>
+<p><strong>3.2</strong> One repair uses many parts; one part (bolt) is used in many repairs. What kind? What do you need?</p>
+<hr>
+<h2 id="part-4-second-normal-form-session-6">Part 4: Second normal form (session 6)</h2>
+<p><strong>4.1</strong> What is the key of <code>repair_parts</code>?</p>
+<p><strong>4.2</strong> Someone wants these columns in <code>repair_parts</code>: <code>part_name</code>, <code>repaired_on</code>, <code>qty</code>. Which may stay? Which must go, and where?</p>
+<hr>
+<h2 id="part-5-third-normal-form-session-6">Part 5: Third normal form (session 6)</h2>
+<p><strong>5.1</strong> In a <code>water_points</code> table (key <code>point_no</code>), which column depends on something that is <strong>not</strong> the key?</p>
+<p><strong>5.2</strong> Where does it go?</p>
+<hr>
+<h2 id="part-6-build-it-and-join-it-back-session-6">Part 6: Build it and join it back (session 6)</h2>
+<p><strong>6.1</strong> List the 5 tables, with the key of each.</p>
+<p><strong>6.2</strong> Open a new database in DB Browser and build them. (Check with the script in the answers.)</p>
+<p><strong>6.3</strong> Write the JOIN that rebuilds the flat sheet, one row per part used.</p>
+<p><strong>6.4</strong> How many bolts were used in total? Which water point was repaired most often?</p>
+<p><strong>6.5</strong> Is it fine to print a flat report for the water committee meeting? Why?</p>
+<hr>
+<hr>
+<h2 id="answers">ANSWERS</h2>
+<h3 id="part-1">Part 1</h3>
+<p><strong>1.1</strong> 3 times (rows R1, R3, R6).</p>
+<p><strong>1.2</strong> WP02, Hillside tap: <code>0700000102</code> on R2, <code>0700000120</code> on R5. You cannot tell which is right; ask the caretaker.</p>
+<p><strong>1.3</strong> Not properly. Every row is a repair. You would have to make a fake &quot;repair&quot; row with no parts and no date.</p>
+<p><strong>1.4</strong> The Valley well (WP03) disappears: its name, village, district and caretaker phone were only on row R4.</p>
+<h3 id="part-2">Part 2</h3>
+<p><strong>2.1</strong> <code>part1, qty1, part2, qty2</code>: a <strong>repeating group</strong>. Also &quot;Who used a bolt?&quot; means looking in two columns.</p>
+<p><strong>2.2</strong> There is no column for it. That is the problem 1NF fixes.</p>
+<p><strong>2.3</strong> 9 rows:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>repair_id</th>
+<th>part</th>
+<th>qty</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>R1</td>
+<td>pump handle</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>bolt</td>
+<td>4</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>tap washer</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>chain</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>rope</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>bucket</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>tap washer</td>
+<td>1</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>bolt</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>bolt</td>
+<td>6</td>
+</tr>
+</tbody></table>
+</div><h3 id="part-3">Part 3</h3>
+<p><strong>3.1</strong> One-to-many.</p>
+<p><strong>3.2</strong> Many-to-many. You need a linking table: <code>repair_parts</code>.</p>
+<h3 id="part-4">Part 4</h3>
+<p><strong>4.1</strong> The pair <code>repair_id</code> + <code>part_id</code>.</p>
+<p><strong>4.2</strong> <code>qty</code> stays: it depends on both (how many bolts <strong>in this repair</strong>). <code>part_name</code> goes to a <strong>parts</strong> table: it depends only on <code>part_id</code>. <code>repaired_on</code> goes to a <strong>repairs</strong> table: it depends only on <code>repair_id</code>. (Both broke &quot;the whole key&quot;.)</p>
+<h3 id="part-5">Part 5</h3>
+<p><strong>5.1</strong> <code>district</code>: it depends on the <strong>village</strong>, not on the water point.</p>
+<p><strong>5.2</strong> In a <strong>villages</strong> table: <code>village</code> (key), <code>district</code>. The water_points table keeps <code>village</code> and points to it.</p>
+<h3 id="part-6">Part 6</h3>
+<p><strong>6.1</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>villages</td>
+<td>village</td>
+</tr>
+<tr>
+<td>water_points</td>
+<td>point_no</td>
+</tr>
+<tr>
+<td>parts</td>
+<td>part_id</td>
+</tr>
+<tr>
+<td>repairs</td>
+<td>repair_id</td>
+</tr>
+<tr>
+<td>repair_parts</td>
+<td>repair_id + part_id</td>
+</tr>
+</tbody></table>
+</div><p><strong>6.2</strong> The script (WP02&#39;s phone: the caretaker said <code>0700000102</code> is right):</p>
+<pre><code class="language-sql">CREATE TABLE villages (
+  village  TEXT PRIMARY KEY,
+  district TEXT NOT NULL
+);
+
+CREATE TABLE water_points (
+  point_no        TEXT PRIMARY KEY,
+  point_name      TEXT NOT NULL,
+  village         TEXT NOT NULL REFERENCES villages(village),
+  caretaker_phone TEXT
+);
+
+CREATE TABLE parts (
+  part_id   INTEGER PRIMARY KEY,
+  part_name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE repairs (
+  repair_id   TEXT PRIMARY KEY,
+  point_no    TEXT NOT NULL REFERENCES water_points(point_no),
+  repaired_on TEXT NOT NULL
+);
+
+CREATE TABLE repair_parts (
+  repair_id TEXT NOT NULL REFERENCES repairs(repair_id),
+  part_id   INTEGER NOT NULL REFERENCES parts(part_id),
+  qty       INTEGER NOT NULL CHECK (qty &gt; 0),
+  PRIMARY KEY (repair_id, part_id)
+);
+
+INSERT INTO villages (village, district) VALUES
+(&#39;Riverside&#39;, &#39;North&#39;),
+(&#39;Hillside&#39;,  &#39;North&#39;),
+(&#39;Valley&#39;,    &#39;South&#39;);
+
+INSERT INTO water_points (point_no, point_name, village, caretaker_phone) VALUES
+(&#39;WP01&#39;, &#39;Riverside borehole&#39;, &#39;Riverside&#39;, &#39;0700000101&#39;),
+(&#39;WP02&#39;, &#39;Hillside tap&#39;,       &#39;Hillside&#39;,  &#39;0700000102&#39;),
+(&#39;WP03&#39;, &#39;Valley well&#39;,        &#39;Valley&#39;,    &#39;0700000106&#39;);
+
+INSERT INTO parts (part_id, part_name) VALUES
+(1, &#39;pump handle&#39;),
+(2, &#39;bolt&#39;),
+(3, &#39;tap washer&#39;),
+(4, &#39;chain&#39;),
+(5, &#39;rope&#39;),
+(6, &#39;bucket&#39;);
+
+INSERT INTO repairs (repair_id, point_no, repaired_on) VALUES
+(&#39;R1&#39;, &#39;WP01&#39;, &#39;2026-02-03&#39;),
+(&#39;R2&#39;, &#39;WP02&#39;, &#39;2026-03-11&#39;),
+(&#39;R3&#39;, &#39;WP01&#39;, &#39;2026-05-20&#39;),
+(&#39;R4&#39;, &#39;WP03&#39;, &#39;2026-06-02&#39;),
+(&#39;R5&#39;, &#39;WP02&#39;, &#39;2026-09-14&#39;),
+(&#39;R6&#39;, &#39;WP01&#39;, &#39;2026-11-30&#39;);
+
+INSERT INTO repair_parts (repair_id, part_id, qty) VALUES
+(&#39;R1&#39;, 1, 1),
+(&#39;R1&#39;, 2, 4),
+(&#39;R2&#39;, 3, 2),
+(&#39;R3&#39;, 4, 1),
+(&#39;R4&#39;, 5, 1),
+(&#39;R4&#39;, 6, 1),
+(&#39;R5&#39;, 3, 1),
+(&#39;R5&#39;, 2, 2),
+(&#39;R6&#39;, 2, 6);
+</code></pre>
+<p>Check: villages 3, water_points 3, parts 6, repairs 6, repair_parts 9.</p>
+<p><strong>6.3</strong></p>
+<pre><code class="language-sql">SELECT r.repair_id, w.point_no, w.point_name, w.village, v.district,
+       w.caretaker_phone, p.part_name, rp.qty, r.repaired_on
+FROM repair_parts AS rp
+JOIN repairs      AS r ON rp.repair_id = r.repair_id
+JOIN parts        AS p ON rp.part_id = p.part_id
+JOIN water_points AS w ON r.point_no = w.point_no
+JOIN villages     AS v ON w.village = v.village
+ORDER BY r.repair_id, p.part_name;
+</code></pre>
+<p>Result: 9 rows, starting <code>R1, WP01, Riverside borehole, Riverside, North, 0700000101, bolt, 4, 2026-02-03</code> and ending <code>R6, WP01, Riverside borehole, Riverside, North, 0700000101, bolt, 6, 2026-11-30</code>. WP02&#39;s phone is now the same on every row.</p>
+<p><strong>6.4</strong></p>
+<pre><code class="language-sql">SELECT p.part_name, SUM(rp.qty) AS used
+FROM repair_parts AS rp
+JOIN parts AS p ON rp.part_id = p.part_id
+GROUP BY p.part_name
+ORDER BY used DESC;
+</code></pre>
+<p>→ <strong>bolt 12</strong> (4 + 2 + 6), then tap washer 3, and 1 each of the others.</p>
+<pre><code class="language-sql">SELECT w.point_name, COUNT(*) AS repairs
+FROM repairs AS r
+JOIN water_points AS w ON r.point_no = w.point_no
+GROUP BY w.point_no
+ORDER BY repairs DESC;
+</code></pre>
+<p>→ <strong>Riverside borehole 3</strong>, Hillside tap 2, Valley well 1.</p>
+<p><strong>6.5</strong> Yes. A printed report is a picture for reading, made from the tables on one day. Nobody types into it. The true copy of each fact stays in one place in the database.</p>
+<p><strong>Bonus check, the problems are gone:</strong></p>
+<ul>
+<li>Insert: <code>INSERT INTO water_points (point_no, point_name, village, caretaker_phone) VALUES (&#39;WP04&#39;, &#39;School tap&#39;, &#39;Valley&#39;, &#39;0700000130&#39;);</code> works with no repair.</li>
+<li>Delete: removing repair R4 (first its <code>repair_parts</code> rows, then the <code>repairs</code> row) leaves the Valley well in <code>water_points</code>.</li>
+<li>The foreign keys protect the links: <code>DELETE FROM repairs WHERE repair_id = &#39;R1&#39;;</code> is refused (<code>FOREIGN KEY constraint failed</code>) while R1 still has parts in <code>repair_parts</code>.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Basics &amp; Teachable Machine Guide · AI and Algorithms</title>
+<meta name="description" content="AI Basics &amp; Teachable Machine Guide. A help page for AI and Algorithms.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../ai/">AI and Algorithms</a></nav><h1>AI Basics &amp; Teachable Machine Guide</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this sheet. Use it in Sessions 2 and 5–7 and at home.</p>
+<h2 id="1-what-is-ai">1. What is AI?</h2>
+<blockquote>
+<p><strong>AI learns from many examples, then it guesses about something new.</strong></p>
+</blockquote>
+<p>The old farmer watched many seasons. Now she can guess when rain is coming. She is often right, but not always. AI is the same.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Many examples</th>
+<th>→</th>
+<th>Find the pattern</th>
+<th>→</th>
+<th>Guess something new</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>100 photos of healthy leaves + 100 of sick leaves</td>
+<td></td>
+<td>Spots, colour, holes</td>
+<td></td>
+<td>&quot;This new leaf is sick&quot;</td>
+</tr>
+</tbody></table>
+</div><p><strong>Normal program vs AI</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Normal program (Scratch, Python)</th>
+<th>AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>You</strong> write the rules: <code>if spots then &quot;sick&quot;</code></td>
+<td>The computer finds the rules from examples</td>
+</tr>
+<tr>
+<td>Always does the same thing</td>
+<td>Makes a guess. <strong>Can be wrong</strong></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>If you know the rule, write the rule.</strong> More on algorithms, training and chatbots: see the sheet <strong>How AI Works: The Fundamentals</strong>.</p>
+</blockquote>
+<h2 id="2-ai-words">2. AI words</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>Farm picture</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Data</strong></td>
+<td>Examples</td>
+<td>Many seasons of weather</td>
+</tr>
+<tr>
+<td><strong>Class</strong></td>
+<td>A group, a basket</td>
+<td>&quot;Ripe&quot; basket, &quot;Not ripe&quot; basket</td>
+</tr>
+<tr>
+<td><strong>Train</strong></td>
+<td>Teach with examples</td>
+<td>Showing a young herder many sick cows</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>What the computer learned</td>
+<td>The farmer&#39;s experience</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>A dial the computer turns a little while it trains</td>
+<td>The volume knob on a radio</td>
+</tr>
+<tr>
+<td><strong>Predict</strong></td>
+<td>Guess about something new</td>
+<td>&quot;Rain tomorrow&quot;</td>
+</tr>
+<tr>
+<td><strong>Confidence</strong></td>
+<td>How sure the guess is</td>
+<td>&quot;Very sure&quot; or &quot;maybe&quot;</td>
+</tr>
+<tr>
+<td><strong>Bias</strong></td>
+<td>A one-sided lesson from one-sided examples</td>
+<td>Only seeing cows in the dry season</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Sure is not the same as right.</strong> A model can say 99% and still be wrong.</p>
+</blockquote>
+<h2 id="3-teachable-machine-step-by-step">3. Teachable Machine: step by step</h2>
+<p>Website: <strong>teachablemachine.withgoogle.com</strong> (free, no coding, no account needed to train)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Click <strong>Get Started</strong> → <strong>Image Project</strong> → <strong>Standard image model</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Click the pencil next to <strong>Class 1</strong>. Type a name, e.g. <strong>Healthy</strong>. Do the same for <strong>Class 2</strong>, e.g. <strong>Sick</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add examples. <strong>Webcam:</strong> hold the leaf in front of the camera and <strong>hold down</strong> &quot;Hold to Record&quot;. <strong>Upload:</strong> click &quot;Choose images from your files&quot; and pick photos from a folder (Ctrl + A selects all). Photos are cut to a square from the middle, so keep the leaf in the centre</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Add about the <strong>same number</strong> of photos to each class</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Click <strong>Train Model</strong>. Wait. <strong>Do not close the tab</strong>. (Inside, it guesses, measures how wrong, and turns its dials, many times)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Preview</strong> (right side) starts after training. <strong>Input</strong> must be <strong>ON</strong>. Show a <strong>new</strong> leaf (one you did not use) to the webcam, or change <strong>Webcam</strong> to <strong>File</strong> and drag in a test photo</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Read the bars. Write the guess and whether it was right</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Save: ☰ menu → <strong>Download project as file</strong>. Next time: ☰ → <strong>Open project from file</strong></td>
+</tr>
+</tbody></table>
+</div><p>Leave the <strong>Advanced</strong> settings alone. (If someone changed them, click <strong>Reset Defaults</strong>.)</p>
+<p>Add a third class called <strong>Nothing</strong> (empty background) if the model guesses even when nothing is there.</p>
+<h2 id="4-test-score-sheet">4. Test score sheet</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test leaf / fruit</th>
+<th>Really is</th>
+<th>Model says</th>
+<th>% sure</th>
+<th>Right? ✓ / ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Score</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>___ right out of ___</td>
+</tr>
+</tbody></table>
+</div><h2 id="5-good-examples-good-data">5. Good examples (good data)</h2>
+<blockquote>
+<p><strong>Rubbish in, rubbish out.</strong> Bad examples give bad guesses.</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Good data is...</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Many</strong></td>
+<td>20+ photos per class. More is better</td>
+</tr>
+<tr>
+<td><strong>Different</strong></td>
+<td>Sun <strong>and</strong> shade, morning <strong>and</strong> evening, young <strong>and</strong> old leaves, different backgrounds, many plants</td>
+</tr>
+<tr>
+<td><strong>Correct</strong></td>
+<td>Check each basket. No sick leaf in the Healthy basket</td>
+</tr>
+<tr>
+<td><strong>Fair</strong></td>
+<td>Same number in each class. Include all kinds of farms and people</td>
+</tr>
+<tr>
+<td><strong>Kept apart for testing</strong></td>
+<td>Keep some photos in a <code>test</code> folder. <strong>Never</strong> train with them</td>
+</tr>
+</tbody></table>
+</div><p><strong>Why did my model get it wrong?</strong> Check this list:</p>
+<ul>
+<li>☐ Photo too dark or too bright</li>
+<li>☐ Background different from training photos</li>
+<li>☐ Too few photos</li>
+<li>☐ All photos of the same leaf</li>
+<li>☐ One class has many more photos than the other</li>
+<li>☐ A different plant or variety</li>
+<li>☐ A photo in the wrong class</li>
+</ul>
+<h2 id="6-remember">6. Remember</h2>
+<ul>
+<li>AI <strong>guesses</strong>. <strong>You</strong> check.</li>
+<li>A model only knows what you showed it.</li>
+<li>Our leaf model says <strong>healthy or sick</strong>. It does <strong>not</strong> say which medicine. Ask an <strong>extension officer</strong> or <strong>agro-dealer</strong>, and follow the label.</li>
+<li>No people&#39;s faces in project photos.</li>
+<li>Wash your hands after touching sick plants.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

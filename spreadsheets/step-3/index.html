@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUM, copying and $ · Spreadsheets</title>
+<meta name="description" content="Step 3 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>SUM, copying and $</h1><p class="where">Step 3 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-current="page" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-04.jpg" width="1280" height="720" src="../../v/3-04-sum-and-friends.mp4" aria-label="SUM and friends"></video>
+<figcaption><strong>SUM and friends</strong><span>2:08 · <a href="../../v/3-04-sum-and-friends.mp4" download>Download, 2.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/3-05.jpg" width="1280" height="720" src="../../v/3-05-copying-formulas-and.mp4" aria-label="Copying formulas and $"></video>
+<figcaption><strong>Copying formulas and $</strong><span>2:19 · <a href="../../v/3-05-copying-formulas-and.mp4" download>Download, 2.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Copy a formula down a column with the <strong>fill handle</strong>, and explain why <code>=C2*D2</code> becomes <code>=C3*D3</code> (a <strong>relative</strong> reference).</li>
+<li> Use the functions <code>SUM</code>, <code>AVERAGE</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code> and <code>COUNTA</code> on a range like <code>E2:E13</code>.</li>
+<li> Explain a <strong>range</strong>: <code>E2:E13</code> means &quot;from E2 down to E13&quot;.</li>
+<li> Lock a cell with <code>$</code> (<code>$B$1</code>, an <strong>absolute</strong> reference) so it does not move when copied.</li>
+<li> Read a <strong>mixed</strong> reference (<code>$A12</code>, <code>B$11</code>): only the part with <code>$</code> is locked.</li>
+<li> Round a long answer with <code>ROUND</code>.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>⟳ = change the person at the keyboard.</p>
+<p><strong>A. The fill handle (15 min)</strong></p>
+<ol>
+<li>Open <code>market-sales.ods</code>, sheet <strong>Sales</strong>.</li>
+<li>Select <strong>E3:E13</strong> (click E3, hold <strong>Shift</strong>, click E13). Press <strong>Delete</strong>. Only E2 keeps its formula.</li>
+<li>Click <strong>E2</strong>. Look at the bottom right corner of the dark border: a <strong>small square</strong>. That is the <strong>fill handle</strong>.</li>
+<li>Put the mouse exactly on it. The pointer becomes a thin <strong>+</strong>.</li>
+<li>Hold the left button and drag down to <strong>E13</strong>. Let go. All 12 totals are back.</li>
+<li>Click <strong>E13</strong>. The formula bar shows <code>=C13*D13</code>. The computer changed the row numbers for us.</li>
+<li>Faster way: delete E3:E13 again, click E2, <strong>double-click</strong> the fill handle. It fills down as far as the data next to it goes.</li>
+</ol>
+<p>The fill handle also continues patterns: type <code>10</code> in <strong>J1</strong> and <code>20</code> in <strong>J2</strong>, select both, drag the handle down to J6 → <code>30, 40, 50</code>. Type <code>Jan</code> in <strong>K1</strong> and drag down → <code>Feb, Mar…</code> Then delete J1:K6.</p>
+<p>⟳</p>
+<p><strong>B. The summary box (25 min).</strong> Below the data, leave rows 14 and 15 empty (so the table stays separate). Type labels in column <strong>A</strong> and formulas in column <strong>B</strong>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Type</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A16 / B16</td>
+<td><code>Total money</code> / <code>=SUM(E2:E13)</code></td>
+<td><strong>21500</strong></td>
+</tr>
+<tr>
+<td>A17 / B17</td>
+<td><code>Average sale</code> / <code>=AVERAGE(E2:E13)</code></td>
+<td><strong>1791.66666…</strong></td>
+</tr>
+<tr>
+<td>A18 / B18</td>
+<td><code>Smallest sale</code> / <code>=MIN(E2:E13)</code></td>
+<td><strong>900</strong></td>
+</tr>
+<tr>
+<td>A19 / B19</td>
+<td><code>Biggest sale</code> / <code>=MAX(E2:E13)</code></td>
+<td><strong>3250</strong></td>
+</tr>
+<tr>
+<td>A20 / B20</td>
+<td><code>Number of sales</code> / <code>=COUNT(E2:E13)</code></td>
+<td><strong>12</strong></td>
+</tr>
+<tr>
+<td>A21 / B21</td>
+<td><code>Total kg</code> / <code>=SUM(C2:C13)</code></td>
+<td><strong>345</strong></td>
+</tr>
+<tr>
+<td>A22 / B22</td>
+<td><code>Money per kg</code> / <code>=B16/B21</code></td>
+<td><strong>62.3188…</strong></td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>Type each one. After <code>=SUM(</code> you can <strong>drag</strong> over E2:E13 with the mouse instead of typing the range, then type <code>)</code> and Enter.</li>
+<li>Long decimals: change B17 to <code>=ROUND(AVERAGE(E2:E13),0)</code> → <strong>1792</strong>. Change B22 to <code>=ROUND(B16/B21,2)</code> → <strong>62.32</strong>. <code>ROUND(number, places)</code>: 0 places = whole number, 2 places = like money with cents.</li>
+<li>Words vs numbers: in <strong>D20</strong> type <code>=COUNT(B2:B13)</code> → <strong>0</strong>. In <strong>D21</strong> type <code>=COUNTA(B2:B13)</code> → <strong>12</strong>. Ask: &quot;Why?&quot; (COUNT counts only numbers.) Then delete D20:D21.</li>
+<li><strong>Quick Sum button:</strong> click <strong>B24</strong>, then click the <strong>Σ</strong> (Sum) button on the formula bar → <strong>Sum</strong>, select E2:E13, press <strong>Enter</strong>. Same 21500. Delete B24.</li>
+<li>Change a sale: in <strong>C13</strong> change <code>25</code> to <code>35</code>. Watch E13 (now 4550), B16 (now 22800) and B19 (now 4550) change by themselves. Put C13 back to <code>25</code>.</li>
+<li><strong>Ctrl+S</strong>.</li>
+</ol>
+<blockquote>
+<p>&quot;Twelve sales, or twelve thousand: the formula is the same length. That is the power.&quot;</p>
+</blockquote>
+<p>⟳</p>
+<p><strong>C. The <code>$</code> pin (25 min).</strong> Make a new sheet: right-click the <strong>Sales</strong> tab at the bottom → <strong>Insert Sheet...</strong> → <strong>After current sheet</strong>, Name: <code>Practice</code> → <strong>OK</strong>.</p>
+<ol>
+<li>Type: <strong>A1</strong> <code>Price per kg</code>, <strong>B1</strong> <code>45</code>. <strong>A3</strong> <code>Kg</code>, <strong>B3</strong> <code>Money</code>. In <strong>A4:A9</strong> type <code>10, 20, 30, 40, 50, 60</code> (one per cell).</li>
+<li><strong>The mistake first (on purpose).</strong> In <strong>C4</strong> type <code>=A4*B1</code> → <strong>450</strong>. Correct. Now drag C4&#39;s fill handle down to <strong>C9</strong>.</li>
+<li>Look: C5 shows <strong>0</strong>, C6 shows <strong>#VALUE!</strong>, C7, C8 and C9 show <strong>0</strong>. Wrong! Click <strong>C5</strong>: the formula is <code>=A5*B2</code>. The price address moved down too, to an empty cell. C6 points to <code>B3</code>, which is the word <code>Money</code>, so the sum is impossible.</li>
+<li>Delete C4:C9.</li>
+<li><strong>The right way.</strong> In <strong>B4</strong> type <code>=A4*$B$1</code> → <strong>450</strong>. Fill down to <strong>B9</strong>: 900, 1350, 1800, 2250, <strong>2700</strong>. Click <strong>B9</strong>: <code>=A9*$B$1</code>. The kilos moved; the price stayed pinned.</li>
+<li>Change <strong>B1</strong> to <code>50</code>. All six answers change (B9 becomes 3000). Change it back to <code>45</code>.</li>
+<li>Shortcut: while typing a formula, put the cursor on <code>B1</code> and press <strong>Shift+F4</strong> (Calc) or <strong>F4</strong> (Excel). It cycles through <code>$B$1</code>, <code>B$1</code>, <code>$B1</code>, <code>B1</code>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>D. Mixed references: the price × kilos table (10 min)</strong> (stronger groups; others watch on the projector)</p>
+<ol>
+<li>On <strong>Practice</strong>, type prices across: <strong>B11</strong> <code>40</code>, <strong>C11</strong> <code>45</code>, <strong>D11</strong> <code>50</code>. Type kilos down: <strong>A12:A16</strong> <code>10, 20, 30, 40, 50</code>.</li>
+<li>In <strong>B12</strong> type <code>=$A12*B$11</code> → <strong>400</strong>.</li>
+<li>Drag the fill handle <strong>right</strong> to D12, then with B12:D12 still selected drag <strong>down</strong> to row 16.</li>
+<li>Check: <strong>D16</strong> = <strong>2500</strong> (50 kg × 50), <strong>C14</strong> = <strong>1350</strong> (30 kg × 45).</li>
+<li>Explain: <code>$A12</code>: &quot;always column A (the kilos), but the row may move&quot;. <code>B$11</code>: &quot;always row 11 (the prices), but the column may move&quot;. <strong>Only the part after <code>$</code> is pinned.</strong></li>
+<li>Session 12 uses this idea (<code>$G2</code>) to colour a whole row.</li>
+</ol>
+<p><strong>Excel differences:</strong> the fill handle and <code>$</code> work the same. The AutoSum button is on the <strong>Home</strong> tab (Σ). F4 cycles <code>$</code>. <strong>Google Sheets:</strong> fill handle is a small blue square; F4 also cycles <code>$</code> (on some laptops <strong>Fn+F4</strong>). Insert a sheet with the <strong>+</strong> at the bottom left.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The fill handle and relative references:</strong></p>
+<blockquote>
+<p>&quot;In Session 2 we typed the same kind of formula 12 times. Today the computer copies it. When you copy <code>=C2*D2</code> one row down, the computer thinks: &#39;the same thing, one row lower&#39;, and writes <code>=C3*D3</code>. It is like telling each worker in the field: &#39;take the sack <strong>next to you</strong>&#39;, not &#39;take sack number 2&#39;. Every worker takes their own sack. We call this <strong>relative</strong>: the address moves with the row.&quot;</p>
+</blockquote>
+<p><strong>Functions:</strong></p>
+<blockquote>
+<p>&quot;A <strong>function</strong> is a ready-made formula with a name. <code>SUM</code> means &#39;add all of these&#39;. Instead of <code>=E2+E3+E4+…+E13</code>, we write <code>=SUM(E2:E13)</code>. The colon <code>:</code> means &#39;from … to&#39;. <code>E2:E13</code> is the whole Total column, like saying &#39;sacks 2 to 13&#39;.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;The name goes first, then brackets, and inside the brackets what to work on: <code>=SUM(E2:E13)</code>. Like an order at the shop: &#39;COUNT these sacks&#39;.&quot;</p>
+</blockquote>
+<p><strong>COUNT vs COUNTA:</strong></p>
+<blockquote>
+<p>&quot;<code>COUNT</code> counts only <strong>numbers</strong>. <code>COUNTA</code> counts anything that is <strong>not empty</strong>: words and numbers. Crop names are words, so <code>COUNT</code> of the Crop column is 0, <code>COUNTA</code> is 12.&quot;</p>
+</blockquote>
+<p><strong>The <code>$</code> sign (pinned price board):</strong></p>
+<blockquote>
+<p>&quot;At the market, the price board hangs in one place. Every customer looks at the <strong>same</strong> board. If we copy a formula that points at the price, we do not want the address to move down with each row. So we pin it with <code>$</code>. <code>$B$1</code> means: column B, row 1, <strong>always</strong>, wherever you copy me.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;The dollar sign here has nothing to do with money. It is only a pin.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;You copy <code>=C2*D2</code> from E2 to E5. What does E5 say?&quot;</summary><div class="answer"><code>=C5*D5</code></div></details></li><li><details class="qa"><summary>&quot;What does <code>E2:E13</code> mean?&quot;</summary><div class="answer">All cells from E2 to E13 (12 cells).</div></details></li><li><details class="qa"><summary>&quot;Total money of all sales? Biggest sale?&quot;</summary><div class="answer"><code>=SUM(E2:E13)</code> 21500; <code>=MAX(E2:E13)</code> 3250</div></details></li><li><details class="qa"><summary>&quot;<code>COUNT(B2:B13)</code> gives 0. Why?&quot;</summary><div class="answer">Column B has words; COUNT counts only numbers. Use COUNTA (12).</div></details></li><li><details class="qa"><summary>&quot;What does <code>$B$1</code> mean?&quot;</summary><div class="answer">Always cell B1, even when copied.</div></details></li><li><details class="qa"><summary>&quot;In <code>=$A12*B$11</code>, what is pinned?&quot;</summary><div class="answer">Column A for the first part; row 11 for the second part.</div></details></li><li><details class="qa"><summary>Practical: &quot;On Practice, make the money for 60 kg using the price in B1, so it still works when copied.&quot;</summary><div class="answer"><code>=A9*$B$1</code> → 2700</div></details></li><li><details class="qa"><summary>&quot;<code>=ROUND(62.3188,2)</code>?&quot;</summary><div class="answer">62.32</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write on paper the 5 functions SUM, AVERAGE, MIN, MAX, COUNT with one farm example each (&quot;MAX of my milk litres this week&quot;).</li>
+<li>Practice exercises handout, <strong>Set B</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc; each group&#39;s <code>market-sales.ods</code> (Sales sheet with 12 rows, Total in column E). Trainer copy on USB.</li>
+<li>Paper: a sheet with the 12 totals, a &quot;price board&quot; card showing <code>45</code>, kilo cards <code>10</code> to <code>60</code>, a pin or a stone (to &quot;pin&quot; the price board).</li>
+<li>Handouts: formula cheat sheet section 1; spreadsheet basics section 7.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Recap: &quot;What does <code>=C2*D2</code> mean?&quot;</td>
+</tr>
+<tr>
+<td>5-20 min</td>
+<td>Hands on: the fill handle. Delete 11 formulas and refill them in 2 seconds.</td>
+</tr>
+<tr>
+<td>20-45 min</td>
+<td>Functions: SUM, AVERAGE, MIN, MAX, COUNT, COUNTA, ROUND. The summary box.</td>
+</tr>
+<tr>
+<td>45-70 min</td>
+<td>The <code>$</code> sign: the pinned price board. Practice sheet. Mistake on purpose.</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Mixed references: the price × kilos table.</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ol>
+<li><strong>Relative (workers and sacks):</strong> line up 4 learners. Each holds a kilo card (10, 20, 30, 40). Say: &quot;Multiply <strong>your</strong> card by the price.&quot; They each look at their own card: relative.</li>
+<li><strong>Absolute (the price board):</strong> one learner holds the price board <code>45</code> at the front, pinned with a stone on the table. Each worker multiplies their own card by the <strong>board</strong>. Answers: 450, 900, 1350, 1800.</li>
+<li><strong>The mistake:</strong> now &quot;copy down&quot; without the pin: each worker looks at the person <strong>one place below</strong> the price board (nobody there → 0). Laugh, then pin the board again.</li>
+<li><strong>SUM by hand vs SUM by name:</strong> give the 12 totals on paper. One group adds them with a phone calculator (time it). The other writes <code>SUM(E2:E13)</code> and the trainer, as &quot;the computer&quot;, says 21500 instantly.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>The fill handle is hard to grab with a touchpad. Let learners use <strong>Ctrl+C</strong> on E2, select E3:E13, <strong>Ctrl+V</strong>: same result.</li>
+<li>If dragging gives <code>2000, 2001, 2002…</code> instead of copying a formula, the learner dragged a <strong>number</strong>, not a formula. Undo (<strong>Ctrl+Z</strong>).</li>
+<li><code>AVERAGE</code> ignores empty cells but counts zeros. Keep that for Session 6 if someone asks.</li>
+<li>Learners often put <code>$</code> everywhere &quot;to be safe&quot;. Then the formula does not move when it should. Show both mistakes.</li>
+<li>Keep the summary box <strong>below</strong> the table with empty rows between. A table that touches other numbers confuses sort, filter and pivot tables later.</li>
+<li>Calc may show <code>;</code> instead of <code>,</code> in <code>ROUND(B16/B21;2)</code>. That depends on the language setting; see the overview, &quot;Class laptop setup&quot;.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.3" href="../../spreadsheets/step-4/"><span>I can do this. Next: <b>Sort, filter and charts</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-2/">Back to Your first formulas</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

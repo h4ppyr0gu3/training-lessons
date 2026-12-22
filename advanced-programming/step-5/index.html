@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorting race · Speed and Big O</title>
+<meta name="description" content="Step 5 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Sorting race</h1><p class="where">Step 5 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-current="page" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-07.jpg" width="1280" height="720" src="../../v/11-07-sorting-race.mp4" aria-label="Sorting race"></video>
+<figcaption><strong>Sorting race</strong><span>3:04 · <a href="../../v/11-07-sorting-race.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Sort 8 cards by hand with <strong>bubble sort</strong> and count the comparisons (AV5).</li>
+<li>Explain why bubble sort is O(n²) (AV5, AV2).</li>
+<li>Compare bubble sort with Python&#39;s <code>sorted()</code> (O(n log n)) on growing lists, and explain why we use built-ins (AV5, AV10).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: bubble sort by hand (25 min)</h3><p>Groups of 3: <strong>Sorter</strong> (moves cards), <strong>Counter</strong> (one tally per comparison), <strong>Checker</strong> (watches the rules).</p>
+<ol>
+<li>Lay the 8 cards in this order: <strong>7 3 8 1 6 2 5 4</strong>.</li>
+<li>Do bubble sort. The Counter makes one tally mark for each comparison (even when there is no swap).</li>
+<li>After each pass, the Checker writes the row of cards. The correct rows are:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>After pass</th>
+<th>Cards</th>
+<th>Comparisons so far</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>3 7 1 6 2 5 4 <strong>8</strong></td>
+<td>7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3 1 6 2 5 4 <strong>7 8</strong></td>
+<td>13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1 3 2 5 4 <strong>6 7 8</strong></td>
+<td>18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1 2 3 4 <strong>5 6 7 8</strong></td>
+<td>22</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1 2 3 4 5 6 7 8 (no swaps, stop)</td>
+<td>25</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li>Total: <strong>25 comparisons</strong> (and 17 swaps).</li>
+<li>Ask: &quot;Worst case, when the cards are in reverse order 8 7 6 5 4 3 2 1? Count: 7 + 6 + 5 + 4 + 3 + 2 + 1 = <strong>28</strong>. That is about half of 8 × 8.&quot;</li>
+<li>Ask: &quot;16 cards in reverse order?&quot; 15 + 14 + ... + 1 = <strong>120</strong>. &quot;Double the cards, about <strong>four times</strong> the work (28 → 120). Bubble sort is O(n²).&quot;</li>
+</ol>
+<h3>Hands-on activity B: <code>sort_race.py</code> (laptops, 30 min)</h3><ol>
+<li>Open <code>speed-lab/sort_race.py</code>.</li>
+</ol>
+<pre><code class="language-python"># sort_race.py
+# Bubble sort (by hand, O(n squared)) against Python&#39;s sorted() (O(n log n)).
+import random
+import time
+
+random.seed(7)
+
+def bubble_sort(numbers):
+    items = list(numbers)               # work on a copy
+    n = len(items)
+    for end in range(n - 1, 0, -1):
+        swapped = False
+        for i in range(end):
+            if items[i] &gt; items[i + 1]:
+                items[i], items[i + 1] = items[i + 1], items[i]   # swap
+                swapped = True
+        if not swapped:                 # no swaps: already in order, stop
+            break
+    return items
+
+for n in [1_000, 2_000, 4_000, 8_000]:
+    weights = [random.randint(20, 120) for _ in range(n)]   # sack weights, kg
+
+    start = time.perf_counter()
+    a = bubble_sort(weights)
+    bubble_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    b = sorted(weights)
+    sorted_time = time.perf_counter() - start
+
+    assert a == b                       # same answer, very different speed
+    print(&quot;n =&quot;, n, &quot;| bubble:&quot;, round(bubble_time, 3), &quot;s&quot;,
+          &quot;| sorted():&quot;, round(sorted_time * 1000, 3), &quot;ms&quot;)
+</code></pre>
+<ol start="2">
+<li>Navigator reads <code>bubble_sort</code> aloud and finds the <strong>two loops</strong>, one inside the other. &quot;That is the O(n²) shape.&quot;</li>
+<li>Explain the swap line: <code>items[i], items[i + 1] = items[i + 1], items[i]</code> swaps two cards in one go.</li>
+<li><strong>Predict</strong> before running: if bubble sort takes about 0.03 s for 1,000, what for 2,000, 4,000, 8,000? (About 0.12, 0.5, 2 seconds: ×4 each time.) ⟳</li>
+<li>Run. Output on our test laptop:</li>
+</ol>
+<pre><code>n = 1000 | bubble: 0.026 s | sorted(): 0.075 ms
+n = 2000 | bubble: 0.11 s | sorted(): 0.156 ms
+n = 4000 | bubble: 0.534 s | sorted(): 0.363 ms
+n = 8000 | bubble: 2.003 s | sorted(): 0.691 ms
+</code></pre>
+<p>(ms = milliseconds, thousandths of a second. 0.691 ms = 0.000691 s.)</p>
+<ol start="6">
+<li>Read it together:<ul>
+<li>Bubble sort: about ×4 each time n doubles (0.026 → 0.11 → 0.534 → 2.003). O(n²), like our cards.</li>
+<li><code>sorted()</code>: about ×2 each time. O(n log n) grows only a little faster than n.</li>
+<li>At 8,000 sacks, <code>sorted()</code> is nearly <strong>3,000 times</strong> faster. And <code>assert a == b</code> proved both gave the <strong>same</strong> answer.</li>
+</ul>
+</li>
+<li>⟳ <strong>Predict</strong> bubble sort at 16,000 (×4 again). Only run it if your group&#39;s 8,000 took under 5 seconds. On our test laptop, over different runs, 8,000 took between 1.7 and 2.0 seconds and 16,000 took between 7.5 and 7.8 seconds. &quot;Real timings wobble: the laptop speeds up and slows down, and other programs run too. The ×4 pattern is roughly right every time; that is what we trust.&quot;</li>
+<li>⟳ In the Shell, try sorting other things:</li>
+</ol>
+<pre><code class="language-python">sorted([450, 120, 800, 300])                # [120, 300, 450, 800]
+sorted([450, 120, 800, 300], reverse=True)  # [800, 450, 300, 120]
+sorted([&quot;Okello&quot;, &quot;Banda&quot;, &quot;Tembo&quot;])        # [&#39;Banda&#39;, &#39;Okello&#39;, &#39;Tembo&#39;]
+</code></pre>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3>Trainer script</h3><p><strong>Why sort:</strong></p>
+<blockquote>
+<p>&quot;Last session, binary search needed a sorted line. Sorting is everywhere: the price list from cheapest to dearest, members by member number, sacks by weight for the lorry. Today: a simple way to sort, a clever way, and a race.&quot;</p>
+</blockquote>
+<p><strong>Bubble sort, the rules (write on the board):</strong></p>
+<blockquote>
+<ol>
+<li>&quot;Start at the left. Compare the two cards next to each other.</li>
+<li>If the left one is bigger, swap them.</li>
+<li>Move one place right and compare again. Go to the end. That is one <strong>pass</strong>.</li>
+<li>After one pass, the biggest card has &#39;bubbled up&#39; to the right end, like a bubble rising in water. It is in its place.</li>
+<li>Do another pass, but stop before the cards already in place.</li>
+<li>If a whole pass makes <strong>no swap</strong>, everything is sorted. Stop.&quot;</li>
+</ol>
+</blockquote>
+<h3>Trainer script: good sorting (merge demo, 10 min)</h3><p>Use 16 mixed cards in front of the group.</p>
+<blockquote>
+<p>&quot;Here is the clever way, called <strong>merge sort</strong>. Split the 16 cards into two piles of 8. Split again: four piles of 4. Again: 8 piles of 2. Again: 16 single cards. A single card is already sorted!</p>
+<p>Now <strong>merge</strong>: take two single cards, put the smaller first: a sorted pair. Merge two pairs into a sorted 4: look at the front card of each pair, take the smaller, again and again, like two queues at the borehole joining into one. Then two 4s into an 8, then two 8s into 16.</p>
+<p>How many rounds of merging? 16 → 8 → 4 → 2 → 1: four rounds. That is log₂ 16 = 4, from our growth table! (In Basic Maths we wrote it as 16 → 8 → 4 → 2 → 1.) Each round touches all 16 cards once. So about 16 × 4 = 64 steps, instead of 120 for bubble sort. With a million cards: about 20 million steps instead of half a million million.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Python&#39;s <code>sorted()</code> uses a clever method like this (it&#39;s called Timsort: merging plus some tricks). People spent years making it fast and correct. We use it.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Why is it called bubble sort?</summary><div class="answer">The biggest card &quot;bubbles up&quot; to the end on each pass.</div></details></li><li><details class="qa"><summary>Bubble sort on 8 cards in reverse order: how many comparisons?</summary><div class="answer">28 (7 + 6 + 5 + 4 + 3 + 2 + 1).</div></details></li><li><details class="qa"><summary>Big O of bubble sort? Of <code>sorted()</code>?</summary><div class="answer">O(n²). O(n log n).</div></details></li><li><details class="qa"><summary>Bubble sort took 2 seconds for 8,000. About how long for 16,000?</summary><div class="answer">About 8 seconds (×4). Our test laptop took 7.5 to 7.8 s. Real runs wobble a bit, but the ×4 shape holds.</div></details></li><li><details class="qa"><summary>Why do programmers use <code>sorted()</code> instead of writing their own sort?</summary><div class="answer">It&#39;s much faster (n log n), already tested and correct, and one short line is clearer.</div></details></li><li><details class="qa"><summary>When is it fine to sort by hand-written code?</summary><div class="answer">For learning, or for a tiny list where speed doesn&#39;t matter.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><p>Sort these 6 market prices with bubble sort on paper, writing the row after each pass: <strong>50 20 40 10 60 30</strong>. Count comparisons.</p>
+<p>Answer: pass 1 → 20 40 10 50 30 <strong>60</strong> (5 comparisons); pass 2 → 20 10 40 30 <strong>50 60</strong> (4); pass 3 → 10 20 30 <strong>40 50 60</strong> (3); pass 4 → no swaps, stop (2). Total <strong>14 comparisons</strong>.</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Per group: 8 cards numbered 1-8 (playing cards A-8, or paper). Paper and pencil for tallies.</li>
+<li>For the trainer: 16 cards for the merge demo.</li>
+<li>Laptops with <code>sort_race.py</code>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Why sort? (binary search needs it; price lists; ranking members)</td>
+</tr>
+<tr>
+<td>10-35 min</td>
+<td>Bubble sort by hand with 8 cards</td>
+</tr>
+<tr>
+<td>35-45 min</td>
+<td>Merge demo: the &quot;good sorting&quot; idea (n log n)</td>
+</tr>
+<tr>
+<td>45-75 min</td>
+<td>Laptops: <code>sort_race.py</code> (video 11.7)</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>Activity A with cards. Then bubble sort 16 cards in reverse order with two groups racing: one group does bubble sort, the other group does the merge method. Count comparisons. The merge group should finish with far fewer (about 64 or fewer vs 120).</li>
+<li>Write the race table above on the board and read it together.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Bubble sort is not &quot;wrong&quot;. It is a good teaching tool and fine for 10 items. It&#39;s just a bad road for 100,000.</li>
+<li>The key message for real work: <strong>use the built-in</strong> (<code>sorted()</code>, <code>list.sort()</code>, <code>ORDER BY</code> in SQL). This is &quot;clear, then fast&quot; in one line.</li>
+<li>If learners ask why n log n is &quot;a bit more than n&quot;: point to the growth table. For n = 32, log₂ n = 5, so n log n = 160, while n² = 1,024.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.5" href="../../advanced-programming/step-6/"><span>I can do this. Next: <b>Dictionaries and sets</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-4/">Back to Binary search</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

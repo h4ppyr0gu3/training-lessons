@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a network? · How the Internet Works</title>
+<meta name="description" content="Step 1 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>What is a network?</h1><p class="where">Step 1 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-current="page" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-01.jpg" width="1280" height="720" src="../../v/7-01-what-is-a-network.mp4" aria-label="What is a network?"></video>
+<figcaption><strong>What is a network?</strong><span>2:34 · <a href="../../v/7-01-what-is-a-network.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say what a network is: computers (and phones) connected so they can share. (IN1)</li>
+<li>Give examples of networks they already know (roads between villages, the post, mobile money agents). (IN1)</li>
+<li>Tell the difference between a <strong>LAN</strong> (one place) and <strong>the internet</strong> (a network of networks). (IN1)</li>
+<li>Name and draw the chain: phone → Wi-Fi router or mobile mast → ISP → fibre and undersea cables → data centre. (IN2)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p><strong>Step 1: A LAN (one homestead), 15 min</strong></p>
+<ol>
+<li>Choose 5 learners. Give them signs: <code>WI-FI ROUTER</code>, <code>PHONE</code>, <code>LAPTOP</code>, <code>LAPTOP</code>, <code>PRINTER</code>.</li>
+<li>The router stands in the middle. Each device holds one end of a string; the router holds the other ends. This is a <strong>star</strong>: every device connects to the router.</li>
+<li>The laptop wants to print. Laptop writes &quot;PRINT MY PRICE LIST&quot; on a small paper, slides it (or passes it hand to hand) along the string to the router, the router passes it to the printer.</li>
+<li>Ask: &quot;Did the paper leave the homestead?&quot; (No. That is a <strong>LAN</strong>: everything stays local.)</li>
+<li>Ask: &quot;What happens if the router&#39;s string is cut?&quot; (Cut the router&#39;s string to one laptop: that laptop is now alone. It is not in the network any more.)</li>
+</ol>
+<p><strong>Step 2: Join the homesteads, 15 min</strong></p>
+<ol>
+<li>Make a second LAN with 4-5 other learners (another &quot;shop&quot; with its own router).</li>
+<li>Give one learner the sign <code>ISP</code>. Run a long string from router 1 to the ISP, and from router 2 to the ISP.</li>
+<li>Now a phone in LAN 1 sends &quot;HELLO FROM MAMA&#39;S SHOP&quot; to the laptop in LAN 2. Learners pass it: phone → router 1 → ISP → router 2 → laptop.</li>
+<li>Add a third group with sign <code>DATA CENTRE</code> (2-3 learners holding a sign <code>SERVER: WhatsApp</code>). Connect the ISP to them with a string labelled <code>FIBRE</code>. Add one learner far away across the room labelled <code>UNDERSEA CABLE</code> between the ISP and a second ISP &quot;in another country&quot;.</li>
+<li>Ask: &quot;Is this one network or many networks?&quot; (Many networks joined together: a <strong>network of networks</strong> = the <strong>internet</strong>.)</li>
+</ol>
+<p><strong>Step 3: Draw the chain, 15 min</strong></p>
+<p>On the flip chart, draw together (learners say what comes next; you draw):</p>
+<pre><code> [Phone] ~~radio~~ [Wi-Fi router] ----+
+                                       |
+ [Phone] ~~radio~~ [Mobile mast] ------+--&gt; [ISP] ==fibre==&gt; [Bigger networks] ==undersea cable==&gt; [Data centre: servers]
+                                       |
+ [Laptop] --cable/Wi-Fi-- [Router] ----+
+
+ |&lt;-------- LAN (one place) --------&gt;|&lt;--------------------- the internet ---------------------&gt;|
+</code></pre>
+<p>Keep this poster on the wall for all 7 sessions.</p>
+<p><strong>Step 4: Show it for real (if you have a router or a phone), 10 min</strong></p>
+<ol>
+<li>Show the classroom router. Point to the lights: power, Wi-Fi, internet (often a globe symbol). If the internet light is off, say: &quot;Our LAN still works. We just have no road out of the village.&quot;</li>
+<li>On a phone: <strong>Settings → Wi-Fi</strong> (on some phones: <strong>Settings → Connections → Wi-Fi</strong> or <strong>Network &amp; internet → Internet</strong>). Show the list of names. Each name is one router nearby, one LAN.</li>
+<li>Ask: &quot;Is our phone connected to the internet with Wi-Fi or with the mast right now?&quot; Look at the top of the screen: the Wi-Fi fan symbol, or <code>4G</code>/<code>LTE</code>/<code>5G</code>/<code>H+</code> letters with signal bars = mobile mast.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (start from what they know):</strong></p>
+<blockquote>
+<p>&quot;If the chairman wants to tell everybody about a meeting, how does the news travel? ... Yes: he tells people at the market, the matatu driver tells the next village, a letter goes by post, someone sends a WhatsApp.</p>
+<p>The people and the roads together make a <strong>network</strong>: things that are <strong>connected</strong> so that messages can <strong>move</strong> between them.</p>
+<p>Computers do the same. When two or more computers (or phones) are connected so they can share messages, files or a printer, we call it a <strong>computer network</strong>. That&#39;s all a network is. Today you will <strong>be</strong> a network.&quot;</p>
+</blockquote>
+<p><strong>LAN:</strong></p>
+<blockquote>
+<p>&quot;A homestead has a few houses close together. People walk between them and share one water tank. A <strong>LAN</strong>, a <em>Local Area Network</em>, is the same: a few computers in <strong>one place</strong> (a home, a shop, this classroom) connected to each other, usually through one box called a <strong>Wi-Fi router</strong>. The router is like the courtyard in the middle of the homestead: everyone passes through it.&quot;</p>
+</blockquote>
+<p><strong>The internet:</strong></p>
+<blockquote>
+<p>&quot;Now: one homestead is not the whole country. Homesteads are joined by paths to the village, villages by roads to the town, towns by highways to the city, and cities by ships and planes to other countries.</p>
+<p>The <strong>internet</strong> is exactly that: <strong>a network of networks</strong>. Your home LAN joins your internet company&#39;s network. That joins bigger networks, and those join networks in other countries. Nobody owns all of it. It works because everyone agrees on the same rules.&quot;</p>
+</blockquote>
+<p><strong>The chain of devices:</strong></p>
+<blockquote>
+<p>&quot;When you open WhatsApp on your phone, where does the message go? Not into the sky and straight to your cousin&#39;s phone.</p>
+<ol>
+<li>Your <strong>phone</strong> sends it by radio to the nearest <strong>Wi-Fi router</strong> (at home or in a shop) or to the <strong>mobile mast</strong> (the tall tower on the hill).</li>
+<li>The mast or router is connected to your <strong>ISP</strong>, the <em>Internet Service Provider</em>: the company you pay for data or Wi-Fi, like the matatu company that owns the route.</li>
+<li>The ISP sends it through <strong>fibre cables</strong> under the roads. Fibre is glass as thin as a hair, carrying light. Between continents it goes through <strong>undersea cables</strong> lying on the bottom of the ocean. Most traffic between continents goes through these cables, not through satellites.</li>
+<li>It arrives at a <strong>data centre</strong>: a big building full of computers called <strong>servers</strong>, running day and night with cooling and backup power. WhatsApp, Google and banks keep their servers there.</li>
+<li>Then back the same way to your cousin&#39;s phone.</li>
+</ol>
+<p>So the internet is mostly <strong>cables on the ground and under the sea</strong>. Only the first and last step, phone to mast or router, is through the air.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a network?</summary><div class="answer"><p>Computers or phones connected so they can share messages, files or things like a printer.</p>
+</div></details></li><li><details class="qa"><summary>You, your brother and your sister share the Wi-Fi at home. Is that a LAN or the internet?</summary><div class="answer"><p>A LAN (one place).</p>
+</div></details></li><li><details class="qa"><summary>What is the internet?</summary><div class="answer"><p>A network of networks: many LANs and company networks joined together all over the world.</p>
+</div></details></li><li><details class="qa"><summary>Put these in order from your phone to WhatsApp&#39;s computers: ISP, data centre, mast, undersea cable.</summary><div class="answer"><p>mast → ISP → undersea cable → data centre (sometimes the data centre is in the same country, so no undersea cable is needed).</p>
+</div></details></li><li><details class="qa"><summary>What is an ISP?</summary><div class="answer"><p>The company that connects you to the internet, the one you buy bundles or Wi-Fi from.</p>
+</div></details></li><li><details class="qa"><summary>True or false: the internet travels mostly by satellite.</summary><div class="answer"><p>False. Mostly through cables (fibre on land, undersea cables between continents). Satellites are used in some places, especially remote areas.</p>
+</div></details></li><li><details class="qa"><summary>The router&#39;s internet light is off but the Wi-Fi light is on. Can two laptops in the room still share a file?</summary><div class="answer"><p>Yes. The LAN still works; only the road out is closed.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Walk around the market or village and count how many Wi-Fi names your phone sees in different places (shop, school, church). Do not join any. Just count. Write down where you saw most.</li>
+<li>Look for the mobile mast nearest your home. Draw the chain from your phone to that mast to &quot;the internet&quot;.</li>
+<li>Explain to someone at home: &quot;The internet is a network of networks&quot;, using roads and villages.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>2-3 balls of string or wool, scissors.</li>
+<li>Paper signs on string to hang round necks: <code>PHONE</code>, <code>LAPTOP</code>, <code>PRINTER</code>, <code>WI-FI ROUTER</code>, <code>MOBILE MAST</code>, <code>ISP</code>, <code>UNDERSEA CABLE</code>, <code>DATA CENTRE</code> (from <a href="../../internet/sheet/role-play-cards/">Role-Play Cards</a>, part A).</li>
+<li>Flip chart or board. Markers.</li>
+<li>Optional: 1 laptop and 1 phone, and the classroom Wi-Fi router.</li>
+<li>Optional: video 7.1 <em>What is a network?</em> on a laptop.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: &quot;How does news travel in our village?&quot; (or play video 7.1)</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>String game 1: a LAN (one homestead)</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>String game 2: joining LANs → the internet</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>The chain of devices: draw it together</td>
+</tr>
+<tr>
+<td>55-65 min</td>
+<td>Show it for real: the router and the phone&#39;s Wi-Fi list</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no string, big group)</h3><ul>
+<li>Learners sit in small circles of 4 = LANs. One person in each circle is the router.</li>
+<li>Messages are written on paper and passed by hand only through the router.</li>
+<li>One person walks between circles = the ISP. A person standing at the door = the undersea cable to another &quot;country&quot; (the next classroom or outside).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do not say &quot;the cloud&quot; yet. Learners heard &quot;cloud storage&quot; in topic 05; remind them: &quot;The cloud is just someone else&#39;s computer in a data centre.&quot;</li>
+<li>Some learners think Wi-Fi <em>is</em> the internet. Use the light on the router: &quot;Wi-Fi is only the last few metres. It is the courtyard, not the road.&quot;</li>
+<li>Keep strings short and tidy. Tape the ends to chairs if people trip.</li>
+<li>If someone asks &quot;who owns the internet?&quot;: many companies and governments own <strong>parts</strong> of it (cables, networks). Nobody owns all of it. They agree on shared rules called <strong>protocols</strong> (session 7).</li>
+<li>New words today: <strong>network, LAN, internet, router, ISP</strong>. Stop there. Write each in English and the local language on the wall.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.1" href="../../internet/step-2/"><span>I can do this. Next: <b>Addresses</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-8/">Back to Apps for everyone</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

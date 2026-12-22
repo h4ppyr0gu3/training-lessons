@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volumes: keeping data · Docker</title>
+<meta name="description" content="Step 5 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Volumes: keeping data</h1><p class="where">Step 5 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-current="page" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-05.jpg" width="1280" height="720" src="../../v/9-05-volumes-keeping-data.mp4" aria-label="Volumes: keeping data"></video>
+<figcaption><strong>Volumes: keeping data</strong><span>3:07 · <a href="../../v/9-05-volumes-keeping-data.mp4" download>Download, 3.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Show that data inside a container is lost when the container is removed. </li>
+<li>Create a <strong>named volume</strong> and use it with <code>-v</code> so data survives. </li>
+<li>Pass settings into a container with <strong>environment variables</strong> (<code>-e</code>). </li>
+<li>Run PostgreSQL in a container, connect with <code>psql</code>, create a table and add rows (revision of topic 04). </li>
+<li>Delete the database container, start a new one with the same volume, and find the data still there. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap every step.</p>
+<p><strong>Step 1: Environment variables with a tiny box (minute 10)</strong></p>
+<p>Type exactly (use <strong>single</strong> quotes here):</p>
+<pre><code>docker run --rm -e VILLAGE=Kilima alpine:3 sh -c &#39;echo Welcome to $VILLAGE&#39;
+</code></pre>
+<p>Output:</p>
+<pre><code>Welcome to Kilima
+</code></pre>
+<p>Change the note:</p>
+<pre><code>docker run --rm -e VILLAGE=Mto alpine:3 sh -c &#39;echo Welcome to $VILLAGE&#39;
+</code></pre>
+<p>Output: <code>Welcome to Mto</code>. Same image, different delivery note. <code>--rm</code> means &quot;remove this box automatically when it stops&quot;, which keeps the laptop tidy.</p>
+<p><strong>Step 2: PostgreSQL without the password (see the error) (minute 20)</strong></p>
+<pre><code>docker run -d --name coopdb postgres:16-alpine
+docker ps -a
+docker logs coopdb
+</code></pre>
+<p>STATUS is <code>Exited (1)</code>. The logs start with:</p>
+<pre><code>Error: Database is uninitialized and superuser password is not specified.
+       You must specify POSTGRES_PASSWORD to a non-empty value for the
+       superuser. For example, &quot;-e POSTGRES_PASSWORD=password&quot; on &quot;docker run&quot;.
+</code></pre>
+<p>Good: the logs told us exactly what was missing. Remove the box <strong>and</strong> the small unnamed volume PostgreSQL made for it (<code>-v</code> here means &quot;remove its unnamed volumes too&quot;):</p>
+<pre><code>docker rm -v coopdb
+</code></pre>
+<p><strong>Step 3: PostgreSQL with a password and a volume</strong></p>
+<p>Mac / Linux / Windows PowerShell (same command):</p>
+<pre><code>docker run -d --name coopdb -e POSTGRES_PASSWORD=practice-only-123 -v coopdata:/var/lib/postgresql/data postgres:16-alpine
+</code></pre>
+<p>Read it in words: &quot;run in the background, name it coopdb, delivery note: password is practice-only-123, connect the store room <strong>coopdata</strong> to the place where PostgreSQL keeps its data, from the postgres 16 alpine image&quot;.</p>
+<p>Check:</p>
+<pre><code>docker ps
+docker volume ls
+</code></pre>
+<p><code>coopdb</code> is <code>Up</code>. <code>coopdata</code> is in the volume list: Docker made the store room for us.</p>
+<p>Wait about 5 seconds for the database to start, then:</p>
+<pre><code>docker logs coopdb
+</code></pre>
+<p>Near the end: <code>database system is ready to accept connections</code>.</p>
+<p><strong>Step 4: Talk to the database with psql (topic 04 revision)</strong></p>
+<pre><code>docker exec -it coopdb psql -U postgres
+</code></pre>
+<p>The prompt changes to <code>postgres=#</code>. Type each line and press Enter (end each SQL line with <code>;</code>):</p>
+<pre><code>CREATE TABLE farmers (id SERIAL PRIMARY KEY, name TEXT, village TEXT);
+INSERT INTO farmers (name, village) VALUES (&#39;Amina&#39;, &#39;Kilima&#39;), (&#39;Juma&#39;, &#39;Mto&#39;);
+SELECT * FROM farmers;
+</code></pre>
+<p>Output:</p>
+<pre><code> id | name  | village
+----+-------+---------
+  1 | Amina | Kilima
+  2 | Juma  | Mto
+(2 rows)
+</code></pre>
+<p>Add one more farmer of your own. Then leave psql:</p>
+<pre><code>\q
+</code></pre>
+<p><strong>Step 5: Throw the box away (minute 45)</strong></p>
+<pre><code>docker rm -f coopdb
+docker ps -a
+docker volume ls
+</code></pre>
+<p>The container is gone. The volume <code>coopdata</code> is <strong>still there</strong>.</p>
+<p><strong>Step 6: A brand new box, the same store room</strong></p>
+<pre><code>docker run -d --name coopdb2 -e POSTGRES_PASSWORD=practice-only-123 -v coopdata:/var/lib/postgresql/data postgres:16-alpine
+</code></pre>
+<p>Wait 5 seconds, then:</p>
+<pre><code>docker exec -it coopdb2 psql -U postgres -c &quot;SELECT * FROM farmers;&quot;
+</code></pre>
+<p>Amina, Juma and your farmer are all there. <strong>The box changed; the data stayed.</strong> Let the class cheer.</p>
+<p><strong>Step 7: Compare: no volume</strong></p>
+<pre><code>docker run -d --name tempdb -e POSTGRES_PASSWORD=practice-only-123 postgres:16-alpine
+</code></pre>
+<p>Wait 5 seconds, then:</p>
+<pre><code>docker exec -it tempdb psql -U postgres -c &quot;SELECT * FROM farmers;&quot;
+</code></pre>
+<p>Error: <code>relation &quot;farmers&quot; does not exist</code>. Without our volume, this box has an empty, fresh database. Remove it, with its unnamed volume:</p>
+<pre><code>docker rm -f -v tempdb
+</code></pre>
+<p>(Why <code>-v</code>? When we give PostgreSQL no volume, it still makes an <strong>unnamed</strong> one with a long random name. <code>docker rm -v</code> throws that away with the box. Our named <code>coopdata</code> volume is never removed this way.)</p>
+<p><strong>Step 8: Look at the delivery notes inside a box (minute 70)</strong></p>
+<pre><code>docker exec coopdb2 printenv POSTGRES_PASSWORD
+</code></pre>
+<p>It prints the password. Say: &quot;Anyone who can use Docker on this laptop can read the delivery notes. Never use a real, important password for practice, and never put passwords inside an image (session 8).&quot;</p>
+<p><strong>Step 9: Volumes vs lent folders, and cleaning up</strong></p>
+<blockquote>
+<p>&quot;In session 4 we <strong>lent a folder</strong> of our own (<code>-v &quot;$(pwd)/farm-site&quot;:...</code>). That is good when <strong>we</strong> want to edit the files, like our web pages. A <strong>named volume</strong> (<code>-v coopdata:...</code>) is a store room that Docker looks after. That is best for database data, which we never edit by hand.&quot;</p>
+</blockquote>
+<p>Clean up at the end:</p>
+<pre><code>docker rm -f coopdb2
+docker volume rm coopdata
+docker volume ls
+</code></pre>
+<p>Warn: <code>docker volume rm</code> <strong>really deletes</strong> the data. Only do it when you are sure. (Keep <code>coopdata</code> instead if you want to continue at home.)</p>
+<h3>Role-play: the box and the store room (paper fallback)</h3><p>Props: 2 boxes labelled <code>coopdb</code> and <code>coopdb2</code>, a tin labelled <strong>VOLUME coopdata</strong>, a paper ledger, a delivery note reading <code>POSTGRES_PASSWORD=practice-only-123</code>.</p>
+<ol>
+<li><strong>No volume:</strong> learner A (box <code>coopdb</code>) writes 2 farmer names on a ledger page and keeps it <strong>inside</strong> the box. Trainer: <code>docker rm coopdb</code>. The box goes to the bin, ledger and all. Learner B (new box) opens it: empty.</li>
+<li><strong>With volume:</strong> a new box <code>coopdb</code> gets the delivery note (can it start? only with the note!) and a string tied to the tin. The learner writes farmers on the ledger and puts it <strong>in the tin</strong>.</li>
+<li>Trainer: <code>docker rm -f coopdb</code>. Box goes to the bin. The tin stays on the table.</li>
+<li>Trainer: <code>docker run ... -v coopdata:... --name coopdb2</code>. A new learner-box is tied to the <strong>same tin</strong>, opens it: the farmers are there.</li>
+<li>Trainer: <code>docker volume rm coopdata</code>. The tin goes in the bin. Now the data is truly gone.</li>
+</ol>
+<p>Groups without a working laptop write every command from Steps 3-6 on their paper terminal and draw the tin-and-string picture beside it.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The problem (minute 0):</strong></p>
+<blockquote>
+<p>&quot;Remember the alpine box? We wrote <code>note.txt</code>, removed the box, and the note was gone. That is fine for a note. But imagine the co-op&#39;s database: all the farmers, all the orders. We update the database image, remove the old box... and every order is lost! That would be a disaster at the market.</p>
+<p>The fix is a <strong>volume</strong>. A volume is like a <strong>store room outside the box</strong>. The box puts its important things in the store room. When we throw the box away and bring a new box, we connect it to the <strong>same store room</strong>, and everything is still there.&quot;</p>
+</blockquote>
+<p><strong>Environment variables (minute 10):</strong></p>
+<blockquote>
+<p>&quot;When a lorry brings a container, the driver also gives a <strong>delivery note</strong>: &#39;Deliver to Tumaini Co-op, ask for Mama Grace, gate code 1234.&#39; The box is the same for every customer. The <strong>note</strong> changes the details.</p>
+<p><strong>Environment variables</strong> are delivery notes for containers. The image is the same for everyone; we give each container its own settings with <code>-e NAME=value</code>. The PostgreSQL image <strong>insists</strong> on one note: the password for the database&#39;s main user, <code>POSTGRES_PASSWORD</code>. Without it, it refuses to start.&quot;</p>
+</blockquote>
+<p><strong>Connecting to topic 04:</strong></p>
+<blockquote>
+<p>&quot;In topic 04 we installed PostgreSQL on the computer, which took a long time. Today we get PostgreSQL in one command, and when we are done, we remove it and the laptop is clean. That is one reason people love containers.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What happens to files written inside a container when you remove it?</summary><div class="answer"><p>they are lost.</p>
+</div></details></li><li><details class="qa"><summary>What is a volume, in our words?</summary><div class="answer"><p>a store room outside the box that keeps data when the box is thrown away.</p>
+</div></details></li><li><details class="qa"><summary>In <code>-v coopdata:/var/lib/postgresql/data</code>, what is <code>coopdata</code> and what is the right side?</summary><div class="answer"><p><code>coopdata</code> is the volume&#39;s name (the store room); the right side is the folder inside the container where PostgreSQL keeps its data.</p>
+</div></details></li><li><details class="qa"><summary>What is an environment variable, in our words?</summary><div class="answer"><p>a delivery note: a setting given to a container when it starts, with <code>-e NAME=value</code>.</p>
+</div></details></li><li><details class="qa"><summary>Why did the first PostgreSQL box stop with <code>Exited (1)</code>?</summary><div class="answer"><p>it had no <code>POSTGRES_PASSWORD</code>. The logs said so.</p>
+</div></details></li><li><details class="qa"><summary>We removed <code>coopdb</code> and made <code>coopdb2</code> with the same volume. Is the farmers table there?</summary><div class="answer"><p>yes.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>docker volume rm coopdata</code> do?</summary><div class="answer"><p>deletes the store room and all the data in it, for good.</p>
+</div></details></li><li><details class="qa"><summary>When would you lend a folder (like <code>farm-site</code>) instead of a named volume?</summary><div class="answer"><p>when you want to see and edit the files yourself, like web pages.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper: write the command to start PostgreSQL named <code>marketdb</code>, password <code>practice-only-456</code>, with a volume called <code>marketdata</code>. (Answer: <code>docker run -d --name marketdb -e POSTGRES_PASSWORD=practice-only-456 -v marketdata:/var/lib/postgresql/data postgres:16-alpine</code>.)</li>
+<li>With a laptop: make an <code>orders</code> table in <code>marketdb</code> (columns: id, name, product, kg), add 3 orders, remove the container, start a new one with the same volume, check the orders are still there.</li>
+<li>Think: what other things in a farm business must never be lost when you change the box? (Orders, member lists, photos.)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker and the images <code>postgres:16-alpine</code> and <code>alpine:3</code>.</li>
+<li><a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/04-databases/">04 Databases</a> notes for SQL revision.</li>
+<li>Role-play props: 2 cardboard boxes (containers), 1 small tin with a lid labelled <strong>VOLUME coopdata</strong> (the store room), a paper &quot;ledger&quot; with farmer names, paper &quot;delivery notes&quot; (for environment variables).</li>
+<li>Paper terminal sheets for the fallback.</li>
+<li>Video 9.5 &quot;Volumes: keeping data&quot;, see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Recall <code>note.txt</code> disappearing (session 3); quick demo: lost data</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Environment variables: the delivery note (<code>-e</code>) with alpine</td>
+</tr>
+<tr>
+<td>20-45 min</td>
+<td>PostgreSQL in a box: <code>-e POSTGRES_PASSWORD</code>, <code>-v coopdata:...</code>, <code>psql</code>, create a table</td>
+</tr>
+<tr>
+<td>45-60 min</td>
+<td>Delete the box, make a new one, data still there</td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Role-play: the box and the store room</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Volumes vs folders (bind mounts); listing and removing volumes</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Leave enough time for Step 6. The &quot;data is still there&quot; moment is the heart of this session.</li>
+<li>If <code>psql</code> says <code>the database system is starting up</code>, wait a few seconds and try again.</li>
+<li>The Windows <code>docker exec -it</code> sometimes fails in old Windows terminals. Use Windows Terminal or PowerShell, not the old <code>cmd</code> window, or leave out <code>-it</code> and use <code>-c &quot;...&quot;</code> as in Step 6.</li>
+<li>PostgreSQL 18 and later images keep data in a different folder inside the container. That is why we use the <code>16</code> tag here, which matches the path <code>/var/lib/postgresql/data</code>. If you change the version, read the image&#39;s Docker Hub page for the right path.</li>
+<li>The password <code>practice-only-123</code> is a practice value. Explain that a real system uses a long, secret password kept in a <code>.env</code> file (session 7).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.5" href="../../docker/step-6/"><span>I can do this. Next: <b>Your own image</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-4/">Back to Ports</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

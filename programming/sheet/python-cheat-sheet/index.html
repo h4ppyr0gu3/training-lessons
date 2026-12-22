@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Cheat Sheet · Programming</title>
+<meta name="description" content="Python Cheat Sheet. A help page for Programming.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../programming/">Programming</a></nav><h1>Python Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this next to the computer.
+We write Python in <strong>Thonny</strong>. Save in your <code>programs</code> folder. Press <strong>F5</strong> (or the green ▶ button) to run.
+Or run it from the terminal: <code>python market.py</code> (Linux: <code>python3 market.py</code>). See the <a href="../../../programming/sheet/terminal-cheat-sheet/">Terminal Cheat Sheet</a>.</p>
+<p><strong>Python rules, like a password:</strong></p>
+<ul>
+<li><strong>Capitals matter.</strong> <code>print</code> works. <code>Print</code> does not.</li>
+<li><strong>Pairs.</strong> Every <code>(</code> needs a <code>)</code>. Every <code>&quot;</code> needs another <code>&quot;</code>.</li>
+<li><strong>Colon and push in.</strong> After <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code> put a <code>:</code>. The next lines are pushed in 4 spaces.</li>
+</ul>
+<p>Keys you need: see the <a href="../../../computer-basics/sheet/keyboard-and-text-cheat-sheet/">Keyboard &amp; Text Cheat Sheet</a>. Hold <strong>Shift</strong> for <code>( ) &quot; : + *</code>.</p>
+<hr>
+<h2 id="1-show-something-print">1. Show something: <code>print</code></h2>
+<pre><code class="language-python">print(&quot;Hello&quot;)
+print(2 + 3)
+print(&quot;2 + 3&quot;)
+print(&quot;Goats:&quot;, 12)
+</code></pre>
+<p>Output:</p>
+<pre><code>Hello
+5
+2 + 3
+Goats: 12
+</code></pre>
+<p>In quotes = <strong>text</strong>, shown as it is. No quotes = <strong>number</strong>, Python works it out.</p>
+<hr>
+<h2 id="2-tins-variables">2. Tins: variables</h2>
+<p><code>=</code> means <strong>put into the tin</strong>.</p>
+<pre><code class="language-python">goats = 12
+goats = goats + 1
+print(goats)
+</code></pre>
+<p>Output:</p>
+<pre><code>13
+</code></pre>
+<p>Good tin names: small letters, no spaces. Use <code>_</code> to join words: <code>bag_price</code>, <code>milk_litres</code>.</p>
+<hr>
+<h2 id="3-ask-a-question-input">3. Ask a question: <code>input</code></h2>
+<pre><code class="language-python">name = input(&quot;What is your name? &quot;)
+print(&quot;Welcome,&quot;, name)
+</code></pre>
+<p>Output (you type <code>Joseph</code> and press Enter):</p>
+<pre><code>What is your name? Joseph
+Welcome, Joseph
+</code></pre>
+<h3 id="text-or-number">Text or number?</h3>
+<p><code>input</code> <strong>always gives text</strong>. Text <code>+</code> text <strong>joins</strong>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>print(&quot;1&quot; + &quot;1&quot;)</code></td>
+<td><code>11</code></td>
+<td>Text is joined</td>
+</tr>
+<tr>
+<td><code>print(1 + 1)</code></td>
+<td><code>2</code></td>
+<td>Numbers are added</td>
+</tr>
+<tr>
+<td><code>print(&quot;1&quot; + 1)</code></td>
+<td><code>TypeError</code></td>
+<td>Text and number can&#39;t mix</td>
+</tr>
+<tr>
+<td><code>print(&quot;5&quot; * 3)</code></td>
+<td><code>555</code></td>
+<td>Text is repeated</td>
+</tr>
+<tr>
+<td><code>print(int(&quot;5&quot;) + 1)</code></td>
+<td><code>6</code></td>
+<td><code>int()</code> turns text into a whole number</td>
+</tr>
+<tr>
+<td><code>print(str(7) + &quot; goats&quot;)</code></td>
+<td><code>7 goats</code></td>
+<td><code>str()</code> turns a number into text</td>
+</tr>
+</tbody></table>
+</div><p><strong>For numbers, wrap <code>input</code> in <code>int()</code> or <code>float()</code>:</strong></p>
+<pre><code class="language-python">age = int(input(&quot;Your age? &quot;))        # whole number: 25
+price = float(input(&quot;Price? &quot;))       # number with a dot: 2.5
+</code></pre>
+<p><code>#</code> starts a <strong>note for people</strong>. Python skips everything after <code>#</code> on that line.</p>
+<h3 id="the-four-types">The four types</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Example</th>
+<th><code>type()</code> says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>string</strong> (text)</td>
+<td><code>&quot;goat&quot;</code>, <code>&quot;12&quot;</code></td>
+<td><code>&lt;class &#39;str&#39;&gt;</code></td>
+</tr>
+<tr>
+<td><strong>integer</strong> (whole number)</td>
+<td><code>12</code></td>
+<td><code>&lt;class &#39;int&#39;&gt;</code></td>
+</tr>
+<tr>
+<td><strong>float</strong> (number with a dot)</td>
+<td><code>2.5</code></td>
+<td><code>&lt;class &#39;float&#39;&gt;</code></td>
+</tr>
+<tr>
+<td><strong>boolean</strong> (yes/no)</td>
+<td><code>True</code>, <code>False</code></td>
+<td><code>&lt;class &#39;bool&#39;&gt;</code></td>
+</tr>
+</tbody></table>
+</div><pre><code class="language-python">print(type(&quot;goat&quot;))
+print(type(2.5))
+</code></pre>
+<p>Output:</p>
+<pre><code>&lt;class &#39;str&#39;&gt;
+&lt;class &#39;float&#39;&gt;
+</code></pre>
+<p><code>int(2.9)</code> gives <code>2</code> (cuts off). <code>round(2.9)</code> gives <code>3</code> (rounds).</p>
+<hr>
+<h2 id="4-maths">4. Maths</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Output</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>print(7 + 2)</code></td>
+<td><code>9</code></td>
+<td>add</td>
+</tr>
+<tr>
+<td><code>print(7 - 2)</code></td>
+<td><code>5</code></td>
+<td>take away</td>
+</tr>
+<tr>
+<td><code>print(7 * 2)</code></td>
+<td><code>14</code></td>
+<td>times</td>
+</tr>
+<tr>
+<td><code>print(7 / 2)</code></td>
+<td><code>3.5</code></td>
+<td>divide</td>
+</tr>
+<tr>
+<td><code>print(7 // 2)</code></td>
+<td><code>3</code></td>
+<td>divide, whole part only</td>
+</tr>
+<tr>
+<td><code>print(7 % 2)</code></td>
+<td><code>1</code></td>
+<td>what is left over (remainder). <strong>Not</strong> percent!</td>
+</tr>
+<tr>
+<td><code>print(round(2.567, 2))</code></td>
+<td><code>2.57</code></td>
+<td>keep 2 numbers after the dot</td>
+</tr>
+<tr>
+<td><code>print(0.1 + 0.2)</code></td>
+<td><code>0.30000000000000004</code></td>
+<td>decimals are not exact: round money</td>
+</tr>
+</tbody></table>
+</div><p><strong>Even or odd?</strong> <code>if n % 2 == 0:</code> means <code>n</code> is even.</p>
+<p><strong>Trays and leftovers:</strong> 100 eggs, 30 in a tray: <code>100 // 30</code> is <code>3</code> trays, <code>100 % 30</code> is <code>10</code> eggs left.</p>
+<p><strong>Never divide by 0.</strong> Check first:</p>
+<pre><code class="language-python">if count != 0:
+    print(total / count)
+else:
+    print(&quot;Nothing to divide by&quot;)
+</code></pre>
+<hr>
+<h2 id="5-decide-if-elif-else">5. Decide: <code>if</code>, <code>elif</code>, <code>else</code></h2>
+<pre><code class="language-python">goats = 8
+if goats &gt;= 20:
+    print(&quot;Big herd&quot;)
+elif goats &gt;= 5:
+    print(&quot;Good herd&quot;)
+else:
+    print(&quot;Small herd&quot;)
+</code></pre>
+<p>Output:</p>
+<pre><code>Good herd
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>==</code></td>
+<td>the same as (<strong>two</strong> <code>=</code>)</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>not the same as</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code></td>
+<td>bigger than, smaller than</td>
+</tr>
+<tr>
+<td><code>&gt;=</code> <code>&lt;=</code></td>
+<td>bigger or same, smaller or same</td>
+</tr>
+</tbody></table>
+</div><p><strong>Capitals and spaces:</strong> <code>&quot;Blue&quot; == &quot;blue&quot;</code> is <strong>False</strong>. Clean the answer first:</p>
+<pre><code class="language-python">token = input(&quot;Token colour: &quot;).strip().lower()
+</code></pre>
+<p><code>.strip()</code> removes spaces at the ends. <code>.lower()</code> makes small letters. <code>&quot;  JoHN &quot;</code> becomes <code>&quot;john&quot;</code>.</p>
+<hr>
+<h2 id="6-repeat-loops">6. Repeat: loops</h2>
+<p><strong>Repeat a number of times: <code>for</code></strong></p>
+<pre><code class="language-python">for i in range(1, 4):
+    print(&quot;Round&quot;, i)
+</code></pre>
+<p>Output:</p>
+<pre><code>Round 1
+Round 2
+Round 3
+</code></pre>
+<p><code>range(1, 4)</code> counts 1, 2, 3. It stops <strong>before</strong> 4. <code>range(3)</code> counts 0, 1, 2.</p>
+<p><strong>Repeat while something is true: <code>while</code></strong></p>
+<pre><code class="language-python">litres = 0
+while litres &lt; 20:
+    litres = litres + 5
+print(&quot;Full:&quot;, litres)
+</code></pre>
+<p>Output:</p>
+<pre><code>Full: 20
+</code></pre>
+<p><strong>Leave a loop early: <code>break</code></strong></p>
+<pre><code class="language-python">while True:
+    item = input(&quot;Item (Enter to finish): &quot;)
+    if item == &quot;&quot;:
+        break
+    print(&quot;You typed&quot;, item)
+print(&quot;Finished&quot;)
+</code></pre>
+<p>Output (you type <code>maize</code>, <code>beans</code>, then just Enter):</p>
+<pre><code>Item (Enter to finish): maize
+You typed maize
+Item (Enter to finish): beans
+You typed beans
+Item (Enter to finish): 
+Finished
+</code></pre>
+<p><code>while True:</code> repeats for ever, like Scratch&#39;s <code>forever</code>. <code>break</code> = leave the loop now. <code>continue</code> = go back to the top of the loop now.</p>
+<p>Stuck in a loop that never ends? Press the red <strong>Stop</strong> button in Thonny, or <strong>Ctrl+C</strong> in the terminal.</p>
+<hr>
+<h2 id="7-lists">7. Lists</h2>
+<pre><code class="language-python">crops = [&quot;maize&quot;, &quot;beans&quot;]
+crops.append(&quot;cassava&quot;)
+print(crops)
+print(crops[0])
+print(len(crops))
+for crop in crops:
+    print(&quot;Plant&quot;, crop)
+</code></pre>
+<p>Output:</p>
+<pre><code>[&#39;maize&#39;, &#39;beans&#39;, &#39;cassava&#39;]
+maize
+3
+Plant maize
+Plant beans
+Plant cassava
+</code></pre>
+<p><code>crops[0]</code> is the <strong>first</strong> item. Python counts from 0.</p>
+<hr>
+<h2 id="8-errors-are-helpers">8. Errors are helpers</h2>
+<p>Read the <strong>last red line</strong>. Look for the <strong>line number</strong>. More help: <a href="../../../programming/sheet/common-errors-and-fixes/">Common Errors and Fixes</a>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Error word</th>
+<th>Usual reason</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NameError</code></td>
+<td>Spelling or capital letter wrong (<code>Print</code>), or tin not made yet</td>
+<td>Check spelling and capitals</td>
+</tr>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Missing <code>)</code>, <code>&quot;</code> or <code>:</code></td>
+<td>Check the pairs and the colon</td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>Lines not pushed in correctly</td>
+<td>Push in 4 spaces after <code>:</code></td>
+</tr>
+<tr>
+<td><code>TypeError</code></td>
+<td>Mixing text and numbers: <code>&quot;Age: &quot; + 30</code></td>
+<td>Use a comma: <code>print(&quot;Age:&quot;, 30)</code> or <code>str(30)</code></td>
+</tr>
+<tr>
+<td><code>ValueError</code></td>
+<td><code>int(&quot;abc&quot;)</code>: a word where a number was needed</td>
+<td>Type a number, or use <code>try</code> / <code>except ValueError:</code></td>
+</tr>
+<tr>
+<td><code>ZeroDivisionError</code></td>
+<td>Dividing by 0: <code>300 / 0</code></td>
+<td>Check first: <code>if count != 0:</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>The big three mistakes:</strong> forgot the <code>:</code> · forgot to push in · <code>=</code> instead of <code>==</code>.</p>
+<hr>
+<h2 id="9-every-program-does-3-things">9. Every program does 3 things</h2>
+<ol>
+<li><strong>Ask</strong> → <code>input</code></li>
+<li><strong>Think</strong> → maths, <code>if</code>, loops</li>
+<li><strong>Tell</strong> → <code>print</code></li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

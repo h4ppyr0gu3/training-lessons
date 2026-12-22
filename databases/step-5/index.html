@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One fact, one place · Databases</title>
+<meta name="description" content="Step 5 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>One fact, one place</h1><p class="where">Step 5 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-current="page" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-10.jpg" width="1280" height="720" src="../../v/4-10-why-duplication-hurts.mp4" aria-label="Why duplication hurts"></video>
+<figcaption><strong>Why duplication hurts</strong><span>2:48 · <a href="../../v/4-10-why-duplication-hurts.mp4" download>Download, 4.2 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/4-11.jpg" width="1280" height="720" src="../../v/4-11-normalisation-one-fact-one-place.mp4" aria-label="Normalisation: one fact, one place"></video>
+<figcaption><strong>Normalisation: one fact, one place</strong><span>2:52 · <a href="../../v/4-11-normalisation-one-fact-one-place.mp4" download>Download, 3.7 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain the slogan <strong>&quot;one fact, one place&quot;</strong>. </li>
+<li>Show the three problems of a flat sheet where facts repeat: <ul>
+<li><strong>update problem:</strong> John&#39;s phone is changed on one row and missed on another;</li>
+<li><strong>insert problem:</strong> you cannot write a new member until they pay;</li>
+<li><strong>delete problem:</strong> deleting someone&#39;s only payment deletes the member too.</li>
+</ul>
+</li>
+<li>Say what <strong>first normal form (1NF)</strong> means: one value in each cell, no repeating columns like <code>crop1</code>, <code>crop2</code>, <code>crop3</code>. </li>
+<li>Recognise <strong>one-to-many</strong> (one member, many payments) and <strong>many-to-many</strong> (members and crops), and say that many-to-many needs a <strong>linking table</strong> (<code>member_crops</code>). </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>The flat, messy co-op sheet</h3><p>A clerk kept everything in <strong>one</strong> sheet. Every row is one payment, and the member&#39;s details are copied on every payment row. Save this as <code>coop-flat.csv</code> (UTF-8) in <strong>Documents/coop</strong>:</p>
+<pre><code>contribution_id,member_no,full_name,village,district,phone,joined,crop1,acres1,crop2,acres2,crop3,acres3,paid_on,amount,method
+1,M001,Amina Okello,Riverside,North,0700000101,2024-01-15,maize,2,beans,1,,,2026-01-10,500,cash
+2,M002,John Banda,Hillside,North,0700000102,2024-01-15,maize,3,,,,,2026-01-12,500,mobile money
+3,M003,Grace Mwangi,Valley,South,0700000103,2024-02-03,tomatoes,0.5,beans,1,maize,1,2026-01-15,300,cash
+4,M004,Peter Phiri,Riverside,North,0700000104,2024-03-10,maize,4,cassava,1,,,2026-02-05,500,mobile money
+5,M001,Amina Okello,Riverside,North,0700000101,2024-01-15,maize,2,beans,1,,,2026-02-10,500,cash
+6,M005,Mary Achieng,Hillside,North,0700000105,2024-03-10,beans,1.5,,,,,2026-02-20,200,cash
+7,M002,John Banda,Hillside,North,0700000112,2024-01-15,maize,3,,,,,2026-03-08,500,mobile money
+8,M006,Joseph Tembo,Valley,South,0700000106,2024-05-21,cassava,2,maize,1,,,2026-03-15,400,mobile money
+</code></pre>
+<p>If the CSV import is a problem, use this script instead (it makes the same <code>flat</code> table; every column is TEXT, as a CSV import would be):</p>
+<pre><code class="language-sql">CREATE TABLE flat (
+  contribution_id TEXT,
+  member_no TEXT,
+  full_name TEXT,
+  village TEXT,
+  district TEXT,
+  phone TEXT,
+  joined TEXT,
+  crop1 TEXT,
+  acres1 TEXT,
+  crop2 TEXT,
+  acres2 TEXT,
+  crop3 TEXT,
+  acres3 TEXT,
+  paid_on TEXT,
+  amount TEXT,
+  method TEXT
+);
+
+INSERT INTO flat VALUES
+(&#39;1&#39;, &#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;North&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;, &#39;maize&#39;, &#39;2&#39;, &#39;beans&#39;, &#39;1&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-01-10&#39;, &#39;500&#39;, &#39;cash&#39;),
+(&#39;2&#39;, &#39;M002&#39;, &#39;John Banda&#39;, &#39;Hillside&#39;, &#39;North&#39;, &#39;0700000102&#39;, &#39;2024-01-15&#39;, &#39;maize&#39;, &#39;3&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-01-12&#39;, &#39;500&#39;, &#39;mobile money&#39;),
+(&#39;3&#39;, &#39;M003&#39;, &#39;Grace Mwangi&#39;, &#39;Valley&#39;, &#39;South&#39;, &#39;0700000103&#39;, &#39;2024-02-03&#39;, &#39;tomatoes&#39;, &#39;0.5&#39;, &#39;beans&#39;, &#39;1&#39;, &#39;maize&#39;, &#39;1&#39;, &#39;2026-01-15&#39;, &#39;300&#39;, &#39;cash&#39;),
+(&#39;4&#39;, &#39;M004&#39;, &#39;Peter Phiri&#39;, &#39;Riverside&#39;, &#39;North&#39;, &#39;0700000104&#39;, &#39;2024-03-10&#39;, &#39;maize&#39;, &#39;4&#39;, &#39;cassava&#39;, &#39;1&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-02-05&#39;, &#39;500&#39;, &#39;mobile money&#39;),
+(&#39;5&#39;, &#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;North&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;, &#39;maize&#39;, &#39;2&#39;, &#39;beans&#39;, &#39;1&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-02-10&#39;, &#39;500&#39;, &#39;cash&#39;),
+(&#39;6&#39;, &#39;M005&#39;, &#39;Mary Achieng&#39;, &#39;Hillside&#39;, &#39;North&#39;, &#39;0700000105&#39;, &#39;2024-03-10&#39;, &#39;beans&#39;, &#39;1.5&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-02-20&#39;, &#39;200&#39;, &#39;cash&#39;),
+(&#39;7&#39;, &#39;M002&#39;, &#39;John Banda&#39;, &#39;Hillside&#39;, &#39;North&#39;, &#39;0700000112&#39;, &#39;2024-01-15&#39;, &#39;maize&#39;, &#39;3&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-03-08&#39;, &#39;500&#39;, &#39;mobile money&#39;),
+(&#39;8&#39;, &#39;M006&#39;, &#39;Joseph Tembo&#39;, &#39;Valley&#39;, &#39;South&#39;, &#39;0700000106&#39;, &#39;2024-05-21&#39;, &#39;cassava&#39;, &#39;2&#39;, &#39;maize&#39;, &#39;1&#39;, &#39;&#39;, &#39;&#39;, &#39;2026-03-15&#39;, &#39;400&#39;, &#39;mobile money&#39;);
+</code></pre>
+<h3>Activity A: Load the flat sheet (laptops, 10 min)</h3><ol>
+<li>DB Browser → <strong>New Database</strong> (Ctrl+N) → <strong>Documents/coop</strong> → name <code>coop-flat</code> → <strong>Save</strong> → <strong>Cancel</strong> the table window.</li>
+<li><strong>File → Import → Table from CSV file...</strong> → <code>coop-flat.csv</code> → <strong>Open</strong>.</li>
+<li><strong>Table name:</strong> <code>flat</code>. Tick <strong>Column names in first line</strong>. Separator: comma. Click <strong>OK</strong>.</li>
+<li>(No CSV, or the import looks wrong? Instead go to <strong>Execute SQL</strong>, paste the script above, press <strong>F5</strong>.)</li>
+<li><strong>Browse Data</strong>, table <code>flat</code>. 8 rows, 16 columns. Scroll right: see the crops and the payment at the end.</li>
+<li><strong>Ctrl+S</strong> (Write Changes). This is our &quot;before&quot; picture.</li>
+</ol>
+<h3>Activity B: Make the 3 problems happen (laptops, 25 min)</h3><p>In <strong>Execute SQL</strong> on <code>coop-flat.db</code>. Driver changes at each ⟳.</p>
+<p><strong>1. Repetition.</strong> How many times is Amina&#39;s whole record written?</p>
+<pre><code class="language-sql">SELECT COUNT(*) FROM flat WHERE member_no = &#39;M001&#39;;
+</code></pre>
+<p>Result: <strong>2</strong>. &quot;Her name, village, district, phone, joined date and both crops are written twice. Once would be enough.&quot;</p>
+<p><strong>2. The update problem.</strong> What is John&#39;s phone number?</p>
+<pre><code class="language-sql">SELECT DISTINCT member_no, full_name, phone FROM flat WHERE member_no = &#39;M002&#39;;
+</code></pre>
+<p>Result: <strong>two rows</strong>, <code>0700000102</code> and <code>0700000112</code>. &quot;One member, two phone numbers. The book disagrees with itself.&quot; Find every member with this problem:</p>
+<pre><code class="language-sql">SELECT member_no, COUNT(DISTINCT phone) AS phones
+FROM flat
+GROUP BY member_no
+HAVING COUNT(DISTINCT phone) &gt; 1;
+</code></pre>
+<p>Result: <strong>M002, 2</strong>. ⟳</p>
+<p><strong>3. The insert problem.</strong> Samuel (M008) joins but has not paid. Write him in the only way the sheet allows:</p>
+<pre><code class="language-sql">INSERT INTO flat (member_no, full_name, village, district, phone, joined)
+VALUES (&#39;M008&#39;, &#39;Samuel Mensah&#39;, &#39;Hillside&#39;, &#39;North&#39;, &#39;0700000108&#39;, &#39;2024-08-19&#39;);
+
+SELECT COUNT(*) AS payments FROM flat;
+</code></pre>
+<p>Result: <strong>9</strong>. &quot;But there are only 8 payments! The sheet now says 9, because Samuel&#39;s row looks like a payment. Our counts are wrong.&quot; (<code>SELECT COUNT(amount) FROM flat;</code> gives 8: COUNT of a column skips empty values. But who remembers that every time?) ⟳</p>
+<p><strong>4. The delete problem.</strong> Payment 8 was a mistake. Delete it:</p>
+<pre><code class="language-sql">DELETE FROM flat WHERE contribution_id = &#39;8&#39;;
+
+SELECT * FROM flat WHERE member_no = &#39;M006&#39;;
+</code></pre>
+<p>Result: <strong>nothing</strong>. &quot;Joseph Tembo has left the cooperative, without anyone deciding it! His phone and his crops are gone too.&quot;</p>
+<p><strong>5. The 1NF problem.</strong> Who grows beans?</p>
+<pre><code class="language-sql">SELECT DISTINCT member_no, full_name
+FROM flat
+WHERE crop1 = &#39;beans&#39; OR crop2 = &#39;beans&#39; OR crop3 = &#39;beans&#39;;
+</code></pre>
+<p>Result: Amina Okello, Grace Mwangi, Mary Achieng. &quot;We had to look in three columns. And if somebody grows a fourth crop, there is nowhere to write it.&quot;</p>
+<ol start="6">
+<li>Click <strong>Revert Changes</strong>, so the flat sheet is back to its &quot;before&quot; picture.</li>
+</ol>
+<h3>Activity C: Split the crops (paper, 20 min)</h3><ol>
+<li>Each group takes a sheet of paper and draws a new table: <strong>member_crops</strong> with 3 columns: <code>member_no</code>, <code>crop</code>, <code>acres</code>.</li>
+<li>Go through the flat cards. For each member, write <strong>one row per crop</strong>. Write each member only <strong>once</strong>, even if they have two payment cards (Amina!).</li>
+<li>Check your answer: <strong>11 rows</strong>.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>crop</th>
+<th>acres</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M001</td>
+<td>maize</td>
+<td>2</td>
+</tr>
+<tr>
+<td>M001</td>
+<td>beans</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>maize</td>
+<td>3</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>tomatoes</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>beans</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>maize</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>maize</td>
+<td>4</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>cassava</td>
+<td>1</td>
+</tr>
+<tr>
+<td>M005</td>
+<td>beans</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>cassava</td>
+<td>2</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>maize</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li>&quot;Who grows beans?&quot; Now you look in <strong>one</strong> column. &quot;Can Grace add a fourth crop?&quot; Yes: one more row.</li>
+<li>Now draw the <strong>crops</strong> table: each crop written once with a number: 1 maize, 2 beans, 3 tomatoes, 4 cassava. Replace the crop words in member_crops with the numbers. (One fact, one place: the spelling <code>tomatoes</code> is written once.)</li>
+<li>Tie string: from each member_crops card to its member card <strong>and</strong> to its crop card. Show: many strings to maize (5), many strings from Grace (3). That is many-to-many through a linking table.</li>
+<li><strong>Keep these papers for session 6.</strong></li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (start at once).</strong> Spread the 8 flat payment cards on the table, shuffled. Say: &quot;John Banda has a new phone number: <code>0700000102</code>. Correct every card.&quot; Groups search and correct. Then ask:</p>
+<ul>
+<li>&quot;How many cards did you have to change?&quot; (John&#39;s 2 cards: rows 2 and 7.)</li>
+<li>&quot;Look at card 7. Was it already different?&quot; (Yes: <code>0700000112</code>. Somebody once changed one card and not the other.)</li>
+<li>&quot;Which is John&#39;s real number?&quot; (We cannot tell from the cards! We must ask John.)</li>
+</ul>
+<blockquote>
+<p>&quot;This is the <strong>update problem</strong>. The same fact, John&#39;s phone, was written in <strong>two places</strong>. Someone changed one place and missed the other. Now the book disagrees with itself. With 2 cards it is easy to fix. With 50 payment rows over 3 years, one is always missed.&quot;</p>
+</blockquote>
+<p><strong>The slogan (write it big on the wall, leave it there for the whole topic):</strong></p>
+<blockquote>
+<p>&quot;<strong>One fact, one place.</strong> John&#39;s phone is one fact. It must be written in <strong>one</strong> place only: on John&#39;s member card. Every other book writes only <code>M002</code>. When the phone changes, we change one place, and everyone who follows the <code>M002</code> string sees the new number.&quot;</p>
+</blockquote>
+<p><strong>The other two problems (use the cards):</strong></p>
+<blockquote>
+<p>&quot;Samuel Mensah, M008, joins today. He has not paid yet. Where do we write him? Every row in this sheet is a <strong>payment</strong>. To write Samuel, we must invent a payment row with no payment in it. That is the <strong>insert problem</strong>: we cannot record a new member until he pays.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Joseph Tembo, M006, has only one card: his 400 payment. The treasurer finds that this payment was a mistake and tears up the card. Where is Joseph now? Gone! His name, phone and crops were only on that card. That is the <strong>delete problem</strong>: deleting a payment deleted a member.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;All three problems come from the same cause: <strong>facts about different things are mixed in one row.</strong> A row about a payment also carries facts about a member, a village and crops. Splitting the facts into separate tables is called <strong>normalisation</strong>. Normal means <em>following the rules</em>. There are three main steps, called first, second and third normal form. Today: the first one.&quot;</p>
+</blockquote>
+<p><strong>First normal form (1NF):</strong></p>
+<blockquote>
+<p>&quot;Rule 1: <strong>one value in each cell.</strong> Not <code>maize, beans</code> in one cell. Rule 2: <strong>no repeating columns.</strong> <code>crop1</code>, <code>crop2</code>, <code>crop3</code> is a repeating group. What if Grace starts a fourth crop? There is no column. What if we ask &#39;who grows beans?&#39; We must look in three columns. In 1NF, each crop a member grows is <strong>one row</strong> in its own table.&quot;</p>
+</blockquote>
+<p><strong>Relationships:</strong></p>
+<blockquote>
+<p>&quot;One member makes many payments. Each payment belongs to one member. That is <strong>one-to-many</strong>: the string goes from many payment cards to one member card.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;One member grows many crops. And one crop, maize, is grown by many members. That is <strong>many-to-many</strong>. You cannot tie it with one string per card. So we make a small <strong>linking table</strong>, <code>member_crops</code>: one row for each member-and-crop pair, like a card that says <code>M003 grows tomatoes on 0.5 acres</code>. Each of those cards has two strings: one to the member, one to the crop.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Say the slogan.&quot;</summary><div class="answer">One fact, one place.</div></details></li><li><details class="qa"><summary>&quot;John&#39;s phone is on 50 payment rows. The clerk changes 49. What is this problem called?&quot;</summary><div class="answer">The update problem (update anomaly).</div></details></li><li><details class="qa"><summary>&quot;Why could we not write Samuel in the flat sheet?&quot;</summary><div class="answer">Every row is a payment; he has none. That is the insert problem.</div></details></li><li><details class="qa"><summary>&quot;Joseph&#39;s only payment was deleted. What else was lost?&quot;</summary><div class="answer">Joseph himself: name, phone, crops. That is the delete problem.</div></details></li><li><details class="qa"><summary>&quot;What two things does 1NF forbid?&quot;</summary><div class="answer">Two values in one cell (<code>maize, beans</code>); repeating columns (<code>crop1</code>, <code>crop2</code>, <code>crop3</code>).</div></details></li><li><details class="qa"><summary>&quot;Members and crops: what kind of relationship? What do we need?&quot;</summary><div class="answer">Many-to-many; a linking table, <code>member_crops</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Normalisation worked example handout, parts 1-3. Check with the answers at the end.</li>
+<li>Find a sheet or book at home, school, church or market where the same fact is written many times (a name with a phone on every line, a price on every sale). Write down: which fact repeats? What could go wrong?</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with DB Browser for SQLite</li>
+<li><code>coop-flat.csv</code> on each laptop in <strong>Documents/coop</strong> (text below), or the SQL script below on a USB stick</li>
+<li><strong>Flat payment cards:</strong> 8 cards, one per row of the flat sheet below, with <strong>every</strong> column written on each card (name, village, district, phone, crops, payment). Write John&#39;s phone on card 7 as <code>0700000112</code> (the mistake is on purpose).</li>
+<li>Blank cards, markers, string</li>
+<li>Handout: Normalisation worked example, parts 1-3</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (cards, hands on at once): John has a new phone. Change it on every card.</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk: one fact, one place; the 3 problems</td>
+</tr>
+<tr>
+<td>20-30 min</td>
+<td>Activity A: load the flat sheet into DB Browser</td>
+</tr>
+<tr>
+<td>30-55 min</td>
+<td>Activity B: make the 3 problems happen on the laptop</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Activity C (paper): 1NF, split the crops; one-to-many and many-to-many</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>The warm-up and activity C are paper already.</li>
+<li>Activity B on paper: use the 8 flat cards.<ul>
+<li>Update: John&#39;s two cards disagree.</li>
+<li>Insert: write a card for Samuel with the payment part empty; count the &quot;payments&quot;: 9.</li>
+<li>Delete: take away card 8; search for Joseph: gone.</li>
+<li>1NF: &quot;Who grows beans?&quot; Learners must read three boxes on every card.</li>
+</ul>
+</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The word &quot;anomaly&quot; is hard. Use &quot;problem&quot; with learners. Write &quot;update anomaly&quot; etc. on the board once for those who will read more later.</li>
+<li>Keep the John&#39;s-phone story. It is the strongest example because everyone has had a friend with two numbers in their contacts.</li>
+<li>Some learners will say &quot;just be careful&quot;. Answer: &quot;The database cannot stop you writing John&#39;s phone twice in two different rows of a flat sheet. With one place, there is nothing to forget.&quot;</li>
+<li><code>COUNT(*)</code> counts rows; <code>COUNT(amount)</code> counts rows where amount is not empty. That difference saved us in step 3, but it is a trap: a good design does not need the trick.</li>
+<li>The districts (&quot;North&quot;, &quot;South&quot;), crop names and acres are made-up practice data, not real places or farm figures.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.5" href="../../databases/step-6/"><span>I can do this. Next: <b>The normal forms</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-4/">Back to Counting and totals</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If, loops and lists · Programming</title>
+<meta name="description" content="Step 8 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>If, loops and lists</h1><p class="where">Step 8 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-current="page" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-12.jpg" width="1280" height="720" src="../../v/2-12-common-errors-and-how-to-fix-them.mp4" aria-label="Common errors and how to fix them"></video>
+<figcaption><strong>Common errors and how to fix them</strong><span>2:38 · <a href="../../v/2-12-common-errors-and-how-to-fix-them.mp4" download>Download, 2.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/2-13.jpg" width="1280" height="720" src="../../v/2-13-python-if-loops-lists.mp4" aria-label="Python: if, loops, lists"></video>
+<figcaption><strong>Python: if, loops, lists</strong><span>2:38 · <a href="../../v/2-13-python-if-loops-lists.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Write an <code>if / elif / else</code> decision in Python, with the colon <code>:</code> and the 4-space indent.</li>
+<li>Compare numbers with <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code>, <code>!=</code>.</li>
+<li>Repeat with <code>for ... in range(...)</code> and with <code>while</code>.</li>
+<li>Keep many things in a <strong>list</strong> and go through the list with a loop.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Save each program in your <code>programs</code> folder. Swap Driver / Navigator / Checker for each program.</p>
+<p><strong>Program 1: borehole.py (if / else)</strong></p>
+<pre><code class="language-python">token = input(&quot;Token colour: &quot;)
+if token == &quot;blue&quot;:
+    print(&quot;Welcome, fill your jerrycan&quot;)
+else:
+    print(&quot;Please buy a token first&quot;)
+</code></pre>
+<p>Run it twice:</p>
+<pre><code>Token colour: blue
+Welcome, fill your jerrycan
+</code></pre>
+<pre><code>Token colour: Blue
+Please buy a token first
+</code></pre>
+<p>Ask: &quot;Why did <code>Blue</code> fail?&quot; (Capital letters matter. <code>&quot;Blue&quot;</code> is not the same as <code>&quot;blue&quot;</code>.) This is the same lesson as passwords on the Computer Basics cheat sheet.</p>
+<p>Fix: change the first line so capitals and extra spaces do not matter:</p>
+<pre><code class="language-python">token = input(&quot;Token colour: &quot;).strip().lower()
+</code></pre>
+<p><code>.strip()</code> removes spaces at the start and end. <code>.lower()</code> makes all letters small. Now <code>Blue</code>, <code>BLUE</code> and <code>blue</code> all work.</p>
+<p><strong>Program 2: goats.py (comparisons and elif)</strong></p>
+<pre><code class="language-python">goats = int(input(&quot;How many goats do you have? &quot;))
+if goats &gt;= 20:
+    print(&quot;Big herd. Think about selling some.&quot;)
+elif goats &gt;= 5:
+    print(&quot;Good herd. Keep them healthy.&quot;)
+else:
+    print(&quot;Small herd. Keep the young females.&quot;)
+</code></pre>
+<pre><code>How many goats do you have? 8
+Good herd. Keep them healthy.
+</code></pre>
+<p>Try 25, 8, 3. Ask: &quot;What happens if you type exactly 20? Exactly 5?&quot; (20 → Big herd; 5 → Good herd, because <code>&gt;=</code> means &quot;bigger than or the same as&quot;.)</p>
+<p>Comparison table (copy on the flip chart):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>==</code></td>
+<td>is the same as</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>is not the same as</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>bigger than</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>smaller than</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>bigger than or the same</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>smaller than or the same</td>
+</tr>
+</tbody></table>
+</div><p><strong>Program 3: count.py (for loop)</strong></p>
+<pre><code class="language-python">for i in range(5):
+    print(&quot;Bag number&quot;, i)
+print(&quot;Lorry is loaded&quot;)
+</code></pre>
+<pre><code>Bag number 0
+Bag number 1
+Bag number 2
+Bag number 3
+Bag number 4
+Lorry is loaded
+</code></pre>
+<p>Ask: &quot;Why is &#39;Lorry is loaded&#39; printed once only?&quot; (It is not pushed in, so it is outside the loop.)</p>
+<p>Change to count from 1 to 5: <code>range(1, 6)</code>. (The last number is not included: stop <strong>before</strong> 6.)</p>
+<p><strong>Program 4: pump.py (while loop)</strong></p>
+<pre><code class="language-python">litres = 0
+while litres &lt; 20:
+    litres = litres + 5
+    print(&quot;Bucket has&quot;, litres, &quot;litres&quot;)
+print(&quot;Bucket full!&quot;)
+</code></pre>
+<pre><code>Bucket has 5 litres
+Bucket has 10 litres
+Bucket has 15 litres
+Bucket has 20 litres
+Bucket full!
+</code></pre>
+<p>Warning: if you forget <code>litres = litres + 5</code>, the bucket never fills and the loop never stops. Press the red <strong>Stop</strong> button in Thonny (or Ctrl+F2 in Thonny, or Ctrl+C in the Shell).</p>
+<p><strong>Program 5: shopping.py (lists)</strong></p>
+<pre><code class="language-python">items = [&quot;maize&quot;, &quot;beans&quot;, &quot;salt&quot;, &quot;oil&quot;]
+print(items)
+print(&quot;First item:&quot;, items[0])
+print(&quot;Number of items:&quot;, len(items))
+items.append(&quot;sugar&quot;)
+for item in items:
+    print(&quot;Buy&quot;, item)
+</code></pre>
+<pre><code>[&#39;maize&#39;, &#39;beans&#39;, &#39;salt&#39;, &#39;oil&#39;]
+First item: maize
+Number of items: 4
+Buy maize
+Buy beans
+Buy salt
+Buy oil
+Buy sugar
+</code></pre>
+<p>Point out: <code>items[0]</code> is the <strong>first</strong> item (counting from 0 again). <code>.append()</code> adds to the end of the list.</p>
+<p><strong>Program 6: total.py (list of numbers + loop)</strong></p>
+<pre><code class="language-python">eggs = [12, 9, 15, 10, 11, 8, 14]
+total = 0
+for day in eggs:
+    total = total + day
+print(&quot;Eggs this week:&quot;, total)
+print(&quot;Best day:&quot;, max(eggs))
+</code></pre>
+<pre><code>Eggs this week: 79
+Best day: 15
+</code></pre>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Decisions and the colon:</strong></p>
+<blockquote>
+<p>&quot;Remember the borehole rule: IF the person shows a blue token, THEN they fill the jerrycan, ELSE they buy a token first. In Python we write <code>if</code>, then the question, then a <strong>colon</strong> <code>:</code>. The colon means &#39;here comes what to do&#39;.</p>
+<p>The lines that belong to the <code>if</code> are pushed in by 4 spaces. Think of a kraal: the goats <strong>inside</strong> the fence belong to this farmer. Lines pushed in are <strong>inside</strong> the <code>if</code>. Lines not pushed in are outside the fence; they always run. Thonny pushes in for you after you type the colon and press Enter.&quot;</p>
+</blockquote>
+<p><strong><code>=</code> vs <code>==</code>:</strong></p>
+<blockquote>
+<p>&quot;One <code>=</code> means <strong>put into the tin</strong>. Two <code>==</code> means <strong>ask: are these the same?</strong> Like a teacher calling the register: is this name the same as the name on the list?&quot;</p>
+</blockquote>
+<p><strong>Loops:</strong></p>
+<blockquote>
+<p>&quot;<code>for i in range(5):</code> means <strong>repeat 5 times</strong>. Like counting 5 bags of maize onto the lorry: bag 0, bag 1, bag 2, bag 3, bag 4. Python starts counting at 0, which is strange, but you get used to it.</p>
+<p><code>while</code> means <strong>repeat as long as something is true</strong>. Like pumping water <strong>while</strong> the bucket is not full.&quot;</p>
+</blockquote>
+<p><strong>Lists:</strong></p>
+<blockquote>
+<p>&quot;A tin holds one thing. A <strong>list</strong> is like a row of tins tied together, or a shopping list: maize, beans, salt, oil. In Python we use square brackets <code>[ ]</code> and commas. We can go through the list one by one with a <code>for</code> loop, like a trader checking each item on the list.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What is the difference between <code>=</code> and <code>==</code>?</li>
+</ol>
+</summary><div class="answer"><code>=</code> puts a value into a variable. <code>==</code> asks if two things are the same.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What does <code>for i in range(3): print(&quot;Hi&quot;)</code> show?</li>
+</ol>
+</summary><div class="answer"><code>Hi</code> three times.</div></details></li><li><details class="qa"><summary><ol start="3">
+<li><code>prices = [50, 80, 30]</code>. What is <code>prices[1]</code>?</li>
+</ol>
+</summary><div class="answer">80 (counting starts at 0).</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>Why must the lines after <code>if ... :</code> be pushed in?</li>
+</ol>
+</summary><div class="answer">To show they belong to the <code>if</code>. They only run when the answer is yes.</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>Practical: write a program that asks for the temperature and prints &quot;Hot&quot; if it is over 30, else &quot;OK&quot;.</li>
+</ol>
+</summary><div class="answer"><code>t = int(input(&quot;Temperature: &quot;))</code> / <code>if t &gt; 30:</code> / <code>    print(&quot;Hot&quot;)</code> / <code>else:</code> / <code>    print(&quot;OK&quot;)</code></div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Change <code>goats.py</code> to use your own numbers and advice (for chickens, cows or bags of maize).</li>
+<li>Make a list of 5 people in your family. Print &quot;Hello&quot; and each name using a loop.</li>
+<li>Python Cheat Sheet sections 4-6: predict the output before running.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Thonny, and the <code>programs</code> folder from session 6.</li>
+<li>Printed Python Cheat Sheet.</li>
+<li>Flip chart: a drawing of a kraal (fence) for indentation; a list drawn as a row of tins joined together.</li>
+<li>Labelled tins, beans, the &quot;Borehole queue&quot; token papers from session 3.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: &quot;Borehole queue&quot; as IF / ELSE on the board</td>
+</tr>
+<tr>
+<td>10-35 min</td>
+<td>Decisions in Python: <code>if</code>, <code>else</code>, <code>elif</code>, comparisons</td>
+</tr>
+<tr>
+<td>35-55 min</td>
+<td>Loops: <code>for</code> with <code>range</code>, then <code>while</code></td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Lists: market list, loop over a list</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li><strong>Decisions:</strong> play &quot;Borehole queue&quot; again, but the rules are written in Python on the board (<code>if token == &quot;blue&quot;:</code>). Someone says &quot;Blue&quot; with a capital and the &quot;attendant&quot; must refuse. Then add the <code>.lower()</code> rule and let them in.</li>
+<li><strong>Indentation:</strong> draw a kraal on the board. Write lines inside and outside the fence. Ask which lines run every time.</li>
+<li><strong>for loop:</strong> a learner moves beans one at a time into a tin while the group counts 0, 1, 2, 3, 4.</li>
+<li><strong>while loop:</strong> pour cups of water (or pretend) into a bucket while it is not at the line.</li>
+<li><strong>Lists:</strong> tie 4 labelled envelopes in a row with string. Label them 0, 1, 2, 3. Ask &quot;What is in item 2?&quot; (the third envelope).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The most common errors today: missing <code>:</code> after <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>; wrong indentation; <code>=</code> instead of <code>==</code>. Write these three on the board as &quot;the big three&quot;.</li>
+<li><code>else</code> is <strong>not</strong> pushed in. It lines up with its <code>if</code>.</li>
+<li>Thonny highlights matching brackets; show learners how to click next to a bracket to see its partner.</li>
+<li>Some learners find counting from 0 confusing. Don&#39;t fight it: &quot;Python counts like a lift in a building: the ground floor is floor 0.&quot;</li>
+<li>Link <code>.lower()</code> back to Computer Basics: forms with no checking store <code>John</code>, <code>JOHN</code> and <code>john </code>. Programs must clean the text before comparing.</li>
+<li>Comparisons like <code>goats &gt;= 20</code> give <code>True</code> or <code>False</code>. Next session (session 9) names this type: a <strong>boolean</strong>. Plant the word now: &quot;<code>True</code> or <code>False</code> is a yes/no answer.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.8" href="../../programming/step-9/"><span>I can do this. Next: <b>Types and errors</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-7/">Back to First steps in Python</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

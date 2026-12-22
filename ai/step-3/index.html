@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a machine learns · AI and Algorithms</title>
+<meta name="description" content="Step 3 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>How a machine learns</h1><p class="where">Step 3 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-current="page" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-04.jpg" width="1280" height="720" src="../../v/10-04-how-a-machine-learns.mp4" aria-label="How a machine learns"></video>
+<figcaption><strong>How a machine learns</strong><span>2:53 · <a href="../../v/10-04-how-a-machine-learns.mp4" download>Download, 4.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Describe <strong>training as a loop</strong>: <strong>guess → measure how wrong → turn the dials a little → repeat</strong>.</li>
+<li>Play the loop by hand: find a price per kg by guessing and correcting, and fit a string line to points on a chart.</li>
+<li>Say what a <strong>weight</strong> is in simple words: &quot;a dial the computer turns while it learns&quot;. A small model has a few dials; a chatbot has billions.</li>
+<li>Explain why the dial is turned <strong>a little</strong>, not a lot (turn too far and you miss the other way).</li>
+<li>(Optional) Watch a tiny Python program learn a price from examples, and see the miss get smaller each round.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: &quot;Guess my price&quot; (25 min)</h3><p>The examples (the buyers&#39; book) are on the board: 1 kg → 52, 2 kg → 98, 3 kg → 151, 4 kg → 199, 5 kg → 250. The dial is the price per kg.</p>
+<ol>
+<li><p>Each group writes a round table on paper:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Dial (price per kg)</th>
+<th>Guess for 1 kg</th>
+<th>Guess for 2 kg</th>
+<th>Guess for 4 kg</th>
+<th>Too high or too low?</th>
+<th>How far off for 4 kg?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>10</td>
+<td>10</td>
+<td>20</td>
+<td>40</td>
+<td>too low</td>
+<td>159</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p><strong>Round 1:</strong> the dial starts at <strong>10</strong> for everyone. Guess = dial × kg. Compare with the book (52, 98, 199). All too low, far off.</p>
+</li>
+<li><p><strong>Turn the dial:</strong> groups choose a new dial number. Rule: <strong>too low → turn up; too high → turn down. Far off → a bigger turn. Close → a small turn.</strong></p>
+</li>
+<li><p>Play rounds until the guesses are within about 5 of the book. Most groups reach about <strong>50</strong> in 4–6 rounds.</p>
+</li>
+<li><p>Share: &quot;How many rounds did you need? Did anyone turn <strong>too far</strong> and go too high?&quot; (Some groups jump from 30 to 70. Then they must turn back down. Good! That is a real lesson.)</p>
+</li>
+<li><p><strong>Use what you learned:</strong> &quot;A new buyer wants 6 kg. What will she pay?&quot; (About 300.) The book never had 6 kg; the learned dial lets us <strong>guess something new</strong>.</p>
+</li>
+</ol>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;You never saw a rule. You only had examples. You guessed, checked, and turned the dial, again and again. Now you can guess the price for 6 kg, which is not in the book. That is <strong>training</strong>. The number you ended with, about 50, is your <strong>model</strong>.&quot;</p>
+</blockquote>
+<h3>Hands-on 2: the string on the chart (25 min)</h3><p>This is the same game, but you can <strong>see</strong> it.</p>
+<ol>
+<li><p>Each group has the chart with 5 points. Hold one end of the string at the corner (0 kg, 0 money: no beans, no money).</p>
+</li>
+<li><p>Pull the string across the chart in a <strong>flat</strong> line, close to the bottom. This is <strong>guess 1</strong>. The steepness of the string is the dial.</p>
+</li>
+<li><p><strong>Measure how wrong:</strong> for each point, measure the gap straight up or down from the point to the string (count squares, or use the ruler). Write each gap. Add them up: the <strong>total gap</strong>.</p>
+</li>
+<li><p><strong>Turn the dial a little:</strong> lift the string a little (make it steeper). Measure all the gaps again. Is the total gap smaller?</p>
+</li>
+<li><p><strong>Repeat</strong> 4–6 times. Write the total gap each round:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Total gap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td></td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p>Stop when lifting <strong>or</strong> lowering the string makes the total gap bigger. That is the best line.</p>
+</li>
+</ol>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Look at your table. The total gap goes down, down, down, then stays small. The computer does exactly this. It draws the gaps, adds them up, and turns its dials to make the total smaller. On a computer screen people often show these gaps in <strong>red</strong>.&quot;</p>
+</blockquote>
+<p><strong>Ask:</strong></p>
+<blockquote>
+<p>&quot;Can the string touch every point exactly?&quot; (No. Real data is a bit messy: one buyer got a discount, one paid a little extra. The line gets <strong>close</strong>, not perfect. Models are the same: good, not perfect.)</p>
+</blockquote>
+<h3>Dials, weights and steps (15 min)</h3><p><strong>Turning too far (say):</strong></p>
+<blockquote>
+<p>&quot;Why do we turn the dial only <strong>a little</strong>? Imagine tuning a radio. You turn a tiny bit, and listen. If you turn very fast, you go past the station, then past it again the other way. The computer has the same problem. Small turns, many times.&quot;</p>
+</blockquote>
+<p><strong>More dials (say):</strong></p>
+<blockquote>
+<p>&quot;Our game had one dial: price per kg. To tell a sick leaf from a healthy one, the computer needs thousands of dials: one for how much yellow, one for brown spots, one for holes, and many we cannot even name. A chatbot has billions. But the loop is the same: guess, measure how wrong, turn every dial a little, repeat. That is all <strong>training</strong> is.&quot;</p>
+</blockquote>
+<p><strong>Optional Python demo (10 min, on one laptop).</strong> Open <code>learn_price.py</code> in Thonny. Read the comments aloud before running. Learners know lists, loops and <code>round()</code> from Programming.</p>
+<pre><code class="language-python"># kg of beans sold, and the money the buyer paid
+kg = [1, 2, 3, 4, 5]
+money = [52, 98, 151, 199, 250]
+
+w = 10       # the dial: our first guess of the price per kg
+step = 0.2   # how far we turn the dial each round
+
+for round_number in range(1, 9):
+    # 1. Guess, and 2. measure how wrong we are
+    total_miss = 0
+    for i in range(len(kg)):
+        guess = w * kg[i]
+        miss = guess - money[i]          # minus = too low, plus = too high
+        total_miss = total_miss + miss
+    average_miss = total_miss / len(kg)
+    print(&quot;Round&quot;, round_number, &quot;dial:&quot;, round(w, 2), &quot;average miss:&quot;, round(average_miss, 1))
+    # 3. Turn the dial a little, the opposite way to the miss
+    w = w - step * average_miss
+
+print(&quot;Learned price per kg:&quot;, round(w, 2))
+print(&quot;Guess for 6 kg:&quot;, round(w * 6))
+</code></pre>
+<p>Output:</p>
+<pre><code>Round 1 dial: 10 average miss: -120.0
+Round 2 dial: 34.0 average miss: -48.0
+Round 3 dial: 43.6 average miss: -19.2
+Round 4 dial: 47.44 average miss: -7.7
+Round 5 dial: 48.98 average miss: -3.1
+Round 6 dial: 49.59 average miss: -1.2
+Round 7 dial: 49.84 average miss: -0.5
+Round 8 dial: 49.93 average miss: -0.2
+Learned price per kg: 49.97
+Guess for 6 kg: 300
+</code></pre>
+<p>Point out:</p>
+<ul>
+<li><code>w</code> is the dial (the <strong>weight</strong>). Nobody typed 50. The program <strong>found</strong> it from the examples.</li>
+<li>The average miss gets smaller every round: -120, -48, -19.2, ... nearly 0.</li>
+<li>A minus miss means &quot;guessed too low&quot;, so the dial goes <strong>up</strong>.</li>
+<li><code>step</code> is how big each turn of the dial is. In Teachable Machine (Session 5) you will see the same idea under <strong>Advanced</strong> as <strong>Learning Rate</strong>, and the number of rounds as <strong>Epochs</strong>.</li>
+</ul>
+<p><strong>Now turn too far.</strong> Change <code>step = 0.2</code> to <code>step = 0.7</code> and run again:</p>
+<pre><code>Round 1 dial: 10 average miss: -120.0
+Round 2 dial: 94.0 average miss: 132.0
+Round 3 dial: 1.6 average miss: -145.2
+Round 4 dial: 103.24 average miss: 159.7
+Round 5 dial: -8.56 average miss: -175.7
+Round 6 dial: 114.42 average miss: 193.3
+Round 7 dial: -20.86 average miss: -212.6
+Round 8 dial: 127.95 average miss: 233.8
+Learned price per kg: -35.74
+Guess for 6 kg: -214
+</code></pre>
+<p>Ask: &quot;What happened?&quot; (Each turn was too big. It jumped past 50, then back past it even further, and the misses got <strong>bigger</strong>. It never learned. Small turns matter.)</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening story (say):</strong></p>
+<blockquote>
+<p>&quot;A young woman starts selling beans at the market. Nobody tells her the price per kg. But she has her neighbour&#39;s book: how many kg each buyer took, and how much they paid.
+She makes a <strong>guess</strong>: &#39;Maybe 10 per kg.&#39; She checks the book: &#39;A buyer took 2 kg and paid 98. My guess says 20. I am <strong>far too low</strong>.&#39; So she <strong>turns her guess up</strong>. &#39;Maybe 30.&#39; Still too low. Up again, but a bit less. 45. Close. 50. Now her guesses match the book.
+That is exactly how a computer learns. <strong>Guess. Measure how wrong. Turn the dial a little. Do it again.</strong> Again and again, until the guesses are good.&quot;</p>
+</blockquote>
+<p>Write the loop on the flip chart as a circle with four arrows, and leave it on the wall:</p>
+<blockquote>
+<p><strong>1. Guess → 2. Measure how wrong → 3. Turn the dial a little → 4. Repeat</strong></p>
+</blockquote>
+<p><strong>What is a dial? (say, turning the cardboard dial):</strong></p>
+<blockquote>
+<p>&quot;In our story there is one number to find: the price per kg. Think of it as a <strong>dial</strong>, like the volume knob on a radio. Turn it up, turn it down. Computer people call these dials <strong>weights</strong>.
+A Teachable Machine model has thousands of dials. A big chatbot has <strong>billions</strong>. Nobody turns them by hand. The computer turns them, a little bit at a time, using this same loop.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What are the 4 steps of training?</summary><div class="answer">Guess, measure how wrong, turn the dials a little, repeat</div></details></li><li><details class="qa"><summary>What is a &quot;weight&quot;?</summary><div class="answer">A dial (a number) inside the model that the computer turns while it learns</div></details></li><li><details class="qa"><summary>Your guess is far too low. What do you do with the dial?</summary><div class="answer">Turn it up, and by a bigger amount because you are far off</div></details></li><li><details class="qa"><summary>Why turn the dial only a little each time?</summary><div class="answer">Big turns jump past the right answer, and the misses can get bigger and bigger</div></details></li><li><details class="qa"><summary>The string line does not touch every point. Is the model useless?</summary><div class="answer">No. Real examples are a bit messy. Close is good; perfect is not possible</div></details></li><li><details class="qa"><summary>After training, the market trader guesses the price for 6 kg. 6 kg was never in the book. How?</summary><div class="answer">She learned the dial (about 50 per kg) from examples, and uses it for something new: 6 × 50 = 300</div></details></li><li><details class="qa"><summary>How is this different from session 1?</summary><div class="answer">In session 1 a person wrote the rule. Here the rule (the price) was <strong>found</strong> from examples by guessing and correcting</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Think of something <strong>you</strong> learned by guess and correct: riding a bicycle, carrying water on your head, the right amount of salt. Tell the group next time: what was your &quot;dial&quot;?</li>
+<li><strong>Collect 10 leaves</strong> from one crop: 5 healthy, 5 sick (spots, holes, yellow). Bring them to session 5 in a bag. Wash your hands after touching sick plants.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li><p>Flip chart with a big <strong>chart</strong> drawn on it: across the bottom <strong>kg of beans sold</strong> (0 to 6), up the side <strong>money paid</strong> (0 to 300, a line every 50). Graph paper is even better, one per group.</p>
+</li>
+<li><p>5 points marked on the chart with bottle tops or stickers (the examples from the buyers&#39; book):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>kg sold</th>
+<th>Money paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>52</td>
+</tr>
+<tr>
+<td>2</td>
+<td>98</td>
+</tr>
+<tr>
+<td>3</td>
+<td>151</td>
+</tr>
+<tr>
+<td>4</td>
+<td>199</td>
+</tr>
+<tr>
+<td>5</td>
+<td>250</td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p>A <strong>long string</strong> (about 1 m) per group, and a pin or a finger to hold one end at the corner of the chart (0 kg, 0 money).</p>
+</li>
+<li><p>A ruler, or count the squares, to measure the gaps.</p>
+</li>
+<li><p>A <strong>cardboard dial</strong> (a circle with an arrow and the numbers 0–100 round the edge, fixed with a pin) to show &quot;turning the dial&quot;. Optional but learners love it.</p>
+</li>
+<li><p>Phone calculators.</p>
+</li>
+<li><p>Optional: one laptop with <strong>Thonny</strong> and the file <code>learn_price.py</code> (code below) on a USB stick.</p>
+</li>
+<li><p>Handout: <code>how-ai-works-fundamentals.md</code> (section 3).</p>
+</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Story: the new trader who learns the price</td>
+</tr>
+<tr>
+<td>10–35 min</td>
+<td><strong>Hands-on 1:</strong> &quot;Guess my price&quot; game (one dial)</td>
+</tr>
+<tr>
+<td>35–60 min</td>
+<td><strong>Hands-on 2:</strong> string on the chart: fit the line, see the gaps shrink</td>
+</tr>
+<tr>
+<td>60–75 min</td>
+<td>Dials, weights and steps; the optional Python demo</td>
+</tr>
+<tr>
+<td>75–85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85–90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>Hands-on 1 and 2 are fully unplugged. Skip the Python demo, or &quot;be Python&quot; on the board: write the dial, the guesses and the misses for 3 rounds, with a phone calculator. Show the &quot;turn too far&quot; lesson with the radio story or by over-lifting the string.</p>
+<h3>Trainer tips</h3><ul>
+<li>Do not use the words &quot;gradient&quot;, &quot;loss function&quot; or &quot;algorithm for training&quot; with learners. &quot;Measure how wrong&quot; and &quot;turn the dial&quot; are enough. If a learner asks, &quot;loss&quot; is a fine extra word for &quot;how wrong&quot;.</li>
+<li>Use prices that look realistic locally, but say clearly: &quot;These numbers are made up for the game.&quot;</li>
+<li>The string game works best on the floor with a big chart drawn in chalk, and learners standing on the points.</li>
+<li>Before class, run <code>learn_price.py</code> on the laptop you will use. The output should match the table above exactly.</li>
+<li>Fast groups: give a second dial. &quot;Each buyer also pays a 10 market fee.&quot; Now two dials (price per kg and fee). Harder to turn both at once: that is why computers need many rounds.</li>
+<li>Leave the loop circle on the wall. Point to it in sessions 4–8 every time a model is trained.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.3" href="../../ai/step-4/"><span>I can do this. Next: <b>Predict from examples</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-2/">Back to Rules or learning?</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

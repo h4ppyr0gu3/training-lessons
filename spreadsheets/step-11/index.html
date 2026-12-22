@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live lists and pivot tables · Spreadsheets</title>
+<meta name="description" content="Step 11 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Live lists and pivot tables</h1><p class="where">Step 11 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-current="page" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-11.jpg" width="1280" height="720" src="../../v/3-11-live-lists-unique-sort-filter.mp4" aria-label="Live lists: UNIQUE, SORT, FILTER"></video>
+<figcaption><strong>Live lists: UNIQUE, SORT, FILTER</strong><span>2:15 · <a href="../../v/3-11-live-lists-unique-sort-filter.mp4" download>Download, 2.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/3-12.jpg" width="1280" height="720" src="../../v/3-12-pivot-tables.mp4" aria-label="Pivot tables"></video>
+<figcaption><strong>Pivot tables</strong><span>2:11 · <a href="../../v/3-12-pivot-tables.mp4" download>Download, 2.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Use <code>UNIQUE</code> to list each crop once, <code>SORT</code> to put a list in order, and <code>FILTER</code> to show only unpaid sales (in programs that have them).</li>
+<li> Say which programs have these functions, and what to do if theirs does not.</li>
+<li> Add a <strong>Month</strong> helper column with <code>=TEXT(A2,&quot;yyyy-mm&quot;)</code>.</li>
+<li> Make a <strong>pivot table</strong>: sales by month (rows) and crop (columns), with totals.</li>
+<li> Refresh a pivot table after the data changes.</li>
+<li> Read a pivot table and answer questions from it.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<p><strong>A. UNIQUE, SORT, FILTER (20 min)</strong></p>
+<p>Check the version first: <strong>Help &gt; About</strong>. If the program does not have them, skip to the &quot;Older versions&quot; box below.</p>
+<p>On the <strong>Sales</strong> sheet, use the empty area to the right (column J onwards).</p>
+<ol>
+<li><p>Click <strong>J1</strong>, type <code>Crops</code>. Click <strong>J2</strong>, type: <code>=UNIQUE(B2:B13)</code> → Enter.</p>
+<ul>
+<li>Result spills down: <strong>Maize, Beans, Tomatoes</strong> (in the order they first appear).</li>
+</ul>
+</li>
+<li><p>Change J2 to <code>=SORT(UNIQUE(B2:B13))</code> → <strong>Beans, Maize, Tomatoes</strong> (A to Z).</p>
+</li>
+<li><p>Next to it, the total for each crop: in <strong>K2</strong> type <code>=SUMIF($B$2:$B$13,J2,$E$2:$E$13)</code> and fill down to K4.</p>
+<ul>
+<li>Beans <strong>8800</strong>, Maize <strong>9450</strong>, Tomatoes <strong>3250</strong> (same as Session 7).</li>
+</ul>
+</li>
+<li><p>Unpaid sales: click <strong>J7</strong>, type <code>Not paid</code>. Click <strong>J8</strong>, type:
+<code>=FILTER(A2:G13,G2:G13=&quot;No&quot;)</code> → three rows spill out:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Crop</th>
+<th>Kg</th>
+<th>Price</th>
+<th>Total</th>
+<th>Buyer</th>
+<th>Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-01-19</td>
+<td>Maize</td>
+<td>30</td>
+<td>40</td>
+<td>1200</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026-02-16</td>
+<td>Tomatoes</td>
+<td>25</td>
+<td>50</td>
+<td>1250</td>
+<td>Rose&#39;s Shop</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026-03-16</td>
+<td>Maize</td>
+<td>35</td>
+<td>50</td>
+<td>1750</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>Dates may show as numbers (like 46041). Select the date column of the result → Format &gt; Cells &gt; Date.</li>
+</ul>
+</li>
+<li><p>Biggest unpaid first: <code>=SORT(FILTER(A2:G13,G2:G13=&quot;No&quot;),5,-1)</code> → 1750, 1250, 1200. (<code>5</code> = sort by the 5th column, Total; <code>-1</code> = biggest first.)</p>
+</li>
+<li><p>Add a new unpaid sale in row 14 (2026-03-30, Beans, 10, 130, 1300, Town Trader, No). Fill E14 with <code>=C14*D14</code>. Change the FILTER range to <code>A2:G14</code>. The list grows by itself to 4 rows.</p>
+</li>
+</ol>
+<p><strong>#SPILL! (Excel)</strong> or <code>#REF!</code>/<code>Err:</code> (Calc): the answer needs empty cells, but something is in the way. Clear the cells below and to the right of the formula.</p>
+<p><strong>Older versions (no UNIQUE/SORT/FILTER):</strong></p>
+<ul>
+<li><strong>Unpaid sales:</strong> click in the data → <strong>Data &gt; AutoFilter</strong> → click the arrow in <strong>Paid</strong> (G1) → tick only <strong>No</strong> → OK. (Excel: <strong>Data &gt; Filter</strong>. Google Sheets: <strong>Data &gt; Create a filter</strong>.) Then <strong>Data &gt; AutoFilter</strong> again to switch it off.</li>
+<li><strong>Each crop once with totals:</strong> the pivot table below does it.</li>
+</ul>
+<p>⟳</p>
+<p><strong>B. The Month helper column (10 min)</strong></p>
+<ol>
+<li>Click <strong>H1</strong>, type <code>Month</code>.</li>
+<li>In <strong>H2</strong> type: <code>=TEXT(A2,&quot;yyyy-mm&quot;)</code> → <strong>2026-01</strong>. Fill down to H13 (H2:H5 show 2026-01, H6:H9 2026-02, H10:H13 2026-03).</li>
+<li>Say: &quot;Why a helper column? The pivot table groups by what is written. If we give it the month, it can add up by month.&quot;</li>
+<li>If you see <code>yyyy-mm</code> written in the cell instead: check the quotes, and that the cell format is not Text.</li>
+<li>Note: if you did step A, J and K are now used. That is fine: the pivot table goes on its own sheet.</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. The pivot table (25 min)</strong></p>
+<p><strong>LibreOffice Calc:</strong></p>
+<ol>
+<li>Click any cell <strong>inside the data</strong>, for example <strong>B5</strong>. (Calc finds the whole table.) Better: select <strong>A1:H13</strong> exactly, so the pivot does not take your UNIQUE/FILTER results by mistake.</li>
+<li>Menu <strong>Insert &gt; Pivot Table...</strong></li>
+<li>Choose <strong>Current selection</strong> → <strong>OK</strong>.</li>
+<li>The <strong>Pivot Table Layout</strong> window opens. On the right is a list of the column names (Date, Crop, Kg, ...).</li>
+<li>Drag <strong>Month</strong> into <strong>Row Fields</strong>.</li>
+<li>Drag <strong>Crop</strong> into <strong>Column Fields</strong>.</li>
+<li>Drag <strong>Total</strong> into <strong>Data Fields</strong>. It shows <strong>Sum - Total</strong>. (If it shows Count, double-click it and choose <strong>Sum</strong>.)</li>
+<li>Click <strong>Options</strong> (or expand <strong>Source and Destination</strong>): Destination <strong>New sheet</strong>. Click <strong>OK</strong>.</li>
+<li>A new sheet appears with the pivot table.</li>
+</ol>
+<p><strong>Excel:</strong> select A1:H13 → <strong>Insert &gt; PivotTable</strong> → <strong>New Worksheet</strong> → <strong>OK</strong>. In the <strong>PivotTable Fields</strong> panel, drag Month to <strong>Rows</strong>, Crop to <strong>Columns</strong>, Total to <strong>Values</strong> (shows &quot;Sum of Total&quot;).</p>
+<p><strong>Google Sheets:</strong> select A1:H13 → <strong>Insert &gt; Pivot table</strong> → <strong>New sheet</strong> → <strong>Create</strong>. In the editor: <strong>Rows: Add</strong> → Month; <strong>Columns: Add</strong> → Crop; <strong>Values: Add</strong> → Total (SUM).</p>
+<p><strong>Result (check every group):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Beans</th>
+<th>Maize</th>
+<th>Tomatoes</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-01</td>
+<td>2400</td>
+<td>3200</td>
+<td>900</td>
+<td>6500</td>
+</tr>
+<tr>
+<td>2026-02</td>
+<td>1200</td>
+<td>4500</td>
+<td>1250</td>
+<td>6950</td>
+</tr>
+<tr>
+<td>2026-03</td>
+<td>5200</td>
+<td>1750</td>
+<td>1100</td>
+<td>8050</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>8800</strong></td>
+<td><strong>9450</strong></td>
+<td><strong>3250</strong></td>
+<td><strong>21500</strong></td>
+</tr>
+</tbody></table>
+</div><p>Questions to ask:</p>
+<ul>
+<li>&quot;Which month sold the most?&quot; (March, 8050)</li>
+<li>&quot;Which crop sold the most in February?&quot; (Maize, 4500)</li>
+<li>&quot;Does the grand total match the SUM from Session 3?&quot; (Yes, 21500. Always check this.)</li>
+</ul>
+<p>⟳</p>
+<p><strong>D. Change and refresh; a second pivot (10 min)</strong></p>
+<ol>
+<li>Go back to <strong>Sales</strong>. Change <strong>D2</strong> (price of the first maize sale) from 40 to 50. E2 becomes 2500.</li>
+<li>Go to the pivot sheet. It still says 3200 for January Maize! A pivot table does <strong>not</strong> update by itself in Calc or Excel.</li>
+<li>Refresh:<ul>
+<li><strong>Calc:</strong> right-click inside the pivot table → <strong>Refresh</strong>. (Or menu <strong>Data &gt; Pivot Table &gt; Refresh</strong>.)</li>
+<li><strong>Excel:</strong> click in the pivot → <strong>PivotTable Analyze &gt; Refresh</strong>.</li>
+<li><strong>Google Sheets:</strong> refreshes by itself.</li>
+</ul>
+</li>
+<li>January Maize is now <strong>3700</strong>. Change D2 back to <strong>40</strong> and refresh again (3200).</li>
+<li><strong>Second pivot: by buyer.</strong> Make a new pivot from A1:H13 with <strong>Buyer</strong> in Row Fields and <strong>Total</strong> in Data Fields, and <strong>Paid</strong> in Column Fields.<ul>
+<li>Totals: Hillside School <strong>5750</strong>, Rose&#39;s Shop <strong>8900</strong>, Town Trader <strong>6850</strong>.</li>
+<li>Not paid: Rose&#39;s Shop 1250, Town Trader 2950 (1200 + 1750).</li>
+</ul>
+</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The chairperson&#39;s questions:</strong></p>
+<blockquote>
+<p>&quot;At the co-op meeting, the chairperson asks: &#39;Which crops did we sell? Who has not paid? How much did we sell each month, for each crop?&#39; With the exercise book, the treasurer needs one evening and a calculator. Today the spreadsheet will answer in one minute.&quot;</p>
+</blockquote>
+<p><strong>UNIQUE, SORT, FILTER:</strong></p>
+<blockquote>
+<p>&quot;<code>UNIQUE</code> is like calling the register: each name is called <strong>once</strong>, even if the person paid 5 times.&quot;
+&quot;<code>SORT</code> puts things in order, like arranging sacks from lightest to heaviest.&quot;
+&quot;<code>FILTER</code> is a sieve: only what we want falls through. &#39;Show me only the sales that are not paid.&#39;&quot;
+&quot;These formulas write <strong>many cells at once</strong>. The answer &#39;spills&#39; down into the empty cells below. So keep the cells below empty.&quot;</p>
+</blockquote>
+<p><strong>Pivot table:</strong></p>
+<blockquote>
+<p>&quot;A pivot table is a <strong>tally sheet the computer makes for you</strong>. Think of the store keeper at the end of the season: she makes a table with months down the side and crops across the top, and in each box she writes the total. The pivot table does exactly that, and it never makes adding mistakes.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;&#39;Pivot&#39; means to turn. You can turn the table: crops down the side, months across the top. Same data, different view.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><code>=UNIQUE(B2:B13)</code> on our sales gives?</summary><div class="answer">Maize, Beans, Tomatoes</div></details></li><li><details class="qa"><summary>&quot;What does FILTER do?&quot;</summary><div class="answer">Shows only the rows that match a condition, like a sieve.</div></details></li><li><details class="qa"><summary>&quot;You get #SPILL! in Excel. What do you do?&quot;</summary><div class="answer">Clear the cells below/next to the formula so the answer has room.</div></details></li><li><details class="qa"><summary>&quot;Your Calc is version 24.2. Can you use FILTER? What do you use instead?&quot;</summary><div class="answer">No (needs 24.8+). Use AutoFilter, or a pivot table.</div></details></li><li><details class="qa"><summary>&quot;Why do we add a Month column?&quot;</summary><div class="answer">So the pivot table can group the sales by month.</div></details></li><li><details class="qa"><summary>&quot;In the pivot, February Maize is?&quot;</summary><div class="answer"><strong>4500</strong></div></details></li><li><details class="qa"><summary>&quot;You changed a price but the pivot shows the old total. Why, and what do you do?&quot;</summary><div class="answer">Pivots do not update by themselves (Calc/Excel). Right-click → Refresh.</div></details></li><li><details class="qa"><summary>&quot;The pivot grand total should equal what?&quot;</summary><div class="answer">The SUM of the Total column: <strong>21500</strong>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper: make a pivot of your own household money for one week: days down the side, &quot;food / transport / school / other&quot; across the top.</li>
+<li>On the computer: make a pivot of <strong>Kg</strong> (not Total) by month and crop. Check: January Maize 80 kg, total kg 345.</li>
+<li>Practice exercises handout, <strong>Set J</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (or Excel / Google Sheets). Check versions before class (<strong>Help &gt; About</strong>).</li>
+<li><code>market-sales.ods</code> with the <strong>Sales</strong> sheet (A Date, B Crop, C Kg, D Price per kg, E Total, F Buyer, G Paid; rows 2-13).</li>
+<li>Handout: formula cheat sheet section 7.</li>
+<li><strong>Paper:</strong> 12 sale cards (one per sale row: date, crop, total, buyer, paid), a large sheet of paper with a 3 × 3 grid (months × crops).</li>
+</ul>
+<p><strong>Which programs have UNIQUE, SORT, FILTER:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>UNIQUE / SORT / FILTER</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Microsoft 365, Excel 2021 or newer</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Google Sheets</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>LibreOffice Calc <strong>24.8 or newer</strong></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>LibreOffice Calc 24.2 or older, Excel 2019 or older</td>
+<td>No (<code>#NAME?</code>). Use AutoFilter and pivot tables instead (both below).</td>
+</tr>
+</tbody></table>
+</div><p><strong>The sales data (for checking answers):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Crop</th>
+<th>Kg</th>
+<th>Price</th>
+<th>Total</th>
+<th>Buyer</th>
+<th>Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-01-05</td>
+<td>Maize</td>
+<td>50</td>
+<td>40</td>
+<td>2000</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-01-12</td>
+<td>Beans</td>
+<td>20</td>
+<td>120</td>
+<td>2400</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-01-19</td>
+<td>Maize</td>
+<td>30</td>
+<td>40</td>
+<td>1200</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026-01-26</td>
+<td>Tomatoes</td>
+<td>15</td>
+<td>60</td>
+<td>900</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-02-02</td>
+<td>Maize</td>
+<td>40</td>
+<td>45</td>
+<td>1800</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-02-09</td>
+<td>Beans</td>
+<td>10</td>
+<td>120</td>
+<td>1200</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-02-16</td>
+<td>Tomatoes</td>
+<td>25</td>
+<td>50</td>
+<td>1250</td>
+<td>Rose&#39;s Shop</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026-02-23</td>
+<td>Maize</td>
+<td>60</td>
+<td>45</td>
+<td>2700</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-03-02</td>
+<td>Beans</td>
+<td>15</td>
+<td>130</td>
+<td>1950</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-03-09</td>
+<td>Tomatoes</td>
+<td>20</td>
+<td>55</td>
+<td>1100</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>2026-03-16</td>
+<td>Maize</td>
+<td>35</td>
+<td>50</td>
+<td>1750</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>2026-03-23</td>
+<td>Beans</td>
+<td>25</td>
+<td>130</td>
+<td>3250</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div><h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Market talk: &quot;At the end of the season, the chairperson asks...&quot; Open the file.</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Hands on A: UNIQUE, SORT, FILTER (or the AutoFilter way).</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>Hands on B: the Month helper column.</td>
+</tr>
+<tr>
+<td>40-65 min</td>
+<td>Hands on C: the pivot table: month × crop.</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Hands on D: change data, refresh; a second pivot (by buyer).</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Paper pivot, check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><p><strong>The paper pivot:</strong></p>
+<ol>
+<li>Give each group the 12 sale cards and a big paper grid: months (Jan, Feb, Mar) down the side, crops (Beans, Maize, Tomatoes) across the top.</li>
+<li>Learners put each card in the right box (January + Maize box gets the 2000 and 1200 cards).</li>
+<li>They add up each box and write the total. Then the row totals and column totals.</li>
+<li>Compare with the result table above.</li>
+<li>&quot;Pivot it&quot;: turn the paper 90 degrees and redraw with crops down the side. Same totals.</li>
+</ol>
+<p><strong>UNIQUE by hand:</strong> read the crop on each card aloud; write a crop on the board only the first time you hear it.</p>
+<p><strong>FILTER by hand:</strong> &quot;Everyone holding a card that says Paid: No, stand up.&quot; Three people stand.</p>
+<h3>Trainer tips</h3><ul>
+<li><strong>Check versions before class.</strong> If laptops have mixed versions, pair a group with UNIQUE/FILTER with a group without, and let them compare the formula way and the AutoFilter/pivot way.</li>
+<li>If the pivot shows <strong>Count</strong> instead of <strong>Sum</strong>, a cell in the Total column is text, or the wrong function was chosen. Double-click the data field and choose Sum; check E2:E13 are numbers (on the right of the cell).</li>
+<li>Calc can group dates by month inside the pivot (right-click a date in the pivot → <strong>Group</strong>), but the helper column is easier to understand and works the same in all programs.</li>
+<li>If the pivot takes extra rows (like the results of FILTER), select <strong>A1:H13</strong> exactly before Insert &gt; Pivot Table.</li>
+<li><strong>Separators:</strong> some Calc language settings need <code>;</code>: <code>=SORT(FILTER(A2:G13;G2:G13=&quot;No&quot;);5;-1)</code>. Change in <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>.</li>
+<li>A pivot table is a preview of the database topic: it is the same as <code>SELECT month, crop, SUM(total) ... GROUP BY month, crop</code> in SQL. Mention it, but do not teach SQL yet.</li>
+<li><strong>Other-sheet addresses in Calc:</strong> this course writes them the Excel and Google Sheets way, <code>Prices!$A$2:$B$6</code>. LibreOffice Calc understands that only when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Formula syntax</strong> is set to <strong>Excel A1</strong> (done on every class laptop at setup, see the overview). With Calc&#39;s own setting (&quot;Calc A1&quot;) the same address is written <code>$Prices.$A$2:$B$6</code>, and typing <code>Prices!</code> gives <code>#NAME?</code>. Either way, the safest habit is to <strong>click</strong> the other sheet while typing the formula and let Calc write the address.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.11" href="../../spreadsheets/step-12/"><span>I can do this. Next: <b>Protecting the sheet</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-10/">Back to Dates and money</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

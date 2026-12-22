@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" style="--topic:#B83A0A;--soft:#FBE3D3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividing by zero, and rounding · Basic Maths</title>
+<meta name="description" content="Step 4 of Basic Maths. The numbers behind every program and spreadsheet.">
+<meta name="theme-color" content="#B83A0A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../basic-maths/">Basic Maths</a></nav><h1>Dividing by zero, and rounding</h1><p class="where">Step 4 of 9</p><ol class="squares"><li><a href="../../basic-maths/step-1/" data-step="0.1" aria-label="Step 1: Which sum comes first, and numbers below zero" title="Which sum comes first, and numbers below zero"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-2/" data-step="0.2" aria-label="Step 2: Percentages" title="Percentages"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-3/" data-step="0.3" aria-label="Step 3: Division and remainders" title="Division and remainders"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-4/" data-step="0.4" aria-current="page" aria-label="Step 4: Dividing by zero, and rounding" title="Dividing by zero, and rounding"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-5/" data-step="0.5" aria-label="Step 5: Doubling" title="Doubling"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-6/" data-step="0.6" aria-label="Step 6: Halving, and the growth race" title="Halving, and the growth race"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-7/" data-step="0.7" aria-label="Step 7: Averages and charts" title="Averages and charts"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-8/" data-step="0.8" aria-label="Step 8: Binary and bytes" title="Binary and bytes"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-9/" data-step="0.9" aria-label="Step 9: Check yourself: market day" title="Check yourself: market day"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/0-06.jpg" width="1280" height="720" src="../../v/0-06-you-cant-divide-by-zero.mp4" aria-label="You can't divide by zero"></video>
+<figcaption><strong>You can't divide by zero</strong><span>2:42 · <a href="../../v/0-06-you-cant-divide-by-zero.mp4" download>Download, 2.6 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/0-07.jpg" width="1280" height="720" src="../../v/0-07-rounding.mp4" aria-label="Rounding"></video>
+<figcaption><strong>Rounding</strong><span>2:38 · <a href="../../v/0-07-rounding.mp4" download>Download, 2.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain in their own words why you <strong>cannot divide by zero</strong>, and recognise the computer&#39;s messages <code>#DIV/0!</code> and <code>ZeroDivisionError</code>. </li>
+<li>Round a number to the nearest 10, 100 or whole number; round <strong>up</strong> and <strong>down</strong> when the job needs it; round money to 2 decimal places. </li>
+<li>Know that computers store some decimals inexactly: <code>0.1 + 0.2</code> shows <code>0.30000000000000004</code>. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p><strong>A. The runaway table (pairs, 8 minutes).</strong></p>
+<ol>
+<li>Each pair copies the sharing table on paper with numbers 5, 2, 1, 0.5, 0.1, 0.01, 0.001.</li>
+<li>With the phone calculator, they work out <code>6 ÷</code> each number. (Answers: 1.2, 3, 6, 12, 60, 600, 6,000.)</li>
+<li>Now they type <code>6 ÷ 0 =</code> on the phone. They write what the phone shows. (Most show &quot;Error&quot;, &quot;Can&#39;t divide by zero&quot; or &quot;Not a number&quot;.)</li>
+<li>Each pair says one sentence: &quot;We cannot divide by zero because...&quot;</li>
+</ol>
+<p><strong>B. The rounding walk (whole class, 10 minutes).</strong></p>
+<ol>
+<li>Call a number. A learner stands on it on the line 40-50 and walks to the nearer ten.</li>
+<li>Numbers: 42 (→40), 48 (→50), 45 (→50), 41 (→40), 49 (→50).</li>
+<li>Then cards for up/down. Learners say UP or DOWN and the answer:<ul>
+<li>&quot;45 people, minibus takes 14. How many minibuses?&quot; → UP: 4 (45 ÷ 14 = 3.2)</li>
+<li>&quot;I have 500. Eggs are 30 each. How many eggs can I buy?&quot; → DOWN: 16 (500 ÷ 30 = 16.7)</li>
+<li>&quot;A field needs 7.2 bags of fertiliser.&quot; → UP: 8</li>
+</ul>
+</li>
+<li>Money: write 3% of 2,345.60 on the board. Pairs use the calculator: 70.368. Round to cents: <strong>70.37</strong>.</li>
+</ol>
+<h3>Computer link (5 minutes, trainer shows)</h3><p>In LibreOffice Calc:</p>
+<ul>
+<li><p><code>=6/0</code> shows <strong>#DIV/0!</strong> &quot;This is the spreadsheet saying &#39;you tried to share among zero&#39;. When you see it later, look for an empty cell or a zero at the bottom of a division.&quot;</p>
+</li>
+<li><p><code>=ROUND(70.368, 2)</code> shows <strong>70.37</strong>. <code>=ROUNDUP(4.17, 0)</code> shows <strong>5</strong>. <code>=ROUNDDOWN(16.7, 0)</code> shows <strong>16</strong>. <code>=ROUND(47, -1)</code> shows <strong>50</strong> (nearest ten).</p>
+</li>
+<li><p><code>=0.1+0.2</code> shows <strong>0.3</strong>. &quot;Calc hides the tiny error by showing fewer decimals. Python shows it all.&quot;</p>
+</li>
+</ul>
+<p>In Python (Thonny shell):</p>
+<pre><code class="language-python">&gt;&gt;&gt; 6 / 0
+Traceback (most recent call last):
+  File &quot;&lt;pyshell&gt;&quot;, line 1, in &lt;module&gt;
+ZeroDivisionError: division by zero
+&gt;&gt;&gt; 7 // 0
+Traceback (most recent call last):
+  File &quot;&lt;pyshell&gt;&quot;, line 1, in &lt;module&gt;
+ZeroDivisionError: integer division or modulo by zero
+&gt;&gt;&gt; 0.1 + 0.2
+0.30000000000000004
+&gt;&gt;&gt; round(70.368, 2)
+70.37
+&gt;&gt;&gt; import math
+&gt;&gt;&gt; math.ceil(4.17)
+5
+&gt;&gt;&gt; math.floor(16.7)
+16
+</code></pre>
+<blockquote>
+<p>&quot;The red error is not the computer breaking. It is the computer telling us &#39;this question has no answer&#39;. Same as our mangoes. <code>ceil</code> means ceiling: round up. <code>floor</code> means floor: round down.&quot;</p>
+</blockquote>
+<p>(Thonny may show the first error lines a little differently, and the words after the colon can change between Python versions. The name <code>ZeroDivisionError</code> is what matters.)</p>
+<p><strong>Do not show <code>round(2.5)</code> or <code>round(45, -1)</code> in Python in class.</strong> Python gives <code>2</code> and <code>40</code>, because its <code>round()</code> sends an exact half to the <strong>even</strong> neighbour (&quot;banker&#39;s rounding&quot;). LibreOffice Calc gives <code>3</code> and <code>50</code>, which matches our &quot;5 and above goes up&quot; rule. See the trainer tips.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Part 1: dividing by zero.</strong></p>
+<blockquote>
+<p>&quot;I have <strong>6 mangoes</strong>. I share them among <strong>3 people</strong>. Each gets 2. Among <strong>2 people</strong>? Each gets 3. Among <strong>1 person</strong>? That person gets all 6.&quot;</p>
+</blockquote>
+<p>Act it out with volunteers. Then fill the table on the flip chart, one row at a time. Let learners use the phone calculator for each row.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>6 mangoes shared among...</th>
+<th>Each share</th>
+<th>What it feels like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5 people</td>
+<td>1.2</td>
+<td>a bit more than one mango</td>
+</tr>
+<tr>
+<td>2 people</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>1 person</td>
+<td>6</td>
+<td>all of it</td>
+</tr>
+<tr>
+<td>0.5 (half a person)</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>0.1 (a tenth)</td>
+<td>60</td>
+<td></td>
+</tr>
+<tr>
+<td>0.01 (a hundredth)</td>
+<td>600</td>
+<td></td>
+</tr>
+<tr>
+<td>0 people</td>
+<td><strong>?</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>For the 0.5 row, explain:</p>
+<blockquote>
+<p>&quot;Half a person sounds strange. Think of it like this: 6 kg of sugar, and each <strong>packet</strong> holds 0.5 kg. How many packets? 12. If each packet is only 0.1 kg, you fill 60 packets. If each packet is a tiny 0.01 kg, you fill 600 packets. The smaller the share-size, the <strong>bigger</strong> the answer. It grows and grows. It <strong>runs away</strong>, without any limit.&quot;</p>
+</blockquote>
+<p>Now the last row:</p>
+<blockquote>
+<p>&quot;Now share 6 mangoes among <strong>0 people</strong>. Nobody is there. Who gets the mangoes? The question itself makes no sense. Or with packets: each packet holds <strong>nothing</strong>, 0 kg. How many empty packets do you need to pack 6 kg of sugar? You could fill packets all day and night and still have 6 kg on the table. There is <strong>no answer</strong>.&quot;</p>
+</blockquote>
+<p><strong>The multiplication check:</strong></p>
+<blockquote>
+<p>&quot;Every division has a multiplication check. <code>6 ÷ 2 = 3</code> because <code>3 × 2 = 6</code>. So <code>6 ÷ 0 = ?</code> needs <code>? × 0 = 6</code>. But <strong>anything times 0 is 0</strong>. 5 × 0 = 0. 1,000 × 0 = 0. A million × 0 = 0. No number times zero makes 6. So there is <strong>no answer</strong>. Mathematicians say &#39;undefined&#39;. It is not 0, not 6, not &#39;infinity&#39;. It is simply a question with no answer.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;What about <code>0 ÷ 6</code>? Zero mangoes shared among 6 people. Each gets 0. That one is fine! Zero on <strong>top</strong> is fine. Zero on the <strong>bottom</strong> is the problem.&quot;</p>
+</blockquote>
+<p><strong>Part 2: rounding.</strong></p>
+<blockquote>
+<p>&quot;At the market nobody says &#39;this costs 47 shillings and 30 cents&#39;. They say &#39;about 50&#39;. That is <strong>rounding</strong>: making a number simpler, close to the real one.&quot;</p>
+</blockquote>
+<p><strong>Nearest:</strong> Use the chalk line 40 to 50.</p>
+<blockquote>
+<p>&quot;Where is 47? Stand on it. Which end is nearer, 40 or 50? 50 is 3 steps away, 40 is 7 steps away. So 47 rounds to <strong>50</strong>. 43 rounds to <strong>40</strong>. And 45, exactly in the middle? The rule we use: <strong>5 and above goes up</strong>. 45 → 50.&quot;</p>
+</blockquote>
+<p><strong>Up and down:</strong> use the job, not the rule.</p>
+<blockquote>
+<p>&quot;Sometimes the job decides.</p>
+<ul>
+<li><strong>Round UP:</strong> 50 sacks, lorry takes 12. 4.17 trips? You need <strong>5</strong> trips. Buying cloth: you need 2.3 metres, the shop sells whole metres: buy <strong>3</strong>. Never round down when you would be short.</li>
+<li><strong>Round DOWN:</strong> you have 1,000 and a bag of cement costs 300. 3.33 bags? You can buy <strong>3</strong>. You cannot buy part of a bag with the money left.&quot;</li>
+</ul>
+</blockquote>
+<p><strong>Money to 2 decimal places:</strong></p>
+<blockquote>
+<p>&quot;Money has cents: two places after the point. 70.368 is not a real amount of money. Look at the <strong>third</strong> place, the 8. It is 5 or more, so the second place goes up: <strong>70.37</strong>. For 47.409, the third place is 9: 47.41. For 12.343, the third place is 3, less than 5: stays <strong>12.34</strong>.&quot;</p>
+</blockquote>
+<p><strong>Part 3: the 0.1 + 0.2 surprise.</strong></p>
+<blockquote>
+<p>&quot;Computers count in 0s and 1s, which we learn in session 8. Some simple decimals, like 0.1, cannot be stored exactly in 0s and 1s. It is like trying to write 1/3 as a decimal: 0.3333... it never ends, so you must stop somewhere and it is a tiny bit wrong. So when Python adds 0.1 and 0.2, it shows <strong>0.30000000000000004</strong>. It is wrong by a tiny, tiny amount. That is why we <strong>round money</strong> before we show it, and why careful programs keep money in <strong>cents</strong> (whole numbers).&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What is 6 ÷ 0?</li>
+</ol>
+</summary><div class="answer">There is no answer. No number times 0 gives 6</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What is 0 ÷ 6?</li>
+</ol>
+</summary><div class="answer">0 (nothing shared among 6 people: each gets nothing)</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>As we share among smaller and smaller numbers (1, 0.1, 0.01), what happens to the answer?</li>
+</ol>
+</summary><div class="answer">It gets bigger and bigger, without limit</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>A spreadsheet shows <code>#DIV/0!</code>. What happened?</li>
+</ol>
+</summary><div class="answer">A formula divided by zero (often by an empty cell)</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>Round 63 to the nearest 10. Round 65.</li>
+</ol>
+</summary><div class="answer">60; 70</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>30 learners, 4 per laptop. How many laptops? Up or down?</li>
+</ol>
+</summary><div class="answer">8 (7.5 rounded UP, so nobody is left out)</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>Round 18.245 to 2 decimal places (by hand).</li>
+</ol>
+</summary><div class="answer">18.25 (third place is 5: go up)</div></details></li><li><details class="qa"><summary><ol start="8">
+<li>★ Why might <code>0.1 + 0.2</code> not show exactly 0.3 in Python?</li>
+</ol>
+</summary><div class="answer">The computer cannot store 0.1 exactly in 0s and 1s, so there is a tiny error</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Handout: Division and Remainders Practice, part E.</li>
+<li>Look at 3 prices at the market. Round each to the nearest 10 and to the nearest 100.</li>
+<li>Explain to someone at home why you cannot share mangoes among zero people. If they understand, you understand.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>6 paper mangoes; beans.</li>
+<li>Chalk line on the floor (or string) marked 40, 41, ... 50 for the rounding walk.</li>
+<li>Phone calculators.</li>
+<li>Flip chart with the sharing table (below), answers hidden.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Warm-up: share 6 mangoes</td>
+</tr>
+<tr>
+<td>5-22 min</td>
+<td>The sharing table: the answer runs away; then zero</td>
+</tr>
+<tr>
+<td>22-40 min</td>
+<td>Rounding: nearest, up, down, money</td>
+</tr>
+<tr>
+<td>40-45 min</td>
+<td>The 0.1 + 0.2 surprise</td>
+</tr>
+<tr>
+<td>45-52 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>52-57 min</td>
+<td>Computer link (the error messages)</td>
+</tr>
+<tr>
+<td>57-60 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>If there is no power / no phone</h3><p>Do the runaway table on the board by hand: 6 ÷ 0.5 = &quot;how many halves in 6?&quot; = 12; 6 ÷ 0.1 = &quot;how many tenths in 6?&quot; = 60. Count halves of paper mangoes to show 12. Write the error messages on the flip chart in big letters: <code>#DIV/0!</code> and <code>ZeroDivisionError</code>.</p>
+<h3>Trainer tips</h3><ul>
+<li>Many learners believe <code>6 ÷ 0 = 0</code>. Do not just say &quot;wrong&quot;. Use the check: &quot;0 × 0 = 0, not 6.&quot;</li>
+<li>Avoid saying &quot;the answer is infinity&quot;. Infinity is not a number you can use, and it confuses later.</li>
+<li><strong>Python rounding warning (for you, the trainer).</strong> Python&#39;s <code>round()</code> rounds exact halves to the <strong>even</strong> neighbour: <code>round(2.5)</code> is <code>2</code>, <code>round(3.5)</code> is <code>4</code>, <code>round(47.5)</code> is <code>48</code>, <code>round(48.5)</code> is <code>48</code>. LibreOffice Calc&#39;s <code>=ROUND(2.5,0)</code> gives <code>3</code>. The same happens to whole tens: Python&#39;s <code>round(45, -1)</code> is <code>40</code> and <code>round(65, -1)</code> is <code>60</code>, but Calc&#39;s <code>=ROUND(65,-1)</code> is <code>70</code>, the answer we teach in check question 5. This is on purpose (fairer for big totals), but it surprises people. In class, avoid exact .5 examples in Python, or explain it only if asked.</li>
+<li>Also, because of the 0.1 problem, <code>round(37.035, 2)</code> in Python gives <code>37.03</code>, not 37.04, and <code>round(2.675, 2)</code> gives <code>2.67</code>. The number stored is really a tiny bit less than 37.035. LibreOffice Calc&#39;s <code>=ROUND(37.035,2)</code> gives <code>37.04</code> and <code>=ROUND(2.675,2)</code> gives <code>2.68</code>. For money in programs, work in <strong>cents</strong> (whole numbers) or use Calc&#39;s <code>ROUND</code>. That is why our test example (70.368) has no 5 in the third place.</li>
+<li>Phone calculators show different messages for 6 ÷ 0. All are correct. Collect them as a class: &quot;Error&quot;, &quot;Cannot divide by zero&quot;, &quot;NaN&quot; (Not a Number).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="0.4" href="../../basic-maths/step-5/"><span>I can do this. Next: <b>Doubling</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../basic-maths/step-3/">Back to Division and remainders</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

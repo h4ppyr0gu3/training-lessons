@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addresses · How the Internet Works</title>
+<meta name="description" content="Step 2 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>Addresses</h1><p class="where">Step 2 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-current="page" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-02.jpg" width="1280" height="720" src="../../v/7-02-addresses.mp4" aria-label="Addresses"></video>
+<figcaption><strong>Addresses</strong><span>2:37 · <a href="../../v/7-02-addresses.mp4" download>Download, 2.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Open the terminal again and remember the basics from Programming session 6 (PR11 refresher).</li>
+<li>Explain an <strong>IP address</strong> as the address of a device, like a house number or a P.O. Box. (IN3)</li>
+<li>Read an IPv4 address: 4 numbers from 0 to 255 with dots, e.g. <code>192.168.1.23</code>. (IN3)</li>
+<li>Find their laptop&#39;s IP address with <code>ipconfig</code> (Windows) or <code>ip addr</code> (Linux), and their phone&#39;s IP address in Wi-Fi settings. (IN3)</li>
+<li>Find the <strong>default gateway</strong> (the router&#39;s address). (IN3)</li>
+<li>Tell <strong>private</strong> (home) addresses (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16.x.x</code> to <code>172.31.x.x</code>) from <strong>public</strong> ones. (IN3)</li>
+<li>Know that <code>127.0.0.1</code> means &quot;this same computer&quot;, and that <strong>IPv6</strong> is the newer, longer kind.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: <strong>Driver</strong> (types), <strong>Navigator</strong> (reads from the cheat sheet), <strong>Checker</strong> (checks the screen matches). Swap at each step.</p>
+<p><strong>Step 0: Terminal refresher (5 min)</strong></p>
+<p>Learners met the terminal in Programming session 6. Hand out the <a href="../../programming/sheet/terminal-cheat-sheet/">Terminal Cheat Sheet</a> again.</p>
+<blockquote>
+<p>&quot;Remember the terminal? Tapping an app is like clicking. Dialling a code with <code>*</code> and <code>#</code> on your phone is like the terminal: you type, press Enter, and the answer comes back below. This week the commands ask the <strong>network</strong> questions instead of the folders.&quot;</p>
+</blockquote>
+<ol>
+<li>Open it, with no mouse:<ul>
+<li><strong>Windows:</strong> press the <strong>Windows key</strong>, type <code>terminal</code>, press <strong>Enter</strong> (Windows Terminal, with PowerShell, as in Programming). Older Windows: type <code>powershell</code>.</li>
+<li><strong>Linux (e.g. Ubuntu):</strong> press <strong>Ctrl+Alt+T</strong>.</li>
+<li><strong>Mac:</strong> press <strong>Cmd+Space</strong>, type <code>terminal</code>, Enter.</li>
+</ul>
+</li>
+<li>Read the prompt: &quot;I am ready, and I am in this folder&quot;, e.g. <code>PS C:\Users\Amina&gt;</code> or <code>amina@laptop3:~$</code>.</li>
+<li>Type <code>pwd</code> and press Enter: where am I? Type <code>ls</code> (Windows: <code>ls</code> or <code>dir</code>): what is here?</li>
+<li>Remind: <strong>Ctrl+C</strong> = stop; <strong>↑</strong> = bring back the last command; capitals matter on Linux.</li>
+</ol>
+<blockquote>
+<p>&quot;Today&#39;s commands work in any folder. You don&#39;t need to <code>cd</code> anywhere.&quot;</p>
+</blockquote>
+<p>(If a laptop only has the old <strong>Command Prompt</strong>, <code>cmd</code>, every network command in this topic works there too.)</p>
+<p><strong>Step 1: Find your laptop&#39;s IP address</strong></p>
+<p><em>Windows:</em> type and press Enter:</p>
+<pre><code>ipconfig
+</code></pre>
+<p>You will see several blocks of text. Look for the block called <strong>Wireless LAN adapter Wi-Fi</strong> (or <strong>Ethernet adapter</strong> if you use a cable). It looks like this (your numbers will be different):</p>
+<pre><code>Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . :
+   Link-local IPv6 Address . . . . . : fe80::1c2a:5b3d:9e4f:7a10%12
+   IPv4 Address. . . . . . . . . . . : 192.168.1.23
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1
+</code></pre>
+<p><em>Linux:</em> type:</p>
+<pre><code>ip addr
+</code></pre>
+<p>(<code>ip a</code> is a short way to write the same.) Look for the block for your Wi-Fi card. Its name often starts with <code>wl</code> (like <code>wlp2s0</code> or <code>wlan0</code>); a cable card often starts with <code>en</code> or <code>eth</code>. Find the line that starts with <code>inet</code> (not <code>inet6</code>):</p>
+<pre><code>2: wlp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000
+    link/ether 3c:a9:f4:12:34:56 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.1.23/24 brd 192.168.1.255 scope global dynamic noprefixroute wlp2s0
+       valid_lft 2969sec preferred_lft 2969sec
+    inet6 fe80::274d:83b3:53db:14a0/64 scope link noprefixroute
+       valid_lft forever preferred_lft forever
+</code></pre>
+<p>The address is <code>192.168.1.23</code>. Ignore the <code>/24</code> for now. (It tells which part is the &quot;street&quot; and which part is the &quot;house&quot;.)</p>
+<p>To see the router&#39;s address on Linux:</p>
+<pre><code>ip route
+</code></pre>
+<pre><code>default via 192.168.1.1 dev wlp2s0 proto dhcp src 192.168.1.23 metric 600
+192.168.1.0/24 dev wlp2s0 proto kernel scope link src 192.168.1.23 metric 600
+</code></pre>
+<p>Look only at the first line. <code>default via 192.168.1.1</code> = the router. (Some laptops show more lines, e.g. for Docker. Ignore them.)</p>
+<p><em>Mac:</em> <code>ipconfig getifaddr en0</code> shows the Wi-Fi address on most Macs. Or <strong>System Settings → Wi-Fi → Details</strong>.</p>
+<p><strong>Write it down.</strong> Each group writes on paper:</p>
+<pre><code>Laptop name: ____________
+My IP address (IPv4): ____________
+Router (default gateway): ____________
+</code></pre>
+<p>Ask the groups to read their addresses aloud. Write them on the board. Ask: <strong>&quot;What is the same in all of them?&quot;</strong> (The first three numbers, e.g. <code>192.168.1.</code>, are the same; only the last one changes.) &quot;That is like one <strong>street</strong> with different <strong>house numbers</strong>. We all live on the same street: our classroom LAN.&quot;</p>
+<p><strong>Step 2: Find your phone&#39;s address (Android)</strong></p>
+<p>Menus differ between phone brands. Try:</p>
+<ul>
+<li><strong>Settings → Wi-Fi</strong> → tap the name of the network you are connected to (or the gear ⚙ next to it) → look for <strong>IP address</strong>. Sometimes it is under <strong>Advanced</strong> or <strong>View more</strong>.</li>
+<li>Or <strong>Settings → About phone → Status</strong> (or <strong>Status information</strong>) → <strong>IP address</strong>.</li>
+</ul>
+<p>Write it on the board with the laptops. It should be on the same &quot;street&quot; (e.g. <code>192.168.1.57</code>).</p>
+<p>Then: switch the phone <strong>off</strong> Wi-Fi and <strong>on</strong> to mobile data. Look again under <strong>About phone → Status</strong>. The address changes, often to something completely different (it may start with <code>10.</code> or <code>100.</code>). &quot;Now the phone lives on a different street: the mobile company&#39;s street.&quot;</p>
+<p><strong>Step 3: Role-play: the router hands out house numbers (15 min)</strong></p>
+<ol>
+<li>One learner is the <strong>router</strong> with a pile of blank address cards. On the router&#39;s sign write the street: <code>192.168.1.</code> and its own number <code>.1</code>, so the router is <code>192.168.1.1</code>.</li>
+<li>Learners come in one by one &quot;joining the Wi-Fi&quot;. Each says: &quot;Hello router, I&#39;m new, may I have an address?&quot;</li>
+<li>The router writes the next free number on a card (<code>192.168.1.10</code>, <code>.11</code>, <code>.12</code> ...) and keeps a list: &quot;Card 10 → Mary&#39;s phone&quot;.</li>
+<li>Mary &quot;leaves&quot; (sits down) and comes back later. The router may give her a different number. &quot;That&#39;s normal: the router lends numbers, it does not sell them.&quot;</li>
+<li>Two learners try to use the <strong>same</strong> number. Pass a paper letter to that address. Who gets it? Confusion! &quot;That is why the router keeps a list: two devices on one street can&#39;t share a number.&quot;</li>
+</ol>
+<p>(Trainer note: the router&#39;s helper that lends out numbers is called <strong>DHCP</strong>. You may say the word once; don&#39;t test it.)</p>
+<p><strong>Step 4: Private and public: the school P.O. Box (15 min)</strong></p>
+<blockquote>
+<p>&quot;Look at all our addresses: <code>192.168.1.something</code>. Now, in the next village, a shop also has Wi-Fi. Guess what addresses their laptops have? ... Often also <code>192.168.1.something</code>! How can that be?</p>
+<p>Think of a boarding school. Inside the school, pupils have dormitory and bed numbers: &#39;Dorm 3, Bed 12&#39;. Another school also has a &#39;Dorm 3, Bed 12&#39;. That&#39;s fine, because those numbers are only used <strong>inside</strong> each school. They are <strong>private</strong>.</p>
+<p>But for letters from outside, the whole school has <strong>one</strong> address: &#39;P.O. Box 45, Kijiji&#39;. That address is unique in the whole country. It is <strong>public</strong>. The school clerk receives all letters and carries each one to the right dorm and bed.</p>
+<p>Our router is the school clerk. Inside, we have private addresses. Outside, on the internet, the whole classroom shares <strong>one public address</strong>, which the ISP gives to the router. The router remembers who asked for what and gives each answer to the right laptop.&quot;</p>
+</blockquote>
+<p>Write on the board:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Private (inside only, used again in every home and office)</th>
+<th>Public (unique on the whole internet)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>192.168.x.x</code></td>
+<td>Any other address, given by an ISP</td>
+</tr>
+<tr>
+<td><code>10.x.x.x</code></td>
+<td>e.g. the address of a website&#39;s server</td>
+</tr>
+<tr>
+<td><code>172.16.x.x</code> to <code>172.31.x.x</code></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;If your address starts with <code>192.168</code>, <code>10.</code> or <code>172.16</code> to <code>172.31</code>, it is private.&quot;</p>
+</blockquote>
+<p>(Trainer note: the router&#39;s job of sharing one public address is called <strong>NAT</strong>. Mobile companies often put many phones behind a shared address too, which is why phones on mobile data may show <code>10.x</code> or <code>100.64</code> to <code>100.127</code> addresses. You do not need to teach these names.)</p>
+<p><strong>Step 5: Special addresses (10 min)</strong></p>
+<ul>
+<li><code>127.0.0.1</code>, also called <strong>localhost</strong>, means &quot;<strong>this same computer</strong>&quot;, like writing &quot;to myself&quot; on an envelope. In topic 05, the RustFS console was at <code>http://localhost:9001</code>, and programs reached the storage bucket at <code>localhost:9000</code>: the laptop was talking to itself. In 08 Websites we will use it a lot.</li>
+<li><code>169.254.x.x</code> on a laptop means: &quot;I asked the router for a number but nobody answered.&quot; Check that the Wi-Fi is really connected.</li>
+</ul>
+<p><strong>A look at IPv6:</strong></p>
+<blockquote>
+<p>&quot;IPv4 has about 4 billion addresses. That sounded like a lot long ago, but now there are more phones and computers than that. So a newer kind was made: <strong>IPv6</strong>. It is much longer and uses letters a-f as well as numbers, with colons <code>:</code> instead of dots, for example <code>2001:db8::1</code>. You saw <code>fe80::...</code> in <code>ipconfig</code> or <code>inet6</code> in <code>ip addr</code>; that is IPv6. Many phones already use it. The idea is the same: it is an address. We will use IPv4 in class because it is shorter to read.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;If I post a letter to you, what must I write on the envelope? ... Your name and your address: P.O. Box, town, maybe the country. Without an address, the post office does not know where to take it.</p>
+<p>Every computer and phone on a network also has an address. It is called an <strong>IP address</strong>. <em>IP</em> means <em>Internet Protocol</em>: the internet&#39;s rule for addresses. Every message carries the address it is going <strong>to</strong> and the address it came <strong>from</strong>, just like an envelope.&quot;</p>
+</blockquote>
+<p><strong>What an IPv4 address looks like:</strong></p>
+<blockquote>
+<p>&quot;The most common kind looks like this: <code>192.168.1.23</code>. Four numbers, with dots between them. Each number is from 0 to 255. This kind is called <strong>IPv4</strong> (version 4).</p>
+<p>Careful: this is not a price and not an amount. You can&#39;t add two addresses. It is like a house number, which is a <strong>name made of numbers</strong>. Remember from Computer Basics: a phone number is text, not a number. An IP address is the same.&quot;</p>
+</blockquote>
+<p><strong>The router gives out numbers:</strong></p>
+<blockquote>
+<p>&quot;Who gives your phone its address? When you join a Wi-Fi network, the <strong>router</strong> gives you one, automatically. It is like the village chief who gives each new family a plot number. If you leave and come back tomorrow, you may get a different number. That is normal.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is an IP address?</summary><div class="answer"><p>The address of a device on a network, so messages know where to go, like a house number or P.O. Box.</p>
+</div></details></li><li><details class="qa"><summary>Which of these is a correct IPv4 address: <code>192.168.1.300</code>, <code>192.168.1.30</code>, <code>192.168.1</code>?</summary><div class="answer"><p><code>192.168.1.30</code>. (300 is too big, the most is 255; the last one only has 3 numbers.)</p>
+</div></details></li><li><details class="qa"><summary>Who gives your phone its address on Wi-Fi?</summary><div class="answer"><p>The Wi-Fi router.</p>
+</div></details></li><li><details class="qa"><summary>Your laptop shows <code>192.168.0.14</code>. Private or public? Why?</summary><div class="answer"><p>Private, because it starts with <code>192.168</code>.</p>
+</div></details></li><li><details class="qa"><summary>Can a shop in another village also have a laptop with <code>192.168.0.14</code>?</summary><div class="answer"><p>Yes. Private addresses are used again in every LAN, like bed numbers in different schools.</p>
+</div></details></li><li><details class="qa"><summary>What is the &quot;default gateway&quot;?</summary><div class="answer"><p>The router&#39;s address: the door out of our LAN.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>127.0.0.1</code> mean?</summary><div class="answer"><p>This same computer (localhost).</p>
+</div></details></li><li><details class="qa"><summary>What is IPv6?</summary><div class="answer"><p>The newer, longer kind of address, made because IPv4 addresses ran out.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>At home or at a shop with Wi-Fi you are allowed to use, find your phone&#39;s IP address. Is it the same &quot;street&quot; as in class? (Often <code>192.168.0.x</code> or <code>192.168.1.x</code>, but it may be different.)</li>
+<li>Switch between Wi-Fi and mobile data and write down both addresses.</li>
+<li>Teach one person at home: &quot;Inside the house, private number. Outside, one public number for everyone. The router is the clerk.&quot;</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Classroom Wi-Fi router switched on; all laptops and some phones joined to it (see overview, &quot;Setting up the classroom LAN&quot;).</li>
+<li>Trainer laptop&#39;s IP address written on the board.</li>
+<li>Paper &quot;address cards&quot; (A6 size) and markers.</li>
+<li>Printed <a href="../../internet/sheet/network-commands-cheat-sheet/">Network Commands Cheat Sheet</a>.</li>
+<li>The chain poster from session 1.</li>
+<li>Optional: video 7.2 <em>Addresses</em>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Terminal refresher (Step 0)</td>
+</tr>
+<tr>
+<td>5-10 min</td>
+<td>Warm-up: how does a letter find your house? (or play video 7.2)</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Hands-on: find your laptop&#39;s address (<code>ipconfig</code> / <code>ip addr</code>)</td>
+</tr>
+<tr>
+<td>25-35 min</td>
+<td>Find your phone&#39;s address</td>
+</tr>
+<tr>
+<td>35-50 min</td>
+<td>Role-play: the router hands out house numbers</td>
+</tr>
+<tr>
+<td>50-65 min</td>
+<td>Private and public: the school P.O. Box</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Special addresses: <code>127.0.0.1</code>, <code>169.254.x.x</code>, a look at IPv6</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no laptops or no power)</h3><ul>
+<li>Do Steps 3 and 4 fully as role-play.</li>
+<li>Print the <code>ipconfig</code> and <code>ip addr</code> samples above (they are also in the cheat sheet). Learners circle the IPv4 address and the gateway with a pen.</li>
+<li>Give 10 address cards and ask groups to sort them into PRIVATE and PUBLIC piles: <code>192.168.0.5</code>, <code>10.0.0.8</code>, <code>172.20.1.4</code>, <code>8.8.8.8</code>, <code>203.0.113.1</code>, <code>192.168.100.1</code>, <code>1.1.1.1</code>, <code>172.15.0.1</code>, <code>10.10.10.10</code>, <code>127.0.0.1</code>.
+Answers: private: <code>192.168.0.5</code>, <code>10.0.0.8</code>, <code>172.20.1.4</code>, <code>192.168.100.1</code>, <code>10.10.10.10</code>. Public: <code>8.8.8.8</code>, <code>203.0.113.1</code>, <code>1.1.1.1</code>, <code>172.15.0.1</code> (15 is below 16, so it is <strong>not</strong> in the private range). Special: <code>127.0.0.1</code> (this computer).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Many learners will copy every line of <code>ipconfig</code>. Before they start, say: &quot;We only want <strong>two</strong> lines: IPv4 Address and Default Gateway.&quot; Let the Checker point at them with a finger.</li>
+<li>On Linux, some laptops show many blocks (<code>lo</code>, <code>docker0</code>, etc.). <code>lo</code> with <code>127.0.0.1</code> is &quot;this computer&quot;. Tell them to look for the one with <code>wl</code> or <code>en</code> that has <code>state UP</code>.</li>
+<li>Do not teach subnet masks or <code>/24</code> in detail. If asked: &quot;It tells the computer which part of the address is the street.&quot;</li>
+<li>Never ask learners to read out their <strong>public</strong> address at home, and never post addresses on social media. Inside the classroom LAN, private addresses are fine to share.</li>
+<li>If you have no router: a phone hotspot works the same way. The phone becomes the router and lends addresses (often <code>192.168.43.x</code> or similar; it depends on the phone).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.2" href="../../internet/step-3/"><span>I can do this. Next: <b>Packets and routers</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-1/">Back to What is a network?</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

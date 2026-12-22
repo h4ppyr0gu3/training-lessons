@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where do files live? · Storage Buckets</title>
+<meta name="description" content="Step 1 of Storage Buckets. Where photos and files live, and how to keep them safe.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../storage-buckets/">Storage Buckets</a></nav><h1>Where do files live?</h1><p class="where">Step 1 of 7</p><ol class="squares"><li><a href="../../storage-buckets/step-1/" data-step="5.1" aria-current="page" aria-label="Step 1: Where do files live?" title="Where do files live?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-2/" data-step="5.2" aria-label="Step 2: Buckets, objects and keys" title="Buckets, objects and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-3/" data-step="5.3" aria-label="Step 3: Run your own storage" title="Run your own storage"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-4/" data-step="5.4" aria-label="Step 4: Private, public and share links" title="Private, public and share links"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-5/" data-step="5.5" aria-label="Step 5: Copies and backups" title="Copies and backups"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-6/" data-step="5.6" aria-label="Step 6: Photo in the bucket, key in the database" title="Photo in the bucket, key in the database"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-7/" data-step="5.7" aria-label="Step 7: Project and check" title="Project and check"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/5-01.jpg" width="1280" height="720" src="../../v/5-01-where-do-photos-live.mp4" aria-label="Where do photos live?"></video>
+<figcaption><strong>Where do photos live?</strong><span>2:17 · <a href="../../v/5-01-where-do-photos-live.mp4" download>Download, 2.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Name 4 kinds of files that are <strong>not</strong> short text: photos, videos, PDF documents, voice notes. (SB1)</li>
+<li>Explain why these files are kept in a <strong>store room</strong> (a bucket), not written into the <strong>register</strong> (the database): size, speed, backups. (SB1)</li>
+<li>Say what the register keeps instead: <strong>who, when, what, and the label (key)</strong> of the file. (SB1, SB2)</li>
+<li>Say the difference between &quot;files on my own laptop&quot; and &quot;files on a shared server&quot;. (SB1)</li>
+<li>Tell the full story in order: paper book → spreadsheet → database → bucket. (SB1)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Groups of 4. Roles: <strong>farmer</strong>, <strong>store keeper</strong>, <strong>clerk</strong> (writes the register), <strong>app</strong> (asks to see photos). Change roles at each ⟳.</p>
+<p><strong>A. Try to put a photo in the register (5 min)</strong></p>
+<ol>
+<li>Give the clerk the register sheet and a crop picture.</li>
+<li>Say: &quot;Copy the whole picture into the <code>note</code> box of the register, with every leaf.&quot;</li>
+<li>After one minute, stop. Ask: &quot;How long would 500 photos take? Could the register still fit on the shelf?&quot;</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. The right way: sack + label + register line (15 min)</strong></p>
+<ol>
+<li><p><strong>Farmer</strong> (M004, Peter Phiri) hands over the maize picture.</p>
+</li>
+<li><p><strong>Store keeper</strong> puts it in an envelope (the sack).</p>
+</li>
+<li><p>Together they write the <strong>key</strong> on the envelope, exactly:
+<code>farmers/M004/2026-12-22-maize.jpg</code></p>
+</li>
+<li><p>Store keeper puts the envelope in the <code>coop-photos</code> box (the bucket).</p>
+</li>
+<li><p><strong>Clerk</strong> writes one line in the register:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>photo_id</th>
+<th>member_no</th>
+<th>object_key</th>
+<th>taken_on</th>
+<th>crop</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>M004</td>
+<td>farmers/M004/2026-12-22-maize.jpg</td>
+<td>2026-12-22</td>
+<td>maize</td>
+<td>leaves yellow</td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p><strong>App</strong> says: &quot;Show me Peter&#39;s photos.&quot; The clerk finds <code>M004</code> in the register, reads the key, and the store keeper finds the envelope with that exact label in the box.</p>
+</li>
+<li><p>Repeat with: M002 beans, M007 cassava, M004 tomatoes (a second photo for Peter).</p>
+</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. How big are files? (10 min, needs one laptop or a phone)</strong></p>
+<ul>
+<li><strong>On a phone:</strong> open <strong>Files</strong> (or <strong>Gallery</strong> → a photo → ⋮ → <strong>Details</strong>). Read the size of one photo (often a few MB) and one video.</li>
+<li><strong>On a laptop:</strong> open <code>Documents/coop/</code> and right-click <code>coop.db</code> → <strong>Properties</strong>. Read its size. Then right-click a photo from <code>storage-kit/</code> → <strong>Properties</strong>.</li>
+<li>Write the sizes on the board. Compare them: one photo is often bigger than the whole register of names.</li>
+</ul>
+<p>Don&#39;t invent numbers. Use the sizes your class actually sees.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The story so far (5 min):</strong></p>
+<blockquote>
+<p>&quot;Remember our journey. First the cooperative kept everything in a <strong>paper book</strong>. Then we put it in a <strong>spreadsheet</strong>, so the computer adds the totals. Then many people needed to share it, with rules, so we moved it into a <strong>database</strong>: one shared register where no member number appears twice.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Today a farmer, Peter Phiri, member M004, says: &#39;My maize leaves are turning yellow. Here is a <strong>photo</strong>.&#39; Where do we keep the photo?&quot;</p>
+</blockquote>
+<p>Let them answer. Some will say &quot;in the database&quot;. Good: test that idea.</p>
+<p><strong>The heavy register:</strong></p>
+<blockquote>
+<p>&quot;Look at our register. Each line is short: a member number, a name, a village, a date. Now, a photo is not a few words. To the computer, one photo is like this.&quot; <em>(Lift the thick bundle of paper.)</em> &quot;And a short video is like ten of these bundles.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;If we glue every photo and every video into the register book, what happens?&quot;</p>
+</blockquote>
+<p>Lead them to these answers:</p>
+<ul>
+<li>The book becomes <strong>too heavy to carry</strong>: slow to open, slow to search.</li>
+<li><strong>Copying the book</strong> (a backup) takes all day.</li>
+<li>If the book is damaged, we lose <strong>everything</strong>: the names and the photos together.</li>
+<li>The person who wants only the totals must still carry all the photos.</li>
+</ul>
+<blockquote>
+<p>&quot;So we do what every cooperative does with <strong>sacks of grain</strong>. We don&#39;t put the grain inside the register book! The sacks go in the <strong>store room</strong>. Each sack has a <strong>label number</strong> painted on it. The register writes down the label number: &#39;Sack 42 belongs to Peter, maize, 22 December.&#39;&quot;</p>
+</blockquote>
+<p><strong>The new words:</strong></p>
+<blockquote>
+<p>&quot;On computers, the store room is called a <strong>bucket</strong>. Each sack is an <strong>object</strong>: one file. The label painted on the sack is the <strong>key</strong>. The register is our <strong>database</strong>. The database keeps the key, not the photo.&quot;</p>
+</blockquote>
+<p>Write on the board:</p>
+<pre><code>DATABASE = register book   -&gt; keeps short facts + the KEY
+BUCKET   = store room       -&gt; keeps the heavy FILE
+KEY      = label on the sack, also written in the register
+</code></pre>
+<p><strong>My laptop vs a shared server:</strong></p>
+<blockquote>
+<p>&quot;If I save the photo on <strong>my</strong> laptop, only people at my laptop can see it. If my laptop is stolen or breaks, the photo is gone. If the chairperson in the next village wants it, I must walk there with a USB stick.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;A <strong>server</strong> is a computer that stays on and that many people and apps can reach. It is like the cooperative&#39;s <strong>central store</strong>: everyone brings sacks there, and anyone with permission can collect them. A storage server holds buckets.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Can a database hold a photo? Yes, it is possible: databases have a type called <strong>BLOB</strong> for files. But for many photos it is not the good habit, for the reasons we just saw. Real apps, like the ones you will build, keep files in buckets and keep the key in the database.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Name 4 kinds of files we keep in a bucket.&quot;</summary><div class="answer">Photos, videos, PDF documents, voice notes (also scanned receipts, audio).</div></details></li><li><details class="qa"><summary>&quot;Why don&#39;t we glue photos into the register book?&quot;</summary><div class="answer">It gets too heavy and slow; backups take too long; one accident loses everything.</div></details></li><li><details class="qa"><summary>&quot;What does the register keep about the photo?&quot;</summary><div class="answer">Who (member number), when (date), what (crop, note) and the <strong>key</strong> (label).</div></details></li><li><details class="qa"><summary>&quot;What is a key?&quot;</summary><div class="answer">The label on the sack: the full name of the file in the bucket, e.g. <code>farmers/M004/2026-12-22-maize.jpg</code>.</div></details></li><li><details class="qa"><summary>&quot;Photo on my laptop vs on the server: which can the chairperson in the next village see?&quot;</summary><div class="answer">The server (if they have permission).</div></details></li><li><details class="qa"><summary>Practical: &quot;Act it out: M003 brings a bean photo today.&quot;</summary><div class="answer">Envelope labelled <code>farmers/M003/&lt;today&gt;-beans.jpg</code>, put in the box, line written in the register.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Watch video 5.1 again and do its pause task.</li>
+<li>Look at your phone&#39;s gallery. Count how many photos and videos you have. Where are they kept: on the phone only, or also &quot;in the cloud&quot; (Google Photos, WhatsApp backup)? Ask: &quot;If I lose my phone, do I lose them?&quot;</li>
+<li>Think of 3 files your cooperative, school or water committee would want to keep: e.g. receipts, meeting minutes (PDF), photos of the water point. Write them down for Session 2.</li>
+<li>Handout section 1: read it with a partner.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li><p>Wall poster: the register-and-store-room picture (see <a href="../../storage-buckets/">00-overview.md</a>)</p>
+</li>
+<li><p>The cooperative register book (or any exercise book with a members list)</p>
+</li>
+<li><p>A thick bundle of paper (old newspapers, 2-3 cm thick): &quot;one video&quot;</p>
+</li>
+<li><p>6 envelopes, a cardboard box labelled <code>coop-photos</code>, a marker</p>
+</li>
+<li><p>4 printed or drawn crop pictures (maize, beans, cassava, tomatoes)</p>
+</li>
+<li><p>A register sheet drawn on flipchart paper with these columns:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>photo_id</th>
+<th>member_no</th>
+<th>object_key</th>
+<th>taken_on</th>
+<th>crop</th>
+<th>note</th>
+</tr>
+</thead>
+</table>
+</div></li>
+<li><p>Optional: one laptop with <code>coop.db</code> (from the database topic) open in DB Browser for SQLite, and a phone</p>
+</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Welcome. The story so far: book → spreadsheet → database.</td>
+</tr>
+<tr>
+<td>5-20 min</td>
+<td><strong>Hands on (unplugged): the heavy register.</strong> Try to &quot;write a photo&quot; into the register.</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>Register + store room. Act out the full flow with envelopes and the box.</td>
+</tr>
+<tr>
+<td>35-45 min</td>
+<td>How big are files? Look at file sizes on a phone or laptop.</td>
+</tr>
+<tr>
+<td>45-60 min</td>
+<td>My laptop vs a shared server. Who can reach the files?</td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Check for understanding.</td>
+</tr>
+<tr>
+<td>70-75 min</td>
+<td>Homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><p>The whole session is unplugged except part C. If there is no phone or laptop, skip C and use the bundle of paper: one page = the register line, the bundle = one photo.</p>
+<h3>Trainer tips</h3><ul>
+<li>Keep the bundle of paper and the box for the whole topic. You&#39;ll use them again.</li>
+<li>Don&#39;t say &quot;the cloud&quot; yet as if it were magic. A cloud bucket is just <strong>someone else&#39;s store room</strong>, which you rent (Session 7).</li>
+<li>If a learner asks &quot;Can SQLite hold a photo?&quot;: yes, in a BLOB column. Say it is fine for tiny things, like a small icon, but not the habit for many photos and videos.</li>
+<li>Use real cooperative words in the local language: &quot;store room&quot;, &quot;sack&quot;, &quot;label&quot;, &quot;register&quot;. The English words come second.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="5.1" href="../../storage-buckets/step-2/"><span>I can do this. Next: <b>Buckets, objects and keys</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-10/">Back to PostgreSQL and project</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

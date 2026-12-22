@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI writes code; you check it · AI and Algorithms</title>
+<meta name="description" content="Step 11 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>AI writes code; you check it</h1><p class="where">Step 11 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-current="page" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-09.jpg" width="1280" height="720" src="../../v/10-09-ai-writes-code-you-check-it.mp4" aria-label="AI writes code; you check it"></video>
+<figcaption><strong>AI writes code; you check it</strong><span>3:33 · <a href="../../v/10-09-ai-writes-code-you-check-it.mp4" download>Download, 4.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Ask a chatbot for a small <strong>algorithm or Python function</strong>, with a clear question.</li>
+<li><strong>Read</strong> the code line by line and say what each line does <strong>before</strong> running it.</li>
+<li>Write a <strong>test table</strong>: normal cases and <strong>edge cases</strong> (zero, empty, negative), with the answer they <strong>expect</strong> worked out by hand.</li>
+<li>Run the tests, find the bug (<code>ZeroDivisionError</code> with 0 members, nonsense with a minus number), and <strong>fix</strong> it.</li>
+<li>Follow the rule: <strong>never run code you don&#39;t understand.</strong></li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Ask the chatbot (10 min)</h3><p>Show a good question with the 4 parts from session 9 (Who, What, How simple, How long):</p>
+<blockquote>
+<p><code>I am learning Python. Write a short Python function for a farmers&#39; co-op. It shares bags of maize equally among the members and says how many bags each member gets and how many are left over. Use simple code with no extra libraries.</code></p>
+</blockquote>
+<p>If you have a chatbot, ask it on the projector. Its answer will differ a little each time (the next-word game). Use this printed &quot;AI answer&quot; for the lesson, so every group has the same code:</p>
+<pre><code class="language-python">def share_harvest(bags, members):
+    &quot;&quot;&quot;Share bags of maize equally among co-op members.
+    Returns the bags for each member and the bags left over.&quot;&quot;&quot;
+    each = bags // members
+    left = bags % members
+    return each, left
+</code></pre>
+<h3>Read and trace it (15 min)</h3><p><strong>Rule 1: read before you run.</strong> The Navigator reads each line aloud; the group says what it does in their own words:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>def share_harvest(bags, members):</code></td>
+<td>A recipe called <code>share_harvest</code>. It needs two things: the number of bags and the number of members</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;&quot;Share bags ...&quot;&quot;&quot;</code></td>
+<td>A note for people. Python skips it</td>
+</tr>
+<tr>
+<td><code>each = bags // members</code></td>
+<td>Whole bags for each member (Basic Maths: whole-group division)</td>
+</tr>
+<tr>
+<td><code>left = bags % members</code></td>
+<td>Bags left over (the remainder)</td>
+</tr>
+<tr>
+<td><code>return each, left</code></td>
+<td>Hand back both answers</td>
+</tr>
+</tbody></table>
+</div><p><strong>Trace by hand</strong> with 50 bags and 4 members: <code>50 // 4 = 12</code>, <code>50 % 4 = 2</code>. So each member gets 12 and 2 bags are left. Check: 12 × 4 + 2 = 50. Good.</p>
+<p>Ask: &quot;Is there any line we do not understand?&quot; (If yes, stop and ask the chatbot &quot;Explain this line simply&quot;, or ask the trainer. <strong>Do not run code you do not understand.</strong>)</p>
+<p>Ask: &quot;Do you see anything dangerous?&quot; (Look back at the error museum. Where is there a division? What if <code>members</code> is 0?) Let learners guess before testing.</p>
+<h3>Hands-on: test, find the bug, fix (25 min)</h3><p><strong>Step 1: write the test table first</strong> (on paper, before typing). Work out the <strong>expected</strong> answer by hand.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Kind</th>
+<th>Bags</th>
+<th>Members</th>
+<th>Expected</th>
+<th>Got</th>
+<th>✓ / ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Normal</td>
+<td>normal</td>
+<td>50</td>
+<td>4</td>
+<td>12 each, 2 left</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shares exactly</td>
+<td>normal</td>
+<td>10</td>
+<td>5</td>
+<td>2 each, 0 left</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Empty harvest</td>
+<td>edge: zero / empty</td>
+<td>0</td>
+<td>4</td>
+<td>0 each, 0 left</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Minus members (a typing mistake)</td>
+<td>edge: negative</td>
+<td>50</td>
+<td>-4</td>
+<td>a warning, not a share</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>No members yet</td>
+<td>edge: zero</td>
+<td>50</td>
+<td>0</td>
+<td>a warning, not a crash</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Say:</p>
+<blockquote>
+<p>&quot;Normal tests check that it works on a good day. <strong>Edge tests</strong> check the strange days: nothing, zero, minus. Bugs hide at the edges. Zero is the most common troublemaker.&quot;</p>
+</blockquote>
+<p><strong>Step 2: type the function and the tests.</strong> Save as <code>harvest.py</code>:</p>
+<pre><code class="language-python">def share_harvest(bags, members):
+    &quot;&quot;&quot;Share bags of maize equally among co-op members.
+    Returns the bags for each member and the bags left over.&quot;&quot;&quot;
+    each = bags // members
+    left = bags % members
+    return each, left
+
+# Tests: normal cases first, then edge cases
+print(share_harvest(50, 4))    # normal: expect (12, 2)
+print(share_harvest(10, 5))    # shares exactly: expect (2, 0)
+print(share_harvest(0, 4))     # empty harvest: expect (0, 0)
+print(share_harvest(50, -4))   # negative members: expect a warning
+print(share_harvest(50, 0))    # zero members: expect a warning
+</code></pre>
+<p><strong>Step 3: run it.</strong> Output (Python 3.12; in Thonny the <code>File</code> lines show the full folder path):</p>
+<pre><code>(12, 2)
+(2, 0)
+(0, 0)
+(-13, -2)
+Traceback (most recent call last):
+  File &quot;harvest.py&quot;, line 13, in &lt;module&gt;
+    print(share_harvest(50, 0))    # zero members: expect a warning
+          ^^^^^^^^^^^^^^^^^^^^
+  File &quot;harvest.py&quot;, line 4, in share_harvest
+    each = bags // members
+           ~~~~~^^~~~~~~~~
+ZeroDivisionError: integer division or modulo by zero
+</code></pre>
+<p><code>(12, 2)</code> means &quot;12 each, 2 left&quot;. Fill in the &quot;Got&quot; column.</p>
+<p>Note: in the Programming error museum, dividing with <code>/</code> said <code>ZeroDivisionError: division by zero</code>. Here we divide with <code>//</code>, so Python 3.12 says <code>integer division or modulo by zero</code>. Other Python versions may word it a little differently. The key word on the last line is the same: <code>ZeroDivisionError</code>.</p>
+<p><strong>Step 4: find the bugs.</strong> Ask each group:</p>
+<ul>
+<li>&quot;Which tests passed?&quot; (1, 2 and 3.)</li>
+<li>&quot;Test 4 gave <code>(-13, -2)</code>. Does that make sense?&quot; (No. You cannot give minus 13 bags. It did not crash, so it is a <strong>quiet</strong> bug: the most dangerous kind, because nobody notices.)</li>
+<li>&quot;Test 5: read the last line. Which museum station?&quot; (<code>ZeroDivisionError</code>. Sharing among nobody.) &quot;Which line?&quot; (Line 4, inside <code>share_harvest</code>. The error shows <strong>two</strong> places: where we called the recipe, line 13, and the line inside it that broke, line 4.)</li>
+</ul>
+<p><strong>Step 5: fix it.</strong> Check <strong>before</strong> dividing, the habit from Programming session 9 (the error museum). Change the function:</p>
+<pre><code class="language-python">def share_harvest(bags, members):
+    &quot;&quot;&quot;Share bags of maize equally among co-op members.
+    Returns the bags for each member and the bags left over.&quot;&quot;&quot;
+    if members &lt;= 0:
+        print(&quot;Nobody to share with. All bags stay in the store.&quot;)
+        return 0, bags
+    if bags &lt; 0:
+        print(&quot;Bags cannot be less than 0. Check the number.&quot;)
+        return 0, 0
+    each = bags // members
+    left = bags % members
+    return each, left
+
+# Tests: normal cases first, then edge cases
+print(share_harvest(50, 4))    # normal: expect (12, 2)
+print(share_harvest(10, 5))    # shares exactly: expect (2, 0)
+print(share_harvest(0, 4))     # empty harvest: expect (0, 0)
+print(share_harvest(50, -4))   # negative members: expect a warning
+print(share_harvest(50, 0))    # zero members: expect a warning
+print(share_harvest(-5, 4))    # negative bags: expect a warning
+</code></pre>
+<p><strong>Step 6: run all the tests again.</strong> Output:</p>
+<pre><code>(12, 2)
+(2, 0)
+(0, 0)
+Nobody to share with. All bags stay in the store.
+(0, 50)
+Nobody to share with. All bags stay in the store.
+(0, 50)
+Bags cannot be less than 0. Check the number.
+(0, 0)
+</code></pre>
+<p>Say:</p>
+<blockquote>
+<p>&quot;We ran <strong>all</strong> the tests again, not only the broken one. A fix can break something that worked before. The normal tests still give 12 and 2, and 2 and 0. Now the edges are safe too.&quot;</p>
+</blockquote>
+<p>Optional: tell the chatbot, &quot;Your function crashes with 0 members. Fix it.&quot; It will usually add a check. <strong>Read and test its new version too.</strong> It is still a draft.</p>
+<p><strong>Assessment task 3 (tick per learner):</strong> the learner points to the line that breaks, says why (&quot;sharing among 0 members has no answer&quot;), adds the check, and shows all tests passing.</p>
+<h3>Practice: the fee calculator (15 min)</h3><p>Another &quot;AI answer&quot;. The question was: &quot;Write a Python function for a 3% mobile money fee.&quot; Save as <code>fee.py</code>. <strong>Read it first. Work out the expected answers by hand.</strong></p>
+<pre><code class="language-python">def mobile_money_fee(amount):
+    &quot;&quot;&quot;Work out a 3% fee on a payment.&quot;&quot;&quot;
+    return amount * 0.3
+
+print(mobile_money_fee(1000))   # expect 30
+print(mobile_money_fee(250))    # expect 7.5
+print(mobile_money_fee(0))      # expect 0
+</code></pre>
+<p>Output:</p>
+<pre><code>300.0
+75.0
+0.0
+</code></pre>
+<p>Ask: &quot;Did it crash?&quot; (No.) &quot;Is it right?&quot; (No! 3% of 1000 is 30, not 300. <code>0.3</code> is 30%, not 3%. Basic Maths: 3% = 3 ÷ 100 = 0.03.) &quot;Would you have seen this without your expected answers?&quot; (Probably not. It looks fine and runs fine.)</p>
+<p>Fix it, and round money to 2 places:</p>
+<pre><code class="language-python">def mobile_money_fee(amount):
+    &quot;&quot;&quot;Work out a 3% fee on a payment.&quot;&quot;&quot;
+    return round(amount * 3 / 100, 2)
+
+print(mobile_money_fee(1000))   # expect 30
+print(mobile_money_fee(250))    # expect 7.5
+print(mobile_money_fee(0))      # expect 0
+print(mobile_money_fee(333))    # expect 9.99
+</code></pre>
+<p>Output:</p>
+<pre><code>30.0
+7.5
+0.0
+9.99
+</code></pre>
+<p>Fast groups: what should happen with a <strong>negative</strong> amount, like <code>-500</code>? Add a test and a check.</p>
+<h3>The safety rule (5 min)</h3><p>Write on the flip chart:</p>
+<blockquote>
+<p><strong>Never run code you don&#39;t understand.</strong></p>
+</blockquote>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Code can do more than maths. It can delete files, send messages, or send your data to the internet. On a shared laptop, one bad program can spoil everybody&#39;s work. So before you run code from a chatbot, a website or a stranger:</p>
+<ol>
+<li><strong>Read</strong> every line. Can you say what it does?</li>
+<li>If not, ask the chatbot &#39;Explain each line simply&#39;, or ask a person who knows.</li>
+<li>If it deletes, sends, downloads, or asks for a password, PIN or code: <strong>stop</strong>. Do not run it.</li>
+<li>Still not sure? Do not run it.&quot;</li>
+</ol>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (say, holding up a probability cup):</strong></p>
+<blockquote>
+<p>&quot;Remember the next-word game? A chatbot writes <strong>code</strong> the same way it writes sentences: one piece at a time, choosing likely pieces. It learned from huge amounts of code that people put online. So its code usually <strong>looks</strong> right. But it does not run the code to check. It can forget a case, like zero, exactly as it can get a meeting day wrong.
+Today you are the <strong>checker</strong>. The AI is a fast helper who writes a first draft. You read it, test it and fix it. You are responsible for the code you run, the same as for a message you send.&quot;</p>
+</blockquote>
+<p><strong>A function is a named recipe (say):</strong></p>
+<blockquote>
+<p>&quot;Chatbots usually give code as a <strong>function</strong>. A function is a recipe with a name. <code>def</code> means &#39;here is a new recipe&#39;. Inside the brackets are the things the recipe needs, like ingredients. <code>return</code> means &#39;hand back the answer&#39;. You <strong>use</strong> the recipe by writing its name with the ingredients: <code>share_harvest(50, 4)</code>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>A chatbot writes code. Is it always right? Why not?</summary><div class="answer">No. It writes likely-looking code, one piece at a time, and does not run it to check. It can miss cases like zero</div></details></li><li><details class="qa"><summary>What is an edge case? Give 3 examples.</summary><div class="answer">A strange or extreme input where bugs hide: zero, empty (nothing), a negative number. Also a very big number or a word instead of a number</div></details></li><li><details class="qa"><summary>Why write the expected answer <strong>before</strong> running the test?</summary><div class="answer">So you can see if the answer is wrong, even when the program does not crash (like the fee giving 300 instead of 30)</div></details></li><li><details class="qa"><summary><code>share_harvest(50, 0)</code> crashes. Which error, and how do you fix it?</summary><div class="answer"><code>ZeroDivisionError</code>. Check before dividing: <code>if members &lt;= 0:</code> give a message instead of dividing</div></details></li><li><details class="qa"><summary>After you fix one bug, what do you do?</summary><div class="answer">Run <strong>all</strong> the tests again, normal and edge</div></details></li><li><details class="qa"><summary>A chatbot gives you code that deletes old files to &quot;clean up&quot;. You don&#39;t understand it. Do you run it?</summary><div class="answer">No. Never run code you don&#39;t understand. Ask for an explanation, or ask a person who knows</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper, write a test table (normal, zero, empty, negative) for a function that works out the <strong>average</strong> price of goats sold. What is the edge case that crashes? (0 goats.)</li>
+<li>If you have a chatbot: ask it for a Python function for something at your market or co-op. Read it, write 4 tests with expected answers, and bring it next time. Do <strong>not</strong> run it before you can explain every line.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Thonny and the <code>Python-Projects</code> folder.</li>
+<li>On a USB stick: <code>harvest.py</code> and <code>fee.py</code> exactly as below (the &quot;AI answers&quot;), in case there is no internet or the chatbot gives different code.</li>
+<li>Optional: a chatbot on the trainer laptop with a projector, or on learners&#39; phones.</li>
+<li>Printed <strong>test table</strong> per group (below).</li>
+<li>The probability cups from session 8 (for the warm-up).</li>
+<li>Handouts: <code>how-ai-works-fundamentals.md</code> (section 5), and Common Errors and Fixes from Programming.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: &quot;The chatbot writes code the same way it writes words&quot;</td>
+</tr>
+<tr>
+<td>10–20 min</td>
+<td>A function is a named recipe; ask the chatbot for one</td>
+</tr>
+<tr>
+<td>20–35 min</td>
+<td><strong>Read</strong> the code and <strong>trace</strong> it by hand</td>
+</tr>
+<tr>
+<td>35–60 min</td>
+<td><strong>Hands-on:</strong> write the tests, run them, find the bugs, fix</td>
+</tr>
+<tr>
+<td>60–75 min</td>
+<td>Practice: the fee calculator with a hidden bug</td>
+</tr>
+<tr>
+<td>75–80 min</td>
+<td>The safety rule: never run code you don&#39;t understand</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ol>
+<li>Give each group the <code>share_harvest</code> code on paper and the test table.</li>
+<li>One learner is &quot;Python&quot;: they work out <code>bags // members</code> and <code>bags % members</code> for each test with beans and a phone calculator.</li>
+<li>At test 5 (0 members), &quot;Python&quot; tries to share 50 beans among 0 people, cannot, and holds up a red card: <code>ZeroDivisionError</code>.</li>
+<li>Groups write the fix on paper and run all the tests again by hand.</li>
+<li>The fee calculator works the same way: work out <code>1000 × 0.3</code> and compare with the expected 30.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Run <code>harvest.py</code> and <code>fee.py</code> on the class laptops before the session. The output should match exactly, except Thonny shows full folder paths in the <code>File</code> lines.</li>
+<li>A live chatbot may already add a zero check. That is fine: say &quot;Good. This time it remembered. Next time it may not. We test anyway.&quot; Then use the printed version for the exercise.</li>
+<li>Do not spend long on <code>def</code>. &quot;A recipe with a name; <code>return</code> hands back the answer&quot; is enough for today.</li>
+<li>Praise <strong>finding</strong> bugs more than writing code. In real work, checking AI code is now a very common job.</li>
+<li>Keep learners&#39; real member lists and phone numbers out of all prompts (session 10 rules). Use made-up numbers.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.11" href="../../ai/step-12/"><span>I can do this. Next: <b>AI in our world</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-10/">Back to Limits and privacy</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Errors and Fixes · Programming</title>
+<meta name="description" content="Common Errors and Fixes. A help page for Programming.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../programming/">Programming</a></nav><h1>Common Errors and Fixes</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this sheet next to the computer. <strong>An error is a helper.</strong> It tells you what went wrong and where.</p>
+<h2 id="how-to-read-an-error">How to read an error</h2>
+<p>Read from the <strong>bottom</strong>.</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;share.py&quot;, line 3, in &lt;module&gt;       &lt;- 2. which line
+    print(total / members)                    &lt;- 3. the line itself
+          ~~~~~~^~~~~~~~~                     &lt;- 4. the exact place
+ZeroDivisionError: division by zero           &lt;- 1. READ THIS FIRST
+</code></pre>
+<ol>
+<li>Read the <strong>last line</strong>: the error <strong>name</strong>, then what went wrong.</li>
+<li>Find the <strong>line number</strong>.</li>
+<li>Look at that line. The <code>^</code> or <code>~</code> marks point to the place. If the line looks right, look at the line <strong>above</strong> it too.</li>
+<li>Fix it. Run again. A new error? Good: you are one step closer.</li>
+</ol>
+<hr>
+<h2 id="the-errors">The errors</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>What it means in plain words</th>
+<th>Example that breaks</th>
+<th>Fix</th>
+<th>✓ I made it happen</th>
+<th>My own example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ZeroDivisionError</strong></td>
+<td>You tried to share among nobody. Dividing by 0 has no answer</td>
+<td><code>print(300 / 0)</code></td>
+<td>Check first: <code>if members != 0:</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>TypeError</strong></td>
+<td>You mixed text and a number</td>
+<td><code>print(&quot;1&quot; + 1)</code> or <code>age = input(&quot;Age? &quot;)</code> then <code>age + 1</code></td>
+<td>Change the type: <code>int(&quot;1&quot;) + 1</code>, or <code>int(input(&quot;Age? &quot;))</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>ValueError</strong></td>
+<td>Right type, wrong value: a word where a number was needed</td>
+<td><code>int(&quot;five&quot;)</code></td>
+<td>Type digits: <code>int(&quot;5&quot;)</code>. Or catch it with <code>try</code> / <code>except ValueError:</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>NameError</strong></td>
+<td>No tin has that name. A spelling mistake or a capital letter</td>
+<td><code>goats = 12</code> then <code>print(goat)</code></td>
+<td>Copy the exact name: <code>print(goats)</code>. <code>print</code>, not <code>Print</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IndentationError</strong></td>
+<td>A line is not pushed in (or pushed in wrongly)</td>
+<td><code>if goats &gt; 20:</code> then <code>print(&quot;Big herd&quot;)</code> with no spaces in front</td>
+<td>Push the line in 4 spaces after the <code>:</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>SyntaxError</strong></td>
+<td>Python cannot read the line. Something is missing</td>
+<td><code>if goats &gt; 20</code> (no colon), <code>print(&quot;Hello)</code> (no closing quote)</td>
+<td>Add the missing <code>:</code>, <code>)</code> or <code>&quot;</code></td>
+<td>☐</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p><strong>Last lines you will see</strong> (Python 3.12; other versions may word them a little differently):</p>
+<pre><code>ZeroDivisionError: division by zero
+TypeError: can only concatenate str (not &quot;int&quot;) to str
+ValueError: invalid literal for int() with base 10: &#39;five&#39;
+NameError: name &#39;goat&#39; is not defined. Did you mean: &#39;goats&#39;?
+IndentationError: expected an indented block after &#39;if&#39; statement on line 2
+SyntaxError: expected &#39;:&#39;
+</code></pre>
+<p><em>Concatenate</em> means <strong>join</strong>. <em>Literal</em> means the value you typed.</p>
+<hr>
+<h2 id="stop-the-divide-by-zero-crash">Stop the divide-by-zero crash</h2>
+<p><strong>Way 1: check first</strong> (use this one):</p>
+<pre><code class="language-python">total = 300
+members = 0
+if members != 0:
+    print(&quot;Each member gets&quot;, total / members)
+else:
+    print(&quot;No members, so we cannot share.&quot;)
+</code></pre>
+<p>Output:</p>
+<pre><code>No members, so we cannot share.
+</code></pre>
+<p><strong>Way 2: try, and catch the error:</strong></p>
+<pre><code class="language-python">total = 300
+members = 0
+try:
+    print(&quot;Each member gets&quot;, total / members)
+except ZeroDivisionError:
+    print(&quot;No members, so we cannot share.&quot;)
+</code></pre>
+<p>Output:</p>
+<pre><code>No members, so we cannot share.
+</code></pre>
+<p><code>try</code> = &quot;try this&quot;. <code>except</code> = &quot;if this error happens, do this instead of crashing&quot;. Like a net under a ladder.</p>
+<hr>
+<h2 id="not-an-error-but-a-surprise-decimals">Not an error, but a surprise: decimals</h2>
+<pre><code class="language-python">print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))
+</code></pre>
+<p>Output:</p>
+<pre><code>0.30000000000000004
+0.3
+</code></pre>
+<p>The computer keeps some decimals a tiny bit wrong. <strong>For money, round to 2 places</strong> with <code>round(x, 2)</code>. Do not use <code>==</code> to compare two decimals.</p>
+<hr>
+<h2 id="the-four-types-why-typeerror-happens">The four types (why TypeError happens)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Python name</th>
+<th>Example</th>
+<th>Picture</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>string (text)</td>
+<td><code>str</code></td>
+<td><code>&quot;goat&quot;</code>, <code>&quot;12&quot;</code></td>
+<td>A paper slip with writing</td>
+</tr>
+<tr>
+<td>integer (whole number)</td>
+<td><code>int</code></td>
+<td><code>12</code>, <code>0</code>, <code>-3</code></td>
+<td>Whole mangoes</td>
+</tr>
+<tr>
+<td>float (number with a dot)</td>
+<td><code>float</code></td>
+<td><code>2.5</code>, <code>0.1</code></td>
+<td>A cut mango</td>
+</tr>
+<tr>
+<td>boolean (yes/no)</td>
+<td><code>bool</code></td>
+<td><code>True</code>, <code>False</code></td>
+<td>A tick or a cross</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><code>type(x)</code> tells you the type.</li>
+<li><code>input()</code> <strong>always</strong> gives a string. Use <code>int()</code> or <code>float()</code> to do maths.</li>
+<li><code>str(12)</code> turns a number into text, so you can join it: <code>str(12) + &quot; goats&quot;</code>.</li>
+</ul>
+<hr>
+<h2 id="before-you-ask-for-help">Before you ask for help</h2>
+<ul>
+<li>☐ I read the <strong>last line</strong>.</li>
+<li>☐ I found the <strong>line number</strong>.</li>
+<li>☐ I checked the pairs: <code>( )</code> and <code>&quot; &quot;</code>.</li>
+<li>☐ I checked the <code>:</code> and the 4 spaces.</li>
+<li>☐ I checked spelling and capitals.</li>
+<li>☐ I checked: text or number?</li>
+<li>☐ I tested with <strong>0</strong>.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

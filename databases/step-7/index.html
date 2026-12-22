@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining tables · Databases</title>
+<meta name="description" content="Step 7 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Joining tables</h1><p class="where">Step 7 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-current="page" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-03.jpg" width="1280" height="720" src="../../v/4-03-keys-and-links.mp4" aria-label="Keys and links"></video>
+<figcaption><strong>Keys and links</strong><span>2:26 · <a href="../../v/4-03-keys-and-links.mp4" download>Download, 3.4 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/4-07.jpg" width="1280" height="720" src="../../v/4-07-joining-tables.mp4" aria-label="Joining tables"></video>
+<figcaption><strong>Joining tables</strong><span>2:43 · <a href="../../v/4-07-joining-tables.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain why the contributions table keeps only <code>member_no</code>, not the full name, village and phone (write each fact <strong>once</strong>). </li>
+<li>Explain <strong>one-to-many</strong>: one member, many payments. </li>
+<li>Read a <strong>foreign key</strong>: <code>member_no TEXT NOT NULL REFERENCES members(member_no)</code>. </li>
+<li>Combine the two tables with <code>JOIN ... ON ...</code> to show names with payments. </li>
+<li>Use <code>LEFT JOIN</code> to include members with no payments (find who has not paid). </li>
+<li>Combine <code>JOIN</code> with <code>WHERE</code>, <code>GROUP BY</code> and <code>ORDER BY</code>. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: See the link and test it (laptops, 10 min)</h3><ol>
+<li>Open <code>coop.db</code>. Click <strong>Database Structure</strong>. Click the arrow next to <code>contributions</code>. On the right you can see the full <code>CREATE TABLE</code> text in the <strong>Schema</strong> column. Find <code>REFERENCES members(member_no)</code>.</li>
+<li>Click <strong>Execute SQL</strong>. Try to add a payment for a member who does not exist:</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO contributions (member_no, paid_on, amount, method)
+VALUES (&#39;M099&#39;, &#39;2026-10-01&#39;, 500, &#39;cash&#39;);
+</code></pre>
+<ol start="3">
+<li>Error: <strong><code>FOREIGN KEY constraint failed</code></strong>. &quot;There is no member card M099.&quot;</li>
+<li>Try to remove a member who has payments:</li>
+</ol>
+<pre><code class="language-sql">DELETE FROM members WHERE member_no = &#39;M004&#39;;
+</code></pre>
+<ol start="5">
+<li>Error: <strong><code>FOREIGN KEY constraint failed</code></strong>. &quot;Peter still has payments tied to him. The clerk will not throw his card away.&quot;</li>
+<li>Click <strong>Revert Changes</strong> to be safe.</li>
+</ol>
+<p>If either command was <strong>not</strong> refused: foreign keys are off. <strong>Edit → Preferences → Database</strong>, tick <strong>Foreign keys</strong>, <strong>OK</strong>, close and reopen <code>coop.db</code>. (In SQL you can also run <code>PRAGMA foreign_keys = ON;</code>.)</p>
+<h3>Activity B: JOIN (laptops, 25 min)</h3><p>Driver changes after each 2 queries. Navigators guess first using the cards and string.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>SQL</th>
+<th>Result (first lines)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Every payment with the member&#39;s name</td>
+<td><code>SELECT m.full_name, c.paid_on, c.amount FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no;</code></td>
+<td>15 rows: Amina Okello 2026-01-10 500, John Banda 2026-01-12 500, Grace Mwangi 2026-01-15 300, ...</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Payments by Riverside members, by date</td>
+<td><code>SELECT m.full_name, c.paid_on, c.amount FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no WHERE m.village = &#39;Riverside&#39; ORDER BY c.paid_on;</code></td>
+<td>7 rows: Amina 01-10 500, Peter 02-05 500, Amina 02-10 500, Esther 04-02 300, Amina 04-11 500, Peter 06-18 1000, Esther 07-01 300</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Total per member <strong>with names</strong>, biggest first</td>
+<td><code>SELECT m.full_name, SUM(c.amount) AS total FROM members AS m JOIN contributions AS c ON c.member_no = m.member_no GROUP BY m.member_no ORDER BY total DESC, m.full_name;</code></td>
+<td>Amina Okello 1500, John Banda 1500, Peter Phiri 1500, Esther Njeri 600, Grace Mwangi 600, Joseph Tembo 400, Mary Achieng 400</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Total per village</td>
+<td><code>SELECT m.village, SUM(c.amount) AS total FROM members AS m JOIN contributions AS c ON c.member_no = m.member_no GROUP BY m.village ORDER BY total DESC;</code></td>
+<td>Riverside 3600, Hillside 1900, Valley 1000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Phone numbers of everyone who paid by mobile money (each once)</td>
+<td><code>SELECT DISTINCT m.full_name, m.phone FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no WHERE c.method = &#39;mobile money&#39;;</code></td>
+<td>John Banda, Peter Phiri, Joseph Tembo, Amina Okello, Esther Njeri (with phones)</td>
+</tr>
+</tbody></table>
+</div><p>Explain <code>DISTINCT</code>: &quot;show each line only once.&quot; (John paid by mobile money twice, but appears once.)</p>
+<p>Ask after query 4: &quot;Could you get &#39;total per village&#39; from the contributions table alone?&quot; (No. Village is only in members. The JOIN brings it.)</p>
+<h3>Activity C: Who has not paid? LEFT JOIN (laptops, 15 min)</h3><ol>
+<li>Look at query 3 again. Count the names: 7. &quot;We have 8 members. Who is missing?&quot; (Samuel Mensah, M008.) &quot;A normal JOIN only shows members who have at least one string.&quot;</li>
+<li>Run:</li>
+</ol>
+<pre><code class="language-sql">SELECT m.full_name,
+       COUNT(c.contribution_id) AS payments,
+       IFNULL(SUM(c.amount), 0) AS total
+FROM members AS m
+LEFT JOIN contributions AS c ON c.member_no = m.member_no
+GROUP BY m.member_no
+ORDER BY total;
+</code></pre>
+<ol start="3">
+<li>Result: <strong>Samuel Mensah 0 payments, total 0</strong> at the top, then the others (Mary Achieng 2/400, Joseph Tembo 1/400, ...).</li>
+<li>Explain:</li>
+</ol>
+<blockquote>
+<p>&quot;LEFT JOIN means: keep <strong>every</strong> row from the first (left) table, the members, even if no string goes to it. Where there is no payment, the database writes NULL, meaning &#39;nothing&#39;. <code>IFNULL(SUM(c.amount), 0)</code> says: if the total is nothing, show 0.&quot;</p>
+</blockquote>
+<ol start="5">
+<li>Only the members who have not paid:</li>
+</ol>
+<pre><code class="language-sql">SELECT m.member_no, m.full_name, m.phone
+FROM members AS m
+LEFT JOIN contributions AS c ON c.member_no = m.member_no
+WHERE c.contribution_id IS NULL;
+</code></pre>
+<p>Result: <strong>M008 Samuel Mensah 0700000108</strong>. &quot;Now the secretary knows whom to call.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (start at once).</strong> Lay the 8 member cards in a row at the top of a table, the 15 contribution cards below. Each group ties (or pegs) a piece of string from each contribution card to the member card with the same number. Then ask:</p>
+<ul>
+<li>&quot;How many strings go to Amina (M001)?&quot; (3.)</li>
+<li>&quot;How many strings go to Samuel (M008)?&quot; (0.)</li>
+<li>&quot;Can one payment card have two strings?&quot; (No. One payment belongs to one member.)</li>
+</ul>
+<blockquote>
+<p>&quot;One member, many payments. One payment, one member. This is called <strong>one-to-many</strong>. The string is the <strong>link</strong>.&quot;</p>
+</blockquote>
+<p><strong>Why not write the name on every payment?</strong> (Quick review of sessions 5 and 6.)</p>
+<blockquote>
+<p>&quot;Remember: <strong>one fact, one place.</strong> Imagine the contributions book wrote the full name, village and phone on every payment line. Grace changes her phone number. Now you must find and change every line she ever paid. Miss one, and the book has two different phone numbers for Grace. Which is true?
+So we write Grace&#39;s details <strong>once</strong>, in the members table. The payment only writes <code>M003</code>. When we need the name, we follow the string. In the database, following the string is called <strong>JOIN</strong>.&quot;</p>
+</blockquote>
+<p><strong>Foreign key (show the CREATE TABLE on the board):</strong></p>
+<pre><code class="language-sql">CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+</code></pre>
+<blockquote>
+<p>&quot;Look at <code>member_no</code>. It says <code>REFERENCES members(member_no)</code>: this column points to the member numbers in the members table. It is a <strong>foreign key</strong>: a key from another (foreign) table. It is the string. The clerk now checks: &#39;M099? There is no such member card. Refused.&#39; And: &#39;You want to remove member M004, but he still has payments tied to him? Refused.&#39;&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In the spreadsheet we had two sheets, Members and Contributions. Nothing linked them. You could type M099 and nobody noticed. Here the database <strong>holds the string</strong>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In session 6 you split the messy flat sheet into tables, and you saw one long JOIN glue them back together. Today we learn JOIN properly, step by step, on the class database.&quot;</p>
+</blockquote>
+<p><strong>JOIN (read it aloud):</strong></p>
+<pre><code class="language-sql">SELECT m.full_name, c.paid_on, c.amount
+FROM contributions AS c
+JOIN members AS m ON c.member_no = m.member_no;
+</code></pre>
+<blockquote>
+<p>&quot;FROM contributions, call it <code>c</code> for short. JOIN members, call it <code>m</code>. ON: follow the string: the member number on the payment equals the member number on the member card. Then show the member&#39;s full name, the date and the amount. <code>m.full_name</code> means: full_name from table m.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Why does the contributions table keep only <code>member_no</code>?&quot;</summary><div class="answer">So each member&#39;s details are written once. If a phone changes, we change one row.</div></details></li><li><details class="qa"><summary>&quot;One member, many payments. What do we call this?&quot;</summary><div class="answer">One-to-many.</div></details></li><li><details class="qa"><summary>&quot;What does <code>REFERENCES members(member_no)</code> do?&quot;</summary><div class="answer">Makes <code>member_no</code> a foreign key: it must match a real member; the database refuses unknown numbers.</div></details></li><li><details class="qa"><summary>&quot;Write a query: names and amounts of all cash payments.&quot;</summary><div class="answer"><code>SELECT m.full_name, c.amount FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no WHERE c.method = &#39;cash&#39;;</code> → 8 rows</div></details></li><li><details class="qa"><summary>&quot;JOIN or LEFT JOIN to list all members with their totals, including those who paid nothing?&quot;</summary><div class="answer">LEFT JOIN (members on the left).</div></details></li><li><details class="qa"><summary>&quot;Who has paid nothing?&quot;</summary><div class="answer">Samuel Mensah (M008).</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 4</strong> (JOIN).</li>
+<li>Draw two linked tables from your life with string lines, for example: <strong>pupils</strong> and <strong>fee payments</strong>; <strong>water points</strong> and <strong>repair visits</strong>; <strong>farmers</strong> and <strong>deliveries of milk</strong>. Mark the primary key in each and the foreign key in the &quot;many&quot; table.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <code>coop.db</code></li>
+<li>Member row cards (8) and contribution row cards (15), a ball of string or wool, scissors, tape or pegs</li>
+<li>Board: draw the two tables side by side</li>
+<li>Handout: SQL cheat sheet, section 6</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (cards + string, hands on): link each payment to its member</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Talk: write it once; one-to-many; foreign key</td>
+</tr>
+<tr>
+<td>25-35 min</td>
+<td>Activity A: look at the link inside coop.db; try to break it</td>
+</tr>
+<tr>
+<td>35-60 min</td>
+<td>Activity B: JOIN queries</td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Activity C: LEFT JOIN: who has not paid?</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>The card-and-string warm-up is the full fallback. For each query:<ul>
+<li><strong>JOIN:</strong> walk along each string and read out &quot;name, date, amount&quot;.</li>
+<li><strong>WHERE village = &#39;Riverside&#39;:</strong> only follow strings to Riverside cards.</li>
+<li><strong>GROUP BY member:</strong> gather all strings at each member card and add up.</li>
+<li><strong>LEFT JOIN:</strong> read <strong>every</strong> member card, including those with no string; write 0 for them.</li>
+</ul>
+</li>
+<li><strong>Foreign key test:</strong> a learner tries to tie a new payment card &quot;M099&quot; to a member: there is no such card, so the string has nowhere to go. Another tries to take away Peter&#39;s card: the strings are still tied, so it can&#39;t be lifted.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Always say &quot;follow the string&quot; for JOIN. Draw the string on the board every time.</li>
+<li>Short names <code>c</code> and <code>m</code> (aliases) save typing, but some learners find them confusing. It is fine to write the full names: <code>contributions.amount</code>, <code>members.full_name</code>.</li>
+<li>If learners forget <code>ON ...</code>, SQLite joins <strong>every</strong> payment with <strong>every</strong> member (15 × 8 = 120 rows). Show this once on purpose: &quot;Without ON, the database ties every card to every card. Nonsense. ON says which string.&quot; (PostgreSQL does not even run a <code>JOIN</code> without <code>ON</code>: it gives a syntax error.)</li>
+<li>The link to the next topic: &quot;Later, a <strong>photos</strong> table will also point to members with a foreign key. One member, many photos. But the photo itself will not be in the database, only its label.&quot; Save the details for session 10 and topic 05.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.7" href="../../databases/step-8/"><span>I can do this. Next: <b>Rules, changes and backups</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-6/">Back to The normal forms</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

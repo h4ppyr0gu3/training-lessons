@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules or learning? · AI and Algorithms</title>
+<meta name="description" content="Step 2 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Rules or learning?</h1><p class="where">Step 2 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-current="page" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-02.jpg" width="1280" height="720" src="../../v/10-02-rules-vs-learning.mp4" aria-label="Rules vs learning"></video>
+<figcaption><strong>Rules vs learning</strong><span>2:49 · <a href="../../v/10-02-rules-vs-learning.mp4" download>Download, 3.4 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/10-03.jpg" width="1280" height="720" src="../../v/10-03-what-is-ai.mp4" aria-label="What is AI?"></video>
+<figcaption><strong>What is AI?</strong><span>2:22 · <a href="../../v/10-03-what-is-ai.mp4" download>Download, 2.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Say in their own words: &quot;AI learns from many examples, then it guesses about something new.&quot;</li>
+<li>Explain the difference between a <strong>hand-written algorithm</strong> (a person writes the rules) and a <strong>learned model</strong> (the computer finds its own rules from examples).</li>
+<li>Sort ten everyday tasks into <strong>&quot;write the rule&quot;</strong> and <strong>&quot;learn from examples&quot;</strong>, and explain two. Remember: <strong>if you already know the rule, just write the rule.</strong></li>
+<li>Sort real objects or cards into groups (classes) and explain the rule they used.</li>
+<li>Explain why more and better examples give better guesses.</li>
+<li>Name 2 places they already meet AI (phone keyboard, translation, photo search).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity: Sorting game (20 min)</h3><p><strong>Round 1: You choose the rule (10 min)</strong></p>
+<ol>
+<li>Give each group a basket of mixed objects (or 20 cards) and 2 empty bowls.</li>
+<li>Say: &quot;Sort these into <strong>two groups</strong>. You choose how. There is no wrong answer.&quot;</li>
+<li>Each group shows their groups and says their rule. Write the rules on the flip chart. Expect: big/small, green/yellow, good/bad, by plant type.</li>
+<li>Say: &quot;Every group found a different rule from the same things. A computer also finds <em>a</em> rule. It may not be the rule <em>you</em> wanted.&quot;</li>
+</ol>
+<p><strong>Round 2: The trainer chooses the classes (10 min)</strong></p>
+<ol>
+<li>Name the bowls: <strong>&quot;Healthy&quot;</strong> and <strong>&quot;Sick&quot;</strong> (or &quot;Ripe&quot; / &quot;Not ripe&quot;). Put a label or a drawing on each.</li>
+<li>Groups sort again. Then they <strong>turn over 4 tricky cards / objects</strong> the trainer kept hidden: a healthy leaf in dark shade, a leaf with mud (not disease), an old yellow leaf, a leaf from a different plant.</li>
+<li>Ask: &quot;Was it easy? Which ones did you argue about? Why?&quot;</li>
+<li>Draw out these points:<ul>
+<li>&quot;The shade made a healthy leaf look sick.&quot; → <strong>light matters</strong></li>
+<li>&quot;Mud looks like spots.&quot; → <strong>things that look alike confuse us</strong></li>
+<li>&quot;We never saw that plant before.&quot; → <strong>new things are hard</strong></li>
+</ul>
+</li>
+<li>Say: &quot;Remember these three problems. The computer will have <strong>exactly</strong> the same problems in Session 7.&quot;</li>
+</ol>
+<h3>Talk: You just did what AI does (10 min)</h3><p>Say:</p>
+<blockquote>
+<p>&quot;When you sorted, your eyes looked at colour, spots, holes and shape. These are called <strong>features</strong>. The computer also looks for features in the picture: colours, edges, shapes. Each bowl is called a <strong>class</strong>. The examples are called <strong>data</strong>. Teaching it with examples is called <strong>training</strong>.&quot;</p>
+</blockquote>
+<p>Write the four words with drawings: <strong>data</strong> (a pile of leaves), <strong>class</strong> (a bowl), <strong>train</strong> (a teacher pointing), <strong>model</strong> (a head with a light bulb).</p>
+<h3>Game: Human AI (15 min)</h3><ol>
+<li>Choose one volunteer to be &quot;the AI&quot;. They leave the room or turn their back.</li>
+<li>The group invents a <strong>secret rule</strong>, e.g. &quot;Red things are YES, other things are NO&quot; or &quot;Seeds bigger than a bean are YES&quot;.</li>
+<li>The AI comes back. The group shows 6 examples, saying &quot;YES&quot; or &quot;NO&quot; for each.</li>
+<li>Now show a <strong>new</strong> object. The AI must guess YES or NO, then guess the rule.</li>
+<li>Play 2–3 rounds. The last round, show only 2 examples. Ask: &quot;Was it harder with only 2 examples? Why?&quot;</li>
+</ol>
+<p>Key message:</p>
+<blockquote>
+<p>&quot;With few examples, the AI guesses badly. With many <strong>and different</strong> examples, it guesses better.&quot;</p>
+</blockquote>
+<h3>Hands-on: &quot;Rule or learn?&quot; card sort (20 min)</h3><p>This is <strong>assessment task 1</strong> from the overview. Watch each learner and tick it.</p>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Here is the most important question in this whole topic. Before anybody builds AI, they should ask: <strong>Do we already know the rule?</strong> If you know the rule, just write the rule. It is cheaper, it is exact, and you can check it. Only when the rule is too hard to write down do we learn from examples.&quot;</p>
+</blockquote>
+<p>Write the test on the flip chart:</p>
+<blockquote>
+<p><strong>Can I write exact steps that always work?</strong> → <strong>WRITE THE RULE</strong>
+<strong>Can I only say &quot;I know it when I see it&quot;, after seeing many?</strong> → <strong>LEARN FROM EXAMPLES</strong></p>
+</blockquote>
+<ol>
+<li>Each group gets the 10 cards. They place each card under <strong>WRITE THE RULE</strong> or <strong>LEARN FROM EXAMPLES</strong>.</li>
+<li>For every card under WRITE THE RULE, they say the rule out loud in one sentence.</li>
+<li>Then each learner explains <strong>two</strong> cards to the trainer: one of each kind, and why.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task card</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Work out the 3% fee on a mobile money payment</td>
+<td><strong>Write the rule</strong></td>
+<td>Fee = amount × 3 ÷ 100. Exact, always the same (Basic Maths)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Add up one member&#39;s co-op contributions for the year</td>
+<td><strong>Write the rule</strong></td>
+<td>Add the numbers. A spreadsheet <code>SUM</code> does it</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Share 50 bags of maize equally among the members</td>
+<td><strong>Write the rule</strong></td>
+<td>Bags <code>//</code> members each, <code>%</code> left over (Programming session 9)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Decide if a member paid late</td>
+<td><strong>Write the rule</strong></td>
+<td>If paid date is after the due date, then late</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sort sacks from lightest to heaviest</td>
+<td><strong>Write the rule</strong></td>
+<td>A sorting algorithm: find the lightest, put it first, repeat (session 1)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tell a healthy leaf from a sick leaf in a photo</td>
+<td><strong>Learn from examples</strong></td>
+<td>Spots, colours and shapes change too much to write every rule. Show many photos</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Understand what a farmer says in a voice note</td>
+<td><strong>Learn from examples</strong></td>
+<td>Every voice and accent is different. Needs many recordings</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Guess if it will rain tomorrow</td>
+<td><strong>Learn from examples</strong></td>
+<td>Many years of weather; no simple exact rule. It is still a guess</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Spot a scam SMS</td>
+<td><strong>Learn from examples</strong> (with some rules)</td>
+<td>Scammers keep changing the words. A rule like &quot;asks for a PIN = scam&quot; helps, but learning from many scam messages catches more</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Guess the next word when you type a message</td>
+<td><strong>Learn from examples</strong></td>
+<td>Learned from millions of messages what usually comes next</td>
+</tr>
+</tbody></table>
+</div><p><strong>Bonus cards for fast groups (no single right answer; discuss):</strong></p>
+<ul>
+<li>&quot;Is this tomato ripe?&quot; A rule &quot;red = ripe&quot; works for one variety. For many varieties and light, learning from examples works better.</li>
+<li>&quot;Price of maize next month.&quot; Learning from past prices can give a guess, but it is often wrong. Nobody can write the rule.</li>
+</ul>
+<p>Key message (say it twice):</p>
+<blockquote>
+<p>&quot;<strong>If you know the rule, write the rule.</strong> A learned model is for jobs where the rule is too hard to write. It needs many good examples, and it can be wrong, so we must test it.&quot;</p>
+</blockquote>
+<h3>AI already in your pocket (7 min)</h3><p>Ask learners to take out their phones (no internet needed for the first two):</p>
+<ol>
+<li><strong>Keyboard:</strong> start typing a message: &quot;I am going to the ...&quot; See the words the phone suggests? &quot;The phone learned from many messages what usually comes next.&quot;</li>
+<li><strong>Photos:</strong> in the Gallery app, many phones group photos by faces or by things (food, plants). &quot;It learned what a face looks like from many photos.&quot;</li>
+<li>If there is internet: <strong>Google Lens</strong> or the camera search on a leaf: &quot;What plant is this?&quot; (Trainer demo is fine.)</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening story (10 min). Say:</strong></p>
+<blockquote>
+<p>&quot;Last session you wrote algorithms: exact steps, written by a person. Today, meet two farmers.
+The first farmer has a <strong>written rule</strong> from the extension officer: &#39;Plant when there have been 3 days of good rain.&#39; Anybody can follow it. It is exact. It is an <strong>algorithm</strong>.
+The second farmer is the oldest farmer in your village. Before the rain comes, she looks at the sky, feels the wind, watches the ants and the birds. She says: &#39;Rain tomorrow.&#39; And often she is right.
+How did she learn this? Did someone give her a book of rules? (Let them answer.) No. She watched <strong>many, many seasons</strong>. Every time she saw dark clouds from the east and the ants moving, it rained. After many seasons, her head made a rule by itself.
+Is she always right? (No.) When is she wrong? (Let them answer: strange years, new weather, a place she does not know.)
+<strong>AI is the same.</strong> We give a computer many, many examples. It finds the pattern by itself. Then it makes a guess about something new. And sometimes the guess is wrong.&quot;</p>
+</blockquote>
+<p>Write on the flip chart, with a drawing of a cloud and a computer:</p>
+<blockquote>
+<p><strong>Many examples → find the pattern → guess about something new</strong></p>
+</blockquote>
+<p><strong>Link to programming (they know this). Say:</strong></p>
+<blockquote>
+<p>&quot;In Scratch and Python <strong>you</strong> wrote the rules: <code>if</code> the number is bigger than 10, <code>then</code> say &#39;big&#39;. That is a <strong>hand-written algorithm</strong>. With AI we do not write the rule. We give examples, and the computer makes its own rule. What it learned is called a <strong>model</strong>. That is the big difference.
+The first farmer has an algorithm. The second farmer has a model in her head.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Hand-written algorithm (normal program)</th>
+<th>Learned model (AI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Person writes the rules</td>
+<td>Computer finds the rules from examples</td>
+</tr>
+<tr>
+<td><code>if spots then sick</code></td>
+<td>100 photos of sick leaves + 100 photos of healthy leaves</td>
+</tr>
+<tr>
+<td>Does exactly what you wrote, every time</td>
+<td>Makes a guess, can be wrong</td>
+</tr>
+<tr>
+<td>Needs no examples, only a person who knows the rule</td>
+<td>Needs many good examples</td>
+</tr>
+<tr>
+<td>You can read it and check it</td>
+<td>Hard to see <strong>why</strong> it guessed</td>
+</tr>
+<tr>
+<td>Best when <strong>you know the rule</strong></td>
+<td>Best when the rule is too hard to write down</td>
+</tr>
+</tbody></table>
+</div></div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><p>Ask out loud. Let groups discuss for 30 seconds before answering.</p>
+<ol class="questions"><li><details class="qa"><summary>What is AI, in one sentence?</summary><div class="answer">A computer that learns from many examples and then guesses about something new</div></details></li><li><details class="qa"><summary>How is AI different from the Scratch/Python programs we wrote?</summary><div class="answer">In our programs we wrote the rules (a hand-written algorithm). In AI the computer finds the rules from examples (a learned model)</div></details></li><li><details class="qa"><summary>Working out a 3% fee: write the rule or learn from examples? Why?</summary><div class="answer">Write the rule. We know it exactly: amount × 3 ÷ 100. If you know the rule, write the rule</div></details></li><li><details class="qa"><summary>Telling a sick leaf from a healthy one in a photo: which, and why?</summary><div class="answer">Learn from examples. The rule is too hard to write; many photos teach the pattern</div></details></li><li><details class="qa"><summary>Name one good thing about each.</summary><div class="answer">Rule: exact, cheap, you can check it. Learned model: can do jobs where nobody can write the rule</div></details></li><li><details class="qa"><summary>The old farmer predicts rain. What is her &quot;data&quot;?</summary><div class="answer">All the seasons she has watched: clouds, wind, ants, birds</div></details></li><li><details class="qa"><summary>Is AI always right?</summary><div class="answer">No. It guesses. It can be wrong, like the farmer in a strange year</div></details></li><li><details class="qa"><summary>Why was the leaf in the shade hard to sort?</summary><div class="answer">The dark made it look different. Light changes how things look</div></details></li><li><details class="qa"><summary>Which is better: 5 examples or 50 different examples?</summary><div class="answer">50 different examples</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>At home, <strong>sort something</strong> into two groups: beans, eggs, mangoes, clothes. Tell your family your rule. Ask them: &quot;Can you guess my rule?&quot;</li>
+<li>Find <strong>one place your phone guesses</strong> for you (keyboard, photos, voice typing, maps). Bring it next time.</li>
+<li>Write down <strong>one job at home or at the market</strong> where you know the rule exactly, and <strong>one job</strong> where you only learned it by seeing many examples. Bring both next time.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>1 basket per group with <strong>mixed real things</strong>: e.g. good and bad maize cobs or beans, green and ripe tomatoes, healthy and spotted leaves, small and big seeds. Free from the farm or market.</li>
+<li>If no real objects: <strong>sorting cards</strong> (draw or print 20 cards per group: 10 healthy leaves, 10 sick leaves with spots/yellow edges/holes; or ripe vs unripe fruit). Make 4 &quot;tricky&quot; cards: a leaf half in shadow, a leaf with dirt not disease, a yellow old leaf, a leaf of a different plant.</li>
+<li>2 baskets, bowls or circles of string per group (the &quot;classes&quot;)</li>
+<li>Flip chart and markers</li>
+<li><strong>&quot;Rule or learn?&quot; task cards:</strong> 10 cards per group (list below), plus 2 bonus cards. Draw a small picture on each for non-readers.</li>
+<li>Two big labels on the floor or table: <strong>WRITE THE RULE</strong> (a pencil) and <strong>LEARN FROM EXAMPLES</strong> (a pile of photos).</li>
+<li>Handouts: <code>ai-basics-and-teachable-machine-guide.md</code> (front page only today) and <code>how-ai-works-fundamentals.md</code> (section 2)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Story: two farmers, one with a written rule and one who reads the sky</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td><strong>Hands-on:</strong> Sorting game, round 1 and round 2</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Talk: &quot;You just did what AI does&quot;</td>
+</tr>
+<tr>
+<td>40–55 min</td>
+<td>Game: &quot;Human AI&quot; (guess from examples)</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td><strong>Hands-on:</strong> &quot;Rule or learn?&quot; card sort (assessment task 1)</td>
+</tr>
+<tr>
+<td>75–82 min</td>
+<td>AI already in your pocket (phone demo)</td>
+</tr>
+<tr>
+<td>82–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>This session is fully unplugged. If there is no paper for task cards, read each task aloud and let learners walk to the WRITE THE RULE or LEARN FROM EXAMPLES side of the room. If phones are not available, skip the pocket demo and ask: &quot;Who has seen the phone guess your next word?&quot; and draw it on the flip chart.</p>
+<h3>Trainer tips</h3><ul>
+<li>Use crops the learners grow: maize, beans, cassava, tomatoes, coffee, bananas. Their knowledge is the best teaching tool.</li>
+<li>Do <strong>not</strong> say &quot;AI thinks&quot; or &quot;AI knows&quot;. Say &quot;AI guesses&quot; or &quot;AI predicts&quot;. This helps people avoid trusting it too much later.</li>
+<li>If a learner asks &quot;Is AI alive?&quot; say: &quot;No. It is like a very fast calculator that learned from examples. It has no feelings.&quot;</li>
+<li>Collect the best tricky cards and objects. You will use them again in Session 7.</li>
+<li>Put the flip chart sentence &quot;Many examples → find the pattern → guess&quot; on the wall and leave it there for the whole course. Next to it put: &quot;If you know the rule, write the rule.&quot;</li>
+<li>Learners often say &quot;AI&quot; for anything a computer does. Use the card sort to correct this kindly: a fee calculator is an algorithm, not AI.</li>
+<li>Keep the card-sort results on the assessment sheet (task 1). Learners who missed it can do it at the start of session 3.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.2" href="../../ai/step-3/"><span>I can do this. Next: <b>How a machine learns</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-1/">Back to What is an algorithm?</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own image · Docker</title>
+<meta name="description" content="Step 6 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Your own image</h1><p class="where">Step 6 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-current="page" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-06.jpg" width="1280" height="720" src="../../v/9-06-your-own-image.mp4" aria-label="Your own image"></video>
+<figcaption><strong>Your own image</strong><span>3:31 · <a href="../../v/9-06-your-own-image.mp4" download>Download, 4.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>Dockerfile</strong> as the written recipe for making an image, and how it ends &quot;it works on my computer&quot;. </li>
+<li>Read each line of a short Dockerfile aloud and say what it does. </li>
+<li>Write a Dockerfile and a <code>.dockerignore</code> for the Flask co-op app from topic 08. </li>
+<li>Build an image with <code>docker build -t coop-app .</code> and run it with <code>-p 5000:5000</code>. </li>
+<li>Explain why the app must listen on <code>0.0.0.0</code> inside a container. </li>
+<li>Explain image <strong>layers</strong> as stacked trays, and why the order of lines matters. </li>
+<li>(Extension) Give the app a setting with <code>-e</code> and keep its data in a volume. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap every step.</p>
+<p><strong>Step 1: Open the project (minute 5)</strong></p>
+<ol>
+<li>In the terminal, go into the app folder:<pre><code>cd Documents/coop-app
+</code></pre>
+(Windows: <code>cd Documents\coop-app</code>.)</li>
+<li>List the files:<pre><code>ls
+</code></pre>
+You must see <code>app.py</code> and <code>requirements.txt</code>. Check the shopping list:<pre><code>cat requirements.txt
+</code></pre>
+It shows <code>flask</code>.</li>
+<li>Open the folder in your editor (VS Code: File → Open Folder → <code>coop-app</code>).</li>
+</ol>
+<p><strong>Step 2: Paper-strip game (minute 10)</strong></p>
+<p>Each group gets the 7 Dockerfile lines on paper strips, shuffled. Put them in order and explain why. Common wrong orders to discuss:</p>
+<ul>
+<li><code>COPY . .</code> before <code>FROM</code>? (No: you cannot pack before you have a box.)</li>
+<li><code>CMD</code> in the middle? (It goes last. It is &quot;what to do when the box opens&quot;.)</li>
+<li><code>RUN pip install</code> before <code>COPY requirements.txt .</code>? (No: you cannot shop without the list.)</li>
+</ul>
+<p><strong>Step 3: Write the Dockerfile (minute 25)</strong></p>
+<ol>
+<li>In the editor, make a new file in <code>coop-app</code> named exactly <code>Dockerfile</code> (capital D, <strong>no</strong> <code>.txt</code> at the end).</li>
+<li>Type the 7 lines from the trainer script, exactly. Save.</li>
+<li>Make another new file named exactly <code>.dockerignore</code> (starts with a dot). Type:<pre><code>__pycache__/
+*.pyc
+orders.db
+venv/
+.venv/
+wheels/
+.env
+</code></pre>
+Save.</li>
+</ol>
+<p>Windows Notepad warning: Notepad may save <code>Dockerfile.txt</code>. In the Save box choose <strong>Save as type: All files</strong>, and type the name in quotes: <code>&quot;Dockerfile&quot;</code>. Check with <code>ls</code>.</p>
+<p><strong>Step 4: Build the image (minute 40)</strong></p>
+<p>In the terminal, inside <code>coop-app</code> (note the <strong>dot</strong> at the end: it means &quot;use this folder&quot;):</p>
+<pre><code>docker build -t coop-app .
+</code></pre>
+<p>You see the steps, numbered, for example:</p>
+<pre><code> =&gt; [1/5] FROM docker.io/library/python:3.12-slim
+ =&gt; [2/5] WORKDIR /app
+ =&gt; [3/5] COPY requirements.txt .
+ =&gt; [4/5] RUN pip install --no-cache-dir -r requirements.txt
+ =&gt; [5/5] COPY . .
+ =&gt; exporting to image
+ =&gt; =&gt; naming to docker.io/library/coop-app:latest
+</code></pre>
+<p>(The exact look changes between Docker versions.) <code>-t coop-app</code> gives the image a name (a <strong>tag</strong>).</p>
+<p>Check the shelf:</p>
+<pre><code>docker images
+</code></pre>
+<p><code>coop-app</code> is there.</p>
+<p><strong>Step 5: Build again, see the cache</strong></p>
+<p>Change one word in the order form in <code>app.py</code> (for example &quot;Send order&quot; → &quot;Send my order&quot;). Save. Build again:</p>
+<pre><code>docker build -t coop-app .
+</code></pre>
+<p>Steps 2-4 say <code>CACHED</code>; only <code>COPY . .</code> runs again. It is fast because the Flask tray was reused.</p>
+<p><strong>Step 6: Run your app in a box (minute 55)</strong></p>
+<pre><code>docker run -d --name coopapp -p 5000:5000 coop-app
+docker ps
+docker logs coopapp
+</code></pre>
+<p>The logs show:</p>
+<pre><code> * Serving Flask app &#39;app&#39;
+ * Debug mode: off
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ ...
+</code></pre>
+<p>Open <code>http://localhost:5000</code>. Place 2 orders. Open <code>http://localhost:5000/orders</code>: both are there. Run <code>docker logs coopapp</code> again: you see <code>POST /order</code> and <code>GET /orders</code> lines with <code>200</code> (topic 08 status codes).</p>
+<p>If you get &quot;port is already allocated&quot; on 5000 (on a Mac this is often AirPlay Receiver; on a trainer laptop another program may use it), use <code>-p 5050:5000</code> and open <code>http://localhost:5050</code>.</p>
+<p>Try from a phone on the same Wi-Fi: <code>http://&lt;laptop IP&gt;:5000</code>.</p>
+<p><strong>Step 7: Where did the orders go? (minute 70)</strong></p>
+<pre><code>docker rm -f coopapp
+docker run -d --name coopapp -p 5000:5000 coop-app
+</code></pre>
+<p>Open <code>http://localhost:5000/orders</code>. <strong>Empty!</strong> Ask: &quot;Why?&quot; (<code>orders.db</code> was inside the box. We threw the box away, the order book with it. Session 5!)</p>
+<p><strong>Step 8 (extension, for fast groups): keep the order book in a volume</strong></p>
+<ol>
+<li>In <code>app.py</code>, change two lines so the file place can come from a delivery note:<pre><code class="language-python">import os
+import sqlite3
+</code></pre>
+and<pre><code class="language-python">DB_FILE = os.environ.get(&quot;DB_FILE&quot;, &quot;orders.db&quot;)
+</code></pre>
+Save. If <code>DB_FILE</code> is not given, it still uses <code>orders.db</code>, so <code>python app.py</code> works as before.</li>
+<li>Rebuild and run with a volume and an environment variable:<pre><code>docker build -t coop-app .
+docker rm -f coopapp
+docker run -d --name coopapp -p 5000:5000 -e DB_FILE=/data/orders.db -v coopsqlite:/data coop-app
+</code></pre>
+</li>
+<li>Add an order. Remove the box, run the same <code>docker run</code> again. The order is still there.</li>
+</ol>
+<p>Clean up at the end:</p>
+<pre><code>docker rm -f coopapp
+</code></pre>
+<p>Keep the <code>coop-app</code> image; session 7 builds on it.</p>
+<h3>Role-play: the bakery (paper fallback)</h3><p>Roles: <strong>Baker</strong> (Docker build), <strong>Recipe reader</strong>, 6 <strong>Trays</strong> (learners holding plates), a <strong>Shop</strong> (Docker run), a <strong>Customer</strong> (browser).</p>
+<ol>
+<li>The Recipe reader reads the Dockerfile aloud, one line at a time. For each line, a Tray learner steps forward and stacks a plate on the pile with a strip of paper naming that line: <code>FROM python</code>, <code>WORKDIR /app</code>, <code>COPY requirements</code>, <code>RUN pip install</code>, <code>COPY . .</code>, <code>CMD flask</code>.</li>
+<li>The finished pile is the <strong>image</strong>. Label it <code>coop-app</code>.</li>
+<li>Trainer: &quot;We changed <code>app.py</code>.&quot; Only the top tray (<code>COPY . .</code>) is taken off and replaced. The rest stay: <strong>cached</strong>.</li>
+<li>Trainer: &quot;We changed <code>requirements.txt</code>.&quot; Now trays from <code>COPY requirements</code> upward must be redone. Ask: &quot;Why is this slower?&quot;</li>
+<li>The Shop runs the image: a learner stands with the sign &quot;door 5000, listening on 0.0.0.0&quot;. A Customer asks at the gate <code>-p 5000:5000</code>. Then show what happens with <code>127.0.0.1</code>: the shopkeeper faces the wall and only answers people already inside the box; the Customer is ignored.</li>
+</ol>
+<p>Groups without a working laptop write the Dockerfile on paper from memory, then compare it with the build card.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (minute 0):</strong></p>
+<blockquote>
+<p>&quot;In session 1, Amina&#39;s mandazi failed in her cousin&#39;s kitchen. Our Flask app has the same problem: on a friend&#39;s laptop, Python or Flask might be missing. Today we write the <strong>full recipe</strong> to make a box with our app <strong>and</strong> everything it needs. That recipe is a file called a <strong>Dockerfile</strong>. Then Docker follows it and bakes an image. Anyone with Docker can run that image, the same everywhere.&quot;</p>
+</blockquote>
+<p><strong>The Dockerfile, line by line:</strong></p>
+<blockquote>
+<p>&quot;Every line starts with a capital word: an instruction. Let us read it like a recipe.&quot;</p>
+</blockquote>
+<pre><code class="language-dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD [&quot;flask&quot;, &quot;--app&quot;, &quot;app&quot;, &quot;run&quot;, &quot;--host=0.0.0.0&quot;, &quot;--port=5000&quot;]
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>In our words</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>FROM python:3.12-slim</code></td>
+<td>Start from a box that already has Python 3.12 inside. &quot;Slim&quot; means a small version. Like starting with ready-made dough</td>
+</tr>
+<tr>
+<td><code>WORKDIR /app</code></td>
+<td>Inside the box, make a folder <code>/app</code> and work there. Like choosing which table to cook on</td>
+</tr>
+<tr>
+<td><code>COPY requirements.txt .</code></td>
+<td>Copy our shopping list into the box (the <code>.</code> means &quot;here&quot;, in /app)</td>
+</tr>
+<tr>
+<td><code>RUN pip install --no-cache-dir -r requirements.txt</code></td>
+<td>Buy everything on the shopping list (install Flask). <code>--no-cache-dir</code> throws away the packaging, so the box stays small</td>
+</tr>
+<tr>
+<td><code>COPY . .</code></td>
+<td>Copy all our app files from this folder into /app in the box</td>
+</tr>
+<tr>
+<td><code>EXPOSE 5000</code></td>
+<td>A label on the box: &quot;the app inside uses door 5000&quot;. It is a note for people; it does <strong>not</strong> open the gate. <code>-p</code> does that</td>
+</tr>
+<tr>
+<td><code>CMD [...]</code></td>
+<td>What to do when the box starts: run our Flask app on door 5000, listening on <code>0.0.0.0</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Why 0.0.0.0?</strong></p>
+<blockquote>
+<p>&quot;In topic 08, <code>python app.py</code> listened on <code>127.0.0.1</code>, which means &#39;only talk to visitors from inside this same computer&#39;. Inside a container, &#39;this same computer&#39; is <strong>the box itself</strong>. Visitors from the laptop&#39;s gate come from <strong>outside</strong> the box. So the shopkeeper would ignore them!</p>
+<p><code>0.0.0.0</code> means &#39;listen at <strong>every</strong> door of this box, accept visitors from outside&#39;. That is why every web app in a container uses <code>0.0.0.0</code>. We do this with the <code>flask</code> command, so we do not need to change <code>app.py</code>.&quot;</p>
+</blockquote>
+<p><strong>Layers as stacked trays:</strong></p>
+<blockquote>
+<p>&quot;Docker builds the image like stacking egg trays. Each line is a tray on top of the one below. Docker <strong>remembers</strong> every tray. If you build again and nothing changed in a tray, Docker reuses it: it says <code>CACHED</code>. Fast, and no data bundle used.</p>
+<p>That is why we copy <code>requirements.txt</code> and install Flask <strong>before</strong> we copy our code. We change our code often; the shopping list rarely. When only <code>app.py</code> changes, the Flask tray is reused and only the top tray is rebuilt.&quot;</p>
+</blockquote>
+<p><strong>.dockerignore:</strong></p>
+<blockquote>
+<p>&quot;<code>.dockerignore</code> is a list of things <strong>not</strong> to pack in the box: rubbish like <code>__pycache__</code>, our old <code>orders.db</code> test data, the <code>venv</code> folder, and any <code>.env</code> file with passwords. Like a list on the door: &#39;do not put these in the lorry&#39;.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a Dockerfile?</summary><div class="answer"><p>the written recipe Docker follows to build an image.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>FROM python:3.12-slim</code> do?</summary><div class="answer"><p>starts from a ready-made small image that already has Python 3.12.</p>
+</div></details></li><li><details class="qa"><summary>Why copy <code>requirements.txt</code> and run <code>pip install</code> before <code>COPY . .</code>?</summary><div class="answer"><p>so the Flask layer is reused (cached) when we only change our code; faster builds and less data.</p>
+</div></details></li><li><details class="qa"><summary>Does <code>EXPOSE 5000</code> open the port to the laptop?</summary><div class="answer"><p>no. It is only a label. <code>-p 5000:5000</code> opens it.</p>
+</div></details></li><li><details class="qa"><summary>Why <code>--host=0.0.0.0</code>?</summary><div class="answer"><p>so the app accepts visitors from outside the box. With 127.0.0.1 it only listens inside the box.</p>
+</div></details></li><li><details class="qa"><summary>What does the dot at the end of <code>docker build -t coop-app .</code> mean?</summary><div class="answer"><p>use the current folder (the one with the Dockerfile and the app).</p>
+</div></details></li><li><details class="qa"><summary>Why is <code>orders.db</code> in <code>.dockerignore</code>?</summary><div class="answer"><p>so our old test orders are not packed into the image; also <code>.env</code> so passwords are never packed.</p>
+</div></details></li><li><details class="qa"><summary>We removed the container and the orders disappeared. How do we keep them?</summary><div class="answer"><p>keep the database file in a volume (or use a database in its own container with a volume, as in session 7).</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write the 7 Dockerfile lines from memory on paper. Under each, write one sentence in your own language.</li>
+<li>Change the Dockerfile so the app uses door 8000 inside the box. What else must change? (Answer: <code>EXPOSE 8000</code>, <code>--port=8000</code> in CMD, and run with <code>-p 5000:8000</code> or <code>-p 8000:8000</code>.)</li>
+<li>Read the <a href="../../docker/sheet/compose-project-build-card/">Compose Project Build Card</a> section 1 before next session.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker, a text editor (VS Code or any plain-text editor) and the <code>coop-app/</code> folder from topic 08 (<code>app.py</code>, <code>requirements.txt</code> containing <code>flask</code>).</li>
+<li>Image <code>python:3.12-slim</code> (pull it, or load from USB).</li>
+<li>6 trays, plates or flat boxes to stack (layers); paper strips with the 7 Dockerfile lines, one line per strip.</li>
+<li><a href="../../docker/sheet/compose-project-build-card/">Compose Project Build Card</a>, section 2 (the Dockerfile).</li>
+<li>Video 9.6 &quot;Your own image&quot;, see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Recall &quot;it works on my computer&quot;; open <code>coop-app</code>, make an empty file <code>Dockerfile</code></td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Paper-strip game: put the 7 Dockerfile lines in order</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Type the Dockerfile and <code>.dockerignore</code></td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td><code>docker build</code>, watch the steps; <code>docker images</code></td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td><code>docker run -p 5000:5000</code>, place orders, read logs</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Remove the container: where did the orders go? (link to session 5)</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li><strong>No internet in class?</strong> <code>RUN pip install</code> needs internet. Build <code>coop-app</code> on the trainer machine beforehand, <code>docker save -o coop-app.tar coop-app</code>, and give it by USB: <code>docker load -i coop-app.tar</code>. Learners still write the Dockerfile and do the paper-strip game, then run the loaded image (Step 6 onwards).</li>
+<li>The file must be called <code>Dockerfile</code> with no extension. This is the most common problem on Windows. <code>ls</code> shows the real name.</li>
+<li>If the build fails at <code>pip install</code>, the error is usually &quot;could not connect&quot;: no internet, or the bundle has run out.</li>
+<li>Do not show <code>debug=True</code> inside containers. The Dockerfile&#39;s <code>flask ... run</code> starts with debug off, which is safer.</li>
+<li>The Flask warning &quot;This is a development server&quot; is normal. For a real public website, people use a production server program (like gunicorn). That is beyond this course; mention it only if asked.</li>
+<li><code>python:3.12-slim</code> is much bigger than <code>alpine</code> (check its size on its Docker Hub page or with <code>docker images</code>); the first build takes the longest. Pre-load the image by USB.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.6" href="../../docker/step-7/"><span>I can do this. Next: <b>Compose: the whole system</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-5/">Back to Volumes: keeping data</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

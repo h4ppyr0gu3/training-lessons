@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Practice Exercises · Databases</title>
+<meta name="description" content="Database Practice Exercises. A help page for Databases.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../databases/">Databases</a></nav><h1>Database Practice Exercises</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Answers are at the end. Try first, then check!</em></p>
+<p>See also: <a href="../../../databases/sheet/sql-cheat-sheet/">SQL cheat sheet</a> · <a href="../../../databases/sheet/db-browser-step-by-step/">DB Browser step by step</a> · <a href="../../../databases/sheet/normalisation-worked-example/">Normalisation worked example</a> (the practice for sessions 5 and 6)</p>
+<p>Use the class database <code>coop.db</code> (8 members, 15 payments). If you changed it, start again with the starter script (DB Browser step by step, section 9).</p>
+<p><strong>The members table</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>full_name</th>
+<th>village</th>
+<th>phone</th>
+<th>joined</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M001</td>
+<td>Amina Okello</td>
+<td>Riverside</td>
+<td>0700000101</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>John Banda</td>
+<td>Hillside</td>
+<td>0700000102</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>Grace Mwangi</td>
+<td>Valley</td>
+<td>0700000103</td>
+<td>2024-02-03</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>Peter Phiri</td>
+<td>Riverside</td>
+<td>0700000104</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>M005</td>
+<td>Mary Achieng</td>
+<td>Hillside</td>
+<td>0700000105</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>Joseph Tembo</td>
+<td>Valley</td>
+<td>0700000106</td>
+<td>2024-05-21</td>
+</tr>
+<tr>
+<td>M007</td>
+<td>Esther Njeri</td>
+<td>Riverside</td>
+<td>0700000107</td>
+<td>2024-06-02</td>
+</tr>
+<tr>
+<td>M008</td>
+<td>Samuel Mensah</td>
+<td>Hillside</td>
+<td>0700000108</td>
+<td>2024-08-19</td>
+</tr>
+</tbody></table>
+</div><p><strong>The contributions table</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>id</th>
+<th>member_no</th>
+<th>paid_on</th>
+<th>amount</th>
+<th>method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>M001</td>
+<td>2026-01-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M002</td>
+<td>2026-01-12</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M003</td>
+<td>2026-01-15</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M004</td>
+<td>2026-02-05</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M001</td>
+<td>2026-02-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>6</td>
+<td>M005</td>
+<td>2026-02-20</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>7</td>
+<td>M002</td>
+<td>2026-03-08</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M006</td>
+<td>2026-03-15</td>
+<td>400</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>9</td>
+<td>M007</td>
+<td>2026-04-02</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>10</td>
+<td>M001</td>
+<td>2026-04-11</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>11</td>
+<td>M003</td>
+<td>2026-05-06</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>12</td>
+<td>M004</td>
+<td>2026-06-18</td>
+<td>1000</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>13</td>
+<td>M007</td>
+<td>2026-07-01</td>
+<td>300</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>14</td>
+<td>M005</td>
+<td>2026-08-09</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>15</td>
+<td>M002</td>
+<td>2026-09-14</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+</tbody></table>
+</div><p>(<code>id</code> is the column <code>contribution_id</code>.)</p>
+<p>No computer? Do the exercises on paper with these two tables. Write the SQL, then find the answer with your finger.</p>
+<hr>
+<h2 id="set-1-types-and-making-tables-after-session-2">Set 1: Types and making tables (after session 2)</h2>
+<p><strong>1.1</strong> Which type? Write TEXT, INTEGER, REAL, DATE-as-TEXT or YES/NO-as-INTEGER.</p>
+<p>a) number of goats  b) national ID number  c) litres of milk, like 2.5  d) date of a sale  e) has the pupil paid fees?  f) name of a village  g) a mobile money transaction code</p>
+<p><strong>1.2</strong> Write the 12th of March 2026 the way SQLite likes it.</p>
+<p><strong>1.3</strong> Write a <code>CREATE TABLE</code> for <strong>goats</strong>: a number that fills itself in, the ear tag (must be written, never repeated), colour, date born, sold (yes/no).</p>
+<p><strong>1.4</strong> Find <strong>3 mistakes</strong>:</p>
+<pre><code>CREATE TABLE sales (
+  sale date TEXT,
+  crop TEXT,
+  kg REAL,
+)
+</code></pre>
+<p><strong>1.5</strong> Write the <code>INSERT</code> for a new member: M009, Ruth Zulu, Valley, phone 0700000109, joined 2 November 2026.</p>
+<hr>
+<h2 id="set-2-asking-questions-after-session-3">Set 2: Asking questions (after session 3)</h2>
+<p>Write the SQL and the answer.</p>
+<p><strong>2.1</strong> The names of all members from Hillside.</p>
+<p><strong>2.2</strong> The payments of exactly 300. Which ids?</p>
+<p><strong>2.3</strong> The members who joined in March 2024.</p>
+<p><strong>2.4</strong> The mobile money payments before 1 April 2026. Which ids?</p>
+<p><strong>2.5</strong> The members whose name <strong>ends</strong> with the letter <code>i</code>.</p>
+<p><strong>2.6</strong> The first 3 payments of 2026 (earliest dates).</p>
+<p><strong>2.7</strong> Members whose first name has exactly 4 letters. (Hint: four <code>_</code>, then a space, then <code>%</code>.)</p>
+<p><strong>2.8</strong> In SQLite, does <code>WHERE village LIKE &#39;HILLSIDE&#39;</code> find anything? And <code>WHERE village = &#39;HILLSIDE&#39;</code>?</p>
+<p><strong>2.9</strong> Your friend uses PostgreSQL. She writes <code>WHERE full_name LIKE &#39;grace%&#39;</code> and finds nothing. Give her two ways to fix it.</p>
+<hr>
+<h2 id="set-3-counting-and-totals-after-session-4">Set 3: Counting and totals (after session 4)</h2>
+<p><strong>3.1</strong> Total paid by John Banda (M002).</p>
+<p><strong>3.2</strong> How many payments did Esther Njeri (M007) make?</p>
+<p><strong>3.3</strong> The average <strong>cash</strong> payment.</p>
+<p><strong>3.4</strong> The biggest single payment of each member.</p>
+<p><strong>3.5</strong> The months where the total was 1000 or more.</p>
+<p><strong>3.6</strong> WHERE or HAVING?
+a) only payments made in cash  b) only members who paid more than 2 times  c) only payments after June</p>
+<p><strong>3.7</strong> Dividing (see Basic Maths). What does SQLite answer? a) <code>SELECT 6500 / 8;</code> b) <code>SELECT 6500 % 8;</code> c) <code>SELECT 6500 * 1.0 / 8;</code> d) <code>SELECT 7 / 0;</code></p>
+<p><strong>3.8</strong> Why is <code>SELECT SUM(amount) / COUNT(*) FROM contributions;</code> (433) different from <code>SELECT AVG(amount) FROM contributions;</code>?</p>
+<hr>
+<h2 id="set-4-linking-tables-after-session-7">Set 4: Linking tables (after session 7)</h2>
+<p><strong>4.1</strong> Names and dates of everyone who paid in January 2026.</p>
+<p><strong>4.2</strong> The names and phones of everyone who paid <strong>cash</strong> at least once, each name once, A to Z.</p>
+<p><strong>4.3</strong> Total <strong>mobile money</strong> paid by each village, biggest first.</p>
+<p><strong>4.4</strong> How many payments came from each village?</p>
+<p><strong>4.5</strong> Why would <code>JOIN</code> (not <code>LEFT JOIN</code>) never show Samuel Mensah in a list of totals?</p>
+<hr>
+<h2 id="set-5-rules-changes-and-backups-after-session-8">Set 5: Rules, changes and backups (after session 8)</h2>
+<p><strong>5.1</strong> Which rule refuses each one?</p>
+<p>a) <code>INSERT INTO members (member_no, full_name) VALUES (&#39;M003&#39;, &#39;New Person&#39;);</code>
+b) <code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M002&#39;, &#39;2026-10-01&#39;, 500, &#39;CASH&#39;);</code>
+c) <code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M050&#39;, &#39;2026-10-01&#39;, 500, &#39;cash&#39;);</code>
+d) <code>INSERT INTO members (member_no, phone) VALUES (&#39;M009&#39;, &#39;0700000109&#39;);</code>
+e) <code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M002&#39;, &#39;2026-10-01&#39;, 0, &#39;cash&#39;);</code></p>
+<p><strong>5.2</strong> Esther Njeri (M007) moved to Hillside. Write the two safe commands (look first, then change).</p>
+<p><strong>5.3</strong> Payment 9 was a mistake. Write the two safe commands to remove it.</p>
+<p><strong>5.4</strong> What is wrong? <code>UPDATE members SET phone = &#39;0700000150&#39;;</code></p>
+<p><strong>5.5</strong> You pressed Write Changes after a wrong DELETE. What now?</p>
+<p><strong>5.6</strong> Design rules for a <strong>deliveries</strong> table: <code>kg</code> must be more than 0, <code>grade</code> can only be A, B or C, <code>member_no</code> must be a real member, the date must be written.</p>
+<hr>
+<h2 id="set-6-csv-and-python-after-session-9">Set 6: CSV and Python (after session 9)</h2>
+<p><strong>6.1</strong> What is wrong with each CSV line?</p>
+<pre><code>member_no,full_name,village,phone,joined
+M009,Ruth Zulu,Valley,700000109,2026-11-02
+M010,Daniel Ochieng,Valley,0700000110,02/11/2026
+M011,,Hillside,0700000111,2026-11-02
+TOTAL,,,,
+</code></pre>
+<p><strong>6.2</strong> What does <code>check_member.py</code> print if you type <code> m001 </code>?</p>
+<p><strong>6.3</strong> What is not safe here? How do you fix it?</p>
+<pre><code class="language-python">member = input(&quot;Member number: &quot;)
+row = con.execute(f&quot;SELECT full_name FROM members WHERE member_no = &#39;{member}&#39;&quot;).fetchone()
+</code></pre>
+<p><strong>6.4</strong> You run your Python program and get <code>no such table: members</code>, but DB Browser shows the table. What happened?</p>
+<hr>
+<hr>
+<h2 id="answers">ANSWERS</h2>
+<h3 id="set-1">Set 1</h3>
+<p><strong>1.1</strong> a) INTEGER b) TEXT c) REAL d) TEXT <code>&#39;YYYY-MM-DD&#39;</code> e) INTEGER 0/1 f) TEXT g) TEXT</p>
+<p><strong>1.2</strong> <code>&#39;2026-03-12&#39;</code></p>
+<p><strong>1.3</strong></p>
+<pre><code class="language-sql">CREATE TABLE goats (
+  goat_id INTEGER PRIMARY KEY,
+  ear_tag TEXT NOT NULL UNIQUE,
+  colour  TEXT,
+  born    TEXT,
+  sold    INTEGER CHECK (sold IN (0, 1))
+);
+</code></pre>
+<p><strong>1.4</strong> (1) <code>sale date</code> has a space: write <code>sale_date</code>. (SQLite does not warn you: it quietly makes a column called <code>sale</code> with the type <code>date TEXT</code>.) (2) The comma after <code>kg REAL</code> must go (no comma after the last column). (3) A <code>;</code> is missing at the end.</p>
+<p><strong>1.5</strong></p>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+VALUES (&#39;M009&#39;, &#39;Ruth Zulu&#39;, &#39;Valley&#39;, &#39;0700000109&#39;, &#39;2026-11-02&#39;);
+</code></pre>
+<h3 id="set-2">Set 2</h3>
+<p><strong>2.1</strong> <code>SELECT full_name FROM members WHERE village = &#39;Hillside&#39;;</code> → John Banda, Mary Achieng, Samuel Mensah</p>
+<p><strong>2.2</strong> <code>SELECT * FROM contributions WHERE amount = 300;</code> → ids 3, 9, 11, 13</p>
+<p><strong>2.3</strong> <code>SELECT full_name FROM members WHERE joined BETWEEN &#39;2024-03-01&#39; AND &#39;2024-03-31&#39;;</code> → Peter Phiri, Mary Achieng</p>
+<p><strong>2.4</strong> <code>SELECT * FROM contributions WHERE method = &#39;mobile money&#39; AND paid_on &lt; &#39;2026-04-01&#39;;</code> → ids 2, 4, 7, 8</p>
+<p><strong>2.5</strong> <code>SELECT full_name FROM members WHERE full_name LIKE &#39;%i&#39;;</code> → Grace Mwangi, Peter Phiri, Esther Njeri</p>
+<p><strong>2.6</strong> <code>SELECT * FROM contributions ORDER BY paid_on LIMIT 3;</code> → ids 1, 2, 3</p>
+<p><strong>2.7</strong> <code>SELECT full_name FROM members WHERE full_name LIKE &#39;____ %&#39;;</code> → John Banda, Mary Achieng</p>
+<p><strong>2.8</strong> <code>LIKE &#39;HILLSIDE&#39;</code> → yes, the 3 Hillside members (SQLite&#39;s LIKE ignores capitals). <code>= &#39;HILLSIDE&#39;</code> → nothing (<code>=</code> is exact).</p>
+<p><strong>2.9</strong> <code>WHERE full_name ILIKE &#39;grace%&#39;</code> or <code>WHERE LOWER(full_name) LIKE &#39;grace%&#39;</code>.</p>
+<h3 id="set-3">Set 3</h3>
+<p><strong>3.1</strong> <code>SELECT SUM(amount) FROM contributions WHERE member_no = &#39;M002&#39;;</code> → 1500</p>
+<p><strong>3.2</strong> <code>SELECT COUNT(*) FROM contributions WHERE member_no = &#39;M007&#39;;</code> → 2</p>
+<p><strong>3.3</strong> <code>SELECT AVG(amount) FROM contributions WHERE method = &#39;cash&#39;;</code> → 350 (shows 350.0)</p>
+<p><strong>3.4</strong> <code>SELECT member_no, MAX(amount) AS biggest FROM contributions GROUP BY member_no;</code> → M001 500, M002 500, M003 300, M004 1000, M005 200, M006 400, M007 300</p>
+<p><strong>3.5</strong> <code>SELECT substr(paid_on, 1, 7) AS month, SUM(amount) AS total FROM contributions GROUP BY month HAVING SUM(amount) &gt;= 1000;</code> → 2026-01 1300, 2026-02 1200, 2026-06 1000</p>
+<p><strong>3.6</strong> a) WHERE b) HAVING (<code>GROUP BY member_no HAVING COUNT(*) &gt; 2</code>) c) WHERE</p>
+<p><strong>3.7</strong> a) 812 (whole ÷ whole = whole number) b) 4 (the remainder: 8 × 812 = 6496) c) 812.5 d) NULL, an empty answer with no error. (A spreadsheet shows <code>#DIV/0!</code>; PostgreSQL stops with &quot;division by zero&quot;.)</p>
+<p><strong>3.8</strong> <code>SUM</code> and <code>COUNT</code> are both whole numbers, so SQLite does whole-number division and drops the .333. <code>AVG</code> keeps the decimals: 433.333... Fix: <code>SUM(amount) * 1.0 / COUNT(*)</code>.</p>
+<h3 id="set-4">Set 4</h3>
+<p><strong>4.1</strong></p>
+<pre><code class="language-sql">SELECT m.full_name, c.paid_on
+FROM contributions AS c
+JOIN members AS m ON c.member_no = m.member_no
+WHERE c.paid_on BETWEEN &#39;2026-01-01&#39; AND &#39;2026-01-31&#39;;
+</code></pre>
+<p>→ Amina Okello 2026-01-10, John Banda 2026-01-12, Grace Mwangi 2026-01-15</p>
+<p><strong>4.2</strong></p>
+<pre><code class="language-sql">SELECT DISTINCT m.full_name, m.phone
+FROM contributions AS c
+JOIN members AS m ON c.member_no = m.member_no
+WHERE c.method = &#39;cash&#39;
+ORDER BY m.full_name;
+</code></pre>
+<p>→ Amina Okello, Esther Njeri, Grace Mwangi, John Banda, Mary Achieng (with their phones)</p>
+<p><strong>4.3</strong></p>
+<pre><code class="language-sql">SELECT m.village, SUM(c.amount) AS total
+FROM contributions AS c
+JOIN members AS m ON c.member_no = m.member_no
+WHERE c.method = &#39;mobile money&#39;
+GROUP BY m.village
+ORDER BY total DESC;
+</code></pre>
+<p>→ Riverside 2300, Hillside 1000, Valley 400</p>
+<p><strong>4.4</strong> <code>SELECT m.village, COUNT(*) FROM contributions AS c JOIN members AS m ON c.member_no = m.member_no GROUP BY m.village;</code> → Hillside 5, Riverside 7, Valley 3</p>
+<p><strong>4.5</strong> He has no payments, so no row in contributions links to him. JOIN shows only members with at least one link. LEFT JOIN keeps every member.</p>
+<h3 id="set-5">Set 5</h3>
+<p><strong>5.1</strong> a) PRIMARY KEY (M003 already exists) b) CHECK on method (<code>CASH</code> is not exactly <code>cash</code>) c) foreign key (no member M050) d) NOT NULL (no full_name) e) CHECK (amount must be more than 0)</p>
+<p><strong>5.2</strong></p>
+<pre><code class="language-sql">SELECT * FROM members WHERE member_no = &#39;M007&#39;;
+UPDATE members SET village = &#39;Hillside&#39; WHERE member_no = &#39;M007&#39;;
+</code></pre>
+<p><strong>5.3</strong></p>
+<pre><code class="language-sql">SELECT * FROM contributions WHERE contribution_id = 9;
+DELETE FROM contributions WHERE contribution_id = 9;
+</code></pre>
+<p><strong>5.4</strong> No <code>WHERE</code>: it changes the phone of <strong>all 8</strong> members.</p>
+<p><strong>5.5</strong> Close DB Browser. Rename the broken <code>coop.db</code> (e.g. <code>coop-broken.db</code>). Copy your latest backup and rename the copy to <code>coop.db</code>.</p>
+<p><strong>5.6</strong></p>
+<pre><code class="language-sql">CREATE TABLE deliveries (
+  delivery_id  INTEGER PRIMARY KEY,
+  member_no    TEXT NOT NULL REFERENCES members(member_no),
+  delivered_on TEXT NOT NULL,
+  crop         TEXT,
+  kg           REAL CHECK (kg &gt; 0),
+  grade        TEXT CHECK (grade IN (&#39;A&#39;, &#39;B&#39;, &#39;C&#39;))
+);
+</code></pre>
+<h3 id="set-6">Set 6</h3>
+<p><strong>6.1</strong> Ruth: the phone lost its first <code>0</code>. Daniel: the date is not <code>YYYY-MM-DD</code> (should be <code>2026-11-02</code>). M011: no name. Careful: an empty CSV field often arrives as empty text <code>&#39;&#39;</code>, not as NULL, and <code>NOT NULL</code> does <strong>not</strong> stop empty text. A stronger rule does: <code>full_name TEXT NOT NULL CHECK (TRIM(full_name) &lt;&gt; &#39;&#39;)</code>. TOTAL: a total line is not a member, remove it.</p>
+<p><strong>6.2</strong> <code>Amina Okello from Riverside has paid 1500 in total.</code> (<code>.strip()</code> removes the spaces, <code>.upper()</code> makes <code>M001</code>.)</p>
+<p><strong>6.3</strong> The member number is glued into the SQL text with an f-string. An apostrophe or strange input can break the SQL or change what it does. Fix: use a <code>?</code> and pass the value separately:</p>
+<pre><code class="language-python">row = con.execute(
+    &quot;SELECT full_name FROM members WHERE member_no = ?&quot;,
+    (member,),
+).fetchone()
+</code></pre>
+<p><strong>6.4</strong> The program is not in the same folder as <code>coop.db</code>, so SQLite made a <strong>new, empty</strong> <code>coop.db</code> next to the program. Delete that empty file and save the program in <strong>Documents/coop</strong>.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

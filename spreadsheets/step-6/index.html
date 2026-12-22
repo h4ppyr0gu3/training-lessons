@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IF, and error messages · Spreadsheets</title>
+<meta name="description" content="Step 6 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>IF, and error messages</h1><p class="where">Step 6 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-current="page" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-06.jpg" width="1280" height="720" src="../../v/3-06-making-decisions-with-if.mp4" aria-label="Making decisions with IF"></video>
+<figcaption><strong>Making decisions with IF</strong><span>2:22 · <a href="../../v/3-06-making-decisions-with-if.mp4" download>Download, 2.9 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/3-14.jpg" width="1280" height="720" src="../../v/3-14-when-formulas-break.mp4" aria-label="When formulas break"></video>
+<figcaption><strong>When formulas break</strong><span>2:14 · <a href="../../v/3-14-when-formulas-break.mp4" download>Download, 2.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Write <code>=IF(test, &quot;if yes&quot;, &quot;if no&quot;)</code> to label each sale, like the <code>if/else</code> they wrote in Python.</li>
+<li> Use comparison signs: <code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</li>
+<li> Make three groups with a <strong>nested IF</strong>, and the same with <code>IFS</code>.</li>
+<li> Join two tests with <code>AND</code> (both must be true) and <code>OR</code> (one is enough); flip a test with <code>NOT</code>.</li>
+<li> Read the error messages <code>#DIV/0!</code>, <code>#N/A</code>, <code>#VALUE!</code>, <code>#REF!</code>, <code>#NAME?</code> and <code>###</code>, and fix each one.</li>
+<li> Use <code>IFERROR</code> to show a friendly message instead of an error.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>⟳ = change the person at the keyboard.</p>
+<p><strong>Prepare (3 min):</strong> open <code>market-sales.ods</code>. Right-click the <strong>Sales</strong> tab → <strong>Move or Copy Sheet...</strong> → choose <strong>Copy</strong> → New name: <code>Logic</code> → <strong>OK</strong> (copying a tab, as in Session 5). We work on the <strong>Logic</strong> tab today, so the Sales sheet stays clean for later sessions.</p>
+<p><strong>A. The first IF (15 min)</strong></p>
+<ol>
+<li>On <strong>Logic</strong>, click <strong>H1</strong>, type <code>Size</code>.</li>
+<li>In <strong>H2</strong> type: <code>=IF(E2&gt;=2000,&quot;Big sale&quot;,&quot;Small sale&quot;)</code> → <strong>Big sale</strong> (E2 is exactly 2000, and <code>&gt;=</code> means &quot;2000 or more&quot;).</li>
+<li>Fill down to <strong>H13</strong>. H4 (1200) says <strong>Small sale</strong>.</li>
+<li>In <strong>M1</strong> type <code>=COUNTIF(H2:H13,&quot;Big sale&quot;)</code> → <strong>4</strong>. (COUNTIF comes properly in Session 7.)</li>
+<li>Try the comparison signs. Change H2 each time, read the answer, then put it back:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula in H2</th>
+<th>Answer</th>
+<th>Sign means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=IF(E2&gt;2000,&quot;Big sale&quot;,&quot;Small sale&quot;)</code></td>
+<td>Small sale</td>
+<td>more than (2000 is not more than 2000)</td>
+</tr>
+<tr>
+<td><code>=IF(G2=&quot;Yes&quot;,&quot;Paid&quot;,&quot;OWES&quot;)</code></td>
+<td>Paid</td>
+<td>equal to</td>
+</tr>
+<tr>
+<td><code>=IF(G2&lt;&gt;&quot;Yes&quot;,&quot;OWES&quot;,&quot;Paid&quot;)</code></td>
+<td>Paid</td>
+<td>not equal to</td>
+</tr>
+<tr>
+<td><code>=IF(C2&lt;20,&quot;Small load&quot;,&quot;Normal load&quot;)</code></td>
+<td>Normal load</td>
+<td>less than</td>
+</tr>
+</tbody></table>
+</div><ol start="6">
+<li>Text in an IF can also be empty: <code>=IF(G2=&quot;No&quot;,&quot;OWES&quot;,&quot;&quot;)</code> shows nothing for paid rows. Useful for a clean list.</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. Three groups (20 min)</strong></p>
+<ol>
+<li>Click <strong>I1</strong>, type <code>Grade</code>.</li>
+<li>In <strong>I2</strong> type: <code>=IF(E2&gt;=2500,&quot;Large&quot;,IF(E2&gt;=1500,&quot;Medium&quot;,&quot;Small&quot;))</code> → <strong>Medium</strong>. Fill down to I13.</li>
+<li>Check: I13 (3250) <strong>Large</strong>, I5 (900) <strong>Small</strong>. Count: 2 Large, 5 Medium, 5 Small.</li>
+<li>Count the brackets: each <code>IF(</code> needs its own <code>)</code> at the end. Two IFs → <code>))</code>.</li>
+<li><strong>The same with IFS</strong> (easier to read, no nesting): in <strong>I2</strong> type <code>=IFS(E2&gt;=2500,&quot;Large&quot;,E2&gt;=1500,&quot;Medium&quot;,TRUE(),&quot;Small&quot;)</code> and fill down. Same answers.<ul>
+<li>IFS reads like a list: &quot;test, answer, test, answer…&quot;. The last pair <code>TRUE(),&quot;Small&quot;</code> means &quot;for everything else&quot;.</li>
+<li><strong>Order matters:</strong> put the biggest test first. If <code>E2&gt;=1500</code> came first, 3250 would stop there and say Medium.</li>
+<li>IFS works in LibreOffice Calc 5.2 or newer, Excel 2019 or newer / Microsoft 365, and Google Sheets. In older Excel use the nested IF.</li>
+</ul>
+</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. AND, OR, NOT (15 min)</strong></p>
+<ol>
+<li><strong>J1</strong> <code>Maize paid?</code>. <strong>J2</strong>: <code>=IF(AND(B2=&quot;Maize&quot;,G2=&quot;Yes&quot;),&quot;OK&quot;,&quot;Check&quot;)</code> → <strong>OK</strong>. Fill down. Count of OK: <strong>3</strong> (5 Jan, 2 Feb, 23 Feb).</li>
+<li><strong>K1</strong> <code>Follow up?</code>. <strong>K2</strong>: <code>=IF(OR(G2=&quot;No&quot;,C2&lt;20),&quot;Follow up&quot;,&quot;Fine&quot;)</code> → <strong>Fine</strong>. Fill down. Count of Follow up: <strong>6</strong> (unpaid rows, plus small loads under 20 kg).</li>
+<li><strong>NOT</strong> flips true and false: in <strong>M2</strong> type <code>=NOT(G2=&quot;No&quot;)</code> → <strong>TRUE</strong> (the sale is not unpaid). Delete M2 after.</li>
+<li><strong>Capitals warning:</strong> in <strong>M3</strong> type <code>=IF(B2=&quot;maize&quot;,&quot;yes&quot;,&quot;no&quot;)</code> → <strong>no</strong> in a LibreOffice <code>.ods</code> file. Calc&#39;s <code>=</code> checks capitals (setting <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Calculate &gt; Case sensitive</strong>, ticked by default). In Excel and Google Sheets it would say <strong>yes</strong>. Remember Computer Basics: <code>John</code> and <code>JOHN</code>. Type data the same way every time; Session 9 cleans messy text. Delete M3.</li>
+</ol>
+<p>⟳</p>
+<p><strong>D. Error hunt (20 min).</strong> Make each error on purpose in an empty cell (from <strong>M5</strong> down), read it, fix it, then delete it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Make it with</th>
+<th>What it means</th>
+<th>How to fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#DIV/0!</code></td>
+<td><code>=E2/0</code>, or divide by an empty cell</td>
+<td>Dividing by zero (Topic 0 Basic Maths: you cannot share among nobody)</td>
+<td>Check the cell you divide by. Or <code>=IFERROR(E2/C2,&quot;No kg&quot;)</code></td>
+</tr>
+<tr>
+<td><code>#N/A</code></td>
+<td><code>=MATCH(&quot;Rice&quot;,B2:B13,0)</code></td>
+<td>&quot;Not available&quot;: the thing you looked for is not in the list</td>
+<td>Check spelling; add it to the list; or IFERROR (Session 8)</td>
+</tr>
+<tr>
+<td><code>#VALUE!</code></td>
+<td><code>=E2*&quot;abc&quot;</code> or <code>=C2+B2</code> (a number + a word)</td>
+<td>Wrong kind of value: maths on text</td>
+<td>Make sure the cells hold numbers (right side of the cell)</td>
+</tr>
+<tr>
+<td><code>#NAME?</code></td>
+<td><code>=SUMM(E2:E13)</code> or <code>=IF(B2=Maize,&quot;a&quot;,&quot;b&quot;)</code></td>
+<td>Unknown name: a function spelled wrong, or a word without quotes</td>
+<td>Fix the spelling; put words in <code>&quot;quotes&quot;</code></td>
+</tr>
+<tr>
+<td><code>#REF!</code></td>
+<td>See steps below</td>
+<td>The cell it pointed at was deleted</td>
+<td>Undo (Ctrl+Z), or rewrite the formula</td>
+</tr>
+<tr>
+<td><code>###</code></td>
+<td>Make column M very narrow with a big number in it</td>
+<td>Not an error: the column is too narrow to show the number</td>
+<td>Widen the column (double-click the column edge)</td>
+</tr>
+</tbody></table>
+</div><p><strong>Making <code>#REF!</code>:</strong></p>
+<ol>
+<li>On the <strong>Practice</strong> sheet (from Session 3), type <code>10</code> in <strong>F1</strong>, <code>20</code> in <strong>G1</strong>, and <code>=F1+G1</code> in <strong>H1</strong> → 30.</li>
+<li>Right-click the letter <strong>G</strong> → <strong>Delete Columns</strong>. The formula (now in G1) shows <code>#REF!</code>: its cell was deleted.</li>
+<li><strong>Ctrl+Z</strong> to bring the column back.</li>
+</ol>
+<p><strong>Calc&#39;s own error codes:</strong> LibreOffice sometimes shows <code>Err:502</code> (a value is not allowed, for example a negative number in <code>SQRT</code>) or <code>Err:508</code> (brackets do not match). Click the cell: the <strong>status bar</strong> at the bottom explains it in words. If you forget a bracket, Calc often offers to correct it: read the correction, then click <strong>Yes</strong> if it is right.</p>
+<p><strong>IFERROR (5 min):</strong> IFERROR means &quot;try this; if it gives any error, show this instead&quot;.</p>
+<ul>
+<li><code>=IFERROR(E2/0,&quot;No kg&quot;)</code> → <strong>No kg</strong></li>
+<li><code>=IFERROR(MATCH(&quot;Rice&quot;,B2:B13,0),&quot;Not found&quot;)</code> → <strong>Not found</strong></li>
+</ul>
+<blockquote>
+<p>&quot;IFERROR is a cloth over a hole in the floor. Useful, but first ask: <strong>why</strong> is there a hole? Do not hide errors you do not understand.&quot;</p>
+</blockquote>
+<p><strong>Excel / Google Sheets differences:</strong> IF, AND, OR, NOT, IFERROR are the same everywhere. Excel and Sheets <code>=</code> ignores capitals. Excel has no <code>Err:</code> codes; it shows <code>#NUM!</code> for impossible numbers. Excel 365 and Sheets also show <code>#SPILL!</code> (Session 11).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>IF (from Python):</strong></p>
+<blockquote>
+<p>&quot;In Python you wrote: <code>if goats &gt; 10: print(&#39;big herd&#39;) else: print(&#39;small herd&#39;)</code>. The spreadsheet has the same idea in one line: <code>=IF(E2&gt;=2000, &quot;Big sale&quot;, &quot;Small sale&quot;)</code>. Three parts, separated by commas: the <strong>question</strong>, what to show <strong>if yes</strong>, what to show <strong>if no</strong>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;It is like the gate at the farm: every animal comes to the gate. If it is a goat, it goes left. If not, it goes right. Every row of the table comes to the gate.&quot;</p>
+</blockquote>
+<p><strong>Quotes:</strong></p>
+<blockquote>
+<p>&quot;Words in a formula go inside double quotes: <code>&quot;Big sale&quot;</code>. Numbers do not: <code>2000</code>. Without quotes, the computer thinks a word is the <strong>name</strong> of something, cannot find it, and shows <code>#NAME?</code>.&quot;</p>
+</blockquote>
+<p><strong>Nested IF:</strong></p>
+<blockquote>
+<p>&quot;Two gates in a row. First gate: 2500 or more? Large. If not, go to the second gate: 1500 or more? Medium. If not, Small. An IF inside an IF.&quot;</p>
+</blockquote>
+<p><strong>AND / OR:</strong></p>
+<blockquote>
+<p>&quot;AND is strict, like a school that needs the fee <strong>and</strong> the uniform: both. OR is kind, like a bus that takes you if you have a ticket <strong>or</strong> a pass: one is enough.&quot;</p>
+</blockquote>
+<p><strong>Errors:</strong></p>
+<blockquote>
+<p>&quot;An error message is not the computer being angry. It is the computer telling you what is wrong, in a short code. Learn the codes, like you learned the warning lights on a motorbike.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What are the three parts of IF?&quot;</summary><div class="answer">The question (test), the answer if yes, the answer if no.</div></details></li><li><details class="qa"><summary>&quot;<code>=IF(E4&gt;=2000,&quot;Big sale&quot;,&quot;Small sale&quot;)</code> with E4 = 1200?&quot;</summary><div class="answer">Small sale</div></details></li><li><details class="qa"><summary>&quot;What does <code>&lt;&gt;</code> mean?&quot;</summary><div class="answer">Not equal to</div></details></li><li><details class="qa"><summary>&quot;<code>=IF(B2=Maize,&quot;a&quot;,&quot;b&quot;)</code> shows <code>#NAME?</code>. Fix it.&quot;</summary><div class="answer">Put quotes: <code>=IF(B2=&quot;Maize&quot;,&quot;a&quot;,&quot;b&quot;)</code></div></details></li><li><details class="qa"><summary>&quot;AND or OR: the loan is given only if the member has paid <strong>and</strong> attended 3 meetings.&quot;</summary><div class="answer">AND</div></details></li><li><details class="qa"><summary>&quot;You see <code>#DIV/0!</code>. What happened?&quot;</summary><div class="answer">A division by zero or by an empty cell.</div></details></li><li><details class="qa"><summary>&quot;You see <code>###</code>. Is it an error?&quot;</summary><div class="answer">No, the column is too narrow. Widen it.</div></details></li><li><details class="qa"><summary>Practical: &quot;Label each sale Large (2500+), Medium (1500+), Small.&quot;</summary><div class="answer"><code>=IFS(E2&gt;=2500,&quot;Large&quot;,E2&gt;=1500,&quot;Medium&quot;,TRUE(),&quot;Small&quot;)</code> or the nested IF.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write 3 IF rules from your own life on paper, in the spreadsheet way. Example: <code>=IF(rain_mm&gt;20,&quot;Do not spray&quot;,&quot;Spray&quot;)</code>.</li>
+<li>Practice exercises handout, <strong>Set E</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc; <code>market-sales.ods</code>. Trainer copy on USB.</li>
+<li>Two cards: <strong>YES</strong> (green) and <strong>NO</strong> (red). A &quot;gate&quot; drawn on the board: a path that splits in two.</li>
+<li>The 12 paper sale strips from Session 4.</li>
+<li>Handout: formula cheat sheet, sections 2 and 8.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Unplugged: &quot;the gate&quot;. Learners walk the path: total 2000 or more → Big sale.</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Hands on: the first IF. Comparison signs.</td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>Three groups: nested IF, then IFS.</td>
+</tr>
+<tr>
+<td>45-60 min</td>
+<td>AND, OR, NOT: &quot;maize AND paid&quot;, &quot;unpaid OR small&quot;.</td>
+</tr>
+<tr>
+<td>60-80 min</td>
+<td>Error hunt: make each error on purpose, then fix it. IFERROR.</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ol>
+<li><strong>The gate game:</strong> draw a path on the floor or board that splits at a gate marked &quot;Total 2000 or more?&quot;. Hand each learner a sale strip. They walk to the gate and go to the <strong>Big</strong> side or the <strong>Small</strong> side. Count: 4 big, 8 small.</li>
+<li><strong>Two gates (nested):</strong> first gate &quot;2500 or more? → Large&quot;, second gate &quot;1500 or more? → Medium&quot;, the rest Small. Count: 2, 5, 5.</li>
+<li><strong>AND / OR with cards:</strong> learners holding a Maize strip <strong>and</strong> a Yes stand up (3 people). Learners holding a No <strong>or</strong> under 20 kg stand up (6 people).</li>
+<li><strong>Error cards:</strong> write the six error codes on cards. Trainer reads a mistake (&quot;I divided by an empty box&quot;); groups hold up the right card.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Learners who did Python will see <code>if/else</code> at once. Show the two side by side on the board.</li>
+<li>Most errors in this session are <strong>missing quotes</strong> and <strong>unmatched brackets</strong>. Teach learners to count brackets aloud: &quot;open, open, close, close&quot;.</li>
+<li>Keep nesting to 2-3 levels. If a learner writes 5 nested IFs, show IFS or a lookup table (Session 8).</li>
+<li><code>TRUE()</code> in IFS: Calc and Excel both accept <code>TRUE()</code>. Excel and Sheets also accept plain <code>TRUE</code>.</li>
+<li>A test like <code>=IF(C2=&quot;20&quot;,...)</code> with <code>20</code> in quotes compares with the <strong>text</strong> &quot;20&quot;, not the number 20, and says no. Numbers without quotes.</li>
+<li>Separators: some Calc language settings need <code>;</code> instead of <code>,</code>: <code>=IF(E2&gt;=2000;&quot;Big sale&quot;;&quot;Small sale&quot;)</code>. See the overview, &quot;Class laptop setup&quot;.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.6" href="../../spreadsheets/step-7/"><span>I can do this. Next: <b>Totals with conditions</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-5/">Back to Sheet tabs and links</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

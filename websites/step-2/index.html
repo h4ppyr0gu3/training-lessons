@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML: your first page · How Websites Work</title>
+<meta name="description" content="Step 2 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>HTML: your first page</h1><p class="where">Step 2 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-current="page" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-03.jpg" width="1280" height="720" src="../../v/8-03-html-the-walls.mp4" aria-label="HTML: the walls"></video>
+<figcaption><strong>HTML: the walls</strong><span>3:07 · <a href="../../v/8-03-html-the-walls.mp4" download>Download, 3.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain HTML as the <strong>walls and rooms</strong> of a page. (WB3)</li>
+<li>Say what a <strong>tag</strong> is: an opening tag <code>&lt;p&gt;</code> and a closing tag <code>&lt;/p&gt;</code>, like a door in and a door out. (WB3)</li>
+<li>Make a folder <code>farm-site</code> and a file <code>index.html</code> in a text editor. (WB3)</li>
+<li>Write a page with a title, headings (<code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>) and paragraphs (<code>&lt;p&gt;</code>). (WB3)</li>
+<li>Open the page in the browser with <strong>no internet</strong>, change it, save and refresh. (WB3)</li>
+<li>Use <strong>right-click → Inspect</strong> to see the page&#39;s rooms. (WB6)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: <strong>Driver</strong> types, <strong>Navigator</strong> reads from the build card, <strong>Checker</strong> checks every <code>&lt;</code> <code>&gt;</code> <code>/</code> and every closing tag. Swap every step.</p>
+<p><strong>Step 1: Make the folder (2 minutes)</strong></p>
+<ol>
+<li>Open the file manager (Windows: File Explorer, <strong>Super+E</strong>).</li>
+<li>Open <strong>Documents</strong>.</li>
+<li>Right-click an empty space → <strong>New</strong> → <strong>Folder</strong>. Name it <code>farm-site</code> (small letters, a dash, no spaces). Press Enter.</li>
+</ol>
+<p><strong>Step 2: Make the file</strong></p>
+<p><em>With VS Code:</em></p>
+<ol>
+<li>Open VS Code. Click <strong>File → Open Folder...</strong> and choose <code>Documents/farm-site</code>. If it asks &quot;Do you trust the authors?&quot;, click <strong>Yes, I trust the authors</strong> (you are the author).</li>
+<li>Click <strong>File → New File...</strong>, type <code>index.html</code>, press Enter, and choose the <code>farm-site</code> folder if asked.</li>
+</ol>
+<p><em>With Notepad (Windows):</em></p>
+<ol>
+<li>Open Notepad.</li>
+<li>Type the code in Step 3 first, then <strong>File → Save As</strong>.</li>
+<li>Go to <code>Documents\farm-site</code>. At <strong>Save as type</strong> choose <strong>All files (*.*)</strong>. File name: <code>index.html</code>. Encoding: <strong>UTF-8</strong>. Click <strong>Save</strong>.</li>
+</ol>
+<p><em>With TextEdit (Mac):</em> first click <strong>Format → Make Plain Text</strong>. Save as <code>index.html</code>, and if asked, choose <strong>Use .html</strong>.</p>
+<p><em>With gedit / Text Editor (Linux):</em> type the code, then save as <code>index.html</code> in <code>Documents/farm-site</code>.</p>
+<p><strong>Step 3: Type the first page</strong></p>
+<p>Type exactly (the spaces at the start of lines are not needed, but they help us see which room is inside which):</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Tumaini Farmers Co-op&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+  &lt;p&gt;Fresh food from our village farms.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Save: <strong>Ctrl+S</strong>.</p>
+<blockquote>
+<p><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> lets the page show all letters and signs correctly, for example letters with accents and words in local languages. It has no closing tag: some tags are single, like a window, not a door.</p>
+</blockquote>
+<p><strong>Step 4: Open it in the browser (no internet needed)</strong></p>
+<ol>
+<li>Go to the <code>farm-site</code> folder in the file manager.</li>
+<li><strong>Double-click</strong> <code>index.html</code>. It opens in the browser.</li>
+<li>Look at the address bar. It starts with <code>file:///</code>, not <code>https://</code>. Say: &quot;No server, no internet. The browser is reading the file straight from this laptop.&quot;</li>
+<li>Look at the browser <strong>tab</strong>: it shows the words from <code>&lt;title&gt;</code>.</li>
+</ol>
+<p><strong>Step 5: Add more rooms</strong></p>
+<p>Go back to the editor. Under the first paragraph, inside <code>&lt;body&gt;</code>, add:</p>
+<pre><code class="language-html">  &lt;h2&gt;About us&lt;/h2&gt;
+  &lt;p&gt;We are 30 farmers who sell together at the market. We grow maize, beans and vegetables.&lt;/p&gt;
+
+  &lt;h2&gt;Contact&lt;/h2&gt;
+  &lt;p&gt;Visit us at the Tuesday market, near the matatu stage.&lt;/p&gt;
+</code></pre>
+<p>Now teach the rhythm and say it aloud together every time:</p>
+<blockquote>
+<p>&quot;<strong>Save, switch, refresh.</strong>&quot; Ctrl+S in the editor → Alt+Tab to the browser → F5 to refresh.</p>
+</blockquote>
+<p>The page now shows one big heading, two smaller headings and three paragraphs.</p>
+<p><strong>Step 6: Try the heading sizes</strong></p>
+<p>Change <code>&lt;h2&gt;About us&lt;/h2&gt;</code> to <code>&lt;h3&gt;About us&lt;/h3&gt;</code>, then <code>&lt;h6&gt;About us&lt;/h6&gt;</code>. Save, switch, refresh each time. Then put it back to <code>&lt;h2&gt;</code>.</p>
+<blockquote>
+<p>&quot;Headings go from <code>h1</code>, the biggest, to <code>h6</code>, the smallest. Use <strong>one</strong> <code>h1</code> per page, the name of the page. Use <code>h2</code> for each section. Like a newspaper: one big headline, then smaller ones.&quot;</p>
+</blockquote>
+<p><strong>Step 7: Inspect (developer tools)</strong></p>
+<ol>
+<li>In the browser, right-click on the words &quot;About us&quot; → <strong>Inspect</strong>. (Or press <strong>F12</strong>.)</li>
+<li>A panel opens. The line <code>&lt;h2&gt;About us&lt;/h2&gt;</code> is highlighted.</li>
+<li>Move the mouse slowly over other lines in the panel. The matching part of the page lights up on the left.</li>
+<li>Double-click the words &quot;About us&quot; inside the panel, type &quot;Who we are&quot;, press Enter. The page changes!</li>
+<li>Press <strong>F5</strong>. It goes back to &quot;About us&quot;. Ask: &quot;Why?&quot; (We changed only the copy in the browser, not the file. The file on the laptop is the real one.)</li>
+<li>Close the panel with <strong>F12</strong>.</li>
+</ol>
+<p><strong>Step 8: Bug hunt</strong></p>
+<p>Write this broken code on the flip chart (or put it on the USB stick as <code>broken.html</code>). Groups type it into a new file <code>broken.html</code> in <code>farm-site</code>, open it, and fix it:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Egg prices&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Egg prices
+  &lt;p&gt;Brown eggs are fresh every morning.&lt;/p&gt;
+  &lt;p&gt;White eggs come on Monday.&lt;/P&gt;
+  &lt;h2&gt;Order&lt;/h2
+  &lt;p&gt;Call Mary at the shop.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Bugs and fixes:</p>
+<ol>
+<li><code>&lt;h1&gt;Egg prices</code> has no closing tag, so the paragraphs after it look huge. Fix: <code>&lt;h1&gt;Egg prices&lt;/h1&gt;</code>.</li>
+<li><code>&lt;/P&gt;</code> with a capital P works in HTML (browsers forgive it), but we always use small letters to be neat. Fix: <code>&lt;/p&gt;</code>.</li>
+<li><code>&lt;/h2</code> is missing <code>&gt;</code>, so the next line disappears into the tag. Fix: <code>&lt;/h2&gt;</code>.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: the house</strong></p>
+<p>Draw a house on the flip chart: walls and rooms, paint on the walls, a light bulb and a switch.</p>
+<blockquote>
+<p>&quot;Think about building a house in the village. First you build the <strong>walls and rooms</strong>: here is the sitting room, here is the kitchen, here is the store. Then you <strong>paint and decorate</strong>: colours, curtains. Then you bring <strong>electricity</strong>: you press the switch and the light comes on.</p>
+<p>A web page is built the same way, with three languages:</p>
+<ul>
+<li><strong>HTML</strong> is the walls and rooms. It says: this is a heading, this is a paragraph, this is a picture.</li>
+<li><strong>CSS</strong> is the paint and decoration: colours, sizes, spaces.</li>
+<li><strong>JavaScript</strong> is the electricity: you click a button and something happens.</li>
+</ul>
+<p>Today we build the walls. HTML is not hard. It is just words with labels around them.&quot;</p>
+</blockquote>
+<p><strong>Tags are doors:</strong></p>
+<blockquote>
+<p>&quot;In HTML we label each part with a <strong>tag</strong>. A tag sits inside the signs <code>&lt;</code> and <code>&gt;</code>. Most tags come in pairs, like the door you go in and the door you go out.</p>
+<p><code>&lt;h1&gt;</code> opens a big heading. <code>&lt;/h1&gt;</code>, with a slash <code>/</code>, closes it. Everything in between is the heading.</p>
+<p><code>&lt;p&gt;</code> opens a paragraph. <code>&lt;/p&gt;</code> closes it.</p>
+<p>If you forget to close a door, everything after it becomes part of that room. The whole page becomes one big heading. We will see that in the bug hunt.&quot;</p>
+</blockquote>
+<p><strong>The parts of every page:</strong></p>
+<blockquote>
+<p>&quot;Every HTML page has the same skeleton, like every house has a foundation and a roof:</p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code> at the top says: this is a modern web page.</li>
+<li><code>&lt;html lang=&quot;en&quot;&gt;</code> is the whole house. <code>lang</code> says which language the words are in. If you write the page in Kiswahili, use <code>lang=&quot;sw&quot;</code>.</li>
+<li><code>&lt;head&gt;</code> is the <strong>office in the back</strong>: things the visitor does not see on the page, like the title on the browser tab.</li>
+<li><code>&lt;body&gt;</code> is the <strong>shop floor</strong>: everything the visitor sees.&quot;</li>
+</ul>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>In the house picture, which part is HTML, which is CSS, which is JavaScript?</summary><div class="answer"><p>HTML: walls and rooms. CSS: paint and decoration. JavaScript: electricity.</p>
+</div></details></li><li><details class="qa"><summary>What is wrong with <code>&lt;p&gt;Fresh maize&lt;p&gt;</code>?</summary><div class="answer"><p>The second tag should be a closing tag: <code>&lt;/p&gt;</code>.</p>
+</div></details></li><li><details class="qa"><summary>What goes in <code>&lt;head&gt;</code> and what goes in <code>&lt;body&gt;</code>?</summary><div class="answer"><p><code>&lt;head&gt;</code>: things the visitor does not see on the page, like the title on the tab. <code>&lt;body&gt;</code>: everything the visitor sees.</p>
+</div></details></li><li><details class="qa"><summary>You changed the file but the browser shows the old page. What two things do you check?</summary><div class="answer"><p>Did you save (Ctrl+S)? Did you refresh (F5)?</p>
+</div></details></li><li><details class="qa"><summary>The address bar says <code>file:///...</code>. Is the page coming from the internet?</summary><div class="answer"><p>No. It is a file on this laptop. No internet is needed.</p>
+</div></details></li><li><details class="qa"><summary>How many <code>&lt;h1&gt;</code> headings should a page have?</summary><div class="answer"><p>One, the main name of the page.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Add a new section to your page: <code>&lt;h2&gt;Our story&lt;/h2&gt;</code> and a paragraph about when the co-op started (make it up).</li>
+<li>Write on paper the HTML for a page about your own farm, shop or family: one <code>h1</code>, two <code>h2</code>, and a paragraph under each. Bring it next time; you will type it.</li>
+<li>Each person in the group must make the page from an <strong>empty</strong> file once, without copying from the screen of another learner.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with a browser and a text editor (VS Code if possible; Notepad, TextEdit or gedit otherwise).</li>
+<li>File extensions shown on every laptop (see the overview).</li>
+<li>Printed <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>, one per group.</li>
+<li>Flip chart: a drawing of a simple house (see Trainer script).</li>
+<li>Paper &quot;tag cards&quot; for the fallback: cards saying <code>&lt;h1&gt;</code>, <code>&lt;/h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;/p&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;/h2&gt;</code>, and blank cards.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: &quot;A house has walls, paint and electricity&quot;</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Hands-on 1: make the folder and the file; first page in the browser</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Trainer explains tags with the house drawing; learners label their code</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>Hands-on 2: add more headings and paragraphs; <em>Save, switch, refresh</em></td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Hands-on 3: right-click → Inspect</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Bug hunt: fix a broken page</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><ol>
+<li>Give each group the tag cards and blank paper strips.</li>
+<li>Groups write sentences about their farm on strips: one heading and two paragraphs.</li>
+<li>They place an opening card before each strip and the matching closing card after it, on the table, in order: <code>&lt;h1&gt;</code> &quot;Mama Grace&#39;s Farm&quot; <code>&lt;/h1&gt;</code>, <code>&lt;p&gt;</code> &quot;We keep goats.&quot; <code>&lt;/p&gt;</code>...</li>
+<li>The trainer acts as the <strong>browser</strong>: reads the cards and draws the page on the flip chart. <code>h1</code> written big, <code>p</code> written small. If a closing card is missing, the trainer keeps writing everything big, to show the bug.</li>
+<li>Groups swap tables and check each other&#39;s doors.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>The most common problem is <code>index.html.txt</code>. Check every laptop&#39;s file name in the file manager before Step 4.</li>
+<li>In VS Code, typing <code>!</code> then pressing <strong>Tab</strong> in an empty <code>.html</code> file creates the whole skeleton. Show this only <strong>after</strong> learners have typed it once by hand.</li>
+<li>Mixed literacy: the Navigator can read the code letter by letter (&quot;less-than, h, one, greater-than&quot;). Agree on local names for <code>&lt;</code>, <code>&gt;</code> and <code>/</code> (for example &quot;open beak&quot;, &quot;close beak&quot;, &quot;slash&quot;).</li>
+<li>If a learner writes the page in a local language, celebrate it and set <code>lang</code> to that language&#39;s code.</li>
+<li>Keep the <code>farm-site</code> folder on each laptop. Every session builds on it. Also copy it to a USB stick at the end of each session in case a laptop is wiped.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.2" href="../../websites/step-3/"><span>I can do this. Next: <b>Lists, pictures, links, tables</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-1/">Back to From address to page</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

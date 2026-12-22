@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clients, servers and ports · How the Internet Works</title>
+<meta name="description" content="Step 6 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>Clients, servers and ports</h1><p class="where">Step 6 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-current="page" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-06.jpg" width="1280" height="720" src="../../v/7-06-ports.mp4" aria-label="Ports"></video>
+<figcaption><strong>Ports</strong><span>2:44 · <a href="../../v/7-06-ports.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain <strong>client</strong> (the one who asks) and <strong>server</strong> (the one who answers), with a shop example. (IN6)</li>
+<li>Explain a <strong>port</strong> as a numbered door (or counter) in one building: the IP address finds the building, the port finds the door. (IN6)</li>
+<li>Name common ports: <strong>80</strong> (web), <strong>443</strong> (secure web), <strong>22</strong> (SSH, remote typing), <strong>5432</strong> (PostgreSQL), <strong>9000</strong> (the RustFS storage bucket, S3 API). (IN6)</li>
+<li>Read an address like <code>192.168.1.100:8000</code> or <code>localhost:9001</code> as &quot;building : door&quot;. (IN6)</li>
+<li>Turn their laptop into a small web server with Python and open it from a phone. (IN6)</li>
+<li>Explain why we don&#39;t leave services open to everyone.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity, part 1: servers we already know (7 min)</h3><p>If RustFS or PostgreSQL from topics 04/05 is still on a laptop, start it the way you did there and show it running:</p>
+<ul>
+<li>RustFS: open <code>http://localhost:9001</code> in the browser: the console, the door for <strong>people</strong>. Point at the colon: &quot;localhost = this building; 9001 = the console door.&quot; Then remind them: rclone and Python used <code>localhost:9000</code>, the <strong>S3 API</strong> door for <strong>programs</strong>. Opening <code>http://localhost:9000</code> in a browser shows an error or some code (XML). &quot;That door is for programs, not people. Same building, two doors.&quot;</li>
+<li>PostgreSQL: in the connection settings we typed <strong>Host</strong> <code>localhost</code> and <strong>Port</strong> <code>5432</code>. &quot;Now you know what those two boxes mean.&quot;</li>
+</ul>
+<p>If not, show a screenshot or just write them on the board.</p>
+<h3>Hands-on activity, part 2: Role-play: The District Office (20 min)</h3><ol>
+<li>Make a &quot;building&quot; in the front of the room: 5 learners sit at chairs (doors) with signs 80, 443, 22, 5432, 9000. Put a big label on the wall: <code>BUILDING 192.168.1.100</code>.</li>
+<li>Other learners are <strong>clients</strong>. Give each an envelope task card:<ul>
+<li>&quot;Get the co-op home page&quot; → <code>TO 192.168.1.100 : 80</code></li>
+<li>&quot;Save a new member in the database&quot; → <code>TO 192.168.1.100 : 5432</code></li>
+<li>&quot;Upload a photo of the maize&quot; → <code>TO 192.168.1.100 : 9000</code></li>
+<li>&quot;Get the bank page safely&quot; → <code>TO 192.168.1.100 : 443</code></li>
+</ul>
+</li>
+<li>Each client writes the full address with the port on the envelope and goes to the right door. The learner at that door answers (&quot;Here is the home page!&quot; / &quot;Member saved!&quot; / &quot;Photo stored in the bucket!&quot;).</li>
+<li>Twist 1: a client goes to <code>192.168.1.100 : 8000</code>. No chair has 8000. Nobody answers. &quot;Connection refused: nobody is sitting at that door.&quot;</li>
+<li>Twist 2: the 5432 learner goes for tea (leaves the chair). A client comes: nobody answers. &quot;The server program has stopped. The building is there, the door is empty.&quot;</li>
+<li>Twist 3: give the <strong>9000</strong> learner a second job: also sit at 9001 with the sign &quot;STORAGE CONSOLE&quot;. &quot;RustFS is one program with two doors: 9000 for programs, 9001 for people.&quot;</li>
+</ol>
+<p>Ask: &quot;What two things must every envelope have to reach the right person?&quot; (IP address and port.)</p>
+<h3>Hands-on activity, part 3: your laptop becomes a server (30 min)</h3><p>Roles: Driver, Navigator, Checker. Rotate at each step.</p>
+<p><strong>Step 1: make a folder with something to share (terminal, like Programming session 6)</strong></p>
+<ol>
+<li>Open the terminal (Windows key, <code>terminal</code>, Enter; Linux: Ctrl+Alt+T). You start in your home folder.</li>
+<li>Make a folder and go into it:<pre><code>mkdir share
+cd share
+</code></pre>
+The prompt now ends with <code>share</code>. Keep this window open.</li>
+<li>In <strong>Thonny</strong>, click <strong>New</strong> and type these 3 lines:<pre><code>Tumaini Co-op example prices (use your local prices)
+Maize: 50 per kg
+Beans: 120 per kg
+</code></pre>
+<strong>File → Save as</strong>: go to your home folder, open <code>share</code>, and call the file <code>prices.txt</code>. (Windows tip from Programming: in the <strong>File name</strong> box you can type <code>%USERPROFILE%\share\prices.txt</code> and press Enter.)</li>
+<li>Back in the terminal, type <code>ls</code> (Windows: <code>ls</code> or <code>dir</code>). You should see <code>prices.txt</code>.</li>
+</ol>
+<p><strong>Step 2: check you are in the right folder</strong></p>
+<p>The server shares <strong>the folder you are in</strong>. The prompt must end with <code>share</code> (<code>pwd</code> to check). If not: <code>cd ~</code> then <code>cd share</code>.</p>
+<p><strong>Step 3: start the server</strong></p>
+<p><em>Windows:</em></p>
+<pre><code>python -m http.server 8000
+</code></pre>
+<p>If that says Python is not found, try:</p>
+<pre><code>py -m http.server 8000
+</code></pre>
+<p><em>Linux / Mac:</em></p>
+<pre><code>python3 -m http.server 8000
+</code></pre>
+<p>You should see (the numbers in this line can differ):</p>
+<pre><code>Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+</code></pre>
+<p>(Many Windows laptops show <code>Serving HTTP on :: port 8000 (http://[::]:8000/) ...</code> instead. Both mean &quot;listening on every network of this laptop&quot;.) &quot;Our laptop is now a <strong>server</strong>, sitting at <strong>door 8000</strong>, waiting for customers.&quot; Leave the window open. The server stops if you close it.</p>
+<p>On Windows, a firewall window may ask whether Python may use the network. Tick <strong>Private networks</strong> only, not Public, and click Allow. (Trainer: if learners can&#39;t decide, do it for them on a class laptop.)</p>
+<p><strong>Step 4: be your own client</strong></p>
+<p>Open the browser on the same laptop and type in the address bar:</p>
+<pre><code>http://localhost:8000
+</code></pre>
+<p>You see a list: <code>prices.txt</code>. Click it. The prices appear.</p>
+<p>Look at the terminal. New lines appeared, something like:</p>
+<pre><code>127.0.0.1 - - [22/Dec/2026 10:15:02] &quot;GET / HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 10:15:05] &quot;GET /prices.txt HTTP/1.1&quot; 200 -
+</code></pre>
+<p>&quot;The server writes down every customer: who asked (<code>127.0.0.1</code>, this same computer), when, what they asked for (<code>GET /</code> = the list, <code>GET /prices.txt</code> = the file) and <code>200</code>, which means &#39;OK, here it is&#39;. We will learn these numbers in the Websites topic.&quot; (If the first line said <code>::</code>, the &quot;who asked&quot; part may be <code>::1</code>. That is the IPv6 way to write &quot;this same computer&quot;.)</p>
+<p><strong>Step 5: a client from another device</strong></p>
+<ol>
+<li>Find this laptop&#39;s IP address (session 2: <code>ipconfig</code> / <code>ip addr</code>). Say it is <code>192.168.1.23</code>.</li>
+<li>On a phone joined to the <strong>same classroom Wi-Fi</strong>, open the browser and type:<pre><code>http://192.168.1.23:8000
+</code></pre>
+(Use your laptop&#39;s real address. Type <code>http://</code> in front, and the <code>:8000</code>.)</li>
+<li>The phone shows <code>prices.txt</code>. Tap it.</li>
+<li>Look at the laptop terminal: a new line with the <strong>phone&#39;s</strong> address, e.g. <code>192.168.1.57 - - [...] &quot;GET /prices.txt HTTP/1.1&quot; 200 -</code>. (On Windows it may be written <code>::ffff:192.168.1.57</code>: the same address in IPv6 clothes.) &quot;The phone is the client. The laptop is the server. The packets went phone → router → laptop, to door 8000.&quot;</li>
+</ol>
+<p><strong>Step 6: try a wrong door</strong></p>
+<p>On the phone, type <code>http://192.168.1.23:8001</code>. It fails (&quot;can&#39;t be reached&quot; / &quot;refused&quot;). &quot;Nobody sits at door 8001.&quot;</p>
+<p><strong>Step 7: close the door</strong></p>
+<p>In the terminal press <strong>Ctrl+C</strong>. The terminal says <code>Keyboard interrupt received, exiting.</code> and the prompt comes back. Refresh the phone. It fails. &quot;The shopkeeper has gone home.&quot;</p>
+<p><strong>If it doesn&#39;t work from the phone:</strong></p>
+<ul>
+<li>Is the phone on the same Wi-Fi (not mobile data)? Mobile data is a different street.</li>
+<li>Did you type <code>http://</code> and not <code>https://</code>? Our little server doesn&#39;t do the padlock.</li>
+<li>Windows firewall may be blocking. Use another laptop as the server, or allow Python for <strong>Private</strong> networks.</li>
+<li>Some routers or public hotspots stop devices talking to each other (&quot;client isolation&quot;). The classroom router should not.</li>
+</ul>
+<h3>Hands-on activity, part 4: see the open doors (10 min)</h3><p>Start the server again (Step 3). In a <strong>second</strong> terminal:</p>
+<p><em>Windows:</em></p>
+<pre><code>netstat -an | findstr LISTENING
+</code></pre>
+<p><em>Linux:</em></p>
+<pre><code>ss -tln
+</code></pre>
+<p>Example (Linux; your list will be longer or shorter):</p>
+<pre><code>State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN 0      5            0.0.0.0:8000       0.0.0.0:*
+LISTEN 0      4096      127.0.0.54:53         0.0.0.0:*
+</code></pre>
+<p>Look for <code>8000</code> in the list. &quot;These are all the doors that are open on this laptop right now. <code>LISTENING</code> (or <code>LISTEN</code>) means &#39;waiting for customers&#39;. <code>0.0.0.0:8000</code> means door 8000, open to every network. <code>127.0.0.54:53</code> is the laptop&#39;s own little phonebook helper (door 53, from session 5), open only to itself.&quot; If PostgreSQL is installed you may see <code>5432</code>; if RustFS is running, <code>9000</code> and <code>9001</code>.</p>
+<h3>Safety talk (5 min)</h3><blockquote>
+<p>&quot;Every open port is a door into your computer. Our little server shares <strong>everything in that folder</strong> with <strong>anyone on the same Wi-Fi</strong>. In class that&#39;s fine. But:</p>
+<ul>
+<li>Only share a folder with nothing private in it.</li>
+<li>Never run it on public Wi-Fi (bus park, café). Strangers are on that &#39;street&#39; too.</li>
+<li>Stop it with Ctrl+C when you&#39;re finished.</li>
+<li>A database (5432) or a storage bucket (9000) should never be open to the whole internet. Only the programs that need it should reach it.</li>
+</ul>
+<p>Good shopkeepers lock the doors they are not using.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;At the shop, who asks and who answers? ... The <strong>customer</strong> asks: &#39;Do you have sugar?&#39; The <strong>shopkeeper</strong> answers and gives the sugar. The shopkeeper waits all day for customers.</p>
+<p>Computers do the same:</p>
+<ul>
+<li>The <strong>client</strong> is the one who <strong>asks</strong>. Your phone&#39;s browser, WhatsApp, the Thonny program talking to a database.</li>
+<li>The <strong>server</strong> is the one who <strong>answers</strong>. It waits all day for questions. A server is just a computer running a program that waits for questions. It can be a huge computer in a data centre, or this little laptop.</li>
+</ul>
+<p>In topic 04, <code>psql</code> or the database tool was the <strong>client</strong>, and PostgreSQL was the <strong>server</strong>. In topic 05, your browser and rclone were <strong>clients</strong>, and RustFS was the <strong>server</strong>.&quot;</p>
+</blockquote>
+<p><strong>Ports:</strong></p>
+<blockquote>
+<p>&quot;Now: one computer can run many servers at once: a web server, a database, RustFS. A packet arrives at the IP address. How does it know which program to go to?</p>
+<p>Think of the District Office building. One address, one building. Inside there are many doors, each with a number: door 1 for birth certificates, door 2 for land, door 3 for business permits. You need the <strong>building address</strong> and the <strong>door number</strong>.</p>
+<p>On a computer, the IP address is the building. The door number is called a <strong>port</strong>. Every packet says the IP address <strong>and</strong> the port. We write it with a colon: <code>192.168.1.100:8000</code> means <em>building 192.168.1.100, door 8000</em>.</p>
+<p>Some doors have well-known numbers that everyone agrees on:&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Door for</th>
+<th>You saw it in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>80</strong></td>
+<td>Web pages (HTTP)</td>
+<td>Every website</td>
+</tr>
+<tr>
+<td><strong>443</strong></td>
+<td>Secure web pages (HTTPS, padlock)</td>
+<td>Banks, email, most websites</td>
+</tr>
+<tr>
+<td><strong>22</strong></td>
+<td>SSH: typing commands on another computer far away</td>
+<td>(Docker and servers later)</td>
+</tr>
+<tr>
+<td><strong>53</strong></td>
+<td>DNS, the phonebook</td>
+<td>Session 5</td>
+</tr>
+<tr>
+<td><strong>5432</strong></td>
+<td>PostgreSQL database</td>
+<td>Topic 04</td>
+</tr>
+<tr>
+<td><strong>9000</strong></td>
+<td>The RustFS storage bucket (S3 API): the door for <strong>programs</strong> like rclone and Python</td>
+<td>Topic 05</td>
+</tr>
+<tr>
+<td><strong>9001</strong></td>
+<td>The RustFS console: the door for <strong>people</strong> with a browser</td>
+<td>Topic 05</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;When you type <code>wikipedia.org</code> the browser goes to door 443 by itself; you don&#39;t have to type it. When a number is not the usual one, you <strong>must</strong> type it, like <code>localhost:9001</code> for the RustFS console.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>At the market, you ask a seller for the price of tomatoes. Who is the client and who is the server?</summary><div class="answer"><p>You are the client (you ask); the seller is the server (answers).</p>
+</div></details></li><li><details class="qa"><summary>What is a port?</summary><div class="answer"><p>A numbered door (counter) on a computer. It tells the packet which program (service) to go to.</p>
+</div></details></li><li><details class="qa"><summary>In <code>192.168.1.100:5432</code>, what is the building and what is the door?</summary><div class="answer"><p>Building (IP address) <code>192.168.1.100</code>, door (port) <code>5432</code>.</p>
+</div></details></li><li><details class="qa"><summary>Which service usually uses port 5432? 9000? 443? 22? 80?</summary><div class="answer"><p>PostgreSQL; the RustFS storage bucket (S3 API, for programs); secure web (HTTPS); SSH (typing commands on a far-away computer); web pages (HTTP).</p>
+</div></details></li><li><details class="qa"><summary>Why don&#39;t we type <code>:443</code> when we visit a website?</summary><div class="answer"><p>The browser uses 443 (or 80) by itself because they are the agreed web doors.</p>
+</div></details></li><li><details class="qa"><summary>The phone shows &quot;connection refused&quot; for <code>192.168.1.23:8000</code>. Give two reasons.</summary><div class="answer"><p>The server is not running (Ctrl+C was pressed or the window closed); wrong port; wrong IP address; the phone is on mobile data, not the same Wi-Fi; the firewall blocks it.</p>
+</div></details></li><li><details class="qa"><summary>Your browser can&#39;t open <code>http://localhost:9000</code> but the RustFS console works at <code>http://localhost:9001</code>. Is something broken?</summary><div class="answer"><p>No. 9000 is the S3 API door for programs (rclone, Python); 9001 is the console door for people.</p>
+</div></details></li><li><details class="qa"><summary>Is a server always a big computer in a data centre?</summary><div class="answer"><p>No. Any computer running a program that waits for questions is a server, even a small laptop.</p>
+</div></details></li><li><details class="qa"><summary>Why stop your little server when you are done?</summary><div class="answer"><p>Every open port is a door; anyone on the same network could see the shared files.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>List 5 &quot;client and server&quot; pairs in the village (customer/shopkeeper, patient/clinic, farmer/vet, passenger/booking office...).</li>
+<li>Draw a building with doors for a farm co-op: what door numbers would you give for &quot;price list&quot;, &quot;member records&quot;, &quot;photos&quot;? Compare with 80, 5432, 9000.</li>
+<li>With a laptop: share a different file with <code>http.server</code> and open it from a family member&#39;s phone on the same Wi-Fi.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Python and Thonny (from topic 02) on the classroom Wi-Fi; phones on the same Wi-Fi.</li>
+<li>Door signs (role-play cards part D): <code>80 WEB PAGES</code>, <code>443 SECURE WEB PAGES</code>, <code>22 REMOTE CONTROL (SSH)</code>, <code>5432 DATABASE (PostgreSQL)</code>, <code>9000 STORAGE BUCKET (RustFS, for programs)</code>, <code>9001 STORAGE CONSOLE (RustFS, for people)</code>, <code>53 PHONEBOOK (DNS)</code>.</li>
+<li>Optional: one laptop with RustFS from topic 05 (Storage Buckets <a href="../../storage-buckets/step-3/">session 3</a>) and PostgreSQL from topic 04.</li>
+<li>Optional: video 7.6 <em>Ports</em>.</li>
+<li>Envelopes from session 3.</li>
+<li>A small text file to share, e.g. <code>prices.txt</code> with 3 lines of example prices.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: the customer and the shopkeeper (or play video 7.6)</td>
+</tr>
+<tr>
+<td>8-15 min</td>
+<td>Hands-on quick: servers we already know (RustFS, PostgreSQL)</td>
+</tr>
+<tr>
+<td>15-35 min</td>
+<td>Role-play: the District Office with numbered doors</td>
+</tr>
+<tr>
+<td>35-65 min</td>
+<td>Hands-on: make your laptop a server, open it from a phone</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>See the open doors: <code>netstat</code> / <code>ss</code></td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Safety talk, check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no laptops or no power)</h3><p>Do the District Office role-play twice, adding a &quot;router&quot; learner at the door who checks the envelope&#39;s IP address first, then a &quot;receptionist&quot; who checks the port. Then hand out the printed <code>http.server</code> steps and the sample terminal lines; learners circle &quot;who asked&quot;, &quot;what they asked for&quot; and &quot;200&quot;.</p>
+<h3>Trainer tips</h3><ul>
+<li>This session is the bridge to 08 Websites (which uses <code>http.server</code> and Flask on port 5000) and 09 Docker (which uses <code>-p 8080:80</code>: &quot;outside door 8080 connects to inside door 80&quot;). Say so: &quot;You&#39;ll use doors every week from now on.&quot;</li>
+<li>Don&#39;t explain port numbers&#39; full range. If asked: ports go up to 65535; numbers below 1024 are the &quot;famous&quot; ones.</li>
+<li>If Python is not on PATH in Windows, <code>py</code> usually works when Python was installed from python.org. Thonny&#39;s own Python can also be used: in Thonny, <strong>Tools → Open system shell...</strong> opens a terminal that knows Python (then <code>cd share</code> from your home folder).</li>
+<li>On Windows, if a learner opened the old <strong>Command Prompt</strong> instead, everything here works the same (<code>dir</code> instead of <code>ls</code>).</li>
+<li>The plan calls ports &quot;doors&quot;; the District Office &quot;counters&quot; are the same idea. Use whichever word your learners like, but use the same one every time.</li>
+<li>Keep the door signs. Docker session 4 uses them again.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.6" href="../../internet/step-7/"><span>I can do this. Next: <b>Speed and data</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-5/">Back to DNS: the phonebook</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search · Speed and Big O</title>
+<meta name="description" content="Step 4 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Binary search</h1><p class="where">Step 4 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-current="page" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-06.jpg" width="1280" height="720" src="../../v/11-06-binary-search.mp4" aria-label="Binary search"></video>
+<figcaption><strong>Binary search</strong><span>2:52 · <a href="../../v/11-06-binary-search.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Write <strong>linear search</strong> (check every item, O(n)) and <strong>binary search</strong> (halve each time, O(log n)) in Python (AV4).</li>
+<li>Time both on 1,000 / 100,000 / 1,000,000 items with <code>time.perf_counter()</code> (AV4, AV7).</li>
+<li>Explain why binary search needs only about 20 steps for a million items, using halving from Basic Maths (AV4, AV2).</li>
+<li>Say the rule: binary search only works on a <strong>sorted</strong> list (AV4).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><ol>
+<li>Open <code>speed-lab/search_race.py</code>. It is the board code plus a step counter and a stopwatch.</li>
+</ol>
+<pre><code class="language-python"># search_race.py
+# Linear search vs binary search on sorted lists of sack numbers.
+import time
+
+def linear_search(items, target):
+    steps = 0
+    for i in range(len(items)):
+        steps = steps + 1
+        if items[i] == target:
+            return i, steps
+    return -1, steps
+
+def binary_search(items, target):       # items MUST be sorted
+    low = 0
+    high = len(items) - 1
+    steps = 0
+    while low &lt;= high:
+        steps = steps + 1
+        middle = (low + high) // 2      # whole-number division from Topic 0
+        if items[middle] == target:
+            return middle, steps
+        elif items[middle] &lt; target:
+            low = middle + 1            # throw away the left half
+        else:
+            high = middle - 1           # throw away the right half
+    return -1, steps
+
+for n in [1_000, 100_000, 1_000_000]:
+    sacks = list(range(0, 2 * n, 2))    # sorted: 0, 2, 4, 6, ...
+    target = sacks[-1]                  # the last sack: worst case for linear
+
+    start = time.perf_counter()
+    place, lin_steps = linear_search(sacks, target)
+    lin_time = time.perf_counter() - start
+
+    start = time.perf_counter()
+    place2, bin_steps = binary_search(sacks, target)
+    bin_time = time.perf_counter() - start
+
+    assert place == place2              # both must give the same answer
+    print(&quot;n =&quot;, n)
+    print(&quot;   linear:&quot;, lin_steps, &quot;steps,&quot;, round(lin_time * 1000, 3), &quot;ms&quot;)
+    print(&quot;   binary:&quot;, bin_steps, &quot;steps,&quot;, round(bin_time * 1000, 3), &quot;ms&quot;)
+</code></pre>
+<ol start="2">
+<li>Navigator explains the line <code>sacks = list(range(0, 2 * n, 2))</code>: a sorted list 0, 2, 4, 6... with n sacks. <code>sacks[-1]</code> is the <strong>last</strong> sack: the worst case for linear search.</li>
+<li><code>assert place == place2</code> means &quot;stop with an error if the two answers are different&quot;. We always check the fast way gives the same answer as the simple way. ⟳</li>
+<li><strong>Predict</strong> the steps before running: linear 1,000 / 100,000 / 1,000,000. Binary: about 10 / 17 / 20 (log₂ 100,000 is about 16.6).</li>
+<li>Run. Output on our test laptop:</li>
+</ol>
+<pre><code>n = 1000
+   linear: 1000 steps, 0.048 ms
+   binary: 10 steps, 0.005 ms
+n = 100000
+   linear: 100000 steps, 4.383 ms
+   binary: 17 steps, 0.008 ms
+n = 1000000
+   linear: 1000000 steps, 61.972 ms
+   binary: 20 steps, 0.011 ms
+</code></pre>
+<p>(ms = milliseconds, thousandths of a second. 61.972 ms is about 0.06 seconds.)</p>
+<ol start="6">
+<li>Read it together:<ul>
+<li>Linear: steps go up <strong>100 times</strong> then <strong>10 times</strong>, just like n. The time grows the same way.</li>
+<li>Binary: 10 → 17 → 20 steps. The time hardly moves. The binary times are so small the stopwatch is mostly measuring itself.</li>
+</ul>
+</li>
+<li>⟳ Change <code>target = sacks[-1]</code> to <code>target = sacks[0]</code> (the <strong>first</strong> sack). Run. Linear now takes 1 step! &quot;Linear search is fast when you are lucky. Big O talks about the <strong>worst</strong> case: we plan for the bad day.&quot;</li>
+<li>⟳ Change the target to <code>7</code> (an odd number, not in the list). Both return <code>-1</code>. Binary still takes only about 20 steps to say &quot;not there&quot;; linear has to look at every sack.</li>
+<li><strong>Challenge:</strong> one search of a million costs about 60 ms with linear search. The co-op needs to check 10,000 phone numbers. Linear: 10,000 × 60 ms = 600 seconds = 10 minutes. Binary: about 10,000 × 0.01 ms = 0.1 seconds. (Phone calculator.)</li>
+</ol>
+<p><strong>Note for the trainer:</strong> Python already has binary search built in: the <code>bisect</code> module (<code>import bisect</code>, <code>bisect.bisect_left(sacks, target)</code>). In real work we use it. Today we write our own to see how it works.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;I am thinking of a number from 1 to 1,000. Guess. I will say &#39;higher&#39; or &#39;lower&#39;.&quot;</p>
+</blockquote>
+<p>Play it. A good guesser starts at 500, then 250 or 750... It takes at most 10 guesses.</p>
+<blockquote>
+<p>&quot;Remember from Basic Maths (<a href="../../basic-maths/step-6/">session 6</a>): we halved a pile of 1,000 cards, and after 10 halvings one card was left. That is why 10 guesses are always enough. log₂ 1,000 is about 10. Today we teach the computer this game. It&#39;s called <strong>binary search</strong>. &#39;Binary&#39; means &#39;two&#39;: each step splits in two.&quot;</p>
+</blockquote>
+<p><strong>Linear search (the mixed pile):</strong></p>
+<p>Ask a learner to find sack 46 in the mixed pile of 31 slips. Count the looks aloud.</p>
+<blockquote>
+<p>&quot;In a mixed pile there is no clever way. You look at slip after slip until you find it. If it&#39;s the last one, you look at all 31. That is <strong>linear search</strong>: O(n). A million sacks: up to a million looks.&quot;</p>
+</blockquote>
+<p><strong>Binary search (the sorted line):</strong></p>
+<blockquote>
+<p>&quot;Now the sacks hang on the line <strong>in order</strong>, smallest on the left. Find sack 46.&quot;</p>
+</blockquote>
+<p>A learner turns the <strong>middle</strong> sack (number 32). &quot;46 is bigger, so it&#39;s on the right. Throw away the whole left half, and the middle.&quot; Then the middle of the right half, and so on. At most <strong>5</strong> looks for 31 sacks (31 → 15 → 7 → 3 → 1).</p>
+<blockquote>
+<p>&quot;Each look throws away half. 31 sacks: 5 looks. 1,000 sacks: 10 looks. A million sacks: 20 looks. Double the sacks: just <strong>one</strong> more look. O(log n).</p>
+<p>But there is a rule: the line must be <strong>sorted</strong>. On a mixed pile, the middle tells you nothing.&quot;</p>
+</blockquote>
+<p><strong>The code, on the board. Linear search:</strong></p>
+<pre><code class="language-python">def linear_search(items, target):
+    for i in range(len(items)):
+        if items[i] == target:
+            return i          # found: give back its place
+    return -1                 # -1 means &quot;not there&quot;
+</code></pre>
+<p><strong>Binary search. Act it out on the string as you explain each line:</strong></p>
+<pre><code class="language-python">def binary_search(items, target):   # items MUST be sorted
+    low = 0                         # left end of the part still in play
+    high = len(items) - 1           # right end
+    while low &lt;= high:              # while something is left
+        middle = (low + high) // 2  # the middle place (whole-number division!)
+        if items[middle] == target:
+            return middle
+        elif items[middle] &lt; target:
+            low = middle + 1        # target is to the right: drop the left half
+        else:
+            high = middle - 1       # target is to the left: drop the right half
+    return -1
+</code></pre>
+<blockquote>
+<p>&quot;Look at <code>//</code>. That is the whole-groups division from Basic Maths. 7 // 2 is 3. A place in the line must be a whole number: there is no sack number 3.5.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Linear search on 1,000,000 items: how many steps at most?</summary><div class="answer">1,000,000. O(n).</div></details></li><li><details class="qa"><summary>Binary search on 1,000,000 items: about how many steps?</summary><div class="answer">About 20. O(log n).</div></details></li><li><details class="qa"><summary>What must be true before you use binary search?</summary><div class="answer">The list must be <strong>sorted</strong>.</div></details></li><li><details class="qa"><summary>The list doubles from 1 million to 2 million. How many more steps for binary search?</summary><div class="answer">Just 1 more (about 21).</div></details></li><li><details class="qa"><summary>In <code>middle = (low + high) // 2</code>, why <code>//</code> and not <code>/</code>?</summary><div class="answer">We need a whole-number place; <code>/</code> would give a decimal like 3.5.</div></details></li><li><details class="qa"><summary>Binary search on <code>[3, 8, 15, 21, 30, 42, 57]</code> for 42. Which numbers does it look at?</summary><div class="answer">21, then 42. Found in 2 steps.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ol>
+<li>Play guess-my-number with family: 1-100. Prove that 7 guesses are always enough (100 → 50 → 25 → 13 → 7 → 4 → 2 → 1).</li>
+<li>On paper: run binary search on <code>[5, 10, 15, 20, 25, 30, 35, 40]</code> for target 35. Write low, high and middle at each step. (Answer: low 0, high 7, middle 3 (20) → low 4; middle 5 (30) → low 6; middle 6 (35) → found at place 6 in 3 steps.)</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>String tied between two chairs, with 31 paper &quot;sacks&quot; pegged on it <strong>in order</strong> (sack numbers 2, 4, 6, ... 62), numbers facing away so nobody can see them.</li>
+<li>31 slips with the same numbers, mixed up, in a pile.</li>
+<li>Laptops with <code>search_race.py</code>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: guess-my-number 1-1,000 (from Basic Maths)</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Unplugged: find a sack in a pile vs on the sorted line (video 11.6)</td>
+</tr>
+<tr>
+<td>30-45 min</td>
+<td>Write both searches on the board, step by step</td>
+</tr>
+<tr>
+<td>45-75 min</td>
+<td>Laptops: <code>search_race.py</code></td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>Play the string game in pairs: one person hides the numbers, the other finds a sack. Record looks for linear (mixed pile) and binary (sorted line).</li>
+<li>Halve a pile of 1,000 paper slips (or a thick book): count the halvings until 1 is left (10).</li>
+<li>Write both functions on the board and &quot;run&quot; binary search by hand on the list <code>[3, 8, 15, 21, 30, 42, 57]</code> for target 42: middle place 3 (21) → go right, low = 4; middle place 5 (42) → found at place 5 in 2 steps.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The two most common bugs: <code>low = middle</code> instead of <code>low = middle + 1</code> (can loop forever), and searching an <strong>unsorted</strong> list (wrong answer, no error!). Show both on purpose if time allows.</li>
+<li>To stop a script that runs forever: the red <strong>Stop</strong> button in Thonny.</li>
+<li>Sorting first costs O(n log n). It is worth it when you search <strong>many</strong> times. For one single search, linear is fine. That is a real judgment (AV10).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.4" href="../../advanced-programming/step-5/"><span>I can do this. Next: <b>Sorting race</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-3/">Back to Loops inside loops</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI Works: The Fundamentals · AI and Algorithms</title>
+<meta name="description" content="How AI Works: The Fundamentals. A help page for AI and Algorithms.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../ai/">AI and Algorithms</a></nav><h1>How AI Works: The Fundamentals</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this sheet. Use it in Sessions 1, 2, 3, 4, 8 and 11, and at home.</p>
+<h2 id="1-an-algorithm-rules-a-person-writes">1. An algorithm: rules a person writes</h2>
+<blockquote>
+<p><strong>Algorithm = exact steps, written by people. Same start → same steps → same answer, every time.</strong></p>
+</blockquote>
+<p><strong>You have written algorithms already:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Your algorithm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Robot game</td>
+<td>FORWARD, FORWARD, TURN RIGHT, FORWARD, FORWARD, PICK UP</td>
+</tr>
+<tr>
+<td>Tea recipe</td>
+<td>Take a cup, add 1 tea bag, pour hot water...</td>
+</tr>
+<tr>
+<td>Spreadsheet</td>
+<td>A formula, e.g. <code>=B2*3/100</code> (a 3% fee)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>The goat calculator: ask, think, tell</td>
+</tr>
+</tbody></table>
+</div><p>A good algorithm is <strong>exact</strong> (&quot;2 spoons&quot;, not &quot;some&quot;), <strong>in order</strong>, and it <strong>stops</strong>.</p>
+<p><strong>Sorting sacks, lightest first:</strong></p>
+<ol>
+<li>Look at every sack in the old row.</li>
+<li>Find the lightest one.</li>
+<li>Move it to the end of the new row.</li>
+<li>If there are sacks left, go back to step 1.</li>
+<li>Stop.</li>
+</ol>
+<h2 id="2-write-the-rule-or-learn-from-examples">2. Write the rule, or learn from examples?</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Hand-written algorithm</th>
+<th>Learned model (AI)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A <strong>person</strong> writes the rules</td>
+<td>The <strong>computer</strong> finds the rules from many examples</td>
+</tr>
+<tr>
+<td>Same answer every time</td>
+<td>A <strong>guess</strong>. Can be wrong</td>
+</tr>
+<tr>
+<td>Needs someone who knows the rule</td>
+<td>Needs <strong>many good examples</strong></td>
+</tr>
+<tr>
+<td>You can read it and check it</td>
+<td>Hard to see <strong>why</strong> it guessed</td>
+</tr>
+<tr>
+<td>A fee, a total, sharing bags, a due date</td>
+<td>A sick leaf in a photo, a voice, tomorrow&#39;s rain</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>If you know the rule, write the rule.</strong> It is cheaper, exact, and anyone can check it.
+Learn from examples only when the rule is too hard to write down.</p>
+</blockquote>
+<p><strong>Ask yourself:</strong></p>
+<ul>
+<li>Can I write exact steps that always work? → <strong>Write the rule.</strong></li>
+<li>Can I only say &quot;I know it when I see it&quot;, after seeing many? → <strong>Learn from examples.</strong></li>
+</ul>
+<h2 id="3-how-a-machine-learns-the-training-loop">3. How a machine learns: the training loop</h2>
+<pre><code>   1. GUESS
+      ↓
+   2. MEASURE HOW WRONG
+      ↓
+   3. TURN THE DIALS A LITTLE
+      ↓
+   4. REPEAT  → (back to 1)
+</code></pre>
+<p><strong>The bean price game:</strong> the buyers&#39; book says 1 kg → 52, 2 kg → 98, 4 kg → 199.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Dial (price per kg)</th>
+<th>Guess for 2 kg</th>
+<th>Too high or too low?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>10</td>
+<td>20</td>
+<td>Far too low: turn up a lot</td>
+</tr>
+<tr>
+<td>2</td>
+<td>30</td>
+<td>60</td>
+<td>Too low: turn up</td>
+</tr>
+<tr>
+<td>3</td>
+<td>45</td>
+<td>90</td>
+<td>A bit low: turn up a little</td>
+</tr>
+<tr>
+<td>4</td>
+<td>50</td>
+<td>100</td>
+<td>Close: stop</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>The <strong>dial</strong> is called a <strong>weight</strong>. A small model has a few. A chatbot has <strong>billions</strong>.</li>
+<li>Turn the dial <strong>a little</strong> each time. Turn too far and you miss the other way.</li>
+<li>At the end you can guess something new: 6 kg → about 300.</li>
+</ul>
+<h2 id="3b-predict-from-examples-w-x-y--z">3b. Predict from examples: w, x, y → z</h2>
+<blockquote>
+<p><strong>Inputs (w, x, y) → answer (z).</strong> Learn from rows where the answer is known. Then predict the answer for a new row.</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rain days (w)</th>
+<th>Fertiliser bags (x)</th>
+<th>Seed kg (y)</th>
+<th>Harvest kg (z)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>22</td>
+<td>1</td>
+<td>10</td>
+<td>1100</td>
+</tr>
+<tr>
+<td>35</td>
+<td>3</td>
+<td>15</td>
+<td>2400</td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr>
+<td>32</td>
+<td>3</td>
+<td>15</td>
+<td><strong>? → about 2337</strong></td>
+</tr>
+</tbody></table>
+</div><p>(Invented numbers for practice.)</p>
+<ul>
+<li><strong>Training rows:</strong> the model learns from them. <strong>Testing rows:</strong> kept back to check it. Never mark your own homework.</li>
+<li>In LibreOffice Calc: <code>=TREND(answers, inputs, new inputs)</code> predicts. <code>=LINEST(answers, inputs)</code> shows the dials (backwards: last input first).</li>
+<li>Only predict for rows <strong>like</strong> the examples.</li>
+<li><strong>Free apps</strong> use the same idea: age, likes, minutes online, past clicks → &quot;will this person click the advert?&quot; Advertisers pay per click or view. <strong>If the app is free, your attention is what is being sold.</strong> What you like and click becomes training data.</li>
+</ul>
+<h2 id="4-how-a-chatbot-writes-one-word-at-a-time">4. How a chatbot writes: one word at a time</h2>
+<blockquote>
+<p><strong>Words so far → chances for the next word → pick one → add it → repeat</strong></p>
+</blockquote>
+<p>&quot;The maize is ...&quot;</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Next word</th>
+<th>Chance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ready</td>
+<td>████████ 41%</td>
+</tr>
+<tr>
+<td>dry</td>
+<td>████ 22%</td>
+</tr>
+<tr>
+<td>green</td>
+<td>███ 15%</td>
+</tr>
+<tr>
+<td>tall</td>
+<td>██ 12%</td>
+</tr>
+<tr>
+<td>expensive</td>
+<td>██ 10%</td>
+</tr>
+</tbody></table>
+</div><p>(Example numbers only.)</p>
+<ul>
+<li>It learned the chances from a <strong>huge amount of text</strong>, with the same training loop.</li>
+<li>It works with <strong>word-pieces</strong> (&quot;un&quot; + &quot;ripe&quot;), one at a time, very fast.</li>
+<li>The pick is partly chance, so the same question can get a <strong>different answer</strong>.</li>
+<li>It picks <strong>likely</strong> words, not <strong>checked</strong> facts. So it can sound <strong>sure and still be wrong</strong>.</li>
+<li>Picture-making AI also learned from huge numbers of examples. It often gets <strong>hands, writing and shadows</strong> wrong.</li>
+</ul>
+<blockquote>
+<p><strong>AI guesses. You check.</strong></p>
+</blockquote>
+<h2 id="5-ai-can-write-code-you-check-it">5. AI can write code. You check it.</h2>
+<p><strong>Read → Trace → Test → Fix</strong></p>
+<ol>
+<li><strong>Read</strong> every line. Can you say what it does? If not, ask &quot;Explain each line simply&quot;.</li>
+<li><strong>Trace</strong> it by hand with easy numbers.</li>
+<li><strong>Test</strong> it. Write the <strong>expected</strong> answer first. Use <strong>normal</strong> cases and <strong>edge cases</strong>: <strong>0</strong>, <strong>empty</strong>, <strong>minus</strong>.</li>
+<li><strong>Fix</strong> what is wrong. Then run <strong>all</strong> the tests again.</li>
+</ol>
+<p><strong>Example: share bags of maize among members</strong> (code from a chatbot):</p>
+<pre><code class="language-python">def share_harvest(bags, members):
+    each = bags // members
+    left = bags % members
+    return each, left
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Bags</th>
+<th>Members</th>
+<th>Expected</th>
+<th>Got</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Normal</td>
+<td>50</td>
+<td>4</td>
+<td>12 each, 2 left</td>
+<td><code>(12, 2)</code> ✓</td>
+</tr>
+<tr>
+<td>Empty harvest</td>
+<td>0</td>
+<td>4</td>
+<td>0 each, 0 left</td>
+<td><code>(0, 0)</code> ✓</td>
+</tr>
+<tr>
+<td>Minus</td>
+<td>50</td>
+<td>-4</td>
+<td>a warning</td>
+<td><code>(-13, -2)</code> ✗</td>
+</tr>
+<tr>
+<td>Zero members</td>
+<td>50</td>
+<td>0</td>
+<td>a warning</td>
+<td><code>ZeroDivisionError</code> ✗</td>
+</tr>
+</tbody></table>
+</div><p><strong>Fix: check before you divide.</strong></p>
+<pre><code class="language-python">    if members &lt;= 0:
+        print(&quot;Nobody to share with. All bags stay in the store.&quot;)
+        return 0, bags
+</code></pre>
+<p><strong>My test table:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Kind (normal / zero / empty / minus)</th>
+<th>Input</th>
+<th>Expected</th>
+<th>Got</th>
+<th>✓ / ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Never run code you don&#39;t understand.</strong> If it deletes, sends, downloads, or asks for a password, PIN or code: <strong>stop</strong>.</p>
+</blockquote>
+<h2 id="6-words">6. Words</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Algorithm</strong></td>
+<td>Exact steps written by people</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>What the computer learned from examples</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>The loop: guess, measure how wrong, turn the dials, repeat</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>A dial inside the model</td>
+</tr>
+<tr>
+<td><strong>Error / loss</strong></td>
+<td>How wrong the guesses are</td>
+</tr>
+<tr>
+<td><strong>Probability</strong></td>
+<td>A chance, out of 100</td>
+</tr>
+<tr>
+<td><strong>Generative AI</strong></td>
+<td>AI that makes new text, pictures or code</td>
+</tr>
+<tr>
+<td><strong>Edge case</strong></td>
+<td>A strange input where bugs hide: 0, empty, minus</td>
+</tr>
+</tbody></table>
+</div><p>Write the words in your language:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>English</th>
+<th>My language</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rule</td>
+<td></td>
+</tr>
+<tr>
+<td>Example</td>
+<td></td>
+</tr>
+<tr>
+<td>Guess</td>
+<td></td>
+</tr>
+<tr>
+<td>Chance</td>
+<td></td>
+</tr>
+<tr>
+<td>Check</td>
+<td></td>
+</tr>
+</tbody></table>
+</div></div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

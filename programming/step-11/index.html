@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra: micro:bit · Programming</title>
+<meta name="description" content="Step 11 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>Extra: micro:bit</h1><p class="where">Step 11 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-current="page" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say what a micro:bit is: &quot;a tiny computer with lights, buttons and sensors&quot;.</li>
+<li>Make the micro:bit show a picture and scroll a message.</li>
+<li>Use a button press as an input and a loop to count.</li>
+<li>Build a simple &quot;egg counter&quot; or &quot;chicken-house thermometer&quot;.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>We show <strong>MicroPython</strong> (same as Python from sessions 7-10). If your group is more comfortable with blocks, use MakeCode: the blocks have the same names (<code>on button A pressed</code>, <code>show icon</code>, <code>show number</code>, <code>temperature</code>).</p>
+<p><strong>Step 1: Hello</strong></p>
+<pre><code class="language-python">from microbit import *
+
+display.show(Image.HAPPY)
+sleep(2000)
+display.scroll(&quot;Hello Amina&quot;)
+</code></pre>
+<p>What happens: a smiling face shows for 2 seconds (2000 milliseconds), then &quot;Hello Amina&quot; scrolls across. Change the name.</p>
+<p><strong>Step 2: Egg counter</strong></p>
+<p>A farmer collects eggs. Press <strong>A</strong> for each egg put in the tray. Press <strong>B</strong> to scroll the total.</p>
+<pre><code class="language-python">from microbit import *
+
+eggs = 0
+display.show(eggs)
+
+while True:
+    if button_a.was_pressed():
+        eggs = eggs + 1
+        display.show(eggs)
+    if button_b.was_pressed():
+        display.scroll(&quot;Eggs: &quot; + str(eggs))
+</code></pre>
+<p>What happens: it shows <code>0</code>. Press A three times: it shows <code>1</code>, <code>2</code>, <code>3</code>. Press B: &quot;Eggs: 3&quot; scrolls.</p>
+<p>Point out: <code>while True:</code> is Python&#39;s <strong>forever</strong> (like Scratch). <code>eggs</code> is a tin. <code>str(eggs)</code> turns the number into text, so it can be joined to <code>&quot;Eggs: &quot;</code>. (Text vs number again! Without <code>str()</code> you get the <code>TypeError</code> from the error museum in session 9.)</p>
+<p><strong>Step 3: Chicken-house thermometer</strong></p>
+<p>Young chicks need warmth, but too much heat is also bad. The micro:bit has a thermometer inside. This program shows a happy face when it is not too hot, and a sad face when it is over 30 °C, then scrolls the number.</p>
+<pre><code class="language-python">from microbit import *
+
+while True:
+    t = temperature()
+    if t &gt; 30:
+        display.show(Image.SAD)
+    else:
+        display.show(Image.HAPPY)
+    sleep(2000)
+    display.scroll(str(t))
+</code></pre>
+<p>What happens: a face shows for 2 seconds, then the temperature scrolls (for example <code>27</code>), again and again. Hold the micro:bit in your warm hand or put it in the sun for a minute and watch the number go up.</p>
+<p>Note: the micro:bit measures the temperature of its own chip, so it is only roughly right. It is good for learning, not for a real farm decision. The number 30 is an example; ask a local animal health worker what temperature is right for your animals.</p>
+<p>Discuss: &quot;A <strong>sensor</strong> gives an input, the program <strong>decides</strong>, an <strong>output</strong> shows the result. Many real machines work this way: an automatic water pump, a solar charge controller, an incubator for eggs.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;A computer is not only a laptop. Your phone is a computer. There is a tiny computer in a mobile money agent&#39;s card machine, in a modern solar charge controller, in a digital weighing scale and in an egg incubator. These tiny computers read <strong>sensors</strong> (like your eyes and ears) and control <strong>outputs</strong> (like lights and sounds).&quot;</p>
+</blockquote>
+<p><strong>Tour (hold it up):</strong></p>
+<blockquote>
+<p>&quot;This is a micro:bit. On the front: 25 small red lights in a square, 5 by 5. Two buttons, A and B. Inside: a sensor that feels movement and shaking, and a thermometer. It is a computer the size of a matchbox. We write the program on the laptop, then send it down the cable, like loading airtime onto a phone.&quot;</p>
+</blockquote>
+<p><strong>Sending the program:</strong></p>
+<blockquote>
+<p>&quot;When you plug it in, the laptop sees the micro:bit like a USB stick, called MICROBIT. We <strong>download</strong> our program file (it ends in <code>.hex</code>) and copy it onto that drive. The yellow light flashes, then our program runs.&quot;</p>
+</blockquote>
+<p>(The web editors can also send the program directly with a &quot;Send to micro:bit&quot; button in some browsers, such as Chrome or Edge.)</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What is a sensor? Name one on the micro:bit.</li>
+</ol>
+</summary><div class="answer">Something that feels the world and gives an input. Buttons, temperature, movement (accelerometer), light.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What does <code>while True:</code> mean?</li>
+</ol>
+</summary><div class="answer">Repeat forever (like Scratch&#39;s forever block).</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>Why <code>str(eggs)</code> in the counter?</li>
+</ol>
+</summary><div class="answer">To turn the number into text so it can be joined to &quot;Eggs: &quot;.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>Practical: change the counter so button B sets the count back to 0.</li>
+</ol>
+</summary><div class="answer">In the B part: <code>eggs = 0</code> then <code>display.show(eggs)</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Design 3 pictures on a paper 5x5 grid that would be useful signs (OK, danger, water).</li>
+<li>Think: what other sensor would help on a farm or at the market? (Soil moisture, rain, light, weight.)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BBC micro:bit (V2 if possible)</td>
+<td>1 per group of 3-4. Check local price and suppliers. V2 has a built-in speaker and microphone; V1 has no speaker</td>
+</tr>
+<tr>
+<td>Micro-USB cable</td>
+<td>One per micro:bit, must be a <strong>data</strong> cable (some phone charging cables only charge)</td>
+</tr>
+<tr>
+<td>Battery pack (2 x AAA)</td>
+<td>Optional, so the micro:bit works away from the laptop</td>
+</tr>
+<tr>
+<td>Laptop</td>
+<td>To write the code</td>
+</tr>
+<tr>
+<td>Editor</td>
+<td><strong>MakeCode</strong> (blocks, like Scratch) at makecode.microbit.org, or the <strong>micro:bit Python Editor</strong> at python.microbit.org. Both run in a web browser and have a built-in <strong>simulator</strong> (a picture of a micro:bit that works on screen). <strong>Thonny</strong> can also send MicroPython to a micro:bit (Tools &gt; Options &gt; Interpreter &gt; choose the micro:bit option) and does not need internet. Test whichever you choose <strong>before</strong> class; offline use of the web editors depends on the browser, so don&#39;t rely on it without testing</td>
+</tr>
+</tbody></table>
+</div><h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: &quot;Where are tiny computers in your life?&quot;</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Tour of the micro:bit; connect it</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>First program: show a picture, scroll a name</td>
+</tr>
+<tr>
+<td>35-55 min</td>
+<td>Project 1: egg counter (button A counts, B shows total)</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Project 2: chicken-house thermometer (temperature sensor)</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Pack up, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ol>
+<li>Draw a 5x5 grid on paper for each group: the micro:bit lights. Learners colour squares to design pictures (a goat head, a tick, an X).</li>
+<li>Egg counter game: one learner is the micro:bit with a paper 5x5 grid and an <code>eggs</code> tin. Others press &quot;button A&quot; by tapping their shoulder. The &quot;micro:bit&quot; adds a bean to the tin and holds up the number. &quot;Button B&quot;: the micro:bit says the total.</li>
+<li>Thermometer game: one learner is the micro:bit. The trainer calls out temperatures (&quot;25&quot;, &quot;33&quot;, &quot;29&quot;). The &quot;micro:bit&quot; checks the rule <code>IF over 30 THEN sad face ELSE happy face</code> and holds up a drawn sad or happy face (output).</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Test cables before class: many phone cables do not carry data, and the laptop will not see the micro:bit.</li>
+<li>If no micro:bits are available but you have internet, the <strong>simulator</strong> in the web editors is enough for this session.</li>
+<li>Do not let learners rely on the micro:bit thermometer for real animal care. It is for learning.</li>
+<li>micro:bits are small and easy to lose. Count them in and out.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.11" href="../../programming/step-12/"><span>I can do this. Next: <b>Check yourself</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-10/">Back to Your own projects</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

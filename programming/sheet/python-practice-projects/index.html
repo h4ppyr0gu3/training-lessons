@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Practice Projects · Programming</title>
+<meta name="description" content="Python Practice Projects. A help page for Programming.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../programming/">Programming</a></nav><h1>Python Practice Projects</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Type each program in <strong>Thonny</strong>. Save it in your <code>programs</code> folder. Press <strong>F5</strong> to run, or run it from the terminal: <code>cd programs</code>, then <code>python market2.py</code> (Linux: <code>python3 market2.py</code>). See the <a href="../../../programming/sheet/terminal-cheat-sheet/">Terminal Cheat Sheet</a>.</p>
+<p><strong>Prices in this sheet are examples only.</strong> Use the price at <strong>your</strong> market.</p>
+<p>Every program does 3 things: <strong>Ask</strong> (input) → <strong>Think</strong> (maths, if) → <strong>Tell</strong> (print).</p>
+<p>Need help? Look at the <a href="../../../programming/sheet/python-cheat-sheet/">Python Cheat Sheet</a> and <a href="../../../programming/sheet/common-errors-and-fixes/">Common Errors and Fixes</a>.</p>
+<p><strong>Start with the Market Calculator v2.</strong> Everyone does it. Then choose one of Projects A-D.</p>
+<p><strong>Test every program</strong> with a normal number, a big number, <strong>0</strong>, a minus number and a word. Zero breaks programs most often.</p>
+<hr>
+<h2 id="warm-up-exercises">Warm-up exercises</h2>
+<p>Write each one. Guess the answer <strong>before</strong> you run it.</p>
+<p><strong>1. Eggs</strong></p>
+<pre><code class="language-python">chickens = int(input(&quot;How many chickens? &quot;))
+eggs = int(input(&quot;Eggs from one chicken in a week? &quot;))
+print(&quot;Eggs this week:&quot;, chickens * eggs)
+</code></pre>
+<p>Type 6 and 4. You should see: <code>Eggs this week: 24</code></p>
+<p><strong>2. Saving money</strong></p>
+<pre><code class="language-python">saved = 0
+for week in range(1, 5):
+    saved = saved + 200
+    print(&quot;Week&quot;, week, &quot;saved&quot;, saved)
+</code></pre>
+<p>You should see:</p>
+<pre><code>Week 1 saved 200
+Week 2 saved 400
+Week 3 saved 600
+Week 4 saved 800
+</code></pre>
+<p>Change 200 to the amount <strong>you</strong> can save.</p>
+<p><strong>3. Family greeting</strong></p>
+<pre><code class="language-python">family = [&quot;Amina&quot;, &quot;Joseph&quot;, &quot;Grace&quot;]
+for person in family:
+    print(&quot;Hello&quot;, person)
+</code></pre>
+<p>Put in the names of your family.</p>
+<hr>
+<h2 id="market-calculator-v2-everyone">Market Calculator v2 (everyone)</h2>
+<p>Your <code>market.py</code> asked about <strong>one</strong> item. A customer buys many things. This program asks again and again until you press <strong>Enter</strong> on an empty line.</p>
+<pre><code class="language-python">print(&quot;=== Market Calculator v2 ===&quot;)
+print(&quot;Press Enter on an empty line when you have finished.&quot;)
+
+amounts = []
+total = 0
+total_kg = 0
+
+while True:
+    kg_text = input(&quot;How many kg? &quot;)
+    if kg_text == &quot;&quot;:
+        break
+    try:
+        kg = float(kg_text)
+        price = float(input(&quot;Price per kg? &quot;))
+    except ValueError:
+        print(&quot;Please type a number, like 2.5. Let&#39;s do that item again.&quot;)
+        continue
+    amount = kg * price
+    amounts.append(amount)
+    total = total + amount
+    total_kg = total_kg + kg
+    print(&quot;This item:&quot;, round(amount, 2))
+    print(&quot;Total so far:&quot;, round(total, 2))
+
+print(&quot;Number of items:&quot;, len(amounts))
+print(&quot;Total to pay:&quot;, round(total, 2))
+if total_kg &gt; 0:
+    print(&quot;Average price per kg:&quot;, round(total / total_kg, 2))
+else:
+    print(&quot;No kg entered, so there is no average price.&quot;)
+</code></pre>
+<p><strong>What the lines do</strong></p>
+<ul>
+<li><code>while True:</code>: ask again and again, like Scratch&#39;s <code>forever</code>.</li>
+<li><code>if kg_text == &quot;&quot;:</code> then <code>break</code>: an empty answer means &quot;that&#39;s all&quot;. <code>break</code> leaves the loop.</li>
+<li><code>try:</code> / <code>except ValueError:</code>: a word instead of a number does <strong>not</strong> crash the program. <code>continue</code> goes back and asks again.</li>
+<li><code>amounts.append(amount)</code>: keep each item&#39;s money in a <strong>list</strong>. <code>len(amounts)</code> counts the items.</li>
+<li><code>if total_kg &gt; 0:</code>: <strong>check before you divide.</strong> No items means 0 kg.</li>
+</ul>
+<p><strong>Example</strong> (example prices only: 2.5 kg at 120, 3 kg at 80, 1.5 kg at 200, then Enter). Between your answers, the program prints:</p>
+<pre><code>This item: 300.0
+Total so far: 300.0
+This item: 240.0
+Total so far: 540.0
+This item: 300.0
+Total so far: 840.0
+Number of items: 3
+Total to pay: 840.0
+Average price per kg: 120.0
+</code></pre>
+<p><strong>Check by hand:</strong> 300 + 240 + 300 = 840. Kg: 2.5 + 3 + 1.5 = 7. 840 ÷ 7 = ______ (Answer: 120)</p>
+<p><strong>Test it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Type <code>two</code> for the kg. It says <code>Please type a number, like 2.5. Let&#39;s do that item again.</code></li>
+<li><input disabled="" type="checkbox"> Press Enter straight away (no items). It says <code>No kg entered, so there is no average price.</code></li>
+<li><input disabled="" type="checkbox"> Run it from the terminal: <code>python market2.py</code>.</li>
+</ul>
+<p><strong>Change it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Ask for the name of each item and print it.</li>
+<li><input disabled="" type="checkbox"> At the end, print every amount: <code>for a in amounts:</code> then <code>print(a)</code>.</li>
+<li><input disabled="" type="checkbox"> Print the biggest amount: <code>print(&quot;Biggest item:&quot;, max(amounts))</code>. (Careful: with no items, <code>max()</code> gives an error. Put it inside the <code>if</code>.)</li>
+</ul>
+<hr>
+<h2 id="project-a-goat-calculator">Project A: Goat Calculator</h2>
+<pre><code class="language-python">print(&quot;=== Goat Calculator ===&quot;)
+goats = int(input(&quot;How many goats do you have? &quot;))
+price = int(input(&quot;Price of one goat at your market: &quot;))
+sell = int(input(&quot;How many goats do you want to sell? &quot;))
+
+if sell &gt; goats:
+    print(&quot;You cannot sell more goats than you have!&quot;)
+else:
+    money = sell * price
+    left = goats - sell
+    print(&quot;Money from the sale:&quot;, money)
+    print(&quot;Goats left:&quot;, left)
+    if left &lt; 5:
+        print(&quot;Warning: your herd is getting small.&quot;)
+</code></pre>
+<p><strong>What the lines do</strong></p>
+<ul>
+<li>Lines 2-4: <strong>ask</strong> three questions. <code>int()</code> makes the answers numbers.</li>
+<li><code>if sell &gt; goats</code>: you cannot sell goats you don&#39;t have.</li>
+<li><code>money = sell * price</code>: <strong>think</strong>, the maths.</li>
+<li><code>print</code>: <strong>tell</strong> the answer.</li>
+<li><code>if left &lt; 5</code>: a warning if few goats are left.</li>
+</ul>
+<p><strong>Example</strong> (12 goats, example price 5000, sell 4):</p>
+<pre><code>Money from the sale: 20000
+Goats left: 8
+</code></pre>
+<p><strong>Change it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Use chickens, cows or sheep.</li>
+<li><input disabled="" type="checkbox"> Ask for the transport cost and take it away from the money.</li>
+<li><input disabled="" type="checkbox"> Change the warning number 5 to your own number.</li>
+</ul>
+<hr>
+<h2 id="project-b-market-price-converter">Project B: Market Price Converter</h2>
+<p>You buy a full bag. You sell by the kg.</p>
+<pre><code class="language-python">print(&quot;=== Market Price Converter ===&quot;)
+bag_price = float(input(&quot;Price of one full bag: &quot;))
+bag_kg = float(input(&quot;How many kg in one bag? &quot;))
+
+price_per_kg = bag_price / bag_kg
+print(&quot;Price for 1 kg:&quot;, round(price_per_kg, 2))
+
+want_kg = float(input(&quot;How many kg does the customer want? &quot;))
+cost = want_kg * price_per_kg
+print(&quot;Customer pays:&quot;, round(cost, 2))
+</code></pre>
+<p><strong>Example</strong> (example bag price 4500, bag of 90 kg, customer wants 5 kg):</p>
+<pre><code>Price for 1 kg: 50.0
+Customer pays: 250.0
+</code></pre>
+<p><code>float()</code> lets you type numbers with a dot, like <code>2.5</code> kg.</p>
+<p><strong>Change it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Add your profit: ask &quot;Profit per kg?&quot; and add it to <code>price_per_kg</code>.</li>
+<li><input disabled="" type="checkbox"> Use your local measure (tin, cup, basin) instead of kg.</li>
+</ul>
+<hr>
+<h2 id="project-c-quiz">Project C: Quiz</h2>
+<pre><code class="language-python">print(&quot;=== Farm and Computer Quiz ===&quot;)
+questions = [
+    &quot;How many legs does a goat have? &quot;,
+    &quot;Which key undoes a mistake together with Z? (Ctrl or Alt) &quot;,
+    &quot;Is a phone number text or number? &quot;,
+]
+answers = [&quot;4&quot;, &quot;ctrl&quot;, &quot;text&quot;]
+
+score = 0
+for i in range(len(questions)):
+    reply = input(questions[i]).strip().lower()
+    if reply == answers[i]:
+        print(&quot;Correct!&quot;)
+        score = score + 1
+    else:
+        print(&quot;Not quite. The answer is:&quot;, answers[i])
+
+print(&quot;Your score:&quot;, score, &quot;out of&quot;, len(questions))
+</code></pre>
+<p><strong>What the lines do</strong></p>
+<ul>
+<li><code>questions</code> and <code>answers</code>: two <strong>lists</strong>. Question 0 goes with answer 0.</li>
+<li><code>for i in range(len(questions))</code>: one round for each question.</li>
+<li><code>.strip().lower()</code>: <code>Ctrl</code>, <code>CTRL</code> and <code>ctrl </code> all count.</li>
+<li><code>score = score + 1</code>: add a point to the tin.</li>
+</ul>
+<p><strong>Important:</strong> write the answers in <strong>small letters</strong>.</p>
+<p><strong>Change it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Write 5 questions about your farm, your work or your village.</li>
+<li><input disabled="" type="checkbox"> Write the questions in your own language.</li>
+<li><input disabled="" type="checkbox"> Questions for your neighbours about crops, animals or prices.</li>
+</ul>
+<hr>
+<h2 id="project-d-market-stall-profit-calculator">Project D: Market Stall Profit Calculator</h2>
+<p>You sell at the market 3 days a week. Money taken minus costs = profit.</p>
+<pre><code class="language-python">print(&quot;=== Market Stall Profit ===&quot;)
+days = [&quot;Tuesday&quot;, &quot;Thursday&quot;, &quot;Saturday&quot;]
+total = 0
+
+for day in days:
+    takings = int(input(day + &quot; - money taken: &quot;))
+    costs = int(input(day + &quot; - costs: &quot;))
+    profit = takings - costs
+    print(day, &quot;profit:&quot;, profit)
+    total = total + profit
+
+print(&quot;Total profit for the week:&quot;, total)
+if total &gt; 0:
+    print(&quot;Well done. The stall made money.&quot;)
+elif total == 0:
+    print(&quot;No profit, no loss.&quot;)
+else:
+    print(&quot;Loss. Check your prices and your costs.&quot;)
+</code></pre>
+<p><strong>What the lines do</strong></p>
+<ul>
+<li><code>days</code>: a <strong>list</strong> of market days.</li>
+<li><code>for day in days</code>: ask the same 2 questions for each day.</li>
+<li><code>profit = takings - costs</code>: <strong>think</strong>, the maths.</li>
+<li><code>total = total + profit</code>: add each day&#39;s profit to the tin.</li>
+<li><code>if / elif / else</code>: advice at the end.</li>
+</ul>
+<p><strong>Example</strong> (example numbers only):</p>
+<pre><code>=== Market Stall Profit ===
+Tuesday - money taken: 3000
+Tuesday - costs: 2000
+Tuesday profit: 1000
+Thursday - money taken: 2500
+Thursday - costs: 2800
+Thursday profit: -300
+Saturday - money taken: 4000
+Saturday - costs: 2500
+Saturday profit: 1500
+Total profit for the week: 2200
+Well done. The stall made money.
+</code></pre>
+<p><strong>A minus number is a loss.</strong> On Thursday the costs (2800) were more than the money taken (2500).</p>
+<p><strong>Check by hand:</strong> 1000 - 300 + 1500 = ______ (Answer: 2200)</p>
+<p><strong>Change it</strong></p>
+<ul>
+<li><input disabled="" type="checkbox"> Put in your own market days.</li>
+<li><input disabled="" type="checkbox"> Use your real money taken and costs for one week.</li>
+<li><input disabled="" type="checkbox"> Dairy farmers: change it to litres of milk, morning and evening, for each cow.</li>
+</ul>
+<hr>
+<h2 id="challenge-stop-the-crash">Challenge: stop the crash</h2>
+<p>Type a word like <code>ten</code> where a number is needed. The program crashes:</p>
+<pre><code>ValueError: invalid literal for int() with base 10: &#39;ten&#39;
+</code></pre>
+<p>Fix: keep asking until the person types a number.</p>
+<pre><code class="language-python">text = input(&quot;How many goats? &quot;)
+while not text.isdigit():
+    print(&quot;Please type a number, like 12&quot;)
+    text = input(&quot;How many goats? &quot;)
+goats = int(text)
+print(&quot;You have&quot;, goats, &quot;goats&quot;)
+</code></pre>
+<p>Example:</p>
+<pre><code>How many goats? ten
+Please type a number, like 12
+How many goats? 12
+You have 12 goats
+</code></pre>
+<p><code>.isdigit()</code> asks: &quot;Is this text only the digits 0-9?&quot; (It does not accept a dot or a minus sign.)</p>
+<p>Another way: <strong>try</strong>, and catch the error (from the error museum, session 9):</p>
+<pre><code class="language-python">try:
+    goats = int(input(&quot;How many goats? &quot;))
+    print(&quot;You have&quot;, goats, &quot;goats&quot;)
+except ValueError:
+    print(&quot;Please type a number, like 12&quot;)
+</code></pre>
+<p>Example:</p>
+<pre><code>How many goats? ten
+Please type a number, like 12
+</code></pre>
+<hr>
+<h2 id="challenge-stop-the-zero-crash">Challenge: stop the zero crash</h2>
+<p>In Project B, type <code>0</code> for the kg in one bag. The program crashes:</p>
+<pre><code>ZeroDivisionError: float division by zero
+</code></pre>
+<p>You cannot share a price among 0 kg. Fix: <strong>check before you divide.</strong></p>
+<pre><code class="language-python">print(&quot;=== Market Price Converter ===&quot;)
+bag_price = float(input(&quot;Price of one full bag: &quot;))
+bag_kg = float(input(&quot;How many kg in one bag? &quot;))
+
+if bag_kg &gt; 0:
+    price_per_kg = bag_price / bag_kg
+    print(&quot;Price for 1 kg:&quot;, round(price_per_kg, 2))
+    want_kg = float(input(&quot;How many kg does the customer want? &quot;))
+    cost = want_kg * price_per_kg
+    print(&quot;Customer pays:&quot;, round(cost, 2))
+else:
+    print(&quot;A bag must hold more than 0 kg. Please start again.&quot;)
+</code></pre>
+<p>Example:</p>
+<pre><code>=== Market Price Converter ===
+Price of one full bag: 4500
+How many kg in one bag? 0
+A bag must hold more than 0 kg. Please start again.
+</code></pre>
+<p>Test it again with 4500 and 90 and 5. You should still see <code>Price for 1 kg: 50.0</code> and <code>Customer pays: 250.0</code>.</p>
+<hr>
+<h2 id="challenge-bundles-and-leftovers">Challenge: bundles and leftovers</h2>
+<p>Pack eggs into trays. Use <code>//</code> for full trays and <code>%</code> for what is left.</p>
+<pre><code class="language-python">eggs = int(input(&quot;How many eggs? &quot;))
+tray = int(input(&quot;Eggs in one tray? &quot;))
+if tray &gt; 0:
+    print(&quot;Full trays:&quot;, eggs // tray)
+    print(&quot;Eggs left over:&quot;, eggs % tray)
+else:
+    print(&quot;A tray must hold at least 1 egg.&quot;)
+</code></pre>
+<p>Type 100 and 30. You should see:</p>
+<pre><code>Full trays: 3
+Eggs left over: 10
+</code></pre>
+<p>Change it for your own goods: bananas in bunches, tomatoes in crates, maize in bags.</p>
+<hr>
+<h2 id="my-own-project">My own project</h2>
+<p>What problem could a small program solve for <strong>you</strong>?</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>My idea</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ask</strong> (what questions?)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Think</strong> (what maths or decision?)</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Tell</strong> (what answer?)</td>
+<td></td>
+</tr>
+</tbody></table>
+</div></div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

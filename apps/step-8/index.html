@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps for everyone · Apps</title>
+<meta name="description" content="Step 8 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Apps for everyone</h1><p class="where">Step 8 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-current="page" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/6-07.jpg" width="1280" height="720" src="../../v/6-07-apps-for-everyone.mp4" aria-label="Apps for everyone"></video>
+<figcaption><strong>Apps for everyone</strong><span>2:36 · <a href="../../v/6-07-apps-for-everyone.mp4" download>Download, 3.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Name 5 ways to make an app easy for people who read little or see poorly (AP7).</li>
+<li>Replace words with <strong>icons</strong> (pictures) and make <strong>big buttons</strong> (AP7).</li>
+<li>Use <strong>colour</strong> carefully (green = go/save, red = stop/delete) but never colour alone (AP7).</li>
+<li>Make the app <strong>speak</strong> its buttons and messages with <strong>TextToSpeech</strong> (AP7, AP4).</li>
+<li>Change the app&#39;s words into the <strong>local language</strong> (AP7).</li>
+<li>Test the app with a real user and improve it (AP2, AP7).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Five rules (10–25 min)</h3><p>Write on the board with a small drawing next to each:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>How in App Inventor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Pictures, not only words</strong></td>
+<td>Button <strong>Image</strong> property: upload an icon. Keep a short word too if you can.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Big buttons</strong></td>
+<td>Button <strong>Width</strong>: Fill parent; <strong>Height</strong>: 80+ pixels; <strong>FontSize</strong>: 24+</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Colour helps, but never alone</strong></td>
+<td>Green Save with a ✓ picture; red Delete with an ✗ picture. Some people cannot tell red from green. (A button with an <strong>Image</strong> does not show its BackgroundColor, so draw the colour into the picture: a ✓ on a green square.)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>The app talks</strong></td>
+<td><code>TextToSpeech1.Speak</code> when a button is pressed or a message appears</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Our language, few words</strong></td>
+<td>Change every Text, Hint and message to the local language. One idea per screen.</td>
+</tr>
+</tbody></table>
+</div><p>Extra good habits:</p>
+<ul>
+<li>Put the most-used button at the <strong>bottom</strong>, where the thumb is.</li>
+<li>Use <strong>Spinners</strong> (choices) instead of typing wherever you can.</li>
+<li>Confirm actions with sound <strong>and</strong> a picture (&quot;Saved ✓&quot; + voice &quot;Saved&quot;).</li>
+<li>Use numbers people know: animal counts, prices in the local currency.</li>
+</ul>
+<h3>Paper redesign (25–40 min)</h3><p>Each group takes its paper prototype from Session 2 and redraws ONE screen with the five rules. No English allowed except numbers! Show it to another group: can they guess what every button does without being told?</p>
+<h3>Hands-on activity: build it (40–70 min)</h3><p>Choose at least <strong>two</strong> of these changes. Strong groups do all.</p>
+<p><strong>1. Icon buttons.</strong></p>
+<ol>
+<li>Draw a simple icon on paper (a goat, a floppy disk/tick for Save, a tap). Photograph it, keep it square and small.</li>
+<li>Copy the photo to the laptop (USB cable).</li>
+<li>Designer → <strong>Media → Upload File</strong> → choose the picture.</li>
+<li>Select <code>ButtonAdd</code> (or <code>ButtonSave</code>). Set <strong>Image</strong> to the picture. Keep <strong>Text</strong> short, e.g. <code>+</code> or the local word for &quot;Add&quot;.</li>
+<li>Note: when a button has an <strong>Image</strong>, its <strong>BackgroundColor</strong> no longer shows. If you want a green Save button with a picture, draw the tick on a green square.</li>
+</ol>
+<p><strong>2. Big buttons.</strong> For every button: <strong>Width</strong> Fill parent, <strong>Height</strong> 80 pixels, <strong>FontSize</strong> 24. For TextBoxes: <strong>FontSize</strong> 22.</p>
+<p><strong>3. Speaking app.</strong> Add <strong>TextToSpeech</strong> (Media) if not already there. Then:</p>
+<pre><code>when Screen1.Initialize
+do  ... (the loading blocks from before) ...
+    call TextToSpeech1.Speak  message  &quot;Welcome. Press the green button to add an animal.&quot;
+
+when ButtonAdd.Click
+do  if  is empty  TextBoxTag.Text
+    then  call Notifier1.ShowAlert  notice &quot;Please type the tag or name&quot;
+    else  ... (the add and save blocks from before) ...
+          call TextToSpeech1.Speak  message  &quot;Saved&quot;
+</code></pre>
+<p>Put &quot;Saved&quot; inside the <strong><code>else</code></strong> part, after <code>call refreshList</code>. If it is outside the <code>if</code>, the phone says &quot;Saved&quot; even when nothing was saved.</p>
+<p>Change the <code>Notifier1.ShowAlert</code> messages to also speak, for example inside the <code>then</code> part:</p>
+<pre><code>    call TextToSpeech1.Speak  message  &quot;Please choose the animal and type its tag&quot;
+</code></pre>
+<p>Speak a choice when it is picked:</p>
+<pre><code>when SpinnerType.AfterSelecting  selection
+do  call TextToSpeech1.Speak  message  get selection
+</code></pre>
+<p><strong>4. Local language.</strong> Change every Text, Hint, Spinner choice and message to the local language. Try the TextToSpeech1 <strong>Language</strong> property (a language code such as <code>sw</code> for Swahili, if the phone supports it). Phones only speak languages their text-to-speech engine has installed; many local languages are not available. If the voice sounds wrong, keep the local-language <strong>text</strong> on screen and choose the closest voice, or record short sounds instead:</p>
+<ul>
+<li>Record a voice clip on the phone (a voice recorder app), copy it to the laptop, <strong>Media → Upload File</strong>.</li>
+<li>Add a <strong>Player</strong> or <strong>Sound</strong> component (Media), set its <strong>Source</strong> to the clip, and <code>call Sound1.Play</code> when the button is pressed.</li>
+</ul>
+<p><strong>5. Colours with meaning.</strong> Save = green with a ✓ (a ✓ drawn on a green picture, or a green BackgroundColor with the word and no image). Clear = grey. Delete (if any) = red with an ✗ picture and an &quot;Are you sure?&quot; question.</p>
+<h3>Test with a real user (70–85 min)</h3><ol>
+<li>Give the phone to someone who did <strong>not</strong> build the app. Better: a real farmer, seller or water committee member.</li>
+<li>Say only: <em>&quot;Please add one goat&quot;</em> (or <em>&quot;Please record that Borehole 2 is broken&quot;</em>). <strong>Do not help. Do not point.</strong></li>
+<li>Watch. Write down: Where did they stop? What did they press first? Did they smile or frown?</li>
+<li>Ask: <em>&quot;What was hard? What would make it easier?&quot;</em></li>
+<li>Fix one thing. Build a new APK with <strong>VersionCode 2</strong>, <strong>VersionName 1.1</strong> if time allows.</li>
+</ol>
+<h3>Topic check (practice session or an extra 30 minutes)</h3><p>This is the &quot;How we check&quot; task from the learning plan; see section 7 of <a href="../../apps/">00-overview.md</a>. Each learner (or pair) presents an app they built:</p>
+<ol>
+<li><strong>Save and reload on a phone:</strong> add a record, close the app fully (swipe it away), open it from its icon, and show the record is still there.</li>
+<li><strong>One design choice for users who read slowly:</strong> point to it and explain it, e.g. <em>&quot;The status is a choice, so nobody has to spell it&quot;</em>, <em>&quot;The phone says &#39;Saved&#39;&quot;</em>, <em>&quot;The big green button with the tick is Save&quot;</em>.</li>
+<li>Answer one question from the trainer: <em>&quot;Can another phone see this data?&quot;</em> (No, it is in TinyDB on this phone; a shared database would let every phone see it.)</li>
+</ol>
+<p>Tick the two topic-check columns on the tick-sheet.</p>
+<h3>Optional final project (extra session)</h3><p>Each group presents its best app in 5 minutes:</p>
+<ol>
+<li><strong>Who</strong> is it for? (farmer, seller, water committee…)</li>
+<li><strong>What</strong> problem does it solve?</li>
+<li><strong>Show</strong> it working on a phone (installed APK).</li>
+<li><strong>What did the real user say?</strong> What did you change?</li>
+<li><strong>What next?</strong> One idea for version 2.</li>
+</ol>
+<p>The class and trainer give one &quot;star&quot; (something good) and one &quot;wish&quot; (something to improve). No marks, only praise and ideas.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong></p>
+<blockquote>
+<p>&quot;Think of the market. How do you know which stall sells meat, even if you cannot read the sign? You see the meat. You hear the seller shouting. You know the red bucket is for tomatoes. You do not need to read.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Many people in our villages read a little, or not at all, or read better in our own language. Many older people cannot see small writing. If our app only has small English words, they cannot use it. Today we make our apps work <strong>like the market</strong>: pictures, colours, sound, and our own language.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;This is not &#39;making the app simple for simple people&#39;. It makes the app <strong>faster for everyone</strong>. Even a professor finds the green button faster than reading.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Name 3 ways to help a user who reads little.</summary><div class="answer">Icons/pictures, big buttons, speaking (TextToSpeech), local language, colours with pictures, choices instead of typing.</div></details></li><li><details class="qa"><summary>Why not use colour alone?</summary><div class="answer">Some people cannot tell colours apart (e.g. red/green); pictures and words help too.</div></details></li><li><details class="qa"><summary>Where do you change a button&#39;s picture?</summary><div class="answer">Designer → select the button → <strong>Image</strong> property (upload first via Media).</div></details></li><li><details class="qa"><summary>The phone speaks our language badly. What can you do?</summary><div class="answer">Keep local-language text; pick the closest voice; or record your own voice clips and play them with a Sound/Player.</div></details></li><li><details class="qa"><summary>Practical: show one change you made and how a real user reacted.</summary><div class="answer">Learner demonstrates and explains.</div></details></li></ol><p>Tick <strong>A8</strong> (AP7, low-literacy part) for learners who made a change and tested it with a real person.</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>Install the improved app on a phone of someone who will really use it. Ask them to use it for one week.</li>
+<li>After one week, ask: <em>&quot;Did you use it? What was useful? What was annoying?&quot;</em></li>
+<li>Write (or draw) one idea for a new app for your village or work. Bring it to the next topic.</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, phones (Companion or installed APK), internet for building</li>
+<li>The groups&#39; apps from Sessions 4–7</li>
+<li>Paper, markers, sticky notes</li>
+<li>Small, simple pictures for icons: draw them on paper and photograph them with a phone, then upload. (Or use free icon sets you have downloaded in advance and checked the licence.)</li>
+<li>A &quot;real user&quot; or two if possible: a farmer, a market seller, a water committee member who is not in the class</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: the market without words</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Five rules for apps everyone can use</td>
+</tr>
+<tr>
+<td>25–40 min</td>
+<td>Paper redesign of one screen</td>
+</tr>
+<tr>
+<td>40–70 min</td>
+<td>Build: icons, big buttons, speaking buttons, local language</td>
+</tr>
+<tr>
+<td>70–85 min</td>
+<td>Test with a real user; improve</td>
+</tr>
+<tr>
+<td>85–90 min</td>
+<td>Check for understanding, celebrate</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><ul>
+<li><strong>Market without words.</strong> Learners make paper &quot;buttons&quot; using only pictures and colours for a herd book or water-point log. Another group must use them while the makers stay silent.</li>
+<li><strong>Speaking app role-play.</strong> One learner is the TextToSpeech: every time a paper button is pressed, they say the message in the local language.</li>
+<li><strong>Translate the app.</strong> Groups write a table: English text → local language, for every word on their screens. Use it when the internet returns.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Learners with low literacy are the experts today. Ask them first: <em>&quot;What would make this easier for you?&quot;</em></li>
+<li>Video 6.7 (<em>Apps for everyone</em>) shows a before/after: small text versus big buttons with icons. Play it after the warm-up.</li>
+<li>Keep icons very simple, drawn with thick lines. A small detailed photo is hard to see on a phone.</li>
+<li>Check that every voice message is short. Long messages are annoying after the third time.</li>
+<li>Free icons from the internet have licences. If you download icons, use sets clearly marked free to use, and download them in advance. Drawing your own avoids the question.</li>
+<li>End the topic with a celebration: each group&#39;s app icon on the board, with their names. They are now app makers.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.8" href="../../internet/step-1/"><span>I can do this. Next: <b>What is a network?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-7/">Back to Test and share</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First commands · Docker</title>
+<meta name="description" content="Step 2 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>First commands</h1><p class="where">Step 2 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-current="page" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-03.jpg" width="1280" height="720" src="../../v/9-03-first-commands.mp4" aria-label="First commands"></video>
+<figcaption><strong>First commands</strong><span>2:55 · <a href="../../v/9-03-first-commands.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say which Docker to install: Docker Desktop (Windows, Mac) or Docker Engine (Linux).</li>
+<li>Open a terminal and check Docker with <code>docker --version</code>. </li>
+<li>Run <code>docker run hello-world</code> and explain the 4 steps in its message, including the <strong>pull</strong> from the registry. </li>
+<li>List images and containers with <code>docker images</code> and <code>docker ps -a</code>. </li>
+<li>Explain what &quot;the Docker daemon&quot; is (the worker that does the jobs) and &quot;the Docker client&quot; (the person giving orders). </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: <strong>Driver</strong> (types), <strong>Navigator</strong> (reads from the sheet), <strong>Checker</strong> (checks spaces, spelling and hyphens). Swap every step.</p>
+<p><strong>Step 1: Install or check Docker (minutes 10-40)</strong></p>
+<p>If the trainer pre-installed Docker, go straight to Step 2. Otherwise:</p>
+<p><em>Windows 10/11 (Docker Desktop):</em></p>
+<ol>
+<li>Open PowerShell <strong>as Administrator</strong> (right-click PowerShell → &quot;Run as administrator&quot;).</li>
+<li>Check WSL:<pre><code>wsl --status
+</code></pre>
+If it says WSL is not installed, run:<pre><code>wsl --install
+</code></pre>
+Restart the laptop when it asks.</li>
+<li>Run the Docker Desktop installer from the USB stick. Keep the option to <strong>use WSL 2</strong> ticked.</li>
+<li>Restart if asked. Open <strong>Docker Desktop</strong> from the Start menu. Read the licence screen together and accept only if it fits your use (it is free for personal use, education and small businesses; check the current terms). You can skip signing in.</li>
+<li>Wait until Docker Desktop says the engine is <strong>running</strong> (bottom-left of its window).</li>
+</ol>
+<p><em>Mac (Docker Desktop):</em></p>
+<ol>
+<li>Check the chip: Apple menu → About This Mac. &quot;Apple M1/M2/M3...&quot; needs the <strong>Apple silicon</strong> installer; &quot;Intel&quot; needs the <strong>Intel</strong> installer.</li>
+<li>Open the <code>.dmg</code>, drag Docker to Applications, open Docker, wait until it says it is running.</li>
+</ol>
+<p><em>Linux (Docker Engine):</em></p>
+<ol>
+<li>Follow the steps for your system (Ubuntu, Debian, Fedora...) at <strong>docs.docker.com/engine/install/</strong>. Install the <code>docker-ce</code> packages <strong>and</strong> the <code>docker-compose-plugin</code> (we need it in session 7).</li>
+<li>Check the service is running:<pre><code>sudo systemctl status docker
+</code></pre>
+Look for <code>active (running)</code>. Press <code>q</code> to leave.</li>
+<li>Optional, so you do not need <code>sudo</code> every time:<pre><code>sudo usermod -aG docker $USER
+</code></pre>
+Then <strong>log out and log in again</strong> (or restart). Trainer, say clearly: &quot;Being in the <code>docker</code> group gives this user the same power as the computer&#39;s administrator (root). Only do this for the person who owns the laptop.&quot; On a shared laptop it is fine to keep typing <code>sudo docker ...</code> instead.</li>
+</ol>
+<p><strong>Step 2: Check the version (minute 40)</strong></p>
+<p>Type exactly (small letters, two dashes):</p>
+<pre><code>docker --version
+</code></pre>
+<p>You see something like:</p>
+<pre><code>Docker version 29.x.x, build xxxxxxx
+</code></pre>
+<p>(The numbers will be different. Any version is fine.)</p>
+<p>If you see <code>command not found</code> or <code>not recognized</code>: Docker is not installed, or Docker Desktop is not open yet.</p>
+<p><strong>Step 3: Run the first container</strong></p>
+<p>If there is no internet, first load the image from USB (change <code>E:</code> to your USB drive letter, or the USB path on Mac/Linux):</p>
+<pre><code>docker load -i E:\hello.tar
+</code></pre>
+<p>Now type:</p>
+<pre><code>docker run hello-world
+</code></pre>
+<p>The first time, Docker downloads the image, then you see (shortened):</p>
+<pre><code>Unable to find image &#39;hello-world:latest&#39; locally
+latest: Pulling from library/hello-world
+...
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the &quot;hello-world&quot; image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+...
+</code></pre>
+<p>If you loaded from USB, the <code>Unable to find</code>, <code>Pulling</code> and <code>Status</code> lines are missing, because the image was already on the shelf. The <code>(amd64)</code> line names the type of processor; on an Apple-chip Mac or another ARM computer it says <code>(arm64v8)</code>.</p>
+<p><strong>Step 4: Read the message together</strong></p>
+<p>The Navigator reads each numbered step aloud. The group says it in their own words and writes it next to the drawing on the flip chart:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Docker says</th>
+<th>In our words</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. The client contacted the daemon</td>
+<td>I gave the order; the worker heard it</td>
+</tr>
+<tr>
+<td>2. The daemon pulled the image from Docker Hub</td>
+<td>The worker fetched the recipe from the depot</td>
+</tr>
+<tr>
+<td>3. It created a new container from that image</td>
+<td>The worker made a box from the recipe and ran it</td>
+</tr>
+<tr>
+<td>4. The output was sent to your terminal</td>
+<td>The box&#39;s message came back to my screen</td>
+</tr>
+</tbody></table>
+</div><p><strong>Step 5: Run it again</strong></p>
+<pre><code>docker run hello-world
+</code></pre>
+<p>Ask: &quot;What is missing this time?&quot; (No <code>Unable to find image</code> and no <code>Pulling</code>. The image is already on the laptop, so no data bundle is used and it is fast.)</p>
+<p><strong>Step 6: See what we have</strong></p>
+<pre><code>docker images
+</code></pre>
+<p>You see a list with <code>hello-world</code> in it (and its size, which is very small).</p>
+<pre><code>docker ps -a
+</code></pre>
+<p>You see two containers made from <code>hello-world</code>, both with STATUS <code>Exited (0)</code>: they said hello and stopped. Each has a funny random name like <code>brave_euler</code>. We will learn to clean these up next session.</p>
+<h3>Role-play: client, daemon, registry (paper fallback)</h3><p>Use this if laptops cannot run Docker, and also for everyone at minute 60.</p>
+<p>Roles: 1 <strong>Client</strong> (sits at a &quot;laptop&quot; chair with a paper keyboard), 1 <strong>Daemon</strong> (stands behind, the worker), 1 <strong>Registry</strong> (at the DEPOT table across the room with recipe cards), 1 <strong>Terminal</strong> (holds a big paper &quot;screen&quot;).</p>
+<ol>
+<li>Client writes <code>docker run hello-world</code> on a card and hands it to the Daemon.</li>
+<li>Daemon checks the shelf (a chair): empty. Daemon walks to the Registry: &quot;hello-world, please.&quot; Registry gives a copy of the card. (Step 2: pull.)</li>
+<li>Daemon makes a &quot;box&quot; (a learner stands up as the container), who says &quot;Hello from Docker!&quot; (Step 3.)</li>
+<li>Daemon writes &quot;Hello from Docker!&quot; on the Terminal&#39;s paper screen. (Step 4.)</li>
+<li>Run it again: the Daemon does <strong>not</strong> walk to the depot. Everyone sees why it is faster.</li>
+</ol>
+<p>Learners without a working laptop <strong>write each command on their paper terminal</strong> while the trainer runs it on the projector, then copy the real output beside it.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Recap and terminal (minute 0):</strong></p>
+<blockquote>
+<p>&quot;Last time: the image is the recipe, the container is the running box, Docker Hub is the depot. Today we install Docker, the &#39;ship&#39; that carries the boxes, and we run our first box.</p>
+<p>We talk to Docker by typing in the <strong>terminal</strong>, the black window where we type commands. You used it in topic 02 (<code>cd</code>, <code>ls</code>, running Python) and in topic 07 for <code>ping</code>. Open it now.&quot;</p>
+</blockquote>
+<ul>
+<li>Windows: press the Windows key, type <code>powershell</code>, press Enter.</li>
+<li>Mac: press Cmd+Space, type <code>terminal</code>, press Enter.</li>
+<li>Linux: press Ctrl+Alt+T.</li>
+</ul>
+<p><strong>Which Docker?</strong></p>
+<blockquote>
+<p>&quot;On Windows and Mac we install <strong>Docker Desktop</strong>. It is an app with a window, and it also gives us the <code>docker</code> command. On Windows it needs a part called <strong>WSL2</strong>, which lets Windows run Linux programs, because most containers are Linux boxes.</p>
+<p>On Linux we install <strong>Docker Engine</strong>. No window, just the command. It is lighter and needs less memory.</p>
+<p>Install steps change from time to time. Always follow the <strong>current official instructions at docs.docker.com</strong>. Never install Docker from a random website or a forwarded file.&quot;</p>
+</blockquote>
+<p><strong>Client and daemon:</strong></p>
+<blockquote>
+<p>&quot;When you type <code>docker run</code>, two parts work. The <code>docker</code> command you type is the <strong>client</strong>: like you sending an order by SMS. The <strong>daemon</strong> is a worker that runs in the background, always waiting for orders. It does the real work: fetching images, starting boxes. The daemon fetches images from the <strong>registry</strong>, the depot.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>On Windows, which part must Docker Desktop have to run Linux containers?</summary><div class="answer"><p>WSL2.</p>
+</div></details></li><li><details class="qa"><summary>Which command shows the Docker version?</summary><div class="answer"><p><code>docker --version</code>.</p>
+</div></details></li><li><details class="qa"><summary>The first time we ran hello-world it said <code>Unable to find image ... locally</code>. Is that an error?</summary><div class="answer"><p>no. It means &quot;not on my shelf yet, I will fetch it from the depot&quot;.</p>
+</div></details></li><li><details class="qa"><summary>Why was the second run faster?</summary><div class="answer"><p>the image was already on the laptop; no download.</p>
+</div></details></li><li><details class="qa"><summary>Who does the real work, the client or the daemon?</summary><div class="answer"><p>the daemon (the background worker). The client only sends orders.</p>
+</div></details></li><li><details class="qa"><summary>Why did the hello-world container stop by itself?</summary><div class="answer"><p>its only job was to print a message. When the job is done, the container stops.</p>
+</div></details></li><li><details class="qa"><summary>On Linux, what does <code>sudo usermod -aG docker $USER</code> do and what must you do after?</summary><div class="answer"><p>it lets this user run docker without sudo (with administrator-level power); you must log out and log in again.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper, draw the 4 hello-world steps as pictures: you → worker → depot → box → screen.</li>
+<li>If you have a laptop at home with Docker, run <code>docker run hello-world</code> and <code>docker images</code>.</li>
+<li>Learn these by heart: <code>docker --version</code>, <code>docker run</code>, <code>docker images</code>, <code>docker ps -a</code>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, 1 per 3-4 learners. Check RAM and the current Docker system requirements first (see <a href="../../docker/">overview</a>).</li>
+<li><strong>Before class</strong>, the trainer downloads:<ul>
+<li>Docker Desktop installer for Windows (and for Mac if any) from the official Docker website.</li>
+<li>The <code>hello-world</code> image saved to USB: <code>docker save -o hello.tar hello-world</code> (on a machine with internet).</li>
+</ul>
+</li>
+<li>Printed copies of the current official install steps from <strong>docs.docker.com</strong> for each type of laptop you have. These steps change, so print them fresh.</li>
+<li>Flip chart drawing: &quot;Client (you giving orders) → Daemon (the worker) → Registry (the depot)&quot;.</li>
+<li>Video 9.3 &quot;First commands&quot; (first half: hello-world), see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Recap session 1 with the boxes; open a terminal on each laptop</td>
+</tr>
+<tr>
+<td>10-40 min</td>
+<td>Install or check Docker (trainer has pre-installed where possible)</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td><code>docker --version</code>, <code>docker run hello-world</code>, read the message together</td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Role-play: client, daemon, registry</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Run hello-world again: why is it faster?</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Install before class when you can. Installing on 5 laptops over one mobile connection can take the whole session.</li>
+<li>Windows &quot;Virtualization not enabled&quot; errors need a BIOS/UEFI change; each laptop brand uses a different key (often F2, F10, F12 or Del at start-up). Do this before class.</li>
+<li>The exact version number and the exact wording of the hello-world message change over time. That is fine; look for <code>Hello from Docker!</code>.</li>
+<li>If a laptop simply cannot run Docker, that group joins another laptop or follows the projector with the paper terminal. Do not let them feel they failed: the machine is too small, not the learner.</li>
+<li>Docker Desktop asks to sign in. Signing in is not needed for this course.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.2" href="../../docker/step-3/"><span>I can do this. Next: <b>Images and containers</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-1/">Back to Why containers?</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

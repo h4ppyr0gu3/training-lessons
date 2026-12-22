@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test and share · Apps</title>
+<meta name="description" content="Step 7 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Test and share</h1><p class="where">Step 7 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-current="page" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/6-06.jpg" width="1280" height="720" src="../../v/6-06-test-and-share.mp4" aria-label="Test and share"></video>
+<figcaption><strong>Test and share</strong><span>2:42 · <a href="../../v/6-06-test-and-share.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Test an app carefully with a test checklist (try to break it!) (AP3).</li>
+<li>Set the app&#39;s name, icon and version (AP7).</li>
+<li>Build an <strong>APK</strong> file and install it on a phone (AP7).</li>
+<li>Explain the &quot;install unknown apps&quot; warning and when it is safe (AP7).</li>
+<li>Share an APK by USB cable, Bluetooth or a messaging app, and keep a backup <code>.aia</code> (AP7).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity</h3><h3 id="part-a-bug-hunt-with-the-companion-1030-min">Part A: Bug hunt with the Companion (10–30 min)</h3>
+<p>Connect with <strong>Connect → AI Companion</strong>. One learner tests, one writes, one fixes. Swap for each app.</p>
+<p><strong>Test checklist</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>Expected</th>
+<th>OK?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Herd book: press ADD with every box empty. Water log: choose <strong>Broken</strong>, leave the note empty, press SAVE</td>
+<td>A message asks you to fill it in; nothing saved</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Type only spaces in the tag (herd book) or the note (water log, status Slow) and press the button</td>
+<td>Water log: same message, thanks to <code>trim</code>. Herd book: if it saves a blank animal, that is a bug. Fix it with <code>trim</code> inside <code>is empty</code></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add 3 records</td>
+<td>All 3 appear; count is 3</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Restart the app (Reset Connection, connect again)</td>
+<td>All 3 still there</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Water log: type a very long note (5+ lines)</td>
+<td>It saves; tap it to read it all</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Type letters in a NumbersOnly box (age, price)</td>
+<td>Phone shows number keyboard only</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Turn the phone sideways</td>
+<td>Still usable (or set Screen1 <strong>ScreenOrientation</strong> to Portrait)</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Give the phone to someone outside your group with <strong>no help</strong></td>
+<td>They can add a record</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Write every bug down. Fix it in Blocks or Designer. Test again.</p>
+<blockquote>
+<p>If you cannot connect, work through the checklist on paper using the blocks: &quot;If I press Save with an empty box, which block runs?&quot;</p>
+</blockquote>
+<p><strong>Other ways to test (trainer information):</strong></p>
+<ul>
+<li><strong>Connect → USB</strong>: needs a USB cable and the <em>aiStarter</em> program installed on the laptop, plus USB debugging turned on in the phone&#39;s developer options. Only set this up if Wi-Fi does not work.</li>
+<li><strong>Connect → Emulator</strong>: a pretend phone on the laptop. Also needs <em>aiStarter</em>, and is slow on old laptops. Usually not worth it in our classes.</li>
+</ul>
+<h3 id="part-b-name-icon-version-3040-min">Part B: Name, icon, version (30–40 min)</h3>
+<p>In the <strong>Designer</strong>, click the <strong>Project Properties</strong> button (near the top of the Designer). Set these:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What to put</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>AppName</strong></td>
+<td><code>Herd Book</code> or <code>Water Log</code></td>
+<td>The name under the icon on the phone</td>
+</tr>
+<tr>
+<td><strong>Icon</strong></td>
+<td>Upload your square picture (first <strong>Media → Upload File</strong>, then choose it here)</td>
+<td>So users find it with a picture, not words</td>
+</tr>
+<tr>
+<td><strong>VersionCode</strong></td>
+<td><code>1</code> (a whole number)</td>
+<td>The phone uses it to know which is newer. Increase by 1 each time you share a new APK</td>
+</tr>
+<tr>
+<td><strong>VersionName</strong></td>
+<td><code>1.0</code></td>
+<td>The version people see. Next time <code>1.1</code></td>
+</tr>
+</tbody></table>
+</div><p>Then click <strong>Screen1</strong> in the Components list and, in its <strong>Properties</strong>, set:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What to put</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ScreenOrientation</strong></td>
+<td>Portrait</td>
+<td>Stops the screen turning sideways</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;VersionCode is like the number on a school exercise book: Book 1, Book 2. If you share a new APK, give it a bigger number, or phones may refuse to update.&quot;</p>
+</blockquote>
+<p>Note: in the Project Properties box, AppName and Icon are on the <strong>General</strong> page; the version numbers may be on another page of the same box (look through the pages on its left). Older App Inventor versions show all of these in <strong>Screen1</strong>&#39;s Properties instead. Look in both places.</p>
+<h3 id="part-c-build-and-install-the-apk-4055-min">Part C: Build and install the APK (40–55 min)</h3>
+<ol>
+<li>Top menu: <strong>Build → Android App (.apk)</strong>.
+(Do <strong>not</strong> choose <em>Android App Bundle (.aab)</em>. That is for the Play Store.)</li>
+<li>Wait. A progress bar shows. It can take a few minutes on slow internet.</li>
+<li>When done, a box shows a <strong>QR code</strong> and a <strong>Download .apk now</strong> button.</li>
+<li><strong>Way 1, QR code:</strong> on the phone, scan the QR code with the Companion&#39;s <em>scan QR code</em> button or the phone&#39;s camera / a QR reader. The phone downloads the APK. (The QR link only works for a short time, about 2 hours.)</li>
+<li><strong>Way 2, download:</strong> click <strong>Download .apk now</strong>. The file goes to the laptop&#39;s <strong>Downloads</strong> folder. Copy it to the phone by USB cable (phone set to <em>File transfer</em>), then open it on the phone with the <strong>Files</strong> app.</li>
+<li>On the phone, tap the APK. Android shows a warning like <em>&quot;For your security, your phone is not allowed to install unknown apps from this source.&quot;</em> Tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong> for that app only (e.g. Files or Chrome), go back, tap <strong>Install</strong>.</li>
+<li>Google Play Protect may also warn that the app is from an unknown developer. For <strong>your own app</strong>, you can choose to install anyway. Read the screen with the learners.</li>
+<li>Open the app from its new icon. Add a record. Close it fully and open it again.</li>
+</ol>
+<blockquote>
+<p>Remember: the installed app has its <strong>own</strong> TinyDB. Records you made in the Companion will not be in it. It starts empty.</p>
+</blockquote>
+<p>After installing, <strong>turn the &quot;Allow from this source&quot; switch off again</strong> (Settings → Apps → Special app access → Install unknown apps). Exact menu names differ between phones.</p>
+<h3 id="part-d-sharing-5570-min">Part D: Sharing (55–70 min)</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>How</th>
+<th>Needs internet?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>USB cable</td>
+<td>Laptop → phone, copy the <code>.apk</code> file</td>
+<td>No</td>
+<td>Safest and cheapest</td>
+</tr>
+<tr>
+<td>Bluetooth</td>
+<td>Files app → long-press the APK → <strong>Share</strong> → <strong>Bluetooth</strong> → choose the other phone</td>
+<td>No</td>
+<td>Both phones must turn Bluetooth on and accept</td>
+</tr>
+<tr>
+<td>Nearby / Quick Share</td>
+<td>Files app → Share → Quick Share (or Nearby Share)</td>
+<td>No</td>
+<td>Only on phones that have it</td>
+</tr>
+<tr>
+<td>Messaging app (e.g. WhatsApp)</td>
+<td>Send it <strong>as a document/file</strong></td>
+<td>Yes (uses data)</td>
+<td>Some apps or phones block APK files</td>
+</tr>
+<tr>
+<td>USB stick / SD card</td>
+<td>Copy the APK</td>
+<td>No</td>
+<td>Good for sharing with many phones</td>
+</tr>
+</tbody></table>
+</div><p><strong>Backups:</strong> also export the project: <strong>Projects → Export selected project (.aia) to my computer.</strong> The <code>.aia</code> is the <em>recipe</em>; the <code>.apk</code> is the <em>cooked food</em>. You can&#39;t change cooked food back into the recipe. <strong>Always keep the .aia.</strong></p>
+<h3>Safety talk: unknown apps (70–80 min)</h3><blockquote>
+<p>&quot;Today we switched on &#39;install unknown apps&#39;. That door lets apps in that did not come from the Play Store. Our own app is safe, because we built it. But thieves also send APK files: <em>&#39;Install this to get free data&#39;</em> or <em>&#39;Your bank app update&#39;</em>. Those can steal your money and messages.&quot;</p>
+</blockquote>
+<p>Rules (write on the board):</p>
+<ol>
+<li>Only install an APK from <strong>someone you know and trust</strong>, who <strong>built it</strong> or got it from the real source.</li>
+<li>If a message says &quot;urgent&quot;, &quot;free money&quot;, &quot;your account is blocked, install this&quot;, <strong>do not install</strong>.</li>
+<li>Turn the &quot;unknown apps&quot; switch <strong>off</strong> after installing.</li>
+<li>Never give an app permission it does not need. Our apps need <strong>none</strong>.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong></p>
+<blockquote>
+<p>&quot;When a new borehole is drilled, does the village drink straight away? No. First they test: is the water clean? Does the pump work when many people use it? Does it work in the dry season? Then they open it to everyone.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Apps are the same. A mistake in an app is called a <strong>bug</strong>. Today we hunt bugs. Then we make the <strong>APK</strong>. An APK is the app packed in one file, like maize packed in a sack, ready to carry to another phone.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Up to now we used the Companion. The Companion is like a <strong>practice field</strong>: you see your app, but only while the laptop is connected. The APK is the <strong>real harvest</strong>: the app lives on the phone by itself, with its own icon, even with no internet.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is an APK?</summary><div class="answer">The app packed in one file, ready to install on an Android phone.</div></details></li><li><details class="qa"><summary>What is the difference between <code>.aia</code> and <code>.apk</code>?</summary><div class="answer"><code>.aia</code> is the project (recipe) you can edit in App Inventor; <code>.apk</code> is the finished app you install.</div></details></li><li><details class="qa"><summary>You share version 2 of your app. What must you change?</summary><div class="answer">Increase VersionCode (e.g. 1 → 2) and VersionName (1.0 → 1.1).</div></details></li><li><details class="qa"><summary>A stranger sends you &quot;FreeAirtime.apk&quot;. What do you do?</summary><div class="answer">Don&#39;t install. Delete it.</div></details></li><li><details class="qa"><summary>Practical: install your app from the APK and open it from its icon.</summary><div class="answer">App runs without the Companion.</div></details></li></ol><p>Tick <strong>A7</strong> (AP7) when the learner shows the installed app running from its own icon, and names one safe way to share it (USB, Bluetooth, Quick Share, USB stick).</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>Install your group&#39;s app on a second phone (a family member&#39;s, with their permission) using Bluetooth or USB.</li>
+<li>Ask that person to use it with no help. Watch. Write down one thing that confused them. Bring it to Session 8.</li>
+<li>Check: did you turn &quot;install unknown apps&quot; off again?</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, phones, internet, same Wi-Fi</li>
+<li>USB cables (phone to laptop), a USB stick</li>
+<li>The groups&#39; finished projects: <code>LivestockRegister</code> / crop price, and <code>WaterPointLog</code></li>
+<li>A simple icon picture (PNG or JPG, square), for example a goat or a water tap drawn with a thick marker and photographed with a phone</li>
+<li>Printed test checklist (below), one per group</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: testing a new borehole before the village uses it</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td>Test with the Companion using the checklist; fix bugs</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Name, icon and version</td>
+</tr>
+<tr>
+<td>40–55 min</td>
+<td>Build the APK and install it</td>
+</tr>
+<tr>
+<td>55–70 min</td>
+<td>Share it: USB, Bluetooth, messaging app</td>
+</tr>
+<tr>
+<td>70–80 min</td>
+<td>Safety talk: unknown apps</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding, backups, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><ul>
+<li><strong>Bug hunt on paper:</strong> one group gives its paper prototype and block cards to another group. The second group tries to &quot;break&quot; it using the test checklist. They write each bug on a sticky note.</li>
+<li><strong>The sack game:</strong> the recipe card (<code>.aia</code>) and a bowl of &quot;cooked food&quot; (<code>.apk</code>). Discuss: which one can you change? Which one can you give to a neighbour to eat? Which must you keep safe?</li>
+<li><strong>Safety role-play:</strong> the trainer reads fake messages (&quot;Install SuperData.apk for free bundles!&quot;). Learners shout <strong>&quot;Install&quot;</strong> or <strong>&quot;Don&#39;t install&quot;</strong> and say why.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Video 6.6 (<em>Test and share</em>) shows the whole road: QR code → Companion → APK → sharing. Play it before Part C.</li>
+<li>Build one APK yourself <strong>before</strong> class to know how long it takes on your internet.</li>
+<li>If the build fails, try again once. If it fails again, export the <code>.aia</code>, and build later on better internet.</li>
+<li>If an older version is installed with a <strong>different signature</strong> (built from another Google account), Android may refuse to update it. Uninstall the old one first (this deletes its data).</li>
+<li>Some phones are managed by an employer and block unknown apps. Do not try to get around company rules; use another phone.</li>
+<li>Keep all <code>.aia</code> and <code>.apk</code> files of the course on one USB stick, named by group and version, e.g. <code>WaterPointLog_GroupB_v1.apk</code>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.7" href="../../apps/step-8/"><span>I can do this. Next: <b>Apps for everyone</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-6/">Back to Water-point log</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

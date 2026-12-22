@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Page Cheat Sheet · How Websites Work</title>
+<meta name="description" content="Web Page Cheat Sheet. A help page for How Websites Work.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../websites/">How Websites Work</a></nav><h1>Web Page Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><h2 id="the-house">The house</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Language</th>
+<th>Like...</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Walls and rooms</td>
+<td><strong>HTML</strong></td>
+<td>Building the house</td>
+<td><code>index.html</code></td>
+</tr>
+<tr>
+<td>Paint and decoration</td>
+<td><strong>CSS</strong></td>
+<td>Painting and curtains</td>
+<td><code>style.css</code></td>
+</tr>
+<tr>
+<td>Electricity</td>
+<td><strong>JavaScript</strong></td>
+<td>Press the switch, the light comes on</td>
+<td><code>script.js</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Save (Ctrl+S) → switch (Alt+Tab) → refresh (F5).</strong></p>
+<h2 id="when-you-type-a-web-address-5-steps">When you type a web address: 5 steps</h2>
+<ol>
+<li><strong>DNS</strong>: find the number (IP) for the name. Like the phonebook.</li>
+<li><strong>Connect</strong>: go to that IP, door (port) 443 for <code>https</code>, 80 for <code>http</code>.</li>
+<li><strong>Request</strong>: &quot;GET /prices&quot;: please give me this page.</li>
+<li><strong>Response</strong>: &quot;200 OK&quot; and the file.</li>
+<li><strong>Draw</strong>: the browser builds the page, and asks for the pictures, CSS and JavaScript too.</li>
+</ol>
+<h2 id="parts-of-a-web-address-url">Parts of a web address (URL)</h2>
+<pre><code>https://shop.example.com/maize/prices?size=10kg&amp;day=tuesday
+\_____/ \______________/\___________/ \____________________/
+  how       domain          path            query
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>https://</code></td>
+<td>How to talk. <code>s</code> = sealed (secure). Look for the padlock</td>
+</tr>
+<tr>
+<td><code>shop.example.com</code></td>
+<td>The name. DNS turns it into an IP address</td>
+</tr>
+<tr>
+<td><code>:8000</code> (sometimes)</td>
+<td>The port, the door number</td>
+</tr>
+<tr>
+<td><code>/maize/prices</code></td>
+<td>Which page inside the site</td>
+</tr>
+<tr>
+<td><code>?size=10kg&amp;day=tuesday</code></td>
+<td>Extra questions. Starts with <code>?</code>, joined with <code>&amp;</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="html-tags">HTML tags</h2>
+<p>Most tags come in pairs: <code>&lt;p&gt;</code> opens, <code>&lt;/p&gt;</code> closes.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;!DOCTYPE html&gt;</code></td>
+<td>First line: &quot;this is a modern web page&quot;</td>
+</tr>
+<tr>
+<td><code>&lt;html lang=&quot;en&quot;&gt;</code> ... <code>&lt;/html&gt;</code></td>
+<td>The whole page. <code>lang</code> = language (<code>sw</code> Kiswahili, <code>en</code> English...)</td>
+</tr>
+<tr>
+<td><code>&lt;head&gt;</code> ... <code>&lt;/head&gt;</code></td>
+<td>Hidden information (title, links to CSS)</td>
+</tr>
+<tr>
+<td><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></td>
+<td>Show all letters correctly</td>
+</tr>
+<tr>
+<td><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code></td>
+<td>Fit phone screens</td>
+</tr>
+<tr>
+<td><code>&lt;title&gt;</code> ... <code>&lt;/title&gt;</code></td>
+<td>Words on the browser tab</td>
+</tr>
+<tr>
+<td><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code></td>
+<td>Use this paint file</td>
+</tr>
+<tr>
+<td><code>&lt;body&gt;</code> ... <code>&lt;/body&gt;</code></td>
+<td>Everything people see</td>
+</tr>
+<tr>
+<td><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td>
+<td>Top part, main part, bottom part</td>
+</tr>
+<tr>
+<td><code>&lt;h1&gt;</code> ... <code>&lt;h6&gt;</code></td>
+<td>Headings, big to small. One <code>h1</code> per page</td>
+</tr>
+<tr>
+<td><code>&lt;p&gt;</code></td>
+<td>Paragraph</td>
+</tr>
+<tr>
+<td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td>
+<td>List with dots</td>
+</tr>
+<tr>
+<td><code>&lt;ol&gt;</code> + <code>&lt;li&gt;</code></td>
+<td>List with numbers</td>
+</tr>
+<tr>
+<td><code>&lt;img src=&quot;images/maize.jpg&quot; alt=&quot;Maize field&quot;&gt;</code></td>
+<td>Picture. No closing tag. Always write <code>alt</code></td>
+</tr>
+<tr>
+<td><code>&lt;a href=&quot;eggs.html&quot;&gt;Our eggs&lt;/a&gt;</code></td>
+<td>Link. <code>href</code> = where it goes (see Links below)</td>
+</tr>
+<tr>
+<td><code>&lt;nav&gt;</code></td>
+<td>The menu of links</td>
+</tr>
+<tr>
+<td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td>
+<td>Table, row, heading cell, data cell</td>
+</tr>
+<tr>
+<td><code>&lt;div class=&quot;...&quot;&gt;</code></td>
+<td>A plain box</td>
+</tr>
+<tr>
+<td><code>&lt;label for=&quot;kg&quot;&gt;</code>, <code>&lt;input id=&quot;kg&quot;&gt;</code></td>
+<td>Label and a box to type in</td>
+</tr>
+<tr>
+<td><code>&lt;select&gt;</code> + <code>&lt;option value=&quot;50&quot;&gt;</code></td>
+<td>Drop-down list</td>
+</tr>
+<tr>
+<td><code>&lt;input type=&quot;checkbox&quot; id=&quot;delivery&quot;&gt;</code></td>
+<td>Tick box</td>
+</tr>
+<tr>
+<td><code>&lt;button disabled&gt;</code></td>
+<td>A button that cannot be used now (grey)</td>
+</tr>
+<tr>
+<td><code>&lt;button id=&quot;...&quot;&gt;</code></td>
+<td>Button</td>
+</tr>
+<tr>
+<td><code>&lt;form action=&quot;/order&quot; method=&quot;post&quot;&gt;</code></td>
+<td>A form that sends data to the server</td>
+</tr>
+<tr>
+<td><code>&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</code></td>
+<td>Use this JavaScript file. Put it just before <code>&lt;/body&gt;</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="css">CSS</h2>
+<pre><code class="language-css">h2 {
+  color: green;
+}
+</code></pre>
+<p><strong>Who</strong> <code>{</code> <strong>what</strong><code>:</code> <strong>how</strong><code>;</code> <code>}</code></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Who (selector)</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>h1</code></td>
+<td>All <code>&lt;h1&gt;</code></td>
+</tr>
+<tr>
+<td><code>.note</code></td>
+<td>Things with <code>class=&quot;note&quot;</code> (dot)</td>
+</tr>
+<tr>
+<td><code>#answer</code></td>
+<td>The one thing with <code>id=&quot;answer&quot;</code> (hash)</td>
+</tr>
+<tr>
+<td><code>th, td</code></td>
+<td>Both (comma = and)</td>
+</tr>
+<tr>
+<td><code>button:hover</code></td>
+<td>Button when the mouse is over it</td>
+</tr>
+<tr>
+<td><code>.tick:checked + label</code></td>
+<td>The label right after a ticked box (<code>+</code> = right after)</td>
+</tr>
+</tbody></table>
+</div><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Example</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>color</code></td>
+<td><code>color: white;</code></td>
+<td>Letter colour (spelled <code>color</code>)</td>
+</tr>
+<tr>
+<td><code>background-color</code></td>
+<td><code>background-color: #2e7d32;</code></td>
+<td>Background colour</td>
+</tr>
+<tr>
+<td><code>font-family</code></td>
+<td><code>font-family: Arial, sans-serif;</code></td>
+<td>Letter style</td>
+</tr>
+<tr>
+<td><code>font-size</code></td>
+<td><code>font-size: 18px;</code></td>
+<td>Letter size</td>
+</tr>
+<tr>
+<td><code>font-weight</code></td>
+<td><code>font-weight: bold;</code></td>
+<td>Thick letters</td>
+</tr>
+<tr>
+<td><code>text-align</code></td>
+<td><code>text-align: center;</code></td>
+<td>left / center / right</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td><code>padding: 16px;</code></td>
+<td>Space <strong>inside</strong> the box</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td><code>margin: 0 auto;</code></td>
+<td>Space <strong>outside</strong> the box (<code>0 auto</code> = centre)</td>
+</tr>
+<tr>
+<td><code>border</code></td>
+<td><code>border: 1px solid #999999;</code></td>
+<td>A line around</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td><code>border-radius: 8px;</code></td>
+<td>Round corners</td>
+</tr>
+<tr>
+<td><code>max-width</code></td>
+<td><code>max-width: 100%;</code></td>
+<td>Never wider than this</td>
+</tr>
+<tr>
+<td><code>overflow-x</code></td>
+<td><code>overflow-x: auto;</code></td>
+<td>Slide sideways if too wide</td>
+</tr>
+</tbody></table>
+</div><p>Colours: <code>white</code>, <code>black</code>, <code>green</code> or codes: <code>#2e7d32</code> green, <code>#f9a825</code> yellow, <code>#1565c0</code> blue, <code>#fdf8ec</code> cream, <code>#333333</code> dark grey.</p>
+<h2 id="links">Links</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Absolute (another site)</td>
+<td><code>&lt;a href=&quot;https://www.fao.org&quot;&gt;FAO&lt;/a&gt;</code></td>
+<td>The full address, with <code>https://</code> and the domain</td>
+</tr>
+<tr>
+<td>Relative (our own site)</td>
+<td><code>&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;</code></td>
+<td>A file in the same folder as this page</td>
+</tr>
+<tr>
+<td>Same page</td>
+<td><code>&lt;a href=&quot;#prices&quot;&gt;Prices&lt;/a&gt;</code></td>
+<td>The part with <code>id=&quot;prices&quot;</code>. <code>#top</code> = the top</td>
+</tr>
+<tr>
+<td>Phone</td>
+<td><code>&lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;</code></td>
+<td>Opens the dialler. Country code, no spaces in <code>href</code></td>
+</tr>
+<tr>
+<td>Email</td>
+<td><code>&lt;a href=&quot;mailto:orders@tumaini.example&quot;&gt;Email us&lt;/a&gt;</code></td>
+<td>Opens the email app</td>
+</tr>
+<tr>
+<td>New tab</td>
+<td><code>&lt;a href=&quot;https://www.fao.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;FAO (opens in a new tab)&lt;/a&gt;</code></td>
+<td>Only for other sites. Say &quot;new tab&quot; in the words</td>
+</tr>
+</tbody></table>
+</div><h2 id="states-how-a-thing-shows-what-is-happening">States (how a thing shows what is happening)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Means</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hover</td>
+<td>The mouse rests on it</td>
+<td><code>a:hover</code>, <code>button:hover</code></td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Selected for the keyboard: the ring after <strong>Tab</strong>, the blinking caret in a box</td>
+<td><code>button:focus-visible</code></td>
+</tr>
+<tr>
+<td>Active</td>
+<td>Being pressed right now</td>
+<td><code>button:active</code></td>
+</tr>
+<tr>
+<td>Visited</td>
+<td>A link you already opened (only colours can change)</td>
+<td><code>a:visited</code></td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>Grey, cannot be used now. Say why</td>
+<td><code>button:disabled</code></td>
+</tr>
+<tr>
+<td>Checked</td>
+<td>A tick box that is ticked</td>
+<td><code>input:checked</code></td>
+</tr>
+</tbody></table>
+</div><p>Order for links: <strong>LoVe HAte</strong>: <code>a</code>, <code>a:visited</code>, <code>a:hover</code>, <code>a:active</code>. Put <code>:disabled</code> after <code>:hover</code> and <code>:active</code>.</p>
+<p><strong>Never</strong> write <code>outline: none</code> on focus. Keyboard users need the ring.</p>
+<h2 id="cursors-are-promises">Cursors are promises</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>CSS</th>
+<th>Shape</th>
+<th>Promise</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cursor: pointer;</code></td>
+<td>Hand</td>
+<td>&quot;Click me and something happens&quot;</td>
+</tr>
+<tr>
+<td><code>cursor: text;</code></td>
+<td>I-beam (tall thin line)</td>
+<td>&quot;You can type or select words here&quot;</td>
+</tr>
+<tr>
+<td><code>cursor: not-allowed;</code></td>
+<td>Circle with a line across</td>
+<td>&quot;This will not work now&quot;</td>
+</tr>
+<tr>
+<td><code>cursor: wait;</code></td>
+<td>Spinning circle or hourglass</td>
+<td>&quot;I am busy, wait&quot;</td>
+</tr>
+<tr>
+<td><code>cursor: grab;</code></td>
+<td>Open hand</td>
+<td>&quot;Hold and drag me&quot;</td>
+</tr>
+</tbody></table>
+</div><p>Never put a hand on something that does nothing.</p>
+<h2 id="keyboard-only">Keyboard only</h2>
+<p><strong>Tab</strong> next · <strong>Shift+Tab</strong> back · <strong>Enter</strong> follow a link or press a button · <strong>Space</strong> press a button or tick a box · <strong>↑ ↓</strong> change a choice in a list</p>
+<h2 id="javascript">JavaScript</h2>
+<pre><code class="language-javascript">let button = document.getElementById(&quot;calc-button&quot;);   // find a thing by its id
+
+button.addEventListener(&quot;click&quot;, function () {         // when clicked, do this
+  let kg = Number(document.getElementById(&quot;kg&quot;).value); // read a box, make it a number
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Total: &quot; + kg * 50; // show words
+  console.log(kg);                                       // print to the Console (F12)
+});
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>JavaScript</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>let x = 5;</code></td>
+<td><code>x = 5</code></td>
+</tr>
+<tr>
+<td><code>console.log(x);</code></td>
+<td><code>print(x)</code></td>
+</tr>
+<tr>
+<td><code>Number(&quot;5&quot;)</code></td>
+<td><code>int(&quot;5&quot;)</code> or <code>float(&quot;5&quot;)</code></td>
+</tr>
+<tr>
+<td><code>if (x &gt; 0) { ... }</code></td>
+<td><code>if x &gt; 0:</code></td>
+</tr>
+<tr>
+<td><code>// note</code></td>
+<td><code># note</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="developer-tools-f12">Developer tools (F12)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Use it to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Elements</strong> / <strong>Inspector</strong></td>
+<td>See the HTML; right-click any part → <strong>Inspect</strong></td>
+</tr>
+<tr>
+<td><strong>Styles</strong> / <strong>Rules</strong></td>
+<td>Try CSS changes live (not saved!)</td>
+</tr>
+<tr>
+<td><strong>Console</strong></td>
+<td>See errors (red) with line numbers, and <code>console.log</code> messages</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>See every file, its <strong>status</strong> and size. Throttling = test a slow network</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+M</strong></td>
+<td>Phone-size view</td>
+</tr>
+<tr>
+<td><strong>Ctrl+U</strong></td>
+<td>See the page source</td>
+</tr>
+</tbody></table>
+</div><h2 id="status-codes">Status codes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>200</strong></td>
+<td>OK, here it is</td>
+</tr>
+<tr>
+<td><strong>304</strong></td>
+<td>Not changed, use your saved copy</td>
+</tr>
+<tr>
+<td><strong>404</strong></td>
+<td>Not found (wrong address or file name)</td>
+</tr>
+<tr>
+<td><strong>405</strong></td>
+<td>Wrong method (GET where only POST is allowed)</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Server error (the server code has a problem)</td>
+</tr>
+</tbody></table>
+</div><p>2xx = good · 4xx = the visitor asked wrong · 5xx = the server has a problem</p>
+<h2 id="get-and-post">GET and POST</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>GET</th>
+<th>POST</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Like</td>
+<td>A postcard: words on the outside</td>
+<td>A sealed envelope handed in</td>
+</tr>
+<tr>
+<td>Details go</td>
+<td>In the address, after <code>?</code></td>
+<td>Inside the message body</td>
+</tr>
+<tr>
+<td>Use for</td>
+<td>Reading pages, searching</td>
+<td>Sending forms that save things</td>
+</tr>
+</tbody></table>
+</div><h2 id="static-and-dynamic">Static and dynamic</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Static</th>
+<th>Dynamic</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Same files for everyone (notice board)</td>
+<td>Server makes a page for each visitor (shopkeeper)</td>
+</tr>
+<tr>
+<td>HTML, CSS, JavaScript only</td>
+<td>Front end <strong>+</strong> back end</td>
+</tr>
+<tr>
+<td>Cheap or free hosting</td>
+<td>Needs a server that runs code</td>
+</tr>
+</tbody></table>
+</div><p><strong>Back end</strong> = server code (the shopkeeper) + database (the order book) + storage bucket (the store room for photos).</p>
+<h2 id="commands">Commands</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Do</th>
+<th>Windows</th>
+<th>Linux / Mac</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Serve a folder</td>
+<td><code>py -m http.server 8000</code></td>
+<td><code>python3 -m http.server 8000</code></td>
+</tr>
+<tr>
+<td>Let phones on the same Wi-Fi see it</td>
+<td>add <code>--bind 0.0.0.0</code></td>
+<td>add <code>--bind 0.0.0.0</code></td>
+</tr>
+<tr>
+<td>Run the Flask app</td>
+<td><code>py app.py</code></td>
+<td><code>python3 app.py</code></td>
+</tr>
+<tr>
+<td>Stop a server</td>
+<td><strong>Ctrl+C</strong></td>
+<td><strong>Ctrl+C</strong></td>
+</tr>
+<tr>
+<td>Find my IP</td>
+<td><code>ipconfig</code></td>
+<td><code>ip addr</code> (Mac: <code>ipconfig getifaddr en0</code>)</td>
+</tr>
+</tbody></table>
+</div><p>Open: <code>http://localhost:8000</code> (this laptop) or <code>http://192.168.x.x:8000</code> (from a phone). <strong>Stop the server when you finish.</strong></p>
+<h2 id="good-pages">Good pages</h2>
+<ul>
+<li>Small pictures (resize to about 800 wide). Few files.</li>
+<li>Alt text on every picture. One <code>h1</code>, then <code>h2</code>s.</li>
+<li>Dark letters on a light background. Big letters, big buttons.</li>
+<li>A <code>&lt;label&gt;</code> for every box. The right <code>lang</code>.</li>
+<li>Use <code>https</code> and look for the padlock.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

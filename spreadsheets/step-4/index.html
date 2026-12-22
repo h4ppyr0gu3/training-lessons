@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sort, filter and charts · Spreadsheets</title>
+<meta name="description" content="Step 4 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Sort, filter and charts</h1><p class="where">Step 4 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-current="page" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> <strong>Sort</strong> the whole sales table by one column (biggest sale first, or by date), without breaking the rows apart.</li>
+<li> <strong>Filter</strong> to see only some rows (only Maize, only unpaid), and switch the filter off.</li>
+<li> Use <code>SUBTOTAL(9, …)</code> to add only the rows they can see.</li>
+<li> <strong>Freeze</strong> the heading row so it stays on screen when scrolling.</li>
+<li> Make a <strong>column chart</strong> and a <strong>pie chart</strong> of money by crop, and a <strong>line chart</strong> of sales over time, with a title.</li>
+<li> Say which chart fits which question.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>⟳ = change the person at the keyboard.</p>
+<p><strong>A. Sort the right way (10 min)</strong></p>
+<ol>
+<li>Open <code>market-sales.ods</code>, sheet <strong>Sales</strong>.</li>
+<li>Select <strong>A1:G13</strong> (click A1, hold Shift, click G13). Only the table, not the summary box below.</li>
+<li>Menu <strong>Data &gt; Sort...</strong></li>
+<li><strong>Sort Key 1:</strong> choose <strong>Total</strong>. Choose <strong>Descending</strong> (biggest first).</li>
+<li>Click the <strong>Options</strong> tab: check that <strong>Range contains column labels</strong> is ticked (so the heading row stays on top).</li>
+<li>Click <strong>OK</strong>.</li>
+<li>Row 2 is now the 2026-03-23 Beans sale, <strong>3250</strong>. Row 13 is the Tomatoes sale of <strong>900</strong>. Read the top 3: 3250, 2700, 2400.</li>
+<li>Check one row is whole: the 3250 row still says Beans, 25 kg, 130, Rose&#39;s Shop, Yes.</li>
+<li>Put it back: select A1:G13 → <strong>Data &gt; Sort...</strong> → Sort Key 1: <strong>Date</strong>, <strong>Ascending</strong> → OK.</li>
+</ol>
+<p><strong>B. The wrong way, on purpose (5 min)</strong></p>
+<ol>
+<li>Select only <strong>E2:E13</strong>. Click <strong>Data &gt; Sort Descending</strong>.</li>
+<li>Calc asks: &quot;The cells next to the current selection also contain data. Do you want to extend the sort range?&quot; Click <strong>Current selection</strong> (the wrong choice, on purpose).</li>
+<li>Look: 3250 is now next to the 5 January maize sale. The book is ruined.</li>
+<li>Press <strong>Ctrl+Z</strong> (undo). Lesson: if a box asks about extending the selection, choose <strong>Extend selection</strong>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. Filter (15 min)</strong></p>
+<ol>
+<li>Click <strong>A1</strong>. Menu <strong>Data &gt; AutoFilter</strong>. Small arrow buttons appear in every heading cell.</li>
+<li>Click the arrow in <strong>B1</strong> (Crop). Untick <strong>All</strong>, then tick <strong>Maize</strong> → <strong>OK</strong>.</li>
+<li>Only 5 rows show. The row numbers on the left turn <strong>blue</strong> (rows are hidden, not gone).</li>
+<li>Look at <strong>B16</strong> (Total money): still <strong>21500</strong>. SUM adds hidden rows too!</li>
+<li>In <strong>A24</strong> type <code>Visible total</code>, in <strong>B24</strong> type <code>=SUBTOTAL(9,E2:E13)</code> → <strong>9450</strong> (only the maize you can see). The <code>9</code> means &quot;sum&quot;.</li>
+<li>Change the filter: Crop arrow → tick <strong>Beans</strong> only → B24 shows <strong>8800</strong>. <strong>Tomatoes</strong> only → <strong>3250</strong>. Write these three numbers on paper; we need them for the chart.</li>
+<li>Crop arrow → tick <strong>All</strong> → OK. Now the <strong>Paid</strong> arrow (G1) → only <strong>No</strong> → 3 rows show (19 Jan, 16 Feb, 16 Mar). B24 → <strong>4200</strong>: money we are still owed.</li>
+<li>Switch the filter off: <strong>Data &gt; AutoFilter</strong> again (it unticks). All rows are back.</li>
+</ol>
+<p><strong>D. Freeze the heading (5 min)</strong></p>
+<ol>
+<li><strong>View &gt; Freeze Cells &gt; Freeze First Row</strong>.</li>
+<li>Scroll down with the mouse wheel. Row 1 stays on top.</li>
+<li>To undo: <strong>View &gt; Freeze Cells &gt; Freeze First Row</strong> again (it unticks).</li>
+</ol>
+<p>⟳</p>
+<p><strong>E. Charts (25 min)</strong></p>
+<ol>
+<li>Make a small crop table from the numbers you wrote down. <strong>D16</strong> <code>Crop</code>, <strong>E16</strong> <code>Total money</code>. <strong>D17</strong> <code>Maize</code>, <strong>E17</strong> <code>9450</code>. <strong>D18</strong> <code>Beans</code>, <strong>E18</strong> <code>8800</code>. <strong>D19</strong> <code>Tomatoes</code>, <strong>E19</strong> <code>3250</code>. (In Session 7 we will let formulas fill these in.)</li>
+<li><strong>Column chart:</strong> select <strong>D16:E19</strong> → <strong>Insert &gt; Chart...</strong><ul>
+<li>Step 1 Chart Type: <strong>Column</strong> → <strong>Next</strong>.</li>
+<li>Step 2 Data Range: leave as it is (first row and first column as labels ticked) → <strong>Next</strong> → <strong>Next</strong>.</li>
+<li>Step 4 Chart Elements: Title: <code>Money by crop, Jan-Mar 2026</code> → <strong>Finish</strong>.</li>
+</ul>
+</li>
+<li>Click once <strong>outside</strong> the chart to leave chart edit mode. Drag the chart so it does not cover the table.</li>
+<li><strong>Pie chart:</strong> select D16:E19 again → <strong>Insert &gt; Chart...</strong> → <strong>Pie</strong> → <strong>Finish</strong>. The maize slice is the biggest. Add a title by double-clicking the chart → <strong>Insert &gt; Titles...</strong></li>
+<li><strong>Line chart (over time):</strong> select <strong>A1:A13</strong>, then hold <strong>Ctrl</strong> and select <strong>E1:E13</strong> (two separate columns). <strong>Insert &gt; Chart...</strong> → <strong>Line</strong> → <strong>Points and Lines</strong> → <strong>Finish</strong>. The line goes up and down week by week.</li>
+<li>Change a number: in E17 type <code>12000</code>. The maize bar grows at once. Change it back to <code>9450</code>.</li>
+<li><strong>Ctrl+S</strong>.</li>
+</ol>
+<p><strong>Excel differences:</strong> Sort: <strong>Data &gt; Sort</strong> (tick <strong>My data has headers</strong>). Filter: <strong>Data &gt; Filter</strong>. SUBTOTAL works the same. Freeze: <strong>View &gt; Freeze Panes &gt; Freeze Top Row</strong>. Charts: select the data → <strong>Insert</strong> → click the column, pie or line icon; the title is &quot;Chart Title&quot; on the chart: click it and type.
+<strong>Google Sheets differences:</strong> Sort: select the range → <strong>Data &gt; Sort range &gt; Advanced range sorting options</strong> → tick <strong>Data has header row</strong>. Filter: <strong>Data &gt; Create a filter</strong>. Freeze: <strong>View &gt; Freeze &gt; 1 row</strong>. Charts: <strong>Insert &gt; Chart</strong>; change the type in the <strong>Chart editor</strong> on the right.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Sort:</strong></p>
+<blockquote>
+<p>&quot;At the end of the month the chairperson asks: &#39;Which were our biggest sales?&#39; In the book, you must read every line. In the spreadsheet, we <strong>sort</strong>: put the lines in order, biggest first, like arranging sacks from heaviest to lightest.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;But careful: each row is <strong>one sale</strong>. The date, the crop, the kilos, the buyer belong together, like the parts of one sack&#39;s label. If you sort only one column, you tear the labels apart: the money of one sale goes next to the crop of another. Always sort the <strong>whole table</strong>.&quot;</p>
+</blockquote>
+<p><strong>Filter:</strong></p>
+<blockquote>
+<p>&quot;Filter is like a sieve. You pour all the sales in, and only the ones you want come through: only maize, only unpaid. The other rows are <strong>hidden</strong>, not deleted. Remove the filter and they come back.&quot;</p>
+</blockquote>
+<p><strong>Freeze:</strong></p>
+<blockquote>
+<p>&quot;When the list is long and you scroll down, the headings disappear and you forget which column is which. Freezing nails the heading row to the top of the screen.&quot;</p>
+</blockquote>
+<p><strong>Charts:</strong></p>
+<blockquote>
+<p>&quot;A chart is a picture of numbers. At a co-op meeting, many members will not read a table, but everyone can see which bar is tallest.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<strong>Bars (columns)</strong> compare things: maize vs beans vs tomatoes. A <strong>pie</strong> shows parts of one whole: how the total money is shared. A <strong>line</strong> shows change over time: are sales going up?&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Why must you sort the whole table, not one column?&quot;</summary><div class="answer">Each row is one sale. Sorting one column mixes up the rows (money goes next to the wrong crop).</div></details></li><li><details class="qa"><summary>Practical: &quot;Sort so the smallest sale is on top. What is it?&quot;</summary><div class="answer">Tomatoes, 26 Jan, 900.</div></details></li><li><details class="qa"><summary>&quot;After a filter, are the other rows deleted?&quot;</summary><div class="answer">No, only hidden. Remove the filter and they come back.</div></details></li><li><details class="qa"><summary>&quot;Why does SUM still say 21500 when only maize shows?&quot;</summary><div class="answer">SUM adds hidden rows too. Use <code>SUBTOTAL(9, …)</code> for visible rows only.</div></details></li><li><details class="qa"><summary>Practical: &quot;Filter to show only Rose&#39;s Shop. How many sales?&quot;</summary><div class="answer">5 (12 Jan, 26 Jan, 16 Feb, 9 Mar, 23 Mar).</div></details></li><li><details class="qa"><summary>&quot;Which chart to show how sales changed week by week?&quot;</summary><div class="answer">Line chart.</div></details></li><li><details class="qa"><summary>&quot;Which chart to compare maize, beans, tomatoes?&quot;</summary><div class="answer">Column (bar) chart. A pie also works for &quot;share of the whole&quot;.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Draw a bar chart on paper of something from your life: litres of milk each day this week, eggs collected, or bags sold per crop.</li>
+<li>Practice exercises handout, <strong>Set C</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc; <code>market-sales.ods</code> (Sales sheet, 12 rows, summary box in A16:B22 from Session 3). Trainer copy on USB.</li>
+<li><strong>Paper strips:</strong> the 12 sales written as 12 paper strips (one row per strip: date, crop, kg, price, total, buyer, paid). One set per group.</li>
+<li>Squared paper (or exercise book pages), coloured pens, a ruler.</li>
+<li>Handout: spreadsheet basics, sections 8-10.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Paper strips: &quot;Put the biggest sale on top.&quot; &quot;Show me only maize.&quot;</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Hands on: sort (the right way, and the wrong way on purpose).</td>
+</tr>
+<tr>
+<td>30-50 min</td>
+<td>Hands on: AutoFilter, SUBTOTAL, freeze the top row.</td>
+</tr>
+<tr>
+<td>50-75 min</td>
+<td>Hands on: charts (column, pie, line).</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Which chart for which question? Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ol>
+<li><strong>Sort:</strong> each group gets the 12 paper strips mixed up. &quot;Put the biggest money first.&quot; Then &quot;Put them back in date order.&quot; Point: each strip stays whole, like a row.</li>
+<li><strong>Tearing a row (the wrong sort):</strong> cut one strip in two (money part and the rest) and shuffle only the money parts. &quot;Now who bought what?&quot; Nobody knows.</li>
+<li><strong>Filter:</strong> &quot;Show me only maize&quot;: turn all non-maize strips face down (hidden, not thrown away). Add the visible maize totals: 9450. Turn them back up.</li>
+<li><strong>Charts:</strong> on squared paper, draw a bar for each crop. 1 square = 1000 money. Maize ≈ 9½ squares, Beans ≈ 9 squares, Tomatoes ≈ 3 squares. Draw a pie as a circle cut roughly into a big part (maize), a big part (beans), a small part (tomatoes).</li>
+<li><strong>Freeze:</strong> fold the heading row of a long paper list over the top of a book page so it stays visible as you slide the page.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>The commonest disaster is sorting one column. Teach &quot;select the whole table first&quot; again and again. Undo (<strong>Ctrl+Z</strong>) saves you if you notice at once.</li>
+<li>If the Sort dialog shows &quot;Column A, Column B&quot; instead of &quot;Date, Crop&quot;, the heading box is not ticked (Options tab).</li>
+<li>Filtered row numbers are blue in Calc. If a learner says &quot;rows are missing&quot;, look for blue numbers or arrows in the headings.</li>
+<li>Do not spend long on chart colours and styles. The point is &quot;picture of numbers&quot; and &quot;which chart for which question&quot;.</li>
+<li>Check: the pie must be from <strong>parts of one whole</strong> (crop totals). A pie of 12 separate dates makes no sense.</li>
+<li>Keep the summary box and crop table below row 14. They must not touch the table, or Calc may think they are part of it.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.4" href="../../spreadsheets/step-5/"><span>I can do this. Next: <b>Sheet tabs and links</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-3/">Back to SUM, copying and $</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

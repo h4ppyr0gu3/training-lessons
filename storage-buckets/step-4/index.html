@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private, public and share links · Storage Buckets</title>
+<meta name="description" content="Step 4 of Storage Buckets. Where photos and files live, and how to keep them safe.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../storage-buckets/">Storage Buckets</a></nav><h1>Private, public and share links</h1><p class="where">Step 4 of 7</p><ol class="squares"><li><a href="../../storage-buckets/step-1/" data-step="5.1" aria-label="Step 1: Where do files live?" title="Where do files live?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-2/" data-step="5.2" aria-label="Step 2: Buckets, objects and keys" title="Buckets, objects and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-3/" data-step="5.3" aria-label="Step 3: Run your own storage" title="Run your own storage"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-4/" data-step="5.4" aria-current="page" aria-label="Step 4: Private, public and share links" title="Private, public and share links"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-5/" data-step="5.5" aria-label="Step 5: Copies and backups" title="Copies and backups"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-6/" data-step="5.6" aria-label="Step 6: Photo in the bucket, key in the database" title="Photo in the bucket, key in the database"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-7/" data-step="5.7" aria-label="Step 7: Project and check" title="Project and check"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/5-05.jpg" width="1280" height="720" src="../../v/5-05-private-public-and-share-links.mp4" aria-label="Private, public and share links"></video>
+<figcaption><strong>Private, public and share links</strong><span>2:31 · <a href="../../v/5-05-private-public-and-share-links.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain <strong>private</strong> (the default) and <strong>public</strong>, and choose the right one for an example. (SB5)</li>
+<li>Make a <strong>share link</strong> that expires and say who can open it and for how long. (SB5)</li>
+<li>Turn on <strong>versioning</strong>, replace a file, and find the older version. (SB2, SB7)</li>
+<li>Say why we never set the whole <code>coop-photos</code> bucket to public. (SB7)</li>
+<li>Reach a <strong>shared</strong> server on the trainer&#39;s laptop from another laptop or phone (if a network is available). (SB5)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Groups at their laptops. Driver changes at each ⟳. Steps match the handout part 4.</p>
+<h3 id="a-trainer-start-a-shared-class-server-5-min">A. (Trainer) Start a shared class server, 5 min</h3>
+<p>Do this on the trainer laptop while groups start their own servers (Session 3 steps).</p>
+<ol>
+<li>Join the trainer laptop and learners&#39; devices to the same Wi-Fi or phone hotspot.</li>
+<li>Find the trainer laptop&#39;s address: Windows <code>ipconfig</code> (read <strong>IPv4 Address</strong>, e.g. <code>192.168.43.20</code>); Linux <code>hostname -I</code>.</li>
+<li>Start RustFS with <strong>your own</strong> keys (not the defaults, because others can now reach it) and listen on all network cards (<code>0.0.0.0</code>):<ul>
+<li>Windows PowerShell:<pre><code class="language-powershell">$env:RUSTFS_ACCESS_KEY = &quot;trainer-tumaini&quot;
+$env:RUSTFS_SECRET_KEY = &quot;choose-a-long-class-secret&quot;
+$env:RUSTFS_ADDRESS = &quot;0.0.0.0:9000&quot;
+$env:RUSTFS_CONSOLE_ENABLE = &quot;true&quot;
+$env:RUSTFS_CONSOLE_ADDRESS = &quot;0.0.0.0:9001&quot;
+.\rustfs.exe C:\rustfs-class
+</code></pre>
+</li>
+<li>Linux: the same with <code>export NAME=value</code> and <code>./rustfs &quot;$HOME/rustfs-class&quot;</code>.</li>
+<li>If Windows asks, click <strong>Allow</strong> for <strong>Private networks</strong> only.</li>
+</ul>
+</li>
+<li>Write on the board: <code>http://192.168.43.20:9001</code> (your address). Learners&#39; laptops and phones can now open the class console. <strong>Don&#39;t share the secret key with the class.</strong> You log in; they watch.</li>
+<li>Stop it at the end of the session (Ctrl + C). It isn&#39;t for real data.</li>
+</ol>
+<h3 id="b-private-by-default-5-min">B. Private by default (5 min)</h3>
+<ol>
+<li>On a group laptop, in the console, upload <code>2026-12-22-maize.jpg</code> to <code>farmers/M004/</code> in <code>coop-photos</code> (if not there from Session 3).</li>
+<li>Open a <strong>private/incognito window</strong> (Ctrl + Shift + N in Chrome/Edge, Ctrl + Shift + P in Firefox). Type:
+<code>http://127.0.0.1:9000/coop-photos/farmers/M004/2026-12-22-maize.jpg</code></li>
+<li>You get a message in code (XML) that says <code>&lt;Code&gt;AccessDenied&lt;/Code&gt;</code>. Good: the store is locked. No key, no photo.</li>
+</ol>
+<p>⟳</p>
+<h3 id="c-make-a-share-link-gate-pass-10-min">C. Make a share link (gate pass), 10 min</h3>
+<ol>
+<li>In the console, open <code>coop-photos</code> → <code>farmers</code> → <code>M004</code> and click the name <code>2026-12-22-maize.jpg</code>. The <strong>Object Details</strong> panel opens.</li>
+<li>Scroll down to <strong>Temporary URL Expiration</strong>. It has three boxes: <strong>Days</strong>, <strong>Hours</strong>, <strong>Minutes</strong>. Set <strong>0</strong> days, <strong>1</strong> hour, <strong>0</strong> minutes. The line under it says <strong>Total Duration: 1 Hours</strong>.</li>
+<li>Click <strong>Generate URL</strong>. A green message says <strong>URL generated successfully</strong>, and a long link appears in the box below. Click the <strong>copy</strong> icon next to it.</li>
+<li>Paste the link in the incognito window. The photo opens, with no login.</li>
+<li>Look at the link: find <code>X-Amz-Expires=3600</code> (3600 seconds = 1 hour) and <code>X-Amz-Signature=...</code> (the signature). Change one letter of the signature and press Enter: the server answers <code>SignatureDoesNotMatch</code>. The pass is forged!</li>
+<li><strong>On another laptop or phone</strong> (shared class server only): the trainer opens the class console with the network address (<code>http://192.168.43.20:9001</code>), makes a share link and sends it (e.g. over the local chat, or as a QR code). The link opens on any device on the same network, until it expires.</li>
+</ol>
+<p><strong>Where does the link point?</strong> A link from the console starts with the address you typed in the browser, for example <code>http://127.0.0.1:9001/coop-photos/...</code>. <code>127.0.0.1</code> means &quot;this same device&quot;. On a phone, &quot;this same device&quot; is the phone, which has no store! So a link made on a group laptop only opens on that laptop. A link only works where its address can be reached.</p>
+<p><strong>When does a link stop working?</strong> When it expires; when the server is stopped; and, for links made in the console, also when your console login ends (log in again and make a new link). After it expires the server answers <code>Request has expired</code>.</p>
+<p><strong>If your console has no temporary URL boxes:</strong> make the link with rclone (Session 5, part D) or Python (Session 6). Use the gate-pass cards to practise the idea.</p>
+<p>⟳</p>
+<h3 id="d-a-public-bucket-for-notices-10-min">D. A public bucket for notices, 10 min</h3>
+<p>We never make <code>coop-photos</code> public. For things everybody may see, we make a <strong>separate</strong> bucket.</p>
+<ol>
+<li><p>Create a bucket <code>coop-notices</code>.</p>
+</li>
+<li><p>Upload <code>2026-12-price-list.jpg</code> to it (leave <strong>Current Prefix</strong> empty).</p>
+</li>
+<li><p>In the incognito window open <code>http://127.0.0.1:9000/coop-notices/2026-12-price-list.jpg</code>. <strong>AccessDenied</strong>: a new bucket is private.</p>
+</li>
+<li><p>Look at the bucket&#39;s settings: <strong>Buckets</strong> → the <strong>Settings</strong> button on the <code>coop-notices</code> row (or open the bucket and click the <strong>Bucket Settings</strong> tab). Under <strong>Access &amp; Sharing</strong> you see <strong>Access Policy: Private</strong>.</p>
+</li>
+<li><p><strong>Change it to public (trainer, on the projector).</strong> In our test of RustFS 1.1.0 the settings page showed the policy but had <strong>no button to change it</strong>. If your version has one, choose <strong>Public</strong> and save. If not, the trainer runs this small program on the trainer laptop (with boto3 installed as in Session 6, part 2A):</p>
+<pre><code class="language-python"># bucket_access.py - make a bucket public (anyone can download) or private again.
+# Classroom only. Never make a bucket of people&#39;s photos public.
+import json
+import boto3
+from botocore.config import Config
+
+ENDPOINT = &quot;http://127.0.0.1:9000&quot;     # the storage server (S3 API port)
+ACCESS_KEY = &quot;rustfsadmin&quot;              # classroom only
+SECRET_KEY = &quot;rustfsadmin&quot;              # classroom only
+
+s3 = boto3.client(&quot;s3&quot;, endpoint_url=ENDPOINT,
+                  aws_access_key_id=ACCESS_KEY, aws_secret_access_key=SECRET_KEY,
+                  region_name=&quot;us-east-1&quot;,
+                  config=Config(s3={&quot;addressing_style&quot;: &quot;path&quot;}))
+
+bucket = input(&quot;Bucket name (e.g. coop-notices): &quot;).strip()
+choice = input(&quot;public or private? &quot;).strip().lower()
+
+if choice == &quot;public&quot;:
+    policy = {
+        &quot;Version&quot;: &quot;2012-10-17&quot;,
+        &quot;Statement&quot;: [{
+            &quot;Effect&quot;: &quot;Allow&quot;,
+            &quot;Principal&quot;: {&quot;AWS&quot;: [&quot;*&quot;]},
+            &quot;Action&quot;: [&quot;s3:GetObject&quot;],
+            &quot;Resource&quot;: [f&quot;arn:aws:s3:::{bucket}/*&quot;],
+        }],
+    }
+    s3.put_bucket_policy(Bucket=bucket, Policy=json.dumps(policy))
+    print(bucket, &quot;is now PUBLIC: anyone with the address can download.&quot;)
+elif choice == &quot;private&quot;:
+    s3.delete_bucket_policy(Bucket=bucket)
+    print(bucket, &quot;is now PRIVATE again.&quot;)
+else:
+    print(&quot;Type public or private. Nothing changed.&quot;)
+</code></pre>
+<p>Run it (Windows <code>py bucket_access.py</code>, Linux <code>~/coop-venv/bin/python bucket_access.py</code>) and answer <code>coop-notices</code>, then <code>public</code>. It prints:</p>
+<pre><code>coop-notices is now PUBLIC: anyone with the address can download.
+</code></pre>
+<p>On the trainer&#39;s class server, change <code>ENDPOINT</code> and the keys to the class server&#39;s own.</p>
+</li>
+<li><p>Reload the incognito window: the picture opens with no login and no expiry. The console&#39;s settings page now says <strong>Access Policy: Custom</strong>.</p>
+</li>
+<li><p>Run the program again with <code>private</code>. It prints <code>coop-notices is now PRIVATE again.</code> Reload: <strong>AccessDenied</strong>.</p>
+</li>
+</ol>
+<p><strong>Public for only one prefix (show on the projector, don&#39;t type):</strong> an advanced bucket policy can make only <code>coop-photos/public/</code> readable by everyone. The policy is written in a text format called JSON:</p>
+<pre><code class="language-json">{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Principal&quot;: {&quot;AWS&quot;: [&quot;*&quot;]},
+    &quot;Action&quot;: [&quot;s3:GetObject&quot;],
+    &quot;Resource&quot;: [&quot;arn:aws:s3:::coop-photos/public/*&quot;]
+  }]
+}
+</code></pre>
+<p>Read it aloud: &quot;<strong>Allow</strong> <strong>everyone</strong> (<code>*</code>) to <strong>get</strong> (download) objects in the bucket <code>coop-photos</code> whose key starts with <code>public/</code>.&quot; (<code>2012-10-17</code> is the version of the policy language, not today&#39;s date.) Easy to get wrong, so a separate public bucket is simpler for beginners.</p>
+<p>⟳</p>
+<h3 id="e-versioning-20-min">E. Versioning, 20 min</h3>
+<ol>
+<li>Click <strong>+ Create Bucket</strong>. Name: <code>coop-photos-v</code>. Switch <strong>Version</strong> on (the switch moves to the right). Read the line under it: once on, versioning can only be <strong>suspended</strong>, not removed. Click <strong>Create</strong>. (We use a new bucket so the old one stays as it was.)</li>
+<li>Open <code>coop-photos-v</code> → <strong>Upload File/Folder</strong> → <strong>Current Prefix</strong> <code>farmers/M004/</code> → <strong>Select File</strong> <code>storage-kit/photos/2026-12-22-maize.jpg</code> (green leaves) → <strong>Start Upload</strong>.</li>
+<li>Do it again with <code>storage-kit/photos/new/2026-12-22-maize.jpg</code> (yellow leaves), same prefix. Same key!</li>
+<li>Click the photo&#39;s name → <strong>Download</strong>: you get the <strong>yellow</strong> one (the newest).</li>
+<li>In <strong>Object Details</strong> click <strong>Versions</strong>. A box <strong>Object Versions</strong> shows <strong>Versions: 2</strong>. Each line has a long <strong>VersionID</strong> and a time. The newest is marked <strong>Current</strong>.</li>
+<li>On the older line click <strong>Download</strong>: the green leaves are back. You can also click <strong>Restore</strong> on that line to make it the newest again.</li>
+<li>Close the boxes. Click the <strong>⋮</strong> at the end of the photo&#39;s row → <strong>Delete</strong>. In the <strong>Warning</strong> box leave <strong>Delete All Versions</strong> unticked → <strong>Delete</strong>. The photo disappears from the list.</li>
+<li>Tick <strong>Show Deleted Objects</strong> above the list. The photo is back, crossed out, size <strong>0 B</strong>. That is the <strong>delete marker</strong> (a &quot;this sack was removed&quot; note). Click it → <strong>Versions</strong>: the old versions are still there.</li>
+</ol>
+<p><strong>Now in <code>coop-photos</code> (no versioning):</strong> upload the yellow picture with the same key <code>farmers/M004/2026-12-22-maize.jpg</code>. Click it → <strong>Versions</strong>: only one. The green photo is gone for ever. Discuss: &quot;Which bucket would you trust with the cooperative&#39;s records?&quot;</p>
+<p><strong>If your console has no versioning screen:</strong> see Session 5 part E (rclone <code>--s3-versions</code>), or act it out on paper (below).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Private and public:</strong></p>
+<blockquote>
+<p>&quot;Our store room is <strong>locked</strong> (private). Only people with the store keeper&#39;s key can go in. That is the <strong>default</strong> for a new bucket, and it&#39;s right for farmers&#39; photos, receipts and voice notes.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Some things we <strong>want</strong> everyone to see, like the price list on the market notice board. That is a <strong>market stall</strong> (public): anyone walking past can look. In a bucket, public means: anyone who knows the address can open it, <strong>with no password</strong>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Rule: <strong>keep it private unless you have a good reason</strong>. Never make people&#39;s photos public. Once a photo is public, anyone can copy it, and you can&#39;t take the copy back.&quot;</p>
+</blockquote>
+<p><strong>Share links (gate passes):</strong></p>
+<blockquote>
+<p>&quot;Sometimes the extension officer needs to see Peter&#39;s maize photo. Do we give her the store keeper&#39;s key? No! We give her a <strong>gate pass</strong>: a paper that says &#39;let her collect sack <code>farmers/M004/2026-12-22-maize.jpg</code>, valid until 5 o&#39;clock today&#39;. After 5 o&#39;clock, the pass is useless.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;On a computer the gate pass is a <strong>share link</strong>, also called a <strong>presigned link</strong>. It&#39;s a long web address with a secret signature in it. Anyone who has the link can open <strong>that one file</strong>, until it <strong>expires</strong>. So choose a short time and send it only to the right person.&quot;</p>
+</blockquote>
+<p><strong>Versioning:</strong></p>
+<blockquote>
+<p>&quot;What happens if someone uploads a new photo with the <strong>same key</strong>? Without versioning, the old one is gone: the new grain was poured over the old. With <strong>versioning</strong>, the store keeper keeps the old sack in the back, marked &#39;old version&#39;. We can always get it back.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Versioning uses more space, because old sacks are kept. That&#39;s a fair price for not losing things.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Private or public: Peter&#39;s crop photo?</summary><div class="answer">Private (share a link only when needed).</div></details></li><li><details class="qa"><summary>Private or public: this week&#39;s market price list?</summary><div class="answer">Public is fine (no personal data).</div></details></li><li><details class="qa"><summary>Private or public: a scanned receipt with a member&#39;s phone number?</summary><div class="answer">Private.</div></details></li><li><details class="qa"><summary>Private or public: photo of the new water point pump for the notice board?</summary><div class="answer">Public is fine if no people&#39;s faces; otherwise private.</div></details></li><li><details class="qa"><summary>&quot;Who can open a share link?&quot;</summary><div class="answer"><strong>Anyone</strong> who has the link, until it expires.</div></details></li><li><details class="qa"><summary>&quot;You uploaded a new photo with the same key. With versioning off, where is the old one?&quot;</summary><div class="answer">Gone (replaced).</div></details></li><li><details class="qa"><summary>&quot;Why not make the whole <code>coop-photos</code> bucket public?&quot;</summary><div class="answer">Then anyone who guesses or finds a key sees farmers&#39; photos. People&#39;s privacy; copies can&#39;t be taken back.</div></details></li><li><details class="qa"><summary>&quot;A link that starts with <code>http://127.0.0.1</code> doesn&#39;t work on my phone. Why?&quot;</summary><div class="answer"><code>127.0.0.1</code> (like <code>localhost</code>) means the phone itself. Use the server&#39;s network address.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Handout section 6: private or public, 6 examples (answers at the end).</li>
+<li>Think about a WhatsApp group: when you post a photo there, is it &quot;public&quot; or &quot;shared with a link&quot;? Can you take it back?</li>
+<li>Write 3 things your cooperative could make public, and 3 that must stay private.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with RustFS from Session 3</li>
+<li><strong>Trainer laptop as the class server</strong> (optional but recommended), plus a Wi-Fi router or a phone hotspot. Internet is <strong>not</strong> needed: the hotspot only joins the devices.</li>
+<li>Cards: padlock (private), market stall (public), &quot;gate pass&quot; cards with a time written on them</li>
+<li>Two versions of one picture: <code>2026-12-22-maize.jpg</code> (green leaves) and a different picture saved with the <strong>same name</strong> in a folder <code>storage-kit/photos/new/</code> (yellow leaves)</li>
+<li>A &quot;market prices&quot; poster picture: <code>storage-kit/photos/2026-12-price-list.jpg</code> (a photo of a hand-written price list; <strong>no people in it</strong>)</li>
+<li>For part D (trainer only): Python with boto3 on the trainer laptop (see Session 6, part 2A) and the program <code>bucket_access.py</code> (full text in part D), because the RustFS 1.1.0 console shows the access policy but, in our test, had no button to change it</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td><strong>Hands on:</strong> start the server, log in (review). Trainer starts the shared server.</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Private vs public: the locked store and the market stall. Card game.</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>Share links that expire (gate passes). Open one on another device.</td>
+</tr>
+<tr>
+<td>35-45 min</td>
+<td>A public bucket for notices.</td>
+</tr>
+<tr>
+<td>45-65 min</td>
+<td>Versioning: don&#39;t pour over the old sack.</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Check and homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Private/public card game (10 min):</strong> trainer reads an item; groups hold up the <strong>padlock</strong> (private) or the <strong>market stall</strong> (public). Answers in the check table below.</li>
+<li><strong>Gate pass:</strong> the store keeper writes a pass: &quot;Key: <code>farmers/M004/2026-12-22-maize.jpg</code>. Valid until 11:00.&quot; The trainer plays the store keeper who checks passes. Before 11:00: hand over the envelope. After 11:00: &quot;Pass expired.&quot; A pass with the time crossed out and rewritten: &quot;Forged, refused.&quot;</li>
+<li><strong>Versioning:</strong> put the new envelope <strong>in front</strong> of the old one with the same label, and write <code>v1</code>, <code>v2</code> on the corners. Without versioning: take the old envelope out and tear it up (use scrap paper).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Never use the default <code>rustfsadmin</code> keys on a server others can reach (part A). Teach that by doing it.</li>
+<li>The <strong>Delete All Versions</strong> box in the delete warning removes the old versions too. Tell learners to leave it unticked.</li>
+<li>Share-link lengths: a link signed by the server&#39;s keys usually can&#39;t last more than 7 days (that&#39;s the S3 rule). Short is better.</li>
+<li>A share link stops working if the server is stopped, even before it expires. The store is closed.</li>
+<li>If learners ask &quot;Can I cancel a link early?&quot;: generally no. You&#39;d change the keys that signed it, or move or delete the object. That&#39;s why we keep links short.</li>
+<li>Versioning can&#39;t be turned fully off once on, only &quot;suspended&quot;. That&#39;s why we practise in a separate bucket.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="5.4" href="../../storage-buckets/step-5/"><span>I can do this. Next: <b>Copies and backups</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../storage-buckets/step-3/">Back to Run your own storage</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

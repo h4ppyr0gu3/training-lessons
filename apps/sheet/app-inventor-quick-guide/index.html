@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Inventor: Quick Guide · Apps</title>
+<meta name="description" content="App Inventor: Quick Guide. A help page for Apps.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../apps/">Apps</a></nav><h1>App Inventor: Quick Guide</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><strong>An app is a notebook that can think.</strong></p>
+<p>Keep this sheet next to the laptop.</p>
+<hr>
+<h2 id="1-open-app-inventor">1. Open App Inventor</h2>
+<ol>
+<li>Open <strong>Chrome</strong>.</li>
+<li>Type: <strong>ai2.appinventor.mit.edu</strong></li>
+<li>Press <strong>Enter</strong>.</li>
+<li>Sign in with your <strong>group&#39;s Google account</strong>.</li>
+<li><strong>Projects → My projects</strong> to open an old app.</li>
+<li><strong>Projects → Start new project</strong> to make a new app.</li>
+</ol>
+<blockquote>
+<p>Needs <strong>internet</strong>. No internet? Work on <strong>paper</strong> first.</p>
+</blockquote>
+<hr>
+<h2 id="2-two-sides">2. Two sides</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Button (top right)</th>
+<th>It is like…</th>
+<th>What you do there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Designer</strong></td>
+<td>The <strong>shop front</strong></td>
+<td>What the app <strong>looks</strong> like</td>
+</tr>
+<tr>
+<td><strong>Blocks</strong></td>
+<td>The <strong>shopkeeper</strong></td>
+<td>What the app <strong>does</strong></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="3-the-designer">3. The Designer</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Palette</strong> (left)</td>
+<td>Parts to drag in</td>
+</tr>
+<tr>
+<td><strong>Viewer</strong> (middle)</td>
+<td>Picture of the phone</td>
+</tr>
+<tr>
+<td><strong>Components</strong> (right)</td>
+<td>List of your parts. <strong>Rename</strong> here</td>
+</tr>
+<tr>
+<td><strong>Properties</strong> (far right)</td>
+<td>Text, size, colour</td>
+</tr>
+</tbody></table>
+</div><p><strong>Always rename:</strong> <code>Button1</code> → <code>ButtonSave</code></p>
+<hr>
+<h2 id="4-the-parts-we-use">4. The parts we use</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Drawer</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Label</strong></td>
+<td>User Interface</td>
+<td>Words to read</td>
+</tr>
+<tr>
+<td><strong>TextBox</strong></td>
+<td>User Interface</td>
+<td>A box to type in</td>
+</tr>
+<tr>
+<td><strong>Button</strong></td>
+<td>User Interface</td>
+<td>Something to press</td>
+</tr>
+<tr>
+<td><strong>Spinner</strong></td>
+<td>User Interface</td>
+<td>Choose from a list</td>
+</tr>
+<tr>
+<td><strong>ListView</strong></td>
+<td>User Interface</td>
+<td>Shows a list</td>
+</tr>
+<tr>
+<td><strong>Notifier</strong></td>
+<td>User Interface</td>
+<td>Pop-up message</td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td>User Interface</td>
+<td>A picture</td>
+</tr>
+<tr>
+<td><strong>HorizontalArrangement</strong></td>
+<td>Layout</td>
+<td>Puts parts side by side</td>
+</tr>
+<tr>
+<td><strong>TextToSpeech</strong></td>
+<td>Media</td>
+<td>The phone <strong>talks</strong></td>
+</tr>
+<tr>
+<td><strong>Sound</strong> / <strong>Player</strong></td>
+<td>Media</td>
+<td>Plays a recorded sound</td>
+</tr>
+<tr>
+<td><strong>Clock</strong></td>
+<td>Sensors</td>
+<td>Date and time</td>
+</tr>
+<tr>
+<td><strong>TinyDB</strong></td>
+<td>Storage</td>
+<td><strong>Saves</strong> data on the phone</td>
+</tr>
+</tbody></table>
+</div><p>Some parts go <strong>under</strong> the phone picture (TextToSpeech, Clock, TinyDB, Notifier). That is normal. They have no picture.</p>
+<hr>
+<h2 id="5-useful-properties">5. Useful properties</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Text</strong></td>
+<td>The words shown</td>
+</tr>
+<tr>
+<td><strong>Hint</strong></td>
+<td>Grey help words inside a TextBox</td>
+</tr>
+<tr>
+<td><strong>FontSize</strong></td>
+<td>Size of words. Use <strong>20 or more</strong></td>
+</tr>
+<tr>
+<td><strong>Width → Fill parent</strong></td>
+<td>Make it as wide as the screen</td>
+</tr>
+<tr>
+<td><strong>BackgroundColor</strong></td>
+<td>Colour of a button</td>
+</tr>
+<tr>
+<td><strong>NumbersOnly</strong></td>
+<td>TextBox takes numbers only</td>
+</tr>
+<tr>
+<td><strong>MultiLine</strong></td>
+<td>TextBox takes many lines</td>
+</tr>
+<tr>
+<td><strong>ElementsFromString</strong></td>
+<td>Spinner choices: <code>Goat,Cow,Sheep</code></td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td>Picture on a button</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="6-connect-your-phone">6. Connect your phone</h2>
+<ol>
+<li>Phone and laptop on the <strong>same Wi-Fi</strong>.</li>
+<li>Laptop: <strong>Connect → AI Companion</strong>.</li>
+<li>Phone: open <strong>MIT AI2 Companion</strong>.</li>
+<li><strong>Scan QR code</strong>, or type the <strong>6 letters</strong>.</li>
+</ol>
+<p>Not working?</p>
+<ul>
+<li>Check the Wi-Fi on both.</li>
+<li>Laptop: <strong>Connect → Reset Connection</strong>. Try again.</li>
+</ul>
+<hr>
+<h2 id="7-blocks-the-magic-sentence">7. Blocks: the magic sentence</h2>
+<pre><code>WHEN  something happens
+DO    something
+</code></pre>
+<pre><code>when ButtonHello.Click
+do   call TextToSpeech1.Speak  message &quot;Hello&quot;
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Block colour</th>
+<th>Drawer</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gold / brown</td>
+<td>Click a part</td>
+<td><code>when Button1.Click</code></td>
+</tr>
+<tr>
+<td>Green</td>
+<td>Click a part</td>
+<td><code>set Label1.Text to</code></td>
+</tr>
+<tr>
+<td>Purple</td>
+<td>Click a part</td>
+<td><code>call TinyDB1.StoreValue</code></td>
+</tr>
+<tr>
+<td>Pale gold</td>
+<td>Built-in → <strong>Control</strong></td>
+<td><code>if then else</code></td>
+</tr>
+<tr>
+<td>Pink</td>
+<td>Built-in → <strong>Text</strong></td>
+<td><code>&quot; &quot;</code>, <code>join</code>, <code>is empty</code>, <code>trim</code></td>
+</tr>
+<tr>
+<td>Light blue</td>
+<td>Built-in → <strong>Lists</strong></td>
+<td><code>create empty list</code>, <code>add items to list</code></td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>Built-in → <strong>Variables</strong></td>
+<td><code>initialize global</code>, <code>get</code>, <code>set</code></td>
+</tr>
+<tr>
+<td>Purple</td>
+<td>Built-in → <strong>Procedures</strong></td>
+<td><code>to refreshList do</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Tips</strong></p>
+<ul>
+<li>Blocks snap like puzzle pieces.</li>
+<li>Blue <strong>gear</strong> on a block = add more slots.</li>
+<li><strong>Ctrl + Z</strong> = undo.</li>
+<li>Delete a block: drag it to the <strong>bin</strong>.</li>
+</ul>
+<hr>
+<h2 id="8-save-data-tinydb">8. Save data (TinyDB)</h2>
+<p><strong>Put in the box:</strong></p>
+<pre><code>call TinyDB1.StoreValue
+     tag          &quot;animals&quot;
+     valueToStore  get global animals
+</code></pre>
+<p><strong>Take out of the box when the app opens:</strong></p>
+<pre><code>when Screen1.Initialize
+do  set global animals to call TinyDB1.GetValue
+         tag                &quot;animals&quot;
+         valueIfTagNotThere  create empty list
+</code></pre>
+<blockquote>
+<p>The <strong>tag</strong> must be spelled the <strong>same</strong> every time. <code>animals</code> is not <code>Animals</code>.</p>
+</blockquote>
+<hr>
+<h2 id="9-keep-your-work-safe">9. Keep your work safe</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Do this</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Back up the project (<strong>.aia</strong>)</td>
+<td><strong>Projects → Export selected project (.aia) to my computer</strong></td>
+</tr>
+<tr>
+<td>Open a backup</td>
+<td><strong>Projects → Import project (.aia) from my computer</strong></td>
+</tr>
+<tr>
+<td>Set app name, icon, version</td>
+<td><strong>Project Properties</strong> button (older versions: Screen1&#39;s Properties)</td>
+</tr>
+<tr>
+<td>Make the app file (<strong>.apk</strong>)</td>
+<td><strong>Build → Android App (.apk)</strong></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>.aia</strong> = the recipe. <strong>.apk</strong> = the cooked food. <strong>Keep the recipe!</strong></p>
+</blockquote>
+<hr>
+<h2 id="10-practice">10. Practice</h2>
+<ol>
+<li>Make a new project called <code>Practice</code>.</li>
+<li>Add a <strong>Button</strong> and a <strong>Label</strong>. Rename them <code>ButtonCount</code> and <code>LabelCount</code>.</li>
+<li>Make the button add 1 each time:</li>
+</ol>
+<pre><code>initialize global count to 0
+
+when ButtonCount.Click
+do  set global count to  get global count + 1
+    set LabelCount.Text to  get global count
+</code></pre>
+<p>(<code>0</code> and <code>+</code> are in Built-in → <strong>Math</strong>.)</p>
+<ol start="4">
+<li>Press the button 5 times. Does it say <strong>5</strong>?</li>
+<li>Make the phone <strong>say</strong> the number too.</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

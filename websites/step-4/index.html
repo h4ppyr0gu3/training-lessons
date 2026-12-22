@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS: the paint · How Websites Work</title>
+<meta name="description" content="Step 4 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>CSS: the paint</h1><p class="where">Step 4 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-current="page" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-04.jpg" width="1280" height="720" src="../../v/8-04-css-the-paint.mp4" aria-label="CSS: the paint"></video>
+<figcaption><strong>CSS: the paint</strong><span>2:59 · <a href="../../v/8-04-css-the-paint.mp4" download>Download, 3.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain CSS as the <strong>paint and decoration</strong> of the house. (WB4)</li>
+<li>Link a <code>style.css</code> file to <code>index.html</code>. (WB4)</li>
+<li>Write a CSS rule: <strong>who</strong> <code>{ what: how; }</code>. (WB4)</li>
+<li>Change colours, font size, spacing and borders. (WB4)</li>
+<li>Use a <strong>class</strong> to paint one thing differently. (WB4)</li>
+<li>Make the page fit a phone screen (viewport line, <code>max-width</code>, pictures that shrink, a table that can scroll). (WB4)</li>
+<li>Change CSS live in the developer tools and test a phone-size screen. (WB4, WB6)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: Driver, Navigator, Checker. Swap after each part.</p>
+<p><strong>Hands-on 1: Make the paint file</strong></p>
+<ol>
+<li>In the <code>farm-site</code> folder, make a new file <code>style.css</code> (VS Code: File → New File; Notepad: Save as type <strong>All files</strong>).</li>
+<li>Type:</li>
+</ol>
+<pre><code class="language-css">body {
+  background-color: #fdf8ec;
+}
+</code></pre>
+<ol start="3">
+<li>In <code>index.html</code>, inside <code>&lt;head&gt;</code>, under the <code>&lt;title&gt;</code> line, add the link:</li>
+</ol>
+<pre><code class="language-html">  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+</code></pre>
+<ol start="4">
+<li>Save <strong>both</strong> files. Switch, refresh. The background turns a soft cream colour.</li>
+</ol>
+<blockquote>
+<p>&quot;<code>#fdf8ec</code> is a colour code. The <code>#</code> and 6 signs say how much red, green and blue to mix. You can also write simple names: <code>white</code>, <code>green</code>, <code>yellow</code>. The cheat sheet has some colour codes.&quot;</p>
+</blockquote>
+<p>If nothing changes: check the file is really <code>style.css</code> (not <code>style.css.txt</code>), it is in the same folder as <code>index.html</code>, and the <code>&lt;link&gt;</code> line is inside <code>&lt;head&gt;</code>.</p>
+<p><strong>Hands-on 2: Name the rooms, then paint them</strong></p>
+<p>First, give the big parts of the page names. In <code>index.html</code>:</p>
+<ol>
+<li>Wrap the <code>&lt;h1&gt;</code> and the first paragraph in a <code>&lt;header&gt;</code>:</li>
+</ol>
+<pre><code class="language-html">  &lt;header&gt;
+    &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+    &lt;p&gt;Fresh food from our village farms.&lt;/p&gt;
+  &lt;/header&gt;
+</code></pre>
+<ol start="2">
+<li>Put <code>&lt;main&gt;</code> right after <code>&lt;/header&gt;</code>, and <code>&lt;/main&gt;</code> just before <code>&lt;/body&gt;</code>. Everything else goes inside <code>main</code>.</li>
+<li>After <code>&lt;/main&gt;</code>, add a footer:</li>
+</ol>
+<pre><code class="language-html">  &lt;footer&gt;
+    &lt;p&gt;Tumaini Farmers Co-op&lt;/p&gt;
+  &lt;/footer&gt;
+</code></pre>
+<ol start="4">
+<li>On the &quot;Example prices&quot; paragraph add a class: <code>&lt;p class=&quot;note&quot;&gt;Example prices only. Use your local prices.&lt;/p&gt;</code></li>
+<li>Remove <code>border=&quot;1&quot;</code> from the <code>&lt;table&gt;</code> tag. Then put the table inside a box so that it can slide on small phones:</li>
+</ol>
+<pre><code class="language-html">    &lt;div class=&quot;table-box&quot;&gt;
+      &lt;table&gt;
+        ...the rows stay the same...
+      &lt;/table&gt;
+    &lt;/div&gt;
+</code></pre>
+<blockquote>
+<p>&quot;<code>header</code>, <code>main</code> and <code>footer</code> are like the veranda, the main house and the back yard. <code>div</code> is a plain box with no special meaning; we use it to hold the table.&quot;</p>
+</blockquote>
+<p>Now replace everything in <code>style.css</code> with this, <strong>one rule at a time</strong>. After each rule: save, switch, refresh, and say what changed.</p>
+<pre><code class="language-css">/* Tumaini Farmers Co-op: paint and decoration */
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222222;
+  background-color: #fdf8ec;
+  margin: 0;
+}
+
+header {
+  background-color: #2e7d32;
+  color: white;
+  padding: 16px;
+  text-align: center;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h2 {
+  color: #2e7d32;
+  border-bottom: 2px solid #f9a825;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.note {
+  font-style: italic;
+  color: #555555;
+}
+
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #999999;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #f9a825;
+}
+
+a {
+  color: #1565c0;
+}
+
+footer {
+  background-color: #333333;
+  color: white;
+  text-align: center;
+  padding: 8px;
+}
+</code></pre>
+<p>What each new word means (say it as you go):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>CSS</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/* ... */</code></td>
+<td>A note for people. The browser ignores it</td>
+</tr>
+<tr>
+<td><code>font-family</code></td>
+<td>The letter style. Arial is easy to read</td>
+</tr>
+<tr>
+<td><code>font-size: 18px</code></td>
+<td>Letter size. 18 is good for phones and for older eyes</td>
+</tr>
+<tr>
+<td><code>line-height: 1.5</code></td>
+<td>Space between lines, so text is not squashed</td>
+</tr>
+<tr>
+<td><code>padding</code></td>
+<td>Space <strong>inside</strong> the box, between the wall and the things in the room</td>
+</tr>
+<tr>
+<td><code>margin</code></td>
+<td>Space <strong>outside</strong> the box, between this house and the next</td>
+</tr>
+<tr>
+<td><code>margin: 0 auto</code></td>
+<td>No space top and bottom; equal space left and right, so the box sits in the middle</td>
+</tr>
+<tr>
+<td><code>max-width: 700px</code></td>
+<td>On a wide laptop screen, the text does not stretch too wide to read</td>
+</tr>
+<tr>
+<td><code>border-bottom</code></td>
+<td>A line under the heading: thickness, style, colour</td>
+</tr>
+<tr>
+<td><code>border-radius</code></td>
+<td>Round corners</td>
+</tr>
+<tr>
+<td><code>border-collapse: collapse</code></td>
+<td>Table lines join into one line, not double lines</td>
+</tr>
+<tr>
+<td><code>th, td</code></td>
+<td>The same rule for both: a comma means &quot;and&quot;</td>
+</tr>
+</tbody></table>
+</div><p><strong>Hands-on 3: Fit a phone screen</strong></p>
+<ol>
+<li>In <code>index.html</code>, inside <code>&lt;head&gt;</code>, under the <code>&lt;meta charset&gt;</code> line, add:</li>
+</ol>
+<pre><code class="language-html">  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+</code></pre>
+<blockquote>
+<p>&quot;Without this line, a phone pretends to be a wide computer screen and shows everything tiny. This line says: &#39;use the real width of the phone&#39;.&quot;</p>
+</blockquote>
+<ol start="2">
+<li>Save, refresh. In the browser press <strong>F12</strong>, then press <strong>Ctrl+Shift+M</strong> (Chrome, Edge and Firefox). The page shows at phone size. (Or click the small phone-and-tablet icon at the top of the panel.)</li>
+<li>At the top, choose a phone size, or drag the edge to make it narrow.</li>
+<li>Check: the picture gets smaller to fit (<code>max-width: 100%</code>). The text wraps. The table fits, or slides sideways inside its box.</li>
+<li>Test: in <code>style.css</code>, delete <code>max-width: 100%;</code> from <code>img</code>. Save, refresh. The picture sticks out on the phone. Put it back.</li>
+<li>Press <strong>Ctrl+Shift+M</strong> again to go back to normal size.</li>
+</ol>
+<p>We will open the page on a real phone in session 7, when we use a web server.</p>
+<p><strong>Hands-on 4: Paint live with the developer tools</strong></p>
+<ol>
+<li>Right-click the green header → <strong>Inspect</strong>.</li>
+<li>In the panel, find the <strong>Styles</strong> area (Chrome/Edge) or <strong>Rules</strong> (Firefox). You see <code>header { background-color: #2e7d32; ... }</code>.</li>
+<li>Click on the colour value and type <code>purple</code>. Press Enter. The header changes at once.</li>
+<li>Click the small coloured square next to a colour: a colour picker opens. Try colours.</li>
+<li>Refresh. It goes back. &quot;The developer tools are for <strong>trying</strong>. When you like a colour, write it in <code>style.css</code> and save.&quot;</li>
+</ol>
+<p>Each group now chooses its <strong>own</strong> colours and writes them in <code>style.css</code>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Two houses in the village are built exactly the same: same walls, same rooms. One is painted green with a yellow door. The other is plain grey. Same HTML, different CSS.</p>
+<p>CSS means <strong>Cascading Style Sheets</strong>. Forget the long name. Remember: <strong>CSS = paint and decoration.</strong> We keep the paint in its own file, <code>style.css</code>, like keeping the paint tins in the store, not mixed with the bricks. Then one paint file can decorate all the pages of the site.&quot;</p>
+</blockquote>
+<p><strong>The CSS rule</strong> (write on the flip chart):</p>
+<pre><code class="language-css">h1 {
+  color: green;
+}
+</code></pre>
+<blockquote>
+<p>&quot;Every CSS rule says three things:</p>
+<ul>
+<li><strong>Who</strong> to paint: <code>h1</code>, all the big headings. This part is called the <strong>selector</strong>.</li>
+<li><strong>What</strong> to change: <code>color</code>.</li>
+<li><strong>How</strong>: <code>green</code>.</li>
+</ul>
+<p>The curly brackets <code>{ }</code> are like a basket that holds the instructions. Each instruction ends with a semicolon <code>;</code> like a full stop. If you forget the <code>;</code>, the next line breaks. Note: CSS uses the American spelling <code>color</code>, without a <code>u</code>. <code>colour</code> will not work.&quot;</p>
+</blockquote>
+<p><strong>Classes:</strong></p>
+<blockquote>
+<p>&quot;Sometimes you want to paint only <strong>one</strong> paragraph, not all of them. Give it a name tag: <code>&lt;p class=&quot;note&quot;&gt;</code>. In CSS, a name tag starts with a dot: <code>.note { ... }</code>. It is like painting only the doors that have a red ribbon.&quot;</p>
+</blockquote>
+<p><strong>Phones:</strong></p>
+<blockquote>
+<p>&quot;Most people in the village will open your page on a <strong>phone</strong>, not a laptop. A phone screen is narrow. If the page is too wide, people must pinch and slide sideways, and they give up. We add three things: a line that tells the phone &#39;use your real width&#39;, a rule that pictures may never be wider than the screen, and a box that lets a wide table slide sideways on its own.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>In the house picture, what is CSS?</summary><div class="answer"><p>Paint and decoration: colours, sizes and spaces.</p>
+</div></details></li><li><details class="qa"><summary>In <code>h2 { color: green; }</code>, which part says who, what and how?</summary><div class="answer"><p>Who: <code>h2</code>. What: <code>color</code>. How: <code>green</code>.</p>
+</div></details></li><li><details class="qa"><summary>What is wrong here: <code>h1 { colour: red }</code>?</summary><div class="answer"><p>CSS spells it <code>color</code>. (Also add <code>;</code> after <code>red</code>, as good habit.)</p>
+</div></details></li><li><details class="qa"><summary>What is the difference between padding and margin?</summary><div class="answer"><p>Padding is space inside the box. Margin is space outside the box.</p>
+</div></details></li><li><details class="qa"><summary>How do you paint only one paragraph?</summary><div class="answer"><p>Give it a class, <code>&lt;p class=&quot;note&quot;&gt;</code>, and in CSS write <code>.note { ... }</code> with a dot.</p>
+</div></details></li><li><details class="qa"><summary>Name two things that help a page fit a phone.</summary><div class="answer"><p>The viewport <code>&lt;meta&gt;</code> line; <code>img { max-width: 100%; }</code>; a table in a box with <code>overflow-x: auto</code>; <code>max-width</code> on <code>main</code>.</p>
+</div></details></li><li><details class="qa"><summary>You changed the colour in the developer tools. Is it saved?</summary><div class="answer"><p>No. Refresh and it is gone. Write it in <code>style.css</code> and save.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Choose 3 colours for your own page (for example the colours of your co-op, church or school). Find their codes in the cheat sheet or by using the colour picker in the developer tools.</li>
+<li>Make the <code>eggs.html</code> page use the same paint: add the same <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code> line in its <code>&lt;head&gt;</code>. One paint file, two pages.</li>
+<li>Look at 3 websites on your phone. Which ones are easy to read on the small screen? Why? (Big letters? One column? Pictures that fit?)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with each group&#39;s <code>farm-site</code> folder from session 3.</li>
+<li>Printed <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a> (session 4 checkpoint).</li>
+<li>Colour cards or crayons: green, yellow, white, dark grey (for the fallback).</li>
+<li>Flip chart: the CSS rule drawing (see Trainer script).</li>
+<li>A phone, to compare a page that does and does not fit a small screen (trainer&#39;s).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: same house, new paint</td>
+</tr>
+<tr>
+<td>8-20 min</td>
+<td>Hands-on 1: make <code>style.css</code>, link it, paint the background</td>
+</tr>
+<tr>
+<td>20-30 min</td>
+<td>Trainer explains rules: who, what, how</td>
+</tr>
+<tr>
+<td>30-55 min</td>
+<td>Hands-on 2: header, main, footer; colours, fonts, table lines, a class</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Hands-on 3: fit a phone screen; device toolbar</td>
+</tr>
+<tr>
+<td>70-78 min</td>
+<td>Hands-on 4: play with CSS live in the developer tools</td>
+</tr>
+<tr>
+<td>78-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework, USB backup</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><ol>
+<li>Use the paper page (poster) from session 3, or draw the plain page again in pencil only.</li>
+<li>On a separate card, the group writes its CSS rules by hand, for example:<pre><code>header { background-color: green; color: white; }
+h2 { color: green; }
+th { background-color: yellow; }
+</code></pre>
+</li>
+<li>Swap cards with another group. Each group must <strong>paint the other group&#39;s poster</strong> with crayons, following the card <strong>exactly</strong>. If the card says <code>colour</code> (wrong spelling) or forgets a <code>}</code>, the painter must refuse to paint that part, like the browser does.</li>
+<li>Phone test on paper: fold the poster in half lengthways (a narrow phone). What no longer fits? Which CSS from Hands-on 3 would fix it?</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Add CSS <strong>one rule at a time</strong> with <em>save, switch, refresh</em>. If learners paste everything at once, they cannot see what each rule does, and one missing <code>}</code> breaks everything after it.</li>
+<li>Colour blindness and low vision: keep dark text on a light background (or light on dark). Avoid red text on green.</li>
+<li>Learners who finish early: try <code>font-family: Georgia, serif;</code>, change <code>border-radius</code> on the header, or make the footer a different colour. The cheat sheet lists more properties.</li>
+<li>If the table goes off the screen on phones even with <code>overflow-x: auto</code>, check the <code>&lt;div class=&quot;table-box&quot;&gt;</code> really wraps the table and both tags are closed.</li>
+<li>Compare with the session 4 checkpoint on the build card if a group&#39;s page looks very different.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.4" href="../../websites/step-5/"><span>I can do this. Next: <b>JavaScript: a calculator</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-3/">Back to Lists, pictures, links, tables</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

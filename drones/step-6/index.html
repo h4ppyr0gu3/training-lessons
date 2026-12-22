@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program a flight · Drones</title>
+<meta name="description" content="Step 6 of Drones. Fly safely, program a flight, and know the parts.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../drones/">Drones</a></nav><h1>Program a flight</h1><p class="where">Step 6 of 9</p><ol class="squares"><li><a href="../../drones/step-1/" data-step="12.1" aria-label="Step 1: Safety and the law" title="Safety and the law"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-2/" data-step="12.2" aria-label="Step 2: Battery safety" title="Battery safety"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-3/" data-step="12.3" aria-label="Step 3: How a drone flies" title="How a drone flies"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-4/" data-step="12.4" aria-label="Step 4: The controls" title="The controls"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-5/" data-step="12.5" aria-label="Step 5: First flights" title="First flights"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-6/" data-step="12.6" aria-current="page" aria-label="Step 6: Program a flight" title="Program a flight"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-7/" data-step="12.7" aria-label="Step 7: Building a kit" title="Building a kit"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-8/" data-step="12.8" aria-label="Step 8: FPV and other drones" title="FPV and other drones"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-9/" data-step="12.9" aria-label="Step 9: Drones at work" title="Drones at work"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/12-08.jpg" width="1280" height="720" src="../../v/12-08-programming-a-drone.mp4" aria-label="Programming a drone"></video>
+<figcaption><strong>Programming a drone</strong><span>3:24 · <a href="../../v/12-08-programming-a-drone.mp4" download>Download, 4.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Connect a laptop to the drone&#39;s Wi-Fi and run a Python program that uses the <code>djitellopy</code> library, from the terminal.</li>
+<li> Read <strong>telemetry</strong> (battery, height) in code, and not fly if the battery is below 50%.</li>
+<li> Write a function <code>fly_square(side_cm)</code>, and use <code>try</code> / <code>finally</code> so the program always sends the command to land.</li>
+<li> Explain each line of their program in their own words.</li>
+<li> Do the pre-flight checklist and the logbook for a code flight, and read the logbook as a CSV file with Python.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Starter program 1: battery check (no flying)</h3><p>Save as <code>battery.py</code> in the <code>drone-code</code> folder:</p>
+<pre><code class="language-python">from djitellopy import Tello
+
+tello = Tello()          # make a drone object
+tello.connect()          # open the link over Wi-Fi
+
+battery = tello.get_battery()
+print(&quot;Battery:&quot;, battery, &quot;%&quot;)
+print(&quot;Height:&quot;, tello.get_height(), &quot;cm&quot;)
+</code></pre>
+<p>Steps:</p>
+<ol>
+<li>Turn on the drone. On the laptop, join the Wi-Fi <code>TELLO-xxxxxx</code>.</li>
+<li>Open the terminal (as in Programming session 6). Go into the folder: <code>cd programs</code>, then <code>cd drone-code</code>. Check with <code>ls</code> (Windows: <code>dir</code>) that you see <code>battery.py</code>.</li>
+<li>Run it: <code>python battery.py</code> (Linux: <code>python3 battery.py</code>; Windows, if <code>python</code> does not work: <code>py battery.py</code>). Thonny&#39;s green <strong>Run</strong> button works too.</li>
+<li>You should see your battery and height on the last lines, for example:</li>
+</ol>
+<pre><code>[INFO] tello.py - 129 - Tello instance was initialized. Host: &#39;192.168.10.1&#39;. Port: &#39;8889&#39;.
+[INFO] tello.py - 438 - Send command: &#39;command&#39;
+[INFO] tello.py - 462 - Response command: &#39;ok&#39;
+Battery: 87 %
+Height: 0 cm
+</code></pre>
+<blockquote>
+<p>&quot;The lines that start with <code>[INFO]</code> come from the library: &#39;I sent this, the drone said ok.&#39; They are normal. Our own <code>print</code> lines come last. The height is 0 because the drone is on the ground.&quot; (The numbers after <code>tello.py</code> can be different on your laptop.)</p>
+</blockquote>
+<ol start="5">
+<li>If it waits about 20 seconds and then ends with a red error like <code>Command &#39;command&#39; was unsuccessful for 4 tries</code>, check: Wi-Fi joined? Drone on? Another phone or laptop already connected to it? (Only one at a time.) Then press <strong>↑</strong> and <strong>Enter</strong> to run it again.</li>
+</ol>
+<h3>Starter program 2: square mission</h3><p>Save as <code>square.py</code>:</p>
+<pre><code class="language-python">from djitellopy import Tello
+
+
+def fly_square(side_cm):
+    for side in range(4):
+        tello.move_forward(side_cm)
+        tello.rotate_clockwise(90)
+        print(&quot;Height:&quot;, tello.get_height(), &quot;cm&quot;)
+
+
+tello = Tello()
+tello.connect()
+
+battery = tello.get_battery()
+print(&quot;Battery:&quot;, battery, &quot;%&quot;)
+
+if battery &lt; 50:
+    print(&quot;Below 50 %. Not flying.&quot;)
+else:
+    try:
+        tello.takeoff()
+        fly_square(50)
+    finally:
+        tello.land()
+        print(&quot;Landed&quot;)
+</code></pre>
+<p>With 87% the program&#39;s own lines are below (the <code>[INFO]</code> lines come in between). The height is an example: your drone will show its own numbers.</p>
+<pre><code>Battery: 87 %
+Height: 80 cm
+Height: 80 cm
+Height: 80 cm
+Height: 80 cm
+Landed
+</code></pre>
+<p>With 20% it prints this, and the drone stays on the ground:</p>
+<pre><code>Battery: 20 %
+Below 50 %. Not flying.
+</code></pre>
+<blockquote>
+<p>50% to start and 30% to be on the ground are our class rules, to keep a safe margin. You can choose higher numbers, never lower. They are not numbers from the manufacturer.</p>
+</blockquote>
+<p><strong>Line by line (say it, learners repeat it in their own language):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>from djitellopy import Tello</code></td>
+<td>Import <code>Tello</code> from the library</td>
+</tr>
+<tr>
+<td><code>def fly_square(side_cm):</code></td>
+<td>Define a function with one value, the side in cm</td>
+</tr>
+<tr>
+<td><code>for side in range(4):</code></td>
+<td>Repeat 4 times (4 sides of the square)</td>
+</tr>
+<tr>
+<td><code>tello.move_forward(side_cm)</code></td>
+<td>Fly forward; wait for <code>ok</code></td>
+</tr>
+<tr>
+<td><code>tello.rotate_clockwise(90)</code></td>
+<td>Turn right a quarter turn</td>
+</tr>
+<tr>
+<td><code>tello.get_height()</code></td>
+<td>Telemetry: height in cm</td>
+</tr>
+<tr>
+<td><code>tello = Tello()</code></td>
+<td>Make a drone object called <code>tello</code></td>
+</tr>
+<tr>
+<td><code>tello.connect()</code></td>
+<td>Open the link to the drone over Wi-Fi</td>
+</tr>
+<tr>
+<td><code>tello.get_battery()</code></td>
+<td>Telemetry: battery in percent</td>
+</tr>
+<tr>
+<td><code>if battery &lt; 50:</code></td>
+<td>Below 50%: no-go</td>
+</tr>
+<tr>
+<td><code>try:</code></td>
+<td>Run these lines, and be ready for an error</td>
+</tr>
+<tr>
+<td><code>tello.takeoff()</code></td>
+<td>Go up and hover</td>
+</tr>
+<tr>
+<td><code>fly_square(50)</code></td>
+<td>Call the function: now it flies, 50 cm sides</td>
+</tr>
+<tr>
+<td><code>finally:</code></td>
+<td>Run these lines at the end, <strong>even after an error or Ctrl + C</strong></td>
+</tr>
+<tr>
+<td><code>tello.land()</code></td>
+<td>Send the command to land</td>
+</tr>
+</tbody></table>
+</div><p><strong>Why <code>try</code> / <code>finally</code>?</strong> Without it, an error or Ctrl + C ends the program and nobody sends <code>land</code>. The drone stays in the air. With it, the program sends <code>land</code> before it stops.</p>
+<h3>Hands-on steps (flying)</h3><ol>
+<li><strong>Finger test on the floor</strong>: walk the path with a paper drone while one person reads the code aloud.</li>
+<li><strong>Pre-flight checklist</strong> (handout), read aloud. The battery line in the code is part of the checklist, not instead of it.</li>
+<li>Drone in the middle of the tape square, back to the pilot. Everyone behind the laptop.</li>
+<li>Spotter: &quot;Area clear.&quot; Pilot types <code>python square.py</code> in the terminal and presses <strong>Enter</strong>.</li>
+<li>Keep a hand near the keyboard. <strong>If something goes wrong</strong>, the spotter shouts &quot;LAND&quot; and the pilot presses <strong>Ctrl + C</strong> once (as learned in Programming session 6). The square stops, and <code>finally</code> sends <code>land()</code>. Wait: do not press Ctrl + C again. Never grab near the props.</li>
+<li>Watch the battery. Be on the ground by 30%.</li>
+<li>After landing, logbook entry: write <code>Square 50 cm</code> in <code>task</code>.</li>
+</ol>
+<p>After Ctrl + C a long message appears that ends in <code>KeyboardInterrupt</code>. That is normal: Python reports why it stopped.</p>
+<blockquote>
+<p><strong>Trainer: test your emergency plan before class.</strong> Press Ctrl + C in the middle of a side, low, over a mat, and see how <em>your</em> drone reacts: it may finish the move first. <code>finally</code> cannot help if the laptop loses power, the terminal window is closed, or the Wi-Fi link breaks. A Tello that gets no commands for about 15 seconds lands by itself; other drones may behave differently. In the Tello app you can also press <strong>Land</strong>, but only if the phone is the device connected, so for code flights the laptop is the controller.</p>
+</blockquote>
+<h3>Challenges (choose one per group)</h3><p>Do the finger test again after every change. Check that the area is big enough.</p>
+<p><strong>1. Change one number.</strong> Fly <code>fly_square(80)</code>. How far does the drone travel? (4 × 80 = 320 cm.)</p>
+<p><strong>2. Inspection line.</strong> Fly forward 100 cm, turn 180°, fly back 100 cm, land. This is how a drone inspects a wall or a power line: out and back.
+Hint: <code>tello.rotate_clockwise(180)</code></p>
+<p><strong>3. Rectangle.</strong> Add <code>import time</code> as the first line, and add this function under <code>fly_square</code>. Then call <code>fly_rectangle(100, 50)</code> inside <code>try</code>, in place of <code>fly_square(50)</code>.</p>
+<pre><code class="language-python">def fly_rectangle(long_cm, short_cm):
+    for lap in range(2):
+        tello.move_forward(long_cm)
+        time.sleep(2)
+        tello.rotate_clockwise(90)
+        tello.move_forward(short_cm)
+        time.sleep(2)
+        tello.rotate_clockwise(90)
+</code></pre>
+<p>Why <code>range(2)</code>? Each time round the loop flies one long side and one short side, so two times round makes the whole rectangle: 2 × (100 + 50) = 300 cm. Keep pauses short: a Tello with no command for about 15 seconds lands by itself.</p>
+<p><strong>4. Reserve check.</strong> Put these lines at the start of the loop in <code>fly_square</code>, before <code>move_forward</code>. <code>return</code> leaves the function, and then <code>finally</code> lands the drone.</p>
+<pre><code class="language-python">        if tello.get_battery() &lt;= 30:
+            print(&quot;Reserve reached&quot;)
+            return
+</code></pre>
+<h3>The logbook as data (10 min, no drone needed)</h3><blockquote>
+<p>&quot;One flight is one row. Many rows can answer a question: is battery B2 getting weak?&quot;</p>
+</blockquote>
+<p>The file <code>logbook.csv</code> uses the same ten columns as the handout. Example data for class:</p>
+<pre><code>date,pilot,spotter,drone,battery,place,start_time,minutes,task,notes
+2026-01-14,Amina,Joseph,Tello 1,B1,Classroom,10:05,9.1,Hover test,None
+2026-01-14,Joseph,Amina,Tello 1,B2,Classroom,10:30,9.0,Hover test,None
+2026-02-11,Amina,Joseph,Tello 1,B1,Classroom,10:05,9.0,Hover test,None
+2026-02-11,Joseph,Amina,Tello 1,B2,Classroom,10:25,8.4,Hover test,None
+2026-03-11,Amina,Joseph,Tello 1,B1,Classroom,10:10,9.0,Hover test,None
+2026-03-11,Joseph,Amina,Tello 1,B2,Classroom,10:30,7.5,Hover test,None
+2026-03-12,Amina,Joseph,Tello 1,B2,Classroom,10:15,4,Square 50 cm,Drifted; added mat
+2026-04-15,Amina,Joseph,Tello 1,B1,Classroom,10:05,8.9,Hover test,None
+2026-04-15,Joseph,Amina,Tello 1,B2,Classroom,10:25,6.3,Hover test,Low battery early
+</code></pre>
+<p>Every <code>Hover test</code> is the same: hover from 100% down to 30%, then land. Only the same test can be compared.</p>
+<ol>
+<li>Each group types its own flight from today as a new last line.</li>
+<li>Save this as <code>battery_report.py</code> in the same folder:</li>
+</ol>
+<pre><code class="language-python">import csv
+
+with open(&quot;logbook.csv&quot;, newline=&quot;&quot;) as f:
+    rows = list(csv.DictReader(f))
+
+times = []
+for row in rows:
+    if row[&quot;battery&quot;] == &quot;B2&quot;:
+        if row[&quot;task&quot;] == &quot;Hover test&quot;:
+            times.append(float(row[&quot;minutes&quot;]))
+            print(row[&quot;date&quot;], row[&quot;minutes&quot;], &quot;min&quot;)
+
+drop = (times[0] - times[-1]) / times[0] * 100
+print(&quot;Drop:&quot;, round(drop), &quot;%&quot;)
+</code></pre>
+<ol start="3">
+<li>Run <code>python battery_report.py</code>. The output from the example data:</li>
+</ol>
+<pre><code>2026-01-14 9.0 min
+2026-02-11 8.4 min
+2026-03-11 7.5 min
+2026-04-15 6.3 min
+Drop: 30 %
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>csv.DictReader(f)</code></td>
+<td>Reads each line as a row with named values: <code>row[&quot;battery&quot;]</code></td>
+</tr>
+<tr>
+<td><code>float(row[&quot;minutes&quot;])</code></td>
+<td>A CSV holds text; <code>float</code> makes a number</td>
+</tr>
+<tr>
+<td><code>times[0]</code>, <code>times[-1]</code></td>
+<td>The first and the last item in the list</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;9.0 minutes in January, 6.3 in April. (9.0 − 6.3) ÷ 9.0 × 100 = 30 percent. Our class rule: 20 percent or more, stop using the battery and tell the trainer.&quot;</p>
+</blockquote>
+<p>Ask: &quot;Why is the 4-minute flight not in the list?&quot; (It was a square, not a hover test.) Change <code>&quot;B2&quot;</code> to <code>&quot;B1&quot;</code> and run again: <code>Drop: 2 %</code>. B1 is healthy.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening:</strong></p>
+<blockquote>
+<p>&quot;Last time we used blocks. Today we write the same mission in Python. In Python we can do more: read data from the drone, make decisions with <code>if</code>, and handle errors. You already know Python and the terminal from Programming.&quot;</p>
+</blockquote>
+<p><strong>The library:</strong></p>
+<blockquote>
+<p>&quot;<code>djitellopy</code> is a <strong>library</strong>: code that other people wrote and shared. You have imported libraries before, like <code>csv</code>. This one sends commands to the Tello over Wi-Fi and waits for the answers.&quot;</p>
+</blockquote>
+<p><strong>Client and server:</strong></p>
+<blockquote>
+<p>&quot;Remember client and server from the Internet topic. Here the laptop is the client and the drone is the server. We send <code>takeoff</code>, the drone answers <code>ok</code>.&quot;</p>
+</blockquote>
+<p><strong>Telemetry:</strong></p>
+<blockquote>
+<p>&quot;The drone also sends data about itself many times a second: battery, height, tilt. This is called <strong>telemetry</strong>. <code>get_battery()</code> gives the battery in percent. <code>get_height()</code> gives the height in centimetres.&quot;</p>
+</blockquote>
+<p><strong>Function:</strong></p>
+<blockquote>
+<p>&quot;<code>def</code> gives a group of lines a name. That is a <strong>function</strong>. The name in brackets, <code>side_cm</code>, is a value we pass in. Nothing flies when Python reads the <code>def</code> lines. The drone moves only when we <strong>call</strong> the function: <code>fly_square(50)</code>.&quot;</p>
+</blockquote>
+<p><strong>Units:</strong></p>
+<blockquote>
+<p>&quot;The drone measures distance in <strong>centimetres</strong>. <code>move_forward(50)</code> means 50 cm, half a metre. The Tello will only take a move between <strong>20 and 500</strong> cm, in whole numbers. Turns are in <strong>degrees</strong>: 90 is a quarter turn, 360 is a full turn.&quot;</p>
+</blockquote>
+<p><strong>Waiting:</strong></p>
+<blockquote>
+<p>&quot;Each line waits for the drone to answer <code>ok</code> before the next line runs. So the moves happen one after another, never at the same time.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does <code>import</code> do?</summary><div class="answer">Loads a library: code that other people wrote</div></details></li><li><details class="qa"><summary>What is telemetry? Give two examples from today.</summary><div class="answer">Data the drone sends about itself: battery and height</div></details></li><li><details class="qa"><summary>Python reads <code>def fly_square(side_cm):</code>. Does the drone move?</summary><div class="answer">No. It moves only when we call <code>fly_square(50)</code></div></details></li><li><details class="qa"><summary>What does <code>finally</code> do?</summary><div class="answer">Its lines run at the end, even after an error or Ctrl + C, so the program sends <code>land()</code></div></details></li><li><details class="qa"><summary>What unit is <code>move_forward(50)</code>?</summary><div class="answer">Centimetres (50 cm)</div></details></li><li><details class="qa"><summary>Why check the battery before <code>takeoff()</code>?</summary><div class="answer">So the drone does not run out of power mid-mission. Below 50% we do not start; by 30% we are on the ground</div></details></li><li><details class="qa"><summary>What does <code>for side in range(4):</code> do here?</summary><div class="answer">Repeats the move-and-turn 4 times to make a square</div></details></li><li><details class="qa"><summary><code>move_forward(5)</code> gives an error. Why?</summary><div class="answer">Too small. The Tello accepts 20 to 500 cm</div></details></li><li><details class="qa"><summary>How do you run <code>square.py</code> from the terminal?</summary><div class="answer"><code>cd</code> into the <code>drone-code</code> folder, then <code>python square.py</code> (Linux <code>python3</code>) and Enter</div></details></li><li><details class="qa"><summary>The drone is heading for a wall. What does the pilot press?</summary><div class="answer">Ctrl + C (then <code>finally</code> sends <code>land()</code>); the spotter shouts &quot;LAND&quot;</div></details></li><li><details class="qa"><summary>B2 flew 9.0 minutes, now 6.3 in the same test. What is the drop, and what do you do?</summary><div class="answer">30%. Stop using it and tell the trainer</div></details></li><li><details class="qa"><summary>Why can&#39;t the laptop download anything while flying?</summary><div class="answer">It is joined to the drone&#39;s Wi-Fi, which has no internet</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper: write a function <code>fly_triangle(side_cm)</code> (3 sides, turns of 120°).</li>
+<li>Add an <code>if</code> that prints &quot;Good battery&quot; when the battery is above 70.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <strong>Thonny</strong> (Python 3) and <strong>djitellopy</strong> installed <strong>before class, with internet</strong> (see the overview: Thonny <strong>Tools → Manage packages…</strong>, or <code>pip install djitellopy</code> in the terminal). After joining the drone&#39;s Wi-Fi the laptop has no internet, so it cannot install anything then</li>
+<li>Starter files (below: <code>battery.py</code>, <code>square.py</code>, <code>logbook.csv</code>, <code>battery_report.py</code>) typed and saved before class on each laptop in a folder <code>drone-code</code> inside the learners&#39; <code>programs</code> folder from Programming session 6</li>
+<li>Tello drone(s), charged batteries, spare props, prop guards on</li>
+<li>Flying area as in Session 5 (patterned floor, no fans, tape square)</li>
+<li>Paper drone and a floor grid (1 square = 50 cm) for the finger test</li>
+<li>Handout: <a href="../../drones/sheet/preflight-checklist-and-logbook/">Pre-flight Checklist &amp; Logbook</a>; the Terminal Cheat Sheet from Programming</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Recap: blocks from last time. &quot;Today the same, but in Python&quot;</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Read the starter program together, line by line</td>
+</tr>
+<tr>
+<td>25–35 min</td>
+<td><strong>Hands-on 1:</strong> Battery check program from the terminal (no flying)</td>
+</tr>
+<tr>
+<td>35–65 min</td>
+<td><strong>Hands-on 2:</strong> Take off, square, land</td>
+</tr>
+<tr>
+<td>65–75 min</td>
+<td>Challenge: change the mission</td>
+</tr>
+<tr>
+<td>75–90 min</td>
+<td>Logbook as data; check for understanding</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>Learners write the Python on paper. Then the <strong>human drone</strong>: one learner reads each line, another acts it out on a floor grid (1 square = 50 cm). Errors like <code>move_forward(5)</code> (too small: the Tello needs at least 20) or a missing <code>land()</code> become discussion points: &quot;What happens if we forget to land?&quot; (The program ends and the drone hovers, and a Tello lands by itself after about 15 seconds with no commands. Never rely on that: always write <code>land()</code>.)</li>
+<li>No drone but laptops: do the whole &quot;logbook as data&quot; part. Then run <code>battery.py</code> without a drone. After about 20 seconds it stops with a long red error. Read the <strong>last line</strong> first, as in Programming: <code>Command &#39;command&#39; was unsuccessful for 4 tries</code>. It means: the laptop sent the command <code>command</code> and got no answer. Error messages are normal; learn to read them.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Install everything and run <code>battery.py</code> on <strong>every</strong> class laptop with a drone before the session.</li>
+<li>Only one device can control a Tello at a time. If the phone is still connected, the laptop will fail.</li>
+<li>Commands wait for the drone to finish. If a move fails (e.g. low battery, the drone can&#39;t see the floor, a number out of range), the program tries again, then stops with an error; <code>finally</code> sends <code>land()</code> first. Teach learners to stay calm and use the agreed emergency plan.</li>
+<li>If <code>takeoff()</code> itself fails, <code>land()</code> may fail too, and the red message shows two errors. Read the first one: it is the cause.</li>
+<li>Moves need whole numbers. <code>move_forward(50.0)</code> gives a <code>TypeError</code>.</li>
+<li>Indentation errors are the most common bug. Compare with last session: lines pushed in under <code>for</code> are the blocks inside the repeat block.</li>
+<li>If <code>python</code> is &quot;not recognized&quot; in the terminal, use the same fix as in Programming session 6 (<code>py</code> on Windows, <code>python3</code> on Linux, or Thonny&#39;s Run button).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="12.6" href="../../drones/step-7/"><span>I can do this. Next: <b>Building a kit</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../drones/step-5/">Back to First flights</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

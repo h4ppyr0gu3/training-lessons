@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates and money · Spreadsheets</title>
+<meta name="description" content="Step 10 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Dates and money</h1><p class="where">Step 10 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-current="page" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-10.jpg" width="1280" height="720" src="../../v/3-10-dates-and-money.mp4" aria-label="Dates and money"></video>
+<figcaption><strong>Dates and money</strong><span>2:16 · <a href="../../v/3-10-dates-and-money.mp4" download>Download, 2.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Type dates the safe way: <code>2026-12-22</code> (year-month-day).</li>
+<li> Explain that a date is stored as a <strong>number of days</strong>, so we can add and subtract dates.</li>
+<li> Work out &quot;how many days until&quot; and &quot;how many days late&quot; with subtraction.</li>
+<li> Use <code>TODAY</code>, <code>DATEDIF</code>, <code>EDATE</code>, <code>EOMONTH</code> and <code>WEEKDAY</code>.</li>
+<li> Use <code>ROUND</code>, <code>ROUNDUP</code>, <code>ROUNDDOWN</code> and the <strong>%</strong> format.</li>
+<li> Build a simple <strong>loan calculator</strong>: interest, total, monthly payment, due date, days left.</li>
+<li> Use <code>QUOTIENT</code> and <code>MOD</code> (how many full sacks, how many kg left over).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<p><strong>A. Dates are numbers (20 min)</strong></p>
+<ol>
+<li>Open <code>coop-ledger.ods</code>. Add a new tab <code>Dates</code> after Contributions (right-click a tab → <strong>Insert Sheet...</strong>). Today&#39;s work stays in this file, so the Members formulas below can reach <code>Dates!$B$1</code>.</li>
+<li>In <strong>A1</strong> type <code>Today</code>. In <strong>B1</strong> type <code>2026-12-22</code> → Enter. The date sits on the <strong>right</strong>: it is a number.</li>
+<li>Click <strong>B1</strong>, then <strong>Format &gt; Cells... &gt; Numbers</strong>, Category <strong>Number</strong>, <strong>OK</strong>. It shows <strong>46378</strong>. Press <strong>Ctrl+Z</strong> to undo (back to a date).<ul>
+<li>Excel: <strong>Home &gt; Number format</strong> box → <strong>Number</strong>. Google Sheets: <strong>Format &gt; Number &gt; Number</strong>.</li>
+</ul>
+</li>
+<li>In <strong>A2</strong> type <code>Real today</code>, in <strong>B2</strong> <code>=TODAY()</code>. It shows the real date. (We will use B1 in exercises.)</li>
+<li><strong>Days until:</strong> in <strong>A3</strong> type <code>Vaccination</code>, in <strong>B3</strong> <code>2027-01-12</code>. In <strong>A4</strong> type <code>Days to wait</code>, in <strong>B4</strong> <code>=B3-B1</code> → <strong>21</strong>.</li>
+<li><strong>If you see a date instead of 21</strong> (like <code>1900-01-20</code> or <code>20/01/1900</code>): the cell copied a date format. Fix: Format &gt; Cells &gt; Numbers &gt; <strong>Number</strong>. This happens a lot. It is not a wrong answer, just the wrong format.</li>
+<li><strong>Add days:</strong> goats vaccinated today, next dose after 21 days: in <strong>B5</strong> <code>=B1+21</code> → <strong>2027-01-12</strong>.</li>
+<li><strong>Day of the week:</strong> <code>=WEEKDAY(B1)</code> → <strong>3</strong>. Default counting: 1 = Sunday, 2 = Monday, 3 = Tuesday. So 22 Dec 2026 is a <strong>Tuesday</strong>.<ul>
+<li><code>=WEEKDAY(B1,2)</code> → <strong>2</strong>: now 1 = Monday, so Tuesday = 2.</li>
+<li><code>=TEXT(B1,&quot;dddd&quot;)</code> → <strong>Tuesday</strong> (written out).</li>
+<li>Market day check: <code>=IF(WEEKDAY(B5,2)=6,&quot;Market day&quot;,&quot;Not market day&quot;)</code> (if your market is on Saturday; 6 = Saturday when Monday = 1).</li>
+</ul>
+</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. Months and years (15 min)</strong></p>
+<ol>
+<li>On the <strong>Members</strong> sheet (A member_no, B full_name, C village, D phone, E joined), click <strong>F1</strong>, type <code>Months in co-op</code>.</li>
+<li>In <strong>F2</strong>: <code>=DATEDIF(E2,Dates!$B$1,&quot;m&quot;)</code> → <strong>35</strong> (Amina joined 2024-01-15). Fill down.</li>
+<li>Try <code>&quot;y&quot;</code> for whole years and <code>&quot;d&quot;</code> for days. For Peter Phiri (M004, joined 2024-03-10): years <strong>2</strong>, months <strong>33</strong>, days <strong>1017</strong>.<ul>
+<li><code>DATEDIF</code> works in Calc, Excel and Google Sheets, but Excel does not show it in its function list. Type it fully.</li>
+<li>The first date must be the <strong>earlier</strong> one, or you get an error.</li>
+</ul>
+</li>
+<li><strong>EDATE: same day, some months later.</strong> Loan starts 2026-10-01, 6 months: <code>=EDATE(DATE(2026,10,1),6)</code> → <strong>2027-04-01</strong>.<ul>
+<li>Month ends are handled: <code>=EDATE(DATE(2026,8,31),6)</code> → <strong>2027-02-28</strong> (February has no 31st).</li>
+<li>If you see a number like 46478 instead of a date, format the cell as a date (Format &gt; Cells &gt; Date).</li>
+</ul>
+</li>
+<li><strong>EOMONTH: last day of the month.</strong> Contributions are due by the end of the month: <code>=EOMONTH(Dates!B1,0)</code> → <strong>2026-12-31</strong>. Next month&#39;s end: <code>=EOMONTH(Dates!B1,1)</code> → <strong>2027-01-31</strong>.</li>
+<li>Days left to pay this month: <code>=EOMONTH(Dates!B1,0)-Dates!B1</code> → <strong>9</strong>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. Rounding and percentages (10 min)</strong></p>
+<p>On the <strong>Dates</strong> sheet (or a new <code>Money</code> sheet):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=ROUND(1234.567,2)</code></td>
+<td>1234.57</td>
+</tr>
+<tr>
+<td><code>=ROUND(1234.567,0)</code></td>
+<td>1235</td>
+</tr>
+<tr>
+<td><code>=ROUND(1234.567,-2)</code></td>
+<td>1200 (to the nearest hundred)</td>
+</tr>
+<tr>
+<td><code>=ROUNDUP(5600/6,0)</code></td>
+<td>934</td>
+</tr>
+<tr>
+<td><code>=ROUNDDOWN(5600/6,0)</code></td>
+<td>933</td>
+</tr>
+</tbody></table>
+</div><p><strong>Percentages from the market sales</strong> (Sales sheet total 21500; Maize 9450, Beans 8800, Tomatoes 3250 from Session 7):</p>
+<ol>
+<li>Type <code>Maize</code>, <code>Beans</code>, <code>Tomatoes</code> in A10:A12 and <code>9450</code>, <code>8800</code>, <code>3250</code> in B10:B12. (Or use the SUMIF formulas from Session 7.)</li>
+<li>In <strong>C10</strong>: <code>=B10/SUM($B$10:$B$12)</code> → 0.4395... Fill down.</li>
+<li>Select C10:C12 → click the <strong>%</strong> button on the toolbar (Calc: <strong>Format as Percent</strong>; Excel: <strong>Home &gt; %</strong>; Sheets: <strong>%</strong> on the toolbar).</li>
+<li>Show 1 decimal place (Calc toolbar <strong>Add Decimal Place</strong> <strong>.0</strong>). Results: <strong>44.0%</strong>, <strong>40.9%</strong>, <strong>15.1%</strong>. Together 100%.</li>
+<li>Price rise: maize went from 40 to 45. <code>=(45-40)/40</code> → <strong>12.5%</strong>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>D. The loan calculator (20 min)</strong></p>
+<p>In <code>coop-ledger.ods</code>, add a tab <code>Loans</code> (after Dates):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>G</th>
+<th>H</th>
+<th>I</th>
+<th>J</th>
+<th>K</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>member_no</td>
+<td>Amount</td>
+<td>Start</td>
+<td>Months</td>
+<td>Rate per month</td>
+<td>Interest</td>
+<td>Total</td>
+<td>Monthly</td>
+<td>Due date</td>
+<td>Days left</td>
+<td>Status</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M004</td>
+<td>5000</td>
+<td>2026-10-01</td>
+<td>6</td>
+<td>2%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>M002</td>
+<td>3000</td>
+<td>2026-08-31</td>
+<td>6</td>
+<td>2%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>M007</td>
+<td>2000</td>
+<td>2026-06-15</td>
+<td>6</td>
+<td>2%</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Formulas in row 2, then fill down to row 4:</p>
+<ol>
+<li><strong>F2</strong> Interest: <code>=B2*E2*D2</code> → <strong>600</strong></li>
+<li><strong>G2</strong> Total: <code>=B2+F2</code> → <strong>5600</strong></li>
+<li><strong>H2</strong> Monthly: <code>=ROUNDUP(G2/D2,0)</code> → <strong>934</strong> (933.33 rounded <strong>up</strong> so the loan is fully paid)</li>
+<li><strong>I2</strong> Due date: <code>=EDATE(C2,D2)</code> → <strong>2027-04-01</strong> (format as date if needed)</li>
+<li><strong>J2</strong> Days left: <code>=I2-Dates!$B$1</code> → <strong>100</strong> (format as Number if a date shows)</li>
+<li><strong>K2</strong> Status: <code>=IF(J2&lt;0,&quot;LATE&quot;,&quot;OK&quot;)</code></li>
+</ol>
+<p>Results:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>Interest</th>
+<th>Total</th>
+<th>Monthly</th>
+<th>Due date</th>
+<th>Days left</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M004</td>
+<td>600</td>
+<td>5600</td>
+<td>934</td>
+<td>2027-04-01</td>
+<td>100</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>360</td>
+<td>3360</td>
+<td>560</td>
+<td>2027-02-28</td>
+<td>68</td>
+<td>OK</td>
+</tr>
+<tr>
+<td>M007</td>
+<td>240</td>
+<td>2240</td>
+<td>374</td>
+<td>2026-12-15</td>
+<td>-7</td>
+<td>LATE</td>
+</tr>
+</tbody></table>
+</div><p>Ask: &quot;What does −7 mean?&quot; (The loan was due 7 days ago.)</p>
+<p>Extra: add the name with a lookup from Session 8: <code>=VLOOKUP(A2,Members!$A$2:$E$9,2,FALSE)</code>.</p>
+<p>⟳</p>
+<p><strong>E. QUOTIENT and MOD: the grain store (5 min)</strong></p>
+<ol>
+<li>We harvested 345 kg of maize (the total kg in the Sales sheet). Sacks hold 50 kg.</li>
+<li><code>=QUOTIENT(345,50)</code> → <strong>6</strong> full sacks.</li>
+<li><code>=MOD(345,50)</code> → <strong>45</strong> kg left over.</li>
+<li>Eggs: <code>=QUOTIENT(100,30)</code> → <strong>3</strong> full trays, <code>=MOD(100,30)</code> → <strong>10</strong> eggs left.</li>
+<li>Division by zero: <code>=345/0</code> → <strong>#DIV/0!</strong>. Safe version: <code>=IFERROR(345/0,0)</code> → 0. Ask: &quot;Is 0 really the right answer? Or is it better to show a message?&quot; (Often a message like &quot;no sacks size&quot; is more honest.)</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Dates are counted days:</strong></p>
+<blockquote>
+<p>&quot;On a calendar you can count: from 22 December to 12 January, how many days? You count the boxes: 21. The computer does the same, but it already knows the number of every day. It started counting long ago, and today, 22 December 2026, is day number 46378. So to find &#39;how many days between&#39;, it just takes one number from the other.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Always type dates as <strong>year-month-day</strong> with dashes: <code>2026-12-22</code>. Then the computer never confuses 3 April with 4 March. And these dates sort correctly, even as text: the year first, like the biggest sack first.&quot;</p>
+</blockquote>
+<p><strong>A fixed &quot;today&quot; for practice:</strong></p>
+<blockquote>
+<p>&quot;<code>TODAY()</code> gives today&#39;s date, and it changes every day. That is good for real work, but in class we want everyone to get the same answers. So we write our &#39;today&#39; in one cell: <code>2026-12-22</code>. All formulas use that cell. In real work you replace it with <code>=TODAY()</code>.&quot;</p>
+</blockquote>
+<p><strong>Rounding:</strong></p>
+<blockquote>
+<p>&quot;Money in the market has no small pieces below one unit (in most places). <code>ROUND</code> goes to the nearest. <code>ROUNDUP</code> always goes up: use it when you must not collect too little, for example a monthly payment. <code>ROUNDDOWN</code> always goes down.&quot;</p>
+</blockquote>
+<p><strong>Percent:</strong></p>
+<blockquote>
+<p>&quot;Percent means &#39;out of 100&#39;. 2% means 2 out of every 100. On 5000, 2% is 100. In the spreadsheet you can type <code>2%</code> straight into a cell.&quot;</p>
+</blockquote>
+<p><strong>Flat interest (be honest):</strong></p>
+<blockquote>
+<p>&quot;Today we use <strong>flat interest</strong>: the same interest every month, on the amount borrowed. This is a simple model for learning. Real banks, SACCOs and mobile loans may calculate differently and add fees. <strong>Always read the real loan terms</strong> before you borrow.&quot;</p>
+</blockquote>
+<p><strong>Division (link to Topic 0 Basic Maths):</strong></p>
+<blockquote>
+<p>&quot;Remember from Basic Maths: you cannot divide by zero. The spreadsheet shows <code>#DIV/0!</code> when you try. And the <strong>remainder</strong> (modulo): 345 kg in 50 kg sacks is 6 full sacks and 45 kg left over. The spreadsheet has <code>QUOTIENT</code> for the 6 and <code>MOD</code> for the 45.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;How do we type 22 December 2026?&quot;</summary><div class="answer"><code>2026-12-22</code></div></details></li><li><details class="qa"><summary>&quot;Why can we subtract one date from another?&quot;</summary><div class="answer">Dates are stored as numbers of days.</div></details></li><li><details class="qa"><summary><code>=DATE(2027,1,12)-DATE(2026,12,22)</code> gives?</summary><div class="answer"><strong>21</strong> days</div></details></li><li><details class="qa"><summary>&quot;The answer shows as a date, not a number. What do you do?&quot;</summary><div class="answer">Format the cell as Number.</div></details></li><li><details class="qa"><summary><code>=EDATE(DATE(2026,8,31),6)</code> gives?</summary><div class="answer"><strong>2027-02-28</strong></div></details></li><li><details class="qa"><summary><code>=WEEKDAY(DATE(2026,12,22))</code> gives? Which day is it?</summary><div class="answer"><strong>3</strong>, Tuesday (1 = Sunday).</div></details></li><li><details class="qa"><summary>&quot;Loan 5000, 2% per month flat, 6 months: interest? total? monthly?&quot;</summary><div class="answer">600; 5600; 934 (ROUNDUP of 933.33).</div></details></li><li><details class="qa"><summary>&quot;Why ROUNDUP for the monthly payment, not ROUND?&quot;</summary><div class="answer">So the payments add up to at least the total.</div></details></li><li><details class="qa"><summary><code>=MOD(345,50)</code> gives? What does it mean?</summary><div class="answer"><strong>45</strong>: kg left after filling 6 sacks of 50.</div></details></li><li><details class="qa"><summary>&quot;Days left is −7. What does it mean?&quot;</summary><div class="answer">The payment is 7 days late.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write 3 important dates for your farm or family (planting, vaccination, school fees). For each, count the days from 22 Dec 2026 on a calendar, then check on the computer with subtraction.</li>
+<li>Change the loan calculator: rate 3%, 4 months, amount 4000. What is the monthly payment? (Interest 480, total 4480, monthly <strong>1120</strong>.)</li>
+<li>Practice exercises handout, <strong>Set I</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (or Excel / Google Sheets).</li>
+<li><code>coop-ledger.ods</code> (Members sheet) and <code>market-sales.ods</code> (Sales sheet).</li>
+<li>Handout: formula cheat sheet, sections 1 and 6.</li>
+<li><strong>Paper:</strong> a wall calendar (or a printed month page for December 2026 and January 2027), a loan card from a savings group if anyone has one (blank or practice only).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Calendar talk: &quot;How many days until...?&quot; Type the first dates.</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Hands on A: dates are numbers; subtraction; the fixed &quot;today&quot; cell; WEEKDAY.</td>
+</tr>
+<tr>
+<td>30-45 min</td>
+<td>Hands on B: DATEDIF, EDATE, EOMONTH: vaccination and repayment dates.</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Hands on C: rounding and percentages.</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Hands on D: the loan calculator.</td>
+</tr>
+<tr>
+<td>75-80 min</td>
+<td>Hands on E: QUOTIENT and MOD: sacks in the store.</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Calendar counting:</strong> with a wall calendar, learners count from 22 Dec 2026 to 12 Jan 2027 (21 days) and to 31 Dec (9 days). Then write the &quot;computer way&quot;: day 46378 + 21 = 46399.</li>
+<li><strong>Loan card:</strong> each group fills a paper table for the three loans above with a pen and the formula steps written in words: interest = amount × rate × months; total = amount + interest; monthly = total ÷ months, rounded <strong>up</strong>; due date = start date + months on the calendar.</li>
+<li><strong>Sacks:</strong> 345 beans (or small stones) into cups of 50: 6 full cups, 45 left.</li>
+<li><strong>Percent:</strong> 100 bottle tops; 2 out of 100 = 2%. Then on 5000: 50 groups of 100, 2 each = 100.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li><strong>Date typing problems:</strong> if a date stays on the <strong>left</strong> of the cell, the computer took it as text. Retype as <code>2026-12-22</code>. Typing <code>22/12/2026</code> may work or fail depending on the computer&#39;s region settings; year-month-day always works.</li>
+<li>The date result showing as a date (when you expect a number of days) is the most common surprise. Practise the fix twice.</li>
+<li><code>TODAY()</code> changes every day, so answers in old files change. For homework and tests, always use the fixed &quot;today&quot; cell (B1).</li>
+<li><code>DATEDIF</code> with <code>&quot;m&quot;</code> counts <strong>complete</strong> months: 2024-01-15 to 2026-12-22 is 35, not 36.</li>
+<li>Do not give financial advice. Say clearly: &quot;This is a calculator for learning. Real loans have their own terms.&quot;</li>
+<li><strong>Separators:</strong> some Calc language settings need <code>;</code>: <code>=ROUNDUP(G2/D2;0)</code>. Change in <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>.</li>
+<li>Link to Topic 0 Basic Maths: division by zero (<code>#DIV/0!</code>) and remainders (<code>MOD</code>) were taught there. Ask learners to explain them back to you.</li>
+<li><strong>Other-sheet addresses in Calc:</strong> this course writes them the Excel and Google Sheets way, <code>Prices!$A$2:$B$6</code>. LibreOffice Calc understands that only when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Formula syntax</strong> is set to <strong>Excel A1</strong> (done on every class laptop at setup, see the overview). With Calc&#39;s own setting (&quot;Calc A1&quot;) the same address is written <code>$Prices.$A$2:$B$6</code>, and typing <code>Prices!</code> gives <code>#NAME?</code>. Either way, the safest habit is to <strong>click</strong> the other sheet while typing the formula and let Calc write the address.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.10" href="../../spreadsheets/step-11/"><span>I can do this. Next: <b>Live lists and pivot tables</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-9/">Back to Cleaning messy text</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

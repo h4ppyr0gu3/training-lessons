@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose: the whole system · Docker</title>
+<meta name="description" content="Step 7 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Compose: the whole system</h1><p class="where">Step 7 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-current="page" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-07.jpg" width="1280" height="720" src="../../v/9-07-compose-the-whole-system.mp4" aria-label="Compose: the whole system"></video>
+<figcaption><strong>Compose: the whole system</strong><span>3:45 · <a href="../../v/9-07-compose-the-whole-system.mp4" download>Download, 4.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain Docker Compose as one plan for several boxes that work together. </li>
+<li>Read a <code>compose.yaml</code> with three services: <code>web</code>, <code>db</code>, <code>storage</code>. </li>
+<li>Keep passwords in a <code>.env</code> file, not in the code or the image. </li>
+<li>Start, check, read logs, and stop the system: <code>docker compose up -d --build</code>, <code>ps</code>, <code>logs</code>, <code>down</code>. </li>
+<li>Explain the difference between <code>docker compose down</code> and <code>docker compose down -v</code>. </li>
+<li>Explain how the web box finds <code>db</code> and <code>storage</code> by name (Docker&#39;s own DNS phonebook). </li>
+<li>Place an order with a photo, then find the order in PostgreSQL and the photo in the RustFS bucket; take the system down and up again and show both are still there (the topic check). </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap every step. The full files are on the <a href="../../docker/sheet/compose-project-build-card/">Compose Project Build Card</a>.</p>
+<p><strong>Step 1: Get the project (minute 5)</strong></p>
+<p>Fast option: copy <code>coop-project</code> from the trainer&#39;s USB stick into Documents. Typing option: make the folder and files as on the build card, sections 1-8 (best done as homework before this session).</p>
+<p>Check:</p>
+<pre><code>cd Documents/coop-project
+ls
+ls coop-app
+</code></pre>
+<p>You see <code>compose.yaml</code> and <code>coop-app</code>; inside <code>coop-app</code>: <code>Dockerfile</code>, <code>app.py</code>, <code>requirements.txt</code> (and <code>.dockerignore</code>, <code>.env.example</code> and <code>.gitignore</code> are hidden from plain <code>ls</code>; use <code>ls -a</code> on Mac/Linux or <code>ls -Force</code> in PowerShell).</p>
+<p><strong>Step 2: Read the plan together (minute 25)</strong></p>
+<p>Open <code>compose.yaml</code> in the editor. The Navigator reads each part; the group answers:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>In compose.yaml</th>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>web: build: ./coop-app</code></td>
+<td>Where does the web image come from?</td>
+<td>We build it from our Dockerfile (session 6)</td>
+</tr>
+<tr>
+<td><code>ports: - &quot;5000:5000&quot;</code></td>
+<td>Which is the laptop door?</td>
+<td>Left 5000 (laptop first)</td>
+</tr>
+<tr>
+<td><code>DATABASE_URL: postgresql://...@db:5432/...</code></td>
+<td>How does the app find the database?</td>
+<td>By the name <code>db</code>, door 5432</td>
+</tr>
+<tr>
+<td><code>S3_ENDPOINT: http://storage:9000</code></td>
+<td>How does it find RustFS?</td>
+<td>By the name <code>storage</code>, door 9000 (the S3 door for programs, topic 05)</td>
+</tr>
+<tr>
+<td><code>db: image: postgres:16-alpine</code></td>
+<td>Do we build it?</td>
+<td>No, we use the ready image</td>
+</tr>
+<tr>
+<td><code>db</code> has no <code>ports:</code></td>
+<td>Can the laptop&#39;s browser reach the database?</td>
+<td>No. Only the other boxes can. That is safer</td>
+</tr>
+<tr>
+<td><code>- dbdata:/var/lib/postgresql/data</code></td>
+<td>What is <code>dbdata</code>?</td>
+<td>A named volume: the order book&#39;s store room</td>
+</tr>
+<tr>
+<td><code>RUSTFS_CONSOLE_ENABLE: &quot;true&quot;</code> and <code>- &quot;9001:9001&quot;</code></td>
+<td>What do they do?</td>
+<td>Switch on the RustFS web console and open its door 9001 to the laptop, for people</td>
+</tr>
+<tr>
+<td><code>- photodata:/data</code></td>
+<td>Where does RustFS keep the photos?</td>
+<td>In <code>/data</code> inside the box, which is the <code>photodata</code> store room</td>
+</tr>
+<tr>
+<td><code>${POSTGRES_PASSWORD}</code></td>
+<td>Where does the value come from?</td>
+<td>From the <code>.env</code> file</td>
+</tr>
+</tbody></table>
+</div><p>Open <code>coop-app/app.py</code>: point out <code>os.environ[&quot;DATABASE_URL&quot;]</code> and <code>os.environ[&quot;S3_SECRET_KEY&quot;]</code>. &quot;The code reads delivery notes; no password is written in the code.&quot;</p>
+<p><strong>Step 3: Make the .env file</strong></p>
+<p>Mac / Linux:</p>
+<pre><code>cp .env.example .env
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code>Copy-Item .env.example .env
+</code></pre>
+<p>Open <code>.env</code> in the editor. Change both passwords to your own practice passwords: letters, numbers and dashes only; the RustFS secret key <strong>at least 8 characters</strong>. Save.</p>
+<p><strong>Step 4: Start the whole system (minute 40)</strong></p>
+<pre><code>docker compose up -d --build
+</code></pre>
+<p>You see the web image being built (like session 6), the images pulled (if not loaded), then:</p>
+<pre><code> ✔ Network coop-project_default      Created
+ ✔ Volume coop-project_dbdata        Created
+ ✔ Volume coop-project_photodata     Created
+ ✔ Container coop-project-db-1       Started
+ ✔ Container coop-project-storage-1  Started
+ ✔ Container coop-project-web-1      Started
+</code></pre>
+<p>(Exact words and symbols change between versions.) Compose names everything after the folder: <code>coop-project</code>.</p>
+<p><strong>Step 5: Check the three boxes</strong></p>
+<pre><code>docker compose ps
+</code></pre>
+<p>Three services, all <code>Up</code>. Then:</p>
+<pre><code>docker compose logs web
+</code></pre>
+<p>Look for:</p>
+<pre><code>web-1  | Database and bucket are ready.
+web-1  |  * Running on all addresses (0.0.0.0)
+</code></pre>
+<p>A few <code>Waiting for db and storage...</code> lines first are normal (the database takes a few seconds to open its door). If it never becomes ready, read the other diaries: <code>docker compose logs db</code> and <code>docker compose logs storage</code>. A healthy storage box ends with:</p>
+<pre><code>storage-1  | Initializing data directories: /data
+storage-1  | Initializing log directory: /logs
+storage-1  | Starting: /usr/bin/rustfs  /data
+</code></pre>
+<p><strong>Step 6: Use it (minute 55)</strong></p>
+<ol>
+<li>Open <code>http://localhost:5000</code>.</li>
+<li>Fill the form: your name, a phone number, Maize, 50 kg, and choose the photo <code>maize.jpg</code>. Press <strong>Send order</strong>.</li>
+<li>You land on <strong>All orders</strong>. Click <strong>view</strong>: the photo opens.</li>
+<li>Add 2 more orders, one without a photo.</li>
+<li>Phones on the same Wi-Fi: <code>http://&lt;laptop IP&gt;:5000</code>. On Android, the photo button can open the camera: take a picture of something green and send an order.</li>
+</ol>
+<p><strong>Step 7: Find the data in the right places</strong></p>
+<p>The order book (PostgreSQL, topic 04). Use the user and database name from your <code>.env</code> (<code>coop</code> in the example):</p>
+<pre><code>docker compose exec db psql -U coop -d coop -c &quot;SELECT id, name, product, kg, photo FROM orders;&quot;
+</code></pre>
+<p>You see your orders, for example:</p>
+<pre><code> id | name  | product | kg |                   photo
+----+-------+---------+----+--------------------------------------------
+  1 | Amina | Maize   | 50 | e4019e873f2e44dabd4646236162214c-maize.jpg
+  2 | Juma  | Beans   | 20 |
+(2 rows)
+</code></pre>
+<p>The <code>photo</code> column holds only the photo&#39;s <strong>key</strong> (its label in the bucket), not the picture. The long random part at the start is different every time: it makes sure two photos called <code>maize.jpg</code> never clash (topic 05, SB7).</p>
+<p>The photos (RustFS, topic 05): open <code>http://localhost:9001</code>, log in with <code>RUSTFS_ACCESS_KEY</code> (user) and <code>RUSTFS_SECRET_KEY</code> (password) from <code>.env</code>, open the bucket <strong>produce-photos</strong>. The object keys match the <code>photo</code> column.</p>
+<blockquote>
+<p>&quot;Remember topic 05: databases are good at rows of words and numbers; buckets are good at big files like photos. Real apps use both, just like this.&quot;</p>
+</blockquote>
+<p><strong>Step 8: Pack up and come back (minute 70)</strong></p>
+<pre><code>docker compose down
+docker compose ps
+docker volume ls
+</code></pre>
+<p>No boxes, but the volumes <code>coop-project_dbdata</code> and <code>coop-project_photodata</code> are still there.</p>
+<pre><code>docker compose up -d
+</code></pre>
+<p>(No <code>--build</code> needed: nothing changed.) Open <code>http://localhost:5000/orders</code>: all orders are still there. Click <strong>view</strong>: the same photo opens. <strong>This is the topic check</strong> (overview, section 7): the boxes were deleted and made again, and the data and photo survived because they live in the volumes.</p>
+<p>Only if you want to start from empty (or at the end of the course):</p>
+<pre><code>docker compose down -v
+</code></pre>
+<p>Say it aloud before pressing Enter: &quot;This deletes all orders and photos.&quot;</p>
+<h3>Role-play: market day (paper fallback)</h3><p>Props: boxes <strong>web</strong>, <strong>db</strong>, <strong>storage</strong>; tins <strong>dbdata</strong>, <strong>photodata</strong>; a big paper <code>compose.yaml</code>; an envelope <strong>.env</strong>; a paper phonebook with two lines: <code>db → 172.18.0.2</code>, <code>storage → 172.18.0.3</code>.</p>
+<ol>
+<li>The <strong>Organiser</strong> (Docker Compose) reads the plan aloud and opens the <code>.env</code> envelope to fill in the passwords. Three learners take the three boxes. <code>db</code> is tied to the <code>dbdata</code> tin, <code>storage</code> to the <code>photodata</code> tin.</li>
+<li>A <strong>Customer</strong> comes to the laptop gate, counter 5000, with an order paper and a drawing (the photo).</li>
+<li><strong>web</strong> takes them. It needs the database. It does not know the address, so it looks in the phonebook: &quot;db → 172.18.0.2&quot;. It walks to db at door 5432 and gives the order line. db writes it in the ledger and puts it in its tin.</li>
+<li>web gives the drawing to <strong>storage</strong> (phonebook: &quot;storage → 172.18.0.3&quot;, door 9000). storage puts it in its tin.</li>
+<li>Trainer: <code>docker compose down</code>. The three learners sit down and leave their boxes. The tins stay.</li>
+<li>Trainer: <code>docker compose up -d</code>. Three new learners take the boxes, tied to the same tins: the orders and drawings are all there.</li>
+<li>Trainer: <code>docker compose down -v</code>. The tins go in the bin too. Ask: &quot;What is lost?&quot;</li>
+<li>A Customer tries to go straight to db&#39;s door 5432 from outside the gate. db has no counter at the gate (no <code>ports:</code>), so the Customer cannot reach it. Only web can.</li>
+</ol>
+<p>Groups without a working laptop draw the market: the gate, the three boxes, the two tins, the phonebook, and arrows for one order with a photo.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (minute 0):</strong></p>
+<blockquote>
+<p>&quot;Think of market day for the co-op. One person runs the stall and talks to customers (the <strong>web</strong> app). One person keeps the order book (the <strong>database</strong>). One person keeps the store of photos and papers (the <strong>storage</strong> bucket). For the day to work, all three must come, and each must know how to reach the others.</p>
+<p>Until now we started each box with its own long <code>docker run</code> command. With three boxes that is a lot of typing and easy to get wrong. <strong>Docker Compose</strong> lets us write <strong>one plan</strong> for all the boxes in a file called <code>compose.yaml</code>. Then one command, <code>docker compose up</code>, starts the whole market.&quot;</p>
+</blockquote>
+<p><strong>The whole course in one place:</strong></p>
+<blockquote>
+<p>&quot;Look what is inside: the Flask web app from topic 08, PostgreSQL from topic 04, RustFS buckets from topic 05, ports from topic 07, and volumes and environment variables from this topic. Everything you have learned, working together.&quot;</p>
+</blockquote>
+<p><strong>Names as addresses (DNS):</strong></p>
+<blockquote>
+<p>&quot;In topic 07, DNS was the phonebook: names to numbers. Compose gives our boxes their <strong>own small phonebook</strong>. The web app does not need the database&#39;s IP address. It just asks for <code>db</code>, and Docker answers with the right address. That is why in the plan we write <code>@db:5432</code> and <code>storage:9000</code>. The <strong>service name</strong> is the name in the phonebook.&quot;</p>
+</blockquote>
+<p><strong>The <code>.env</code> file:</strong></p>
+<blockquote>
+<p>&quot;Passwords do not belong in the code or in the image. If we put a password in an image and share the image, everybody who gets the image gets the password. So we put passwords in a separate file called <code>.env</code>, like a sealed envelope that stays in the office. Compose opens the envelope and fills in the plan. We share <code>.env.example</code> with fake values, so others know which passwords they need to choose, but never our real <code>.env</code>.&quot;</p>
+</blockquote>
+<p><strong>down vs down -v:</strong></p>
+<blockquote>
+<p>&quot;<code>docker compose down</code> packs up the market: the stalls (containers) are removed, but the store rooms (volumes) stay locked with everything inside. Next market day, <code>up</code> again, and all orders and photos are still there.</p>
+<p><code>docker compose down -v</code> also <strong>knocks down the store rooms</strong>. All orders and photos are gone forever. Use it only when you really want to start from empty.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is Docker Compose for?</summary><div class="answer"><p>starting several containers that work together from one plan file (<code>compose.yaml</code>) with one command.</p>
+</div></details></li><li><details class="qa"><summary>Name the three services and what each does.</summary><div class="answer"><p><code>web</code> = the Flask app (stall); <code>db</code> = PostgreSQL (order book); <code>storage</code> = RustFS (photo store, the S3 storage server from topic 05).</p>
+</div></details></li><li><details class="qa"><summary>How does the web app find the database without an IP address?</summary><div class="answer"><p>by the service name <code>db</code>; Docker&#39;s own DNS phonebook turns the name into the address.</p>
+</div></details></li><li><details class="qa"><summary>Why does <code>db</code> have no <code>ports:</code>?</summary><div class="answer"><p>only the web box needs it, and the boxes can reach each other inside Compose&#39;s network. Not opening it to the laptop or the network is safer.</p>
+</div></details></li><li><details class="qa"><summary>Where are the passwords, and why not in <code>app.py</code> or the Dockerfile?</summary><div class="answer"><p>in <code>.env</code>. If they were in the code or image, anyone who gets the code or image gets the passwords.</p>
+</div></details></li><li><details class="qa"><summary>What is the difference between <code>docker compose down</code> and <code>docker compose down -v</code>?</summary><div class="answer"><p><code>down</code> removes the containers but keeps the volumes (data); <code>down -v</code> also deletes the volumes, so all data is lost.</p>
+</div></details></li><li><details class="qa"><summary>The order is in PostgreSQL. Where is the photo?</summary><div class="answer"><p>in the RustFS bucket <code>produce-photos</code>. The database only keeps its key (its name in the bucket), as in topic 05.</p>
+</div></details></li><li><details class="qa"><summary>You changed <code>app.py</code>. Which command makes the change appear?</summary><div class="answer"><p><code>docker compose up -d --build</code>.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Copy the build card&#39;s <code>compose.yaml</code> on paper and label each part with the topic it came from (04, 05, 07, 08, 09).</li>
+<li>With a laptop: change the app&#39;s door at the laptop gate to 8000 (<code>&quot;8000:5000&quot;</code>), run <code>docker compose up -d</code>, and open <code>http://localhost:8000</code>.</li>
+<li>Think: the co-op wants a fourth box later, for example an AI box that checks photos for leaf disease (next topic!). Where in <code>compose.yaml</code> would it go?</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker and the Compose plugin (<code>docker compose version</code> works).</li>
+<li>Video 9.7 &quot;Compose: the whole system&quot;, see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+<li>Images pre-loaded where possible: <code>postgres:16-alpine</code>, <code>python:3.12-slim</code> and <code>rustfs/rustfs:1.1.0</code> (the same RustFS as topic 05; see the <a href="../../docker/">overview</a>, &quot;The storage server&quot;, and <strong>check before class</strong> that it still pulls). If you cannot build in class, bring the pre-built web image too: build once with <code>docker compose build</code> in a folder named <code>coop-project</code>, then <code>docker save -o coop-project-web.tar coop-project-web</code>.</li>
+<li>The finished <code>coop-project</code> folder on the trainer&#39;s USB stick (all files from the build card), so groups who type slowly can copy it.</li>
+<li>Printed <a href="../../docker/sheet/compose-project-build-card/">Compose Project Build Card</a>, one per learner.</li>
+<li>A photo on each laptop, e.g. <code>farm-site/images/maize.jpg</code>.</li>
+<li>Role-play props: 3 boxes labelled <strong>web</strong>, <strong>db</strong>, <strong>storage</strong>; 2 tins labelled <strong>dbdata</strong> and <strong>photodata</strong>; a paper &quot;plan&quot; (compose.yaml) and a sealed envelope labelled <strong>.env</strong>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Story: the market day plan. Copy <code>coop-project</code> and look at the folder</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Role-play: three boxes, one plan, a phonebook</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Read <code>compose.yaml</code> and <code>.env</code> together; make <code>.env</code></td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td><code>docker compose up -d --build</code>, <code>ps</code>, <code>logs web</code></td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Place orders with photos; find them in PostgreSQL and RustFS</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td><code>down</code> vs <code>down -v</code>; data survives</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li><strong>Low-RAM laptops:</strong> three containers together need more memory than one. If a laptop freezes or Docker Desktop stops, run the system only on the trainer machine, project it, and let learners use their phones (on the same Wi-Fi) to place orders at <code>http://&lt;trainer laptop IP&gt;:5000</code>. Everyone still gets to use the system and look at the data.</li>
+<li>Do the typing of the files as homework or in an extra session; in class, copy from USB so the 90 minutes go to running and understanding.</li>
+<li><strong>No internet:</strong> load <code>postgres:16-alpine</code>, <code>rustfs/rustfs:1.1.0</code> and the pre-built <code>coop-project-web</code> image from USB, then run <code>docker compose up -d</code> <strong>without</strong> <code>--build</code>. The folder must be called <code>coop-project</code> so Compose looks for an image with that name.</li>
+<li>If <code>docker compose</code> gives <code>unknown command</code>, the Compose plugin is missing. Install it following docs.docker.com. Do not use the old <code>docker-compose</code> (with a dash) unless you have no other choice.</li>
+<li><strong>RustFS image:</strong> before class, check that <code>rustfs/rustfs:1.1.0</code> still pulls and starts (the overview has a one-line test). If topic 05 moved to a newer version, change only <code>image:</code> under <code>storage</code>. If you ever have to use another S3 server (see the overview&#39;s alternatives), the app does not change: it speaks plain S3. If the console page does not load, the app still works; show the photos through the app&#39;s <strong>view</strong> links.</li>
+<li>If a learner changes the database password in <code>.env</code> after the first start, PostgreSQL keeps the old one. For practice, fix with <code>docker compose down -v</code> and <code>up -d</code> (deletes data).</li>
+<li>The web app waits for the database and RustFS (the &quot;Waiting...&quot; lines) because they take a few seconds to start. Point this out: real systems must wait for each other too.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.7" href="../../docker/step-8/"><span>I can do this. Next: <b>Good habits</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-6/">Back to Your own image</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

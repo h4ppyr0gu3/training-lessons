@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a kit · Drones</title>
+<meta name="description" content="Step 7 of Drones. Fly safely, program a flight, and know the parts.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../drones/">Drones</a></nav><h1>Building a kit</h1><p class="where">Step 7 of 9</p><ol class="squares"><li><a href="../../drones/step-1/" data-step="12.1" aria-label="Step 1: Safety and the law" title="Safety and the law"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-2/" data-step="12.2" aria-label="Step 2: Battery safety" title="Battery safety"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-3/" data-step="12.3" aria-label="Step 3: How a drone flies" title="How a drone flies"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-4/" data-step="12.4" aria-label="Step 4: The controls" title="The controls"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-5/" data-step="12.5" aria-label="Step 5: First flights" title="First flights"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-6/" data-step="12.6" aria-label="Step 6: Program a flight" title="Program a flight"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-7/" data-step="12.7" aria-current="page" aria-label="Step 7: Building a kit" title="Building a kit"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-8/" data-step="12.8" aria-label="Step 8: FPV and other drones" title="FPV and other drones"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-9/" data-step="12.9" aria-label="Step 9: Drones at work" title="Drones at work"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/12-07.jpg" width="1280" height="720" src="../../v/12-07-building-and-setting-up.mp4" aria-label="Building and setting up"></video>
+<figcaption><strong>Building and setting up</strong><span>3:36 · <a href="../../v/12-07-building-and-setting-up.mp4" download>Download, 5.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Name each part of a kit quad and say its job: frame, motors, ESCs, flight controller, receiver, radio transmitter, propellers (CW/CCW), battery, power lead.</li>
+<li> Follow soldering safety rules.</li>
+<li> Help assemble the quad and connect it to a configuration program (Betaflight Configurator or ArduPilot Mission Planner / QGroundControl).</li>
+<li> Do a <strong>props-off</strong> motor test: check each motor spins in the right direction and position.</li>
+<li> Say <strong>why</strong> each step is done: orientation arrow, short test, smoke stopper, props off, motor direction.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Soldering safety (say and show)</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Safety glasses on</td>
+<td>Hot solder can spit</td>
+</tr>
+<tr>
+<td>Iron always back in its stand</td>
+<td>It burns skin and tables</td>
+</tr>
+<tr>
+<td>Hold wires with helping hands or pliers, not fingers</td>
+<td>Wires get hot quickly</td>
+</tr>
+<tr>
+<td>Fan blowing fumes away, window open</td>
+<td>Flux smoke is bad to breathe</td>
+</tr>
+<tr>
+<td>Never solder with the battery plugged in</td>
+<td>The iron or solder can join + and −: short circuit, sparks, fire</td>
+</tr>
+<tr>
+<td>Wash hands after (solder may contain lead)</td>
+<td>Do not eat with solder hands</td>
+</tr>
+<tr>
+<td>Unplug the iron when finished</td>
+<td>Fire risk</td>
+</tr>
+</tbody></table>
+</div><p><strong>Practice:</strong> each learner (with the trainer) joins two scrap wires: heat the joint, feed solder to the joint (not the iron tip), let it flow, remove solder then iron, let it cool without moving. Good joint = shiny and smooth. Cover it with heat-shrink.</p>
+<h3>Hands-on 1: Assembly (follow the kit instructions; this is the general order)</h3><ol>
+<li><strong>Frame</strong>: screw arms and plates together. Mark the <strong>FRONT</strong> with tape. <em>Why:</em> every later step (arrow, motor positions, propellers) depends on knowing the front.</li>
+<li><strong>Motors</strong>: screw one on each arm. Use the screw length the kit gives: too long can touch the motor windings (the copper wire inside) and cause a short circuit.</li>
+<li><strong>ESC(s)</strong>: connect motor wires to the ESC (soldered or plugged, depending on kit). Trainer solders the main battery lead if needed. <strong>Red to positive (+), black to negative (−)</strong>. Check twice. <em>Why:</em> reversed battery wires (reverse polarity) usually destroy the ESCs and the flight controller at once.</li>
+<li><strong>Flight controller</strong>: mount it on soft rubber grommets, with its <strong>arrow pointing to the FRONT</strong> of the frame. <em>Why:</em> the arrow tells the sensors which way is forward. If it is wrong, the drone corrects in the wrong direction and flips. The rubber keeps motor vibration away from the gyroscope.</li>
+<li><strong>Receiver</strong>: connect to the flight controller as the kit diagram shows. Keep antennas away from carbon and power wires. <em>Why:</em> carbon fibre blocks radio, and power wires add noise.</li>
+<li>Tidy wires with cable ties so nothing can touch a propeller. <em>Why:</em> a propeller can cut a loose wire in flight.</li>
+<li><strong>Short-circuit test</strong> with the multimeter (continuity mode): touch the probes to the battery lead + and −. There should be <strong>no steady beep</strong> (no short). A very short chirp that stops at once can be the ESC&#39;s capacitors charging from the meter; a beep that keeps going is a short. If it keeps beeping, stop and find the fault. <em>Why now:</em> a short circuit is a path from + to − with almost no resistance. A LiPo can push 100 amps or more through it, enough to burn wires in seconds. The meter finds it safely, before the battery is connected.</li>
+</ol>
+<h3>Hands-on 2: Configuration and props-off test</h3><ol>
+<li><strong>Props OFF.</strong> Check again. Say it out loud.</li>
+<li>Connect the flight controller to the laptop with USB. Open Betaflight Configurator (or Mission Planner / QGroundControl for ArduPilot) and click <strong>Connect</strong>.</li>
+<li><strong>Orientation check</strong>: tilt the drone forward and back, left and right. The 3D model on screen should move the same way. <em>Why:</em> this proves that the arrow and the board settings are right. If not, the board orientation setting needs changing (follow the software&#39;s guide).</li>
+<li><strong>Receiver check</strong>: turn on the transmitter, bind it to the receiver (kit instructions). Move each stick. The bars on screen (throttle, yaw, pitch, roll) should move the right way. Check your <strong>Mode</strong> (Mode 2 in our class).</li>
+<li><strong>First battery power-up</strong>: plug the battery in <strong>through the smoke stopper</strong>. If something is wrong (a short), the smoke stopper limits the current (many limit it to about 1 or 2 amps) and the bulb lights / fuse blows, instead of parts burning. Only when it is OK, use the battery directly.</li>
+<li><strong>Motor test</strong> (Motors tab in Betaflight, or motor test in Mission Planner/QGroundControl): tick the box saying you understand the risk (props off!). Spin <strong>one motor at a time</strong>, at low speed.<ul>
+<li>Does the <strong>correct motor</strong> spin? (Check the motor number diagram in the software: numbering is different in Betaflight and ArduPilot.)</li>
+<li>Does it spin the <strong>correct direction</strong> (CW or CCW)? Touch a small piece of tape to the motor bell to see.</li>
+<li>Wrong direction? It is changed in the ESC settings or by swapping any two of the three motor wires (follow the kit/software guide). Unplug the battery before you touch a wire. <em>Why it works:</em> the ESC powers the three wires one after another. Swapping two reverses the order, so the motor turns the other way.</li>
+<li><em>Why direction matters:</em> the propeller must push air down, and the two CW and two CCW torques must cancel. One wrong motor makes the drone flip or spin on take-off.</li>
+</ul>
+</li>
+<li>Write each result in the build checklist (handout).</li>
+<li><strong>Propellers</strong>: only now, look at the CW and CCW props. Match each prop to its motor&#39;s direction. <strong>Do not fit them yet</strong> unless the trainer is taking the quad outside to a legal flying area for a test hover.</li>
+<li>Unplug the battery, then the USB. Battery into the LiPo bag.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (test one part at a time):</strong></p>
+<blockquote>
+<p>&quot;When you write a long Python program, you run it after each small part. Then a mistake is easy to find, because you know what you changed last. We build a drone the same way: add one part, test it, then go on. The difference is that a mistake here can burn a part or cut a hand. So the order of the tests matters:</p>
+<ol>
+<li><strong>No power:</strong> is there a short circuit?</li>
+<li><strong>Small, limited power:</strong> smoke stopper.</li>
+<li><strong>Full power, propellers off:</strong> motor test.</li>
+<li><strong>Propellers on:</strong> last of all, outside, trainer only.&quot;</li>
+</ol>
+</blockquote>
+<p><strong>Two paths (review from Session 3; draw them):</strong></p>
+<blockquote>
+<p>&quot;<strong>Power path:</strong> battery → ESCs → motors. Also battery → <strong>regulator</strong> → flight controller and receiver. The regulator makes a low, steady voltage, often 5 V. On many kits it is part of the ESC or the flight controller board.
+<strong>Signal path:</strong> transmitter → receiver → flight controller → ESCs → motors.&quot;</p>
+</blockquote>
+<p>Pass each part around. The learner who holds it says its name, its job, and &quot;power&quot;, &quot;signal&quot; or &quot;both&quot;. (The ESC is on both paths: power from the battery, signal from the flight controller.)</p>
+<p><strong>Firmware:</strong></p>
+<blockquote>
+<p>&quot;<strong>Firmware</strong> is the program stored inside a device. The flight controller needs firmware. Two common free ones are <strong>Betaflight</strong>, popular for small fast quads, and <strong>ArduPilot</strong>, popular for bigger drones that fly planned missions with GPS, like mapping. We use a program on the laptop, a <strong>configurator</strong>, to change its settings.&quot;</p>
+</blockquote>
+<p><strong>Props off:</strong></p>
+<blockquote>
+<p>&quot;A 5-inch propeller (12.7 cm across) at 20,000 turns a minute has a tip speed of about 480 km/h. It can cut a finger badly. During setup, one wrong setting can start a motor without warning. So on the bench, the propellers are <strong>always off</strong>. We only put them on at the very end, outside, when we are ready to fly. Say it with me: <strong>Props off on the bench.</strong>&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does the ESC do?</summary><div class="answer">Controls how fast each motor spins, on the flight controller&#39;s command</div></details></li><li><details class="qa"><summary>Why must the flight controller arrow point to the front?</summary><div class="answer">So the flight controller knows which way is forward; otherwise it corrects the wrong way and the drone crashes</div></details></li><li><details class="qa"><summary>Why props off on the bench?</summary><div class="answer">Motors may spin unexpectedly during setup; a prop can cause serious cuts</div></details></li><li><details class="qa"><summary>What is a smoke stopper for?</summary><div class="answer">Limits current at first power-up, so a wiring short does not burn parts</div></details></li><li><details class="qa"><summary>A motor spins the wrong way. Two ways to fix?</summary><div class="answer">Change direction in ESC settings, or swap any two of the three motor wires</div></details></li><li><details class="qa"><summary>Why do we test for a short before we connect the battery?</summary><div class="answer">A LiPo can push 100 amps or more through a short circuit and burn the wires. The meter finds it safely</div></details></li><li><details class="qa"><summary>Name two free programs to set up a flight controller.</summary><div class="answer">Betaflight Configurator; Mission Planner or QGroundControl (for ArduPilot)</div></details></li><li><details class="qa"><summary>Name six parts of the quad and their jobs.</summary><div class="answer">Any six: frame (holds the parts), motors (spin props), ESCs (drive each motor at the set speed), flight controller (reads sensors, sets motor speeds), receiver (gets the radio signal), transmitter (pilot&#39;s sticks), propellers (push air down), battery (power), regulator (steady low voltage)</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Draw the quad from the top. Label: front, each motor, its direction (CW/CCW), the flight controller arrow.</li>
+<li>Draw the power path and the signal path from memory. Explain to someone what each part does.</li>
+<li>Write the build order as a numbered list. After each step, write one &quot;why&quot;.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Quadcopter kit (frame, 4 motors, 4 ESCs or one 4-in-1 ESC, flight controller, receiver matched to a radio transmitter, propellers both directions, battery strap, LiPo with the right plug). Kits differ; follow the kit&#39;s own instructions for exact wiring</li>
+<li>Laptop with <strong>Betaflight Configurator</strong> (for Betaflight flight controllers) or <strong>Mission Planner / QGroundControl</strong> (for ArduPilot), installed before class, and the USB cable for the flight controller</li>
+<li>Small screwdrivers / hex keys, cable ties, heat-shrink tubing, double-sided foam tape</li>
+<li>Soldering iron with stand, solder, flux, wet sponge or brass cleaner, helping hands, <strong>safety glasses</strong>, small fan to blow fumes away, heat-proof mat</li>
+<li><strong>Smoke stopper</strong> (an inline fuse or bulb device for first power-up) and a multimeter</li>
+<li>Battery safety kit (sand bucket, LiPo bag)</li>
+<li>Handout: <code>preflight-checklist-and-logbook.md</code> (build checklist part)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Test one part at a time: the build plan</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Pass each part: its job, and which path it is on (power or signal)</td>
+</tr>
+<tr>
+<td>25–40 min</td>
+<td>Soldering safety + practice on scrap wire (trainer demo)</td>
+</tr>
+<tr>
+<td>40–60 min</td>
+<td><strong>Hands-on 1:</strong> Assemble the frame, motors, ESC, flight controller, receiver</td>
+</tr>
+<tr>
+<td>60–80 min</td>
+<td><strong>Hands-on 2:</strong> Connect to configurator; props-off motor test</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding; tidy and safety check</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li><strong>Build-a-quad card game</strong>: draw each part on a card (frame, 4 motors, ESC, flight controller, receiver, transmitter, battery, 2 CW props, 2 CCW props). Groups lay them out on a drawn X frame and connect them with string in the right order: battery → ESC → motors; receiver → flight controller → ESC. Trainer checks.</li>
+<li>Then the &quot;mistake hunt&quot;: trainer swaps two prop cards, reverses the battery wires, or points the flight controller arrow backwards. Groups find the mistake and say what it would do.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do your own complete build and test <strong>before</strong> teaching it. Note where your kit is different from this plan.</li>
+<li>Buy spare screws, props and one spare ESC/motor if you can. Check local price and availability.</li>
+<li>Keep the build in one box with a label. A half-built drone is easy to lose parts from.</li>
+<li>First test hover of a kit quad: trainer only, outdoors, legal location, with safety glasses and everyone well back.</li>
+<li>Firmware updates may need internet. Do them before class.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="12.7" href="../../drones/step-8/"><span>I can do this. Next: <b>FPV and other drones</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../drones/step-6/">Back to Program a flight</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

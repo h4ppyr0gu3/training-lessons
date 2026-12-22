@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water-point log · Apps</title>
+<meta name="description" content="Step 6 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Water-point log</h1><p class="where">Step 6 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-current="page" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Plan an app from a real community job: checking the borehole, tap or well (AP2, AP6).</li>
+<li>Use the <strong>Clock</strong> to fill in the date and time automatically (AP6).</li>
+<li>Use a <strong>Spinner</strong> to choose the water point, and another to choose the status (Working / Slow / Broken) (AP6).</li>
+<li>Use a <strong>multi-line TextBox</strong> for a note (AP3).</li>
+<li>Use an <code>if</code> with <strong>two conditions</strong>: a note is needed only when the water point is Slow or Broken (AP3, AP6).</li>
+<li>Save each check in <strong>TinyDB</strong>, newest first, and show the list. Tap a check to read it in full (AP5, AP6).</li>
+<li>Say why a real water committee would use a shared database instead (AP5).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity</h3><h3 id="part-a-designer-1030-min">Part A: Designer (10–30 min)</h3>
+<p><strong>Projects → Start new project.</strong> Name: <code>WaterPointLog</code>. Screen1 <strong>Title</strong>: <code>Water Point Log</code>.</p>
+<p>Add, top to bottom, and rename:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Component (Palette)</th>
+<th>New name</th>
+<th>Properties</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label (User Interface)</td>
+<td><code>LabelNow</code></td>
+<td>FontSize 20 · Text: (empty)</td>
+</tr>
+<tr>
+<td>Spinner (User Interface)</td>
+<td><code>SpinnerPoint</code></td>
+<td>ElementsFromString: <code>Borehole 1,Borehole 2,Village tap,School well,Water kiosk</code> (use your real village&#39;s water points)</td>
+</tr>
+<tr>
+<td>Spinner (User Interface)</td>
+<td><code>SpinnerStatus</code></td>
+<td>ElementsFromString: <code>Working,Slow,Broken</code></td>
+</tr>
+<tr>
+<td>TextBox (User Interface)</td>
+<td><code>TextBoxChecker</code></td>
+<td>Hint: <code>Who checked? (name or initials)</code></td>
+</tr>
+<tr>
+<td>TextBox (User Interface)</td>
+<td><code>TextBoxNote</code></td>
+<td>Hint: <code>What did you see?</code> · <strong>MultiLine</strong>: ticked · Height: 120 pixels · Width: Fill parent</td>
+</tr>
+<tr>
+<td>Button (User Interface)</td>
+<td><code>ButtonSave</code></td>
+<td>Text: <code>SAVE CHECK</code> · FontSize 20 · Width: Fill parent · BackgroundColor: Green</td>
+</tr>
+<tr>
+<td>Button (User Interface)</td>
+<td><code>ButtonClear</code></td>
+<td>Text: <code>Clear</code> · BackgroundColor: Light gray</td>
+</tr>
+<tr>
+<td>Label (User Interface)</td>
+<td><code>LabelCount</code></td>
+<td>Text: <code>Checks: 0</code></td>
+</tr>
+<tr>
+<td>ListView (User Interface)</td>
+<td><code>ListViewLog</code></td>
+<td>Height: Fill parent</td>
+</tr>
+<tr>
+<td>Clock (Sensors)</td>
+<td><code>Clock1</code></td>
+<td>TimerInterval: 1000 · TimerEnabled: ticked</td>
+</tr>
+<tr>
+<td>TinyDB (Storage)</td>
+<td><code>TinyDB1</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Notifier (User Interface)</td>
+<td><code>Notifier1</code></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>Tip: to put Save and Clear side by side, drag a <strong>HorizontalArrangement</strong> (Palette → Layout) and drop both buttons inside it.</p>
+</blockquote>
+<h3 id="part-b-the-live-clock-3040-min">Part B: The live clock (30–40 min)</h3>
+<p>The Clock &quot;ticks&quot; every 1000 milliseconds (1 second). Each tick, we show the time.</p>
+<pre><code>initialize global checks to  create empty list
+
+when Clock1.Timer
+do  set LabelNow.Text to  call Clock1.FormatDateTime
+                               instant  call Clock1.Now
+                               pattern  &quot;dd/MM/yyyy HH:mm&quot;
+</code></pre>
+<p>Pattern letters (case matters!):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Means</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dd</code></td>
+<td>day</td>
+<td>05</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>month (<strong>capital</strong> M)</td>
+<td>03</td>
+</tr>
+<tr>
+<td><code>yyyy</code></td>
+<td>year</td>
+<td>the 4-digit year</td>
+</tr>
+<tr>
+<td><code>HH</code></td>
+<td>hour, 24-hour clock</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>mm</code></td>
+<td>minutes (<strong>small</strong> m)</td>
+<td>45</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Small <code>mm</code> is minutes, big <code>MM</code> is months. Mix them up and your log says the wrong date. Capitals matter, again!&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;The app takes the time from the phone. If the phone&#39;s clock is wrong, the log is wrong. Check your phone&#39;s date and time is set to automatic.&quot;</p>
+</blockquote>
+<h3 id="part-c-save-a-check-4065-min">Part C: Save a check (40–65 min)</h3>
+<p>First the procedure that shows the list (same as the herd book), then the Save button. We build the line with one long <code>join</code>, inside <code>insert list item</code>.</p>
+<pre><code>to refreshList
+do  set ListViewLog.Elements to  get global checks
+    set LabelCount.Text to  join &quot;Checks: &quot;  length of list  list get global checks
+
+when ButtonSave.Click
+do  if  and  compare texts  SpinnerStatus.Selection  ≠  &quot;Working&quot;
+             is empty  trim  TextBoxNote.Text
+    then  call Notifier1.ShowAlert  notice &quot;Slow or broken? Please write what you saw&quot;
+    else  insert list item  list   get global checks
+                            index  1
+                            item   join  LabelNow.Text
+                                         &quot; | &quot;
+                                         SpinnerPoint.Selection
+                                         &quot; | &quot;
+                                         SpinnerStatus.Selection
+                                         &quot; | &quot;
+                                         TextBoxChecker.Text
+                                         &quot; | &quot;
+                                         TextBoxNote.Text
+          call TinyDB1.StoreValue  tag &quot;waterlog&quot;  valueToStore get global checks
+          call refreshList
+          set TextBoxNote.Text to &quot;&quot;
+          call Notifier1.ShowAlert  notice &quot;Check saved&quot;
+</code></pre>
+<p>Explain:</p>
+<ul>
+<li><strong><code>and</code></strong> (Built-in → Logic) is true only when <strong>both</strong> parts are true: the status is <em>not</em> Working <strong>and</strong> the note is empty. A Working borehole may be saved with no note. A Slow or Broken one needs a note, so the fundi knows what to fix.</li>
+<li><strong><code>compare texts</code></strong> is in Text. Click the <code>=</code> on the block to change it to <code>≠</code> (&quot;not equal&quot;).</li>
+<li><strong><code>trim</code></strong> (Text drawer) removes spaces at the start and end. A note of only spaces counts as empty. (Remember <code>&quot;john &quot;</code> with the hidden space.)</li>
+<li><strong><code>insert list item … index 1</code></strong> puts the new check at the <strong>top</strong>. Newest first, like the latest page of the notebook.</li>
+<li>We do <strong>not</strong> clear the checker&#39;s name: the same person may check several water points in one walk.</li>
+</ul>
+<h3 id="part-d-load-read-in-full-clear-6575-min">Part D: Load, read in full, clear (65–75 min)</h3>
+<pre><code>when Screen1.Initialize
+do  set global checks to  call TinyDB1.GetValue
+                               tag &quot;waterlog&quot;
+                               valueIfTagNotThere  create empty list
+    call refreshList
+
+when ListViewLog.AfterPicking
+do  call Notifier1.ShowMessageDialog
+         message     ListViewLog.Selection
+         title       &quot;Water point check&quot;
+         buttonText  &quot;OK&quot;
+
+when ButtonClear.Click
+do  set TextBoxNote.Text to &quot;&quot;
+</code></pre>
+<blockquote>
+<p><code>ButtonClear</code> only clears the <strong>typing box</strong>, not the saved checks. The log should never be deleted by one tap. That is on purpose.</p>
+</blockquote>
+<h3 id="link-back-to-databases-and-storage-buckets-say-it-during-the-role-play-debrief">Link back to Databases and Storage Buckets (say it during the role-play debrief)</h3>
+<blockquote>
+<p>&quot;Our log is a list in TinyDB, on one phone. If the checker loses the phone, the committee loses the log. In the Databases topic we would make it a <strong>table</strong>, one row per check. Look how the same three checks look as a table.&quot;</p>
+</blockquote>
+<p>Show this on the projector in <strong>DB Browser for SQLite</strong> (Execute SQL tab), or write the table on the board:</p>
+<pre><code class="language-sql">CREATE TABLE water_checks (
+  check_id    INTEGER PRIMARY KEY,
+  checked_at  TEXT NOT NULL,
+  water_point TEXT NOT NULL,
+  status      TEXT NOT NULL CHECK (status IN (&#39;Working&#39;, &#39;Slow&#39;, &#39;Broken&#39;)),
+  checker     TEXT,
+  note        TEXT
+);
+INSERT INTO water_checks (checked_at, water_point, status, checker, note) VALUES
+  (&#39;2026-12-14 07:30&#39;, &#39;Borehole 2&#39;, &#39;Working&#39;, &#39;AM&#39;, &#39;&#39;),
+  (&#39;2026-12-16 07:40&#39;, &#39;Borehole 2&#39;, &#39;Slow&#39;,    &#39;AM&#39;, &#39;Handle is loose.&#39;),
+  (&#39;2026-12-18 08:00&#39;, &#39;Borehole 2&#39;, &#39;Broken&#39;,  &#39;AM&#39;, &#39;No water.&#39;);
+SELECT checked_at, status, note
+FROM water_checks
+WHERE water_point = &#39;Borehole 2&#39;
+ORDER BY checked_at DESC;
+</code></pre>
+<p>Result:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>checked_at</th>
+<th>status</th>
+<th>note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-12-18 08:00</td>
+<td>Broken</td>
+<td>No water.</td>
+</tr>
+<tr>
+<td>2026-12-16 07:40</td>
+<td>Slow</td>
+<td>Handle is loose.</td>
+</tr>
+<tr>
+<td>2026-12-14 07:30</td>
+<td>Working</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;See? <strong>Newest first</strong> in the app was <code>insert list item</code> at index 1. In the database it is <code>ORDER BY checked_at DESC</code>. The Spinner with three words is like the <code>CHECK</code> rule: the database refuses <code>Spoilt</code>.&quot;</p>
+</blockquote>
+<p>If you try <code>INSERT INTO water_checks (checked_at, water_point, status) VALUES (&#39;2026-12-18 09:00&#39;, &#39;Village tap&#39;, &#39;Spoilt&#39;);</code>, DB Browser shows an error containing <code>CHECK constraint failed: status IN (&#39;Working&#39;, &#39;Slow&#39;, &#39;Broken&#39;)</code>, and nothing is saved.</p>
+<blockquote>
+<p>&quot;In the database we write the date as year-month-day, <code>2026-12-18</code>, so that sorting puts the dates in the right order. The app shows day/month/year for people to read. And a photo of the broken handle? It goes in the <strong>bucket</strong>, and the row keeps its <strong>key</strong>, for example <code>waterpoints/borehole-2/2026-12-18-handle.jpg</code>.&quot;</p>
+</blockquote>
+<p>You do <strong>not</strong> need to build this today. It shows that the app, the database and the bucket are the same idea at different sizes.</p>
+<h3>Role-play test (75–85 min)</h3><p>One learner is the <strong>checker</strong> with the phone, one is the <strong>water committee chairperson</strong>, others call out what they &quot;see&quot;:</p>
+<ol>
+<li>Monday 07:30, Borehole 2, <strong>Working</strong>, no note.</li>
+<li>Wednesday 07:40, Borehole 2, <strong>Slow</strong>: &quot;Many pumps needed before water comes. Handle is loose.&quot;</li>
+<li>Friday 08:00, Borehole 2, <strong>Broken</strong>: &quot;No water. Handle moves freely. Told the committee.&quot;</li>
+<li>Friday 08:20, Village tap, <strong>Working</strong>, no note.</li>
+</ol>
+<p>Try to save number 2 with no note: the app must refuse. Then the chairperson restarts the app (<strong>Connect → Reset Connection</strong>, connect again) and checks: are all 4 checks there, newest at the top, with the right water point and status?</p>
+<p>Discuss: <em>Could the fundi understand the notes without visiting? What story do the checks for Borehole 2 tell?</em> Good notes answer: <strong>What did you see? What did you hear? What did you do?</strong></p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong></p>
+<blockquote>
+<p>&quot;When the borehole pump breaks, what happens? Women and children walk far for water. Someone tells the water committee. The committee asks: <em>When did it break? Was it slow before? How many times this year?</em> Often nobody knows, because nobody wrote it down.&quot;</p>
+</blockquote>
+<p>Ask: <em>&quot;If you check a water point, what would you write?&quot;</em> Build this table on the board from their answers:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Notebook column</th>
+<th>Problem on paper</th>
+<th>App part</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Date and time</td>
+<td>Forgotten, or written wrong</td>
+<td><strong>Clock</strong>: the phone fills it in</td>
+</tr>
+<tr>
+<td>Which water point</td>
+<td>Different names for the same place</td>
+<td><strong>Spinner</strong>: choose from a list</td>
+</tr>
+<tr>
+<td>Status</td>
+<td>&quot;Bad&quot;, &quot;not good&quot;, &quot;spoilt&quot;… everyone writes it differently</td>
+<td><strong>Spinner</strong>: Working / Slow / Broken</td>
+</tr>
+<tr>
+<td>Note</td>
+<td>Hard to read, page gets wet</td>
+<td><strong>TextBox</strong> (many lines)</td>
+</tr>
+<tr>
+<td>Who checked</td>
+<td></td>
+<td><strong>TextBox</strong> (name or initials)</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;With the app, everyone uses the <strong>same names</strong> for the water points and the <strong>same three words</strong> for the status. Then the committee can see clearly: <em>Borehole 2 was Slow on Monday, Slow on Wednesday, Broken on Friday.</em> That tells the fundi (repair person) a story.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Remember the herd book? This is the same idea. Each check is one line. All the checks are a list. We save the list in the box with a tag. Today the tag is <code>waterlog</code>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Where does the app get the date and time?</summary><div class="answer">From the phone&#39;s clock, using <code>Clock1.Now</code> and <code>FormatDateTime</code>.</div></details></li><li><details class="qa"><summary>In the pattern, what is the difference between <code>MM</code> and <code>mm</code>?</summary><div class="answer"><code>MM</code> = month, <code>mm</code> = minutes.</div></details></li><li><details class="qa"><summary>When does the app refuse to save?</summary><div class="answer">When the status is Slow or Broken <strong>and</strong> the note is empty.</div></details></li><li><details class="qa"><summary>Why use a Spinner for the status instead of typing?</summary><div class="answer">Everyone uses the same 3 words, so the log is easy to read and compare.</div></details></li><li><details class="qa"><summary>The chairperson wants to see the log on her own phone. Can she? What would a real system use?</summary><div class="answer">Not with TinyDB: the log is only on the checker&#39;s phone. A real system saves checks in a shared database (and photos in a bucket) so every phone sees them.</div></details></li><li><details class="qa"><summary>Practical: save a Broken check with a note, restart the app, tap it and read it in full.</summary><div class="answer">Check appears after restart, newest at the top; dialog shows full text.</div></details></li></ol><p>Tick <strong>A6</strong> (AP6) for learners who saved a complete check (date/time, water point, status) and showed it at the top of the list after a restart.</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>Visit a water point near your home. On paper, write one check: date/time, which water point, Working / Slow / Broken, and a short note.</li>
+<li>Ask a neighbour or a water committee member: <em>&quot;Which water points should be in the list?&quot;</em> Next session you can put the real names in the Spinner.</li>
+<li>Think: how could the app show how many checks say <strong>Broken</strong>? (Idea: a loop over the list that counts items containing &quot;Broken&quot;; the <code>contains</code> block is in Text.)</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, phones with Companion, internet, same Wi-Fi</li>
+<li>Paper prototype of the water-point app (Session 2)</li>
+<li>Handout: <code>../handouts/water-point-log-build-card.md</code> (one per group)</li>
+<li>A page from a water committee notebook, or a drawing of one</li>
+<li>Trainer: finished <code>WaterPointLog.aia</code> as backup / starter</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: who knows when the borehole broke?</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td>Designer: build the screen</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>Blocks: the live clock</td>
+</tr>
+<tr>
+<td>40–65 min</td>
+<td>Blocks: save a check, newest first</td>
+</tr>
+<tr>
+<td>65–75 min</td>
+<td>Blocks: load on start, tap to read, clear</td>
+</tr>
+<tr>
+<td>75–85 min</td>
+<td>Role-play test: one week of water-point checks</td>
+</tr>
+<tr>
+<td>85–90 min</td>
+<td>Check for understanding, export</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><ul>
+<li><strong>Paper app.</strong> Make a paper form with the same parts: a &quot;clock&quot; learner calls out the time from a phone or watch; the checker ticks a water point from a printed list (Spinner), ticks Working / Slow / Broken, and writes a short note. A &quot;Save&quot; learner refuses any Slow or Broken form without a note (the <code>if</code>), then copies the line to the <strong>top</strong> of a list sheet (newest first) and puts it in a tin labelled <code>waterlog</code>.</li>
+<li>Compare with the old notebook: <em>What did the app do for you? What can go wrong?</em> (flat battery, wrong phone clock, lost phone, only one phone has the log).</li>
+<li>Write the blocks on coloured cards and order them with the build card.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Use the build card handout. Groups can work through it at their own speed while you help the slowest group.</li>
+<li>If time is short, skip <code>TextBoxChecker</code> and the <code>and</code> rule (just check the note is not empty). Date/time + water point + status is the core.</li>
+<li>The <code>and</code> block confuses some learners. Act it out: <em>&quot;I let you into the class if you have a pen AND a book.&quot;</em> Then: <em>&quot;I stop you if the borehole is NOT working AND you wrote NO note.&quot;</em></li>
+<li>Long <code>join</code> blocks: drag the blue gear to add sockets. Build it on the projector first.</li>
+<li>The same app works for other checks: school latrines, solar lights, a grinding mill. Let fast groups make their own version.</li>
+<li>If a water committee member can visit, ask them what they need to know when a water point breaks. It makes the app real.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.6" href="../../apps/step-7/"><span>I can do this. Next: <b>Test and share</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-5/">Back to Livestock register: keep the data</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

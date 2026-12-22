@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packets and routers · How the Internet Works</title>
+<meta name="description" content="Step 3 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>Packets and routers</h1><p class="where">Step 3 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-current="page" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-03.jpg" width="1280" height="720" src="../../v/7-03-packets.mp4" aria-label="Packets"></video>
+<figcaption><strong>Packets</strong><span>2:13 · <a href="../../v/7-03-packets.mp4" download>Download, 2.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/7-04.jpg" width="1280" height="720" src="../../v/7-04-routers.mp4" aria-label="Routers"></video>
+<figcaption><strong>Routers</strong><span>2:28 · <a href="../../v/7-04-routers.mp4" download>Download, 2.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain <strong>packets</strong>: a message is cut into small numbered pieces, each with a &quot;to&quot; and &quot;from&quot; address. (IN4)</li>
+<li>Explain that pieces may travel by different roads and arrive in a different order, and the receiver puts them back in order. (IN4)</li>
+<li>Explain a <strong>router</strong> as a stage worker who only knows the next stop (&quot;hop by hop&quot;). (IN4)</li>
+<li>Use <code>ping</code> to check if a computer answers, and explain each line of its answer, including the time in <strong>ms</strong> (milliseconds). (IN4)</li>
+<li>Use <code>tracert</code> (Windows) or <code>traceroute</code> (Linux/Mac) to list the routers on the way to a website. (IN4)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity, part 1: The Torn Letter (role-play, 25 min)</h3><p><strong>Set-up</strong></p>
+<ol>
+<li>Make a &quot;map&quot; in the room: 6-8 learners stand as routers, spread out, each with a sign and a &quot;next stop&quot; table. Example layout:</li>
+</ol>
+<pre><code>  SENDER (Mama Grace&#39;s phone, 192.168.1.10)
+     |
+  ROUTER: Home ──── ROUTER: Kijiji Mast ──── ROUTER: ISP Town ──┬── ROUTER: City A ──┐
+                                                                 │                    ├── ROUTER: Data Centre ── RECEIVER (Co-op server, 203.0.113.5)
+                                                                 └── ROUTER: City B ──┘
+</code></pre>
+<ol start="2">
+<li>Each router&#39;s card says only where to send next, e.g. ISP Town&#39;s card: <code>To 203.0.113.x → give to City A or City B (whoever is free)</code>.</li>
+<li>The <strong>sender</strong> writes the letter <code>PLEASE SEND TEN BAGS OF MAIZE ON FRIDAY</code> and tears it into 8 pieces, one word each.</li>
+</ol>
+<p><strong>Run it</strong></p>
+<ol>
+<li>The sender puts each word in an envelope and writes on the outside:<pre><code>TO: 203.0.113.5     FROM: 192.168.1.10     PIECE: 3 of 8
+</code></pre>
+</li>
+<li>Sender gives envelopes one by one to ROUTER: Home. Each router reads only the TO address and passes it to the next router on its card. ISP Town sends some via City A and some via City B.</li>
+<li>Secretly ask City B to walk slowly. Pieces will arrive out of order.</li>
+<li>The <strong>receiver</strong> collects envelopes, lays them out by piece number, and reads the message aloud.</li>
+<li>Trainer secretly takes <strong>one envelope</strong> (e.g. piece 6) out of the game: &quot;lost on the road&quot;.</li>
+<li>The receiver sees &quot;I have 1, 2, 3, 4, 5, 7, 8. Piece 6 is missing!&quot; and sends back a small envelope: <code>TO: 192.168.1.10  PLEASE RESEND PIECE 6</code>. The sender sends it again.</li>
+</ol>
+<p><strong>Talk about it (ask the group)</strong></p>
+<ul>
+<li>&quot;Did all pieces go the same road?&quot; (No, some went via City A, some via City B.)</li>
+<li>&quot;Did they arrive in order?&quot; (No. The numbers let the receiver fix the order.)</li>
+<li>&quot;Did any router know the whole road?&quot; (No. Each knew only its next stop.)</li>
+<li>&quot;What happened to the lost piece?&quot; (The receiver asked for it again. In session 7 we will learn the name for this rule: <strong>TCP</strong>.)</li>
+</ul>
+<h3>Hands-on activity, part 2: <code>ping</code> (15 min)</h3><blockquote>
+<p>&quot;<code>ping</code> is like shouting to the next homestead: &#39;Are you there?&#39; and waiting for &#39;Yes!&#39;. The computer sends a tiny packet and times how long the answer takes.&quot;</p>
+</blockquote>
+<p>Roles: Driver, Navigator, Checker. Swap after each command.</p>
+<p><strong>Step 1: ping your own computer</strong></p>
+<p><em>Windows:</em></p>
+<pre><code>ping 127.0.0.1
+</code></pre>
+<p><em>Linux / Mac:</em></p>
+<pre><code>ping -c 4 127.0.0.1
+</code></pre>
+<p>(<code>-c 4</code> means &quot;count 4&quot;: send 4 and stop. Without it, Linux keeps going until you press <strong>Ctrl+C</strong>. Teach Ctrl+C now: &quot;Ctrl+C means STOP.&quot;)</p>
+<p><strong>Step 2: ping the trainer laptop</strong> (use the address on the board)</p>
+<p><em>Windows:</em></p>
+<pre><code>ping 192.168.1.100
+</code></pre>
+<p>Example answer:</p>
+<pre><code>Pinging 192.168.1.100 with 32 bytes of data:
+Reply from 192.168.1.100: bytes=32 time=4ms TTL=64
+Reply from 192.168.1.100: bytes=32 time=3ms TTL=64
+Reply from 192.168.1.100: bytes=32 time=5ms TTL=64
+Reply from 192.168.1.100: bytes=32 time=3ms TTL=64
+
+Ping statistics for 192.168.1.100:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+</code></pre>
+<p><em>Linux / Mac:</em></p>
+<pre><code>ping -c 4 192.168.1.100
+</code></pre>
+<pre><code>PING 192.168.1.100 (192.168.1.100) 56(84) bytes of data.
+64 bytes from 192.168.1.100: icmp_seq=1 ttl=64 time=3.81 ms
+64 bytes from 192.168.1.100: icmp_seq=2 ttl=64 time=2.95 ms
+64 bytes from 192.168.1.100: icmp_seq=3 ttl=64 time=4.12 ms
+64 bytes from 192.168.1.100: icmp_seq=4 ttl=64 time=3.07 ms
+
+--- 192.168.1.100 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 2.950/3.487/4.120/0.492 ms
+</code></pre>
+<p><strong>Read each line together</strong> (the Checker points, the group says it aloud):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Pinging ...</code> / <code>PING ...</code></td>
+<td>&quot;I am shouting to this address now.&quot;</td>
+</tr>
+<tr>
+<td><code>Reply from ...</code> / <code>64 bytes from ...</code></td>
+<td>&quot;They answered!&quot; One line for each answer.</td>
+</tr>
+<tr>
+<td><code>time=4ms</code> / <code>time=3.81 ms</code></td>
+<td>How long the trip there and back took.</td>
+</tr>
+<tr>
+<td><code>TTL=64</code> / <code>ttl=64</code></td>
+<td>A counter the packet carries. Ignore it today.</td>
+</tr>
+<tr>
+<td><code>icmp_seq=1</code> (Linux)</td>
+<td>The number of the shout: 1st, 2nd, 3rd...</td>
+</tr>
+<tr>
+<td><code>Sent = 4, Received = 4, Lost = 0</code> / <code>4 packets transmitted, 4 received, 0% packet loss</code></td>
+<td>The summary: how many shouts, how many answers, how many lost.</td>
+</tr>
+<tr>
+<td><code>rtt min/avg/max</code> (Linux) or <code>Minimum, Maximum, Average</code> (Windows)</td>
+<td>The fastest, the slowest and the middle time.</td>
+</tr>
+</tbody></table>
+</div><p>Point at the screen: &quot;<strong>time=4ms</strong>. <em>ms</em> means milliseconds: one thousandth of a second. Very fast, because we are on the same LAN, the same street.&quot;</p>
+<p><strong>Step 3: ping the router</strong> (the default gateway from session 2, e.g. <code>192.168.1.1</code>).</p>
+<p><strong>Step 4 (only with internet): ping something far away</strong></p>
+<pre><code>ping wikipedia.org
+</code></pre>
+<p>(Linux/Mac: <code>ping -c 4 wikipedia.org</code>.)
+Compare the time. Far away = bigger number. &quot;The packet had to travel through many routers and maybe an undersea cable, and come back.&quot;</p>
+<p><strong>When it doesn&#39;t answer:</strong> you may see <code>Request timed out.</code> (Windows) or nothing and then <code>100% packet loss</code> (Linux). Tell learners:</p>
+<blockquote>
+<p>&quot;That doesn&#39;t always mean the computer is off. Many computers and websites are set <strong>not to answer</strong> ping, like a house that doesn&#39;t answer when you shout. Windows laptops often block ping from other computers by default (their firewall). It can also mean the Wi-Fi is off or the address is wrong. Check the address, then try another one.&quot;</p>
+</blockquote>
+<p>If a learner&#39;s laptop doesn&#39;t answer other people&#39;s pings, that&#39;s fine. Use the trainer laptop (set it up beforehand to answer) or the router.</p>
+<h3>Role-play: ping with a stopwatch (10 min)</h3><ol>
+<li>Learner A stands at the front with a stopwatch. Learner B stands at the back of the room (&quot;far away&quot;). Learner C stands next to A (&quot;same LAN&quot;).</li>
+<li>A says &quot;ping!&quot; to C, starts the stopwatch, C says &quot;pong!&quot; immediately. Stop. Note the time.</li>
+<li>A says &quot;ping!&quot; and a &quot;packet&quot; learner walks to B, B says &quot;pong!&quot;, the packet walks back. Stop. Note the time.</li>
+<li>&quot;Which was faster? Why?&quot; (Closer = less travel = less time.) &quot;That time is called <strong>latency</strong>. We&#39;ll use that word again in session 7.&quot;</li>
+</ol>
+<h3>Hands-on activity, part 3: <code>tracert</code> / <code>traceroute</code> (20 min)</h3><blockquote>
+<p>&quot;Now let&#39;s see the stage workers. <code>tracert</code> asks each router on the road to say &#39;I am here&#39;, one by one.&quot;</p>
+</blockquote>
+<p><em>Windows:</em></p>
+<pre><code>tracert -d wikipedia.org
+</code></pre>
+<p>(<code>-d</code> means &quot;don&#39;t look up names for each router&quot;. It is faster.)</p>
+<p><em>Mac:</em> <code>traceroute wikipedia.org</code></p>
+<p><em>Linux:</em></p>
+<pre><code>traceroute wikipedia.org
+</code></pre>
+<p>On Linux, line 1 shows the router as <code>_gateway (192.168.1.1)</code>. If the last lines are all <code>* * *</code> and it keeps going to line 30, press <strong>Ctrl+C</strong>: the website does not answer traceroute&#39;s packets, but the lines with numbers already show the road.</p>
+<p>If it says <code>command not found</code>, try:</p>
+<pre><code>tracepath wikipedia.org
+</code></pre>
+<p><code>tracepath</code> is often already installed. (To install <code>traceroute</code> once when there is internet: <code>sudo apt install traceroute</code> on Ubuntu/Debian.)</p>
+<p>Example (Windows, numbers will differ):</p>
+<pre><code>Tracing route to wikipedia.org [x.x.x.x]
+over a maximum of 30 hops:
+
+  1     2 ms     1 ms     2 ms  192.168.1.1
+  2    25 ms    31 ms    22 ms  10.20.0.1
+  3     *        *        *     Request timed out.
+  4    40 ms    38 ms    41 ms  x.x.x.x
+  ...
+ 12    95 ms    97 ms    94 ms  x.x.x.x
+
+Trace complete.
+</code></pre>
+<p>Read it together:</p>
+<ul>
+<li><strong>Each line = one router = one stage on the trip.</strong> Line 1 is always our own router (the gateway from session 2).</li>
+<li>The three times are three tries at that stage.</li>
+<li><code>* * *</code> or <code>Request timed out</code> = that router did not want to answer. The packet still went through; that stage worker is just quiet.</li>
+<li>Times usually grow as you go further along the road.</li>
+<li>Count the lines: &quot;How many stages did our packet pass?&quot;</li>
+</ul>
+<p>Each group writes: <code>Website: ______  Number of hops: ____  Time at the last hop: ____ ms</code>.</p>
+<p>Try a second site and compare hop counts.</p>
+<p>Example (Linux, numbers will differ):</p>
+<pre><code>traceroute to wikipedia.org (185.15.58.224), 30 hops max, 60 byte packets
+ 1  _gateway (192.168.1.1)  5.818 ms  5.900 ms  6.003 ms
+ 2  100.64.0.1 (100.64.0.1)  42.543 ms  42.764 ms  42.997 ms
+ 3  * * *
+ 4  206.224.73.56 (206.224.73.56)  40.495 ms  40.471 ms  40.588 ms
+ ...
+</code></pre>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Suppose you must send a whole bed from town to your village, but the matatus only take small things on the roof. What do you do? ... You take the bed apart: legs, boards, frame. You write on each piece &#39;piece 3 of 8, to Mama Grace, Kijiji&#39;. Different pieces may go on different matatus. At the village, Mama Grace collects all 8 and builds the bed again.</p>
+<p>The internet does the same with every message, photo and video. It cuts them into small pieces called <strong>packets</strong>. Each packet carries:</p>
+<ul>
+<li>the address it goes <strong>to</strong>,</li>
+<li>the address it comes <strong>from</strong>,</li>
+<li>its <strong>number</strong>, so the pieces can be put back in order.</li>
+</ul>
+<p>Why cut it up? Because small pieces share the roads better. If one piece gets lost, you only send that piece again, not the whole bed.&quot;</p>
+</blockquote>
+<p><strong>Routers:</strong></p>
+<blockquote>
+<p>&quot;Now: who carries the packets? At each bus stage there is a stage worker. He does not know the whole map of the country. He only knows: &#39;for Kijiji, put it on the matatu going north&#39;. The next stage worker knows the next step. Step by step, stage by stage, the parcel arrives.</p>
+<p>On the internet, these stage workers are <strong>routers</strong>. Your home Wi-Fi router is the first one. Your ISP has many more, and so does every big network. Each one reads the &#39;to&#39; address on the packet and sends it <strong>one hop</strong> closer. That&#39;s called <strong>hop by hop</strong>. A packet to a website far away may pass 10 or 20 routers in less than a second.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a packet?</summary><div class="answer"><p>A small piece of a message, with a &quot;to&quot; address, a &quot;from&quot; address and a number.</p>
+</div></details></li><li><details class="qa"><summary>Why cut messages into packets?</summary><div class="answer"><p>Small pieces share the roads better, can take different roads, and if one is lost, only that one is sent again.</p>
+</div></details></li><li><details class="qa"><summary>Packets arrive as 1, 3, 2, 5, 4. What does the receiver do?</summary><div class="answer"><p>Puts them in order using the numbers.</p>
+</div></details></li><li><details class="qa"><summary>Does a router know the whole road to the website?</summary><div class="answer"><p>No. It only knows the next hop, like a stage worker.</p>
+</div></details></li><li><details class="qa"><summary>You ping a computer and get <code>time=180ms</code>. You ping another and get <code>time=3ms</code>. Which is probably nearer?</summary><div class="answer"><p>The one with 3 ms.</p>
+</div></details></li><li><details class="qa"><summary>Ping says &quot;Request timed out&quot;. Give two possible reasons.</summary><div class="answer"><p>The computer is set not to answer ping; the computer is off or disconnected; the address is wrong; your Wi-Fi is off.</p>
+</div></details></li><li><details class="qa"><summary>Point at the ping answer <code>Reply from 192.168.1.100: bytes=32 time=4ms TTL=64</code>. Say what it means.</summary><div class="answer"><p>The computer at <code>192.168.1.100</code> answered, and the trip there and back took 4 milliseconds.</p>
+</div></details></li><li><details class="qa"><summary>In tracert, what is line 1 usually?</summary><div class="answer"><p>Your own router (the default gateway).</p>
+</div></details></li><li><details class="qa"><summary>What does <code>* * *</code> mean in a traceroute?</summary><div class="answer"><p>That router did not answer; the packets still pass through it.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write a short message to a friend on paper, tear it into numbered pieces, mix them up, give them to the friend and see if they can rebuild it. Then take one piece away and see if they notice.</li>
+<li>Draw the route of a WhatsApp message from your village to a relative in the city, as a chain of &quot;stage workers&quot;.</li>
+<li>(If you have a laptop with internet) run <code>tracert -d</code> to two websites and compare the number of hops.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>About 40 envelopes or folded A5 papers, pens.</li>
+<li>6-8 router signs from <a href="../../internet/sheet/role-play-cards/">Role-Play Cards</a> part B (each has a name like <code>ROUTER: Kijiji</code>, <code>ROUTER: Town</code>, and a small &quot;next stop&quot; table).</li>
+<li>A short letter on A4 paper, 8 words, big letters, e.g.: <code>PLEASE SEND TEN BAGS OF MAIZE ON FRIDAY</code> (8 words).</li>
+<li>Phone stopwatch.</li>
+<li>Laptops on the classroom Wi-Fi. Trainer laptop&#39;s IP address on the board.</li>
+<li>Optional: internet (phone hotspot into the router).</li>
+<li>Optional: videos 7.3 <em>Packets</em> (before the Torn Letter) and 7.4 <em>Routers</em> (before <code>tracert</code>).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Warm-up: sending a big parcel by matatu</td>
+</tr>
+<tr>
+<td>5-30 min</td>
+<td>Role-play: the Torn Letter (packets and routers)</td>
+</tr>
+<tr>
+<td>30-45 min</td>
+<td>Hands-on: <code>ping</code> a classmate&#39;s laptop</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Role-play: ping with a stopwatch</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Hands-on: <code>tracert</code> / <code>traceroute</code></td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no internet or no power)</h3><p><strong>No internet?</strong> <code>tracert 192.168.1.1</code> shows just 1 hop. Show a printed example from the cheat sheet and let groups read it; then run the Torn Letter again and have each router write its name on a slip that rides along with the envelope. At the end, the receiver reads the slips: &quot;Home, Kijiji Mast, ISP Town, City B, Data Centre: 5 hops&quot;. That <strong>is</strong> a traceroute.</p>
+<p><strong>No power or no laptops?</strong> The Torn Letter and &quot;ping with a stopwatch&quot; need no computer. Print the <code>ping</code> and <code>tracert</code> examples above; groups circle &quot;who answered&quot;, &quot;the time&quot; and &quot;the summary&quot; on the ping, and count the lines (hops) on the trace.</p>
+<h3>Trainer tips</h3><ul>
+<li>Prepare the trainer laptop beforehand so it answers ping. On Windows: in <em>Windows Defender Firewall → Advanced settings → Inbound Rules</em>, enable &quot;File and Printer Sharing (Echo Request - ICMPv4-In)&quot; for the <strong>Private</strong> profile only. Or simply use a Linux laptop or the router as the ping target. Remember to turn the rule off again after the course if the laptop is used elsewhere.</li>
+<li>Make the Torn Letter fun: let the &quot;City B&quot; router dance slowly. Laughter helps memory.</li>
+<li>Keep the envelopes. Sessions 5, 6 and 7 use them again.</li>
+<li>Don&#39;t explain TTL in detail. If asked: &quot;Each packet carries a counter. Each router takes 1 off. At 0 the packet is thrown away, so lost packets don&#39;t go round forever. tracert uses this trick to make each router answer in turn.&quot;</li>
+<li>On slow mobile internet, <code>tracert</code> can take a minute or more. Start it, then talk while it runs.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.3" href="../../internet/step-4/"><span>I can do this. Next: <b>Switches and network shapes</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-2/">Back to Addresses</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

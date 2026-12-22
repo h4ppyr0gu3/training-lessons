@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going online · How Websites Work</title>
+<meta name="description" content="Step 9 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>Going online</h1><p class="where">Step 9 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-current="page" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-08.jpg" width="1280" height="720" src="../../v/8-08-putting-it-online.mp4" aria-label="Putting it online"></video>
+<figcaption><strong>Putting it online</strong><span>3:03 · <a href="../../v/8-08-putting-it-online.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>domain name</strong> (the shop&#39;s name, rented each year) and <strong>hosting</strong> (the plot where the shop stands). (WB8)</li>
+<li>Say that free hosting for <strong>static</strong> sites exists (for example GitHub Pages) and that dynamic sites need a server that runs code. (WB8)</li>
+<li>Check that a site uses <strong>HTTPS</strong> (the padlock). (WB2, WB8)</li>
+<li>Make a page <strong>faster</strong> on slow connections: smaller pictures, fewer files, less data. (WB4)</li>
+<li>Make a page <strong>easier for everyone</strong>: alt text, headings in order, good contrast, big buttons, the right <code>lang</code>, short clear words, and a focus ring you can always see when using the keyboard. (WB4, WB10)</li>
+<li>Present their own site from a phone (final project). (all, final check)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: Driver, Navigator, Checker. Swap after each part.</p>
+<p><strong>Hands-on 1: Shrink the picture</strong></p>
+<ol>
+<li>In the file manager, right-click <code>images/maize.jpg</code> → <strong>Properties</strong> (Mac: <strong>Get Info</strong>). Write down the <strong>size</strong> (in KB or MB). A phone photo is often several MB.</li>
+<li>Make a smaller copy:<ul>
+<li><strong>Windows Paint:</strong> open the photo → <strong>Resize</strong> → choose <strong>Pixels</strong>, keep &quot;Maintain aspect ratio&quot; ticked, set <strong>Horizontal</strong> to <code>800</code> → OK → <strong>File → Save as → JPEG picture</strong> → name it <code>maize-small.jpg</code> in <code>images</code>.</li>
+<li><strong>Mac Preview:</strong> <strong>Tools → Adjust Size...</strong> → width <code>800</code> → OK → <strong>File → Export...</strong> → JPEG, move the <strong>Quality</strong> slider to the middle → save as <code>maize-small.jpg</code>.</li>
+<li><strong>Linux GIMP:</strong> <strong>Image → Scale Image...</strong> → width <code>800</code> → <strong>Scale</strong> → <strong>File → Export As...</strong> → <code>maize-small.jpg</code> → <strong>Export</strong> → quality about <code>75</code> → <strong>Export</strong>.</li>
+</ul>
+</li>
+<li>Check the new file&#39;s size. Write it down next to the old one. Compare: how many times smaller?</li>
+<li>In <code>index.html</code>, change <code>src=&quot;images/maize.jpg&quot;</code> to <code>src=&quot;images/maize-small.jpg&quot;</code>. Save, refresh. Does it look any worse on a phone-size screen? (F12 → Ctrl+Shift+M.) Usually not.</li>
+<li>See the difference in loading: start the server (<code>python -m http.server 8000</code>), open <code>http://localhost:8000</code>, press <strong>F12 → Network</strong>. At the top of the Network panel, find the <strong>throttling</strong> menu (it says <strong>No throttling</strong>). Choose <strong>Slow 3G</strong> or <strong>3G</strong> (names differ a little by browser). Press <strong>Ctrl+F5</strong> (reload without using saved copies). Watch how long the page takes. Now swap back to the big photo and do it again. Then set throttling back to <strong>No throttling</strong>.</li>
+</ol>
+<blockquote>
+<p>When the group is happy, rename: keep the small one as <code>maize.jpg</code> so it matches the build card (delete or move the big original out of the <code>farm-site</code> folder, keep it somewhere else).</p>
+</blockquote>
+<p>Other ways to make pages light (say them, tick the ones the farm site already does):</p>
+<ul>
+<li>One CSS file and one JavaScript file, not many. ✓</li>
+<li>No fonts or libraries loaded from other websites. ✓</li>
+<li>Pictures only where they help, and small. (Now ✓)</li>
+<li>Text as text, not text inside pictures (a screen reader cannot read words in a photo, and text is much smaller in data).</li>
+</ul>
+<p><strong>Hands-on 2: &quot;Read me the page&quot; (accessibility check)</strong></p>
+<ol>
+<li>One learner closes their eyes (or turns away). Another learner reads the page <strong>only as a screen reader would</strong>: headings, text, alt text of pictures, link words, labels of boxes. Do not describe colours or what is on the screen.</li>
+<li>The listener says: Did I understand what the co-op sells, the prices, and how to contact it? Did any part make no sense (&quot;click here&quot;, a picture with no alt text, a box with no label)?</li>
+<li>Use the checklist and fix what fails:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How to test</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Language set</td>
+<td>Look at <code>&lt;html lang=&quot;...&quot;&gt;</code></td>
+<td>Use <code>en</code> for English, <code>sw</code> for Kiswahili, and so on</td>
+</tr>
+<tr>
+<td>Every picture has alt text</td>
+<td>Look at every <code>&lt;img&gt;</code></td>
+<td>Add <code>alt=&quot;what the picture shows&quot;</code></td>
+</tr>
+<tr>
+<td>Headings in order</td>
+<td>Only one <code>&lt;h1&gt;</code>; sections use <code>&lt;h2&gt;</code></td>
+<td>Change heading levels</td>
+</tr>
+<tr>
+<td>Links make sense alone</td>
+<td>Read only the link words</td>
+<td>Change &quot;click here&quot; to &quot;See our prices&quot;</td>
+</tr>
+<tr>
+<td>Every form box has a label</td>
+<td>Each <code>&lt;input&gt;</code> and <code>&lt;select&gt;</code> has a <code>&lt;label for=&quot;...&quot;&gt;</code></td>
+<td>Add labels</td>
+</tr>
+<tr>
+<td>Contrast</td>
+<td>Look at the page in bright light, or on a dim phone</td>
+<td>Darker text, lighter background</td>
+</tr>
+<tr>
+<td>Big enough</td>
+<td>On a phone, can a thumb press the button easily?</td>
+<td>Larger <code>font-size</code> and <code>padding</code></td>
+</tr>
+<tr>
+<td>Zoom</td>
+<td>Press <strong>Ctrl +</strong> a few times. Does the page still work?</td>
+<td>Avoid fixed widths; use <code>max-width</code></td>
+</tr>
+<tr>
+<td>Keyboard only</td>
+<td>Put the mouse away. Press <strong>Tab</strong> through the page. Can you always see where you are? Do Enter and Space work?</td>
+<td>Keep the <code>:focus-visible</code> rules from session 6; never write <code>outline: none</code> without a new focus style</td>
+</tr>
+<tr>
+<td>Honest cursors</td>
+<td>Move the mouse over everything. Does every hand cursor lead to a real action?</td>
+<td>Remove <code>cursor: pointer</code> from things that do nothing</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li>Optional with Chrome or Edge: F12 → <strong>Lighthouse</strong> tab → tick <strong>Accessibility</strong> → <strong>Analyze page load</strong>. It lists problems in English. Use it as a helper, not as the judge; the &quot;read me the page&quot; test matters more.</li>
+</ol>
+<p><strong>Final project: show-and-tell</strong></p>
+<ol>
+<li>Each group improves its own site for 20 minutes: their own farm, shop, church, savings group or school. Requirements (from the overview): heading, picture with alt text, list, table, CSS file, one working button, jump links and a phone or email link, and clear hover and focus states. It must be light (small picture) and pass the accessibility checklist.</li>
+<li>Each group starts its server with <code>python -m http.server 8000 --bind 0.0.0.0</code> and writes its address on the board, for example <code>http://192.168.1.23:8000</code>.</li>
+<li>Other learners visit from their phones. Each visitor gives: one thing that is good, one thing to improve, and checks one item on the accessibility checklist.</li>
+<li>Every group stops its server with <strong>Ctrl+C</strong> at the end.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Domains and hosting:</strong></p>
+<blockquote>
+<p>&quot;To open a shop in town you need two things. A <strong>plot</strong> where the shop stands, and a <strong>name</strong> on the signboard so people can find it.</p>
+<p>On the web, the plot is <strong>hosting</strong>: a computer that is always on, always connected, that keeps your files and answers requests day and night. Our laptop server from session 7 is not good hosting: it sleeps, it moves, it has no fixed address on the internet.</p>
+<p>The signboard name is a <strong>domain name</strong>, like <code>tumainicoop.example</code>. You <strong>rent</strong> a domain, usually one year at a time, from a company called a <strong>registrar</strong>. Then you tell DNS, the phonebook from the Internet topic: &#39;this name points to my hosting&#39;s IP address&#39;.</p>
+<p>How much does a domain or hosting cost? It changes, and it depends on the ending (<code>.com</code>, your country&#39;s ending, and others) and the company. <strong>Always check current prices</strong> on the company&#39;s own website, and check the price for the <strong>second</strong> year too, because the first year is often cheaper.&quot;</p>
+</blockquote>
+<p><strong>Free hosting for static sites:</strong></p>
+<blockquote>
+<p>&quot;Our farm page is <strong>static</strong>: just files. Static sites are cheap to host, because the server only hands out files, it does not think. Some services host static sites <strong>for free</strong>. One example is <strong>GitHub Pages</strong>: you put your files in a GitHub project and it gives you an address that ends in <code>github.io</code>. Others exist too. They have rules and limits, which can change, so read them before you choose.</p>
+<p>A <strong>dynamic</strong> site, like our Flask order app, needs hosting that can <strong>run code</strong> and keep a <strong>database</strong>. That is more work and usually costs money. In the next topic, Docker, we will learn a neat way to pack an app so it runs the same on any server.&quot;</p>
+</blockquote>
+<p><strong>HTTPS:</strong></p>
+<blockquote>
+<p>&quot;Any real site should use <strong>https</strong>. Look for the padlock. Most hosting today gives HTTPS free and sets it up for you. The padlock means the letters between the phone and the server are <strong>sealed</strong>. It does <strong>not</strong> mean the shop is honest; a bad site can have a padlock too. Check the name in the address bar carefully.&quot;</p>
+</blockquote>
+<p><strong>Fast pages:</strong></p>
+<blockquote>
+<p>&quot;Many of your customers use <strong>mobile data bundles</strong> and slow networks in the village. Every picture eats data. A big photo from a phone camera can be bigger than the whole rest of the page many times over. A heavy page is like a matatu loaded with too many sacks: it moves slowly and costs more.</p>
+<p>Make the load light: small pictures, few files, no videos that play by themselves, no huge fonts or decorations from other websites.&quot;</p>
+</blockquote>
+<p><strong>Pages for everyone:</strong></p>
+<blockquote>
+<p>&quot;Some customers cannot see well. Some read slowly. Some use a phone that <strong>reads the page aloud</strong> (a screen reader). Some have old phones with small screens. A good page works for all of them:</p>
+<ul>
+<li><strong>Alt text</strong> on every picture.</li>
+<li><strong>Headings in order</strong>: one <code>h1</code>, then <code>h2</code> sections. A screen reader uses them like a table of contents.</li>
+<li><strong>Strong contrast</strong>: dark letters on a light background. No grey on grey, no red on green.</li>
+<li><strong>Big buttons and big letters</strong>: easy for a thumb and for older eyes.</li>
+<li><strong>Labels</strong> on every box in a form.</li>
+<li><strong>The right language</strong> in <code>&lt;html lang=&quot;...&quot;&gt;</code>, so the reading phone uses the right voice.</li>
+<li><strong>Short, clear words.</strong> Pictures and icons next to words help people who read slowly.</li>
+<li><strong>A page that works without a mouse</strong>: the focus ring from session 6 shows keyboard users where they are.&quot;</li>
+</ul>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the difference between a domain and hosting?</summary><div class="answer"><p>The domain is the name (signboard), rented from a registrar. Hosting is the always-on computer (the plot) that keeps your files and answers visitors.</p>
+</div></details></li><li><details class="qa"><summary>Where do you find out how much a domain costs?</summary><div class="answer"><p>On the company&#39;s own website, today. Prices change. Check the renewal price too.</p>
+</div></details></li><li><details class="qa"><summary>Can a static site be hosted for free?</summary><div class="answer"><p>Yes, some services do it, for example GitHub Pages. Read their rules and limits.</p>
+</div></details></li><li><details class="qa"><summary>Why does our Flask app need different hosting from the farm page?</summary><div class="answer"><p>It is dynamic: it needs to run Python code and keep a database.</p>
+</div></details></li><li><details class="qa"><summary>Name three ways to make a page faster on a slow network.</summary><div class="answer"><p>Smaller pictures; fewer files; no autoplay videos; no fonts or libraries from other sites; text as text.</p>
+</div></details></li><li><details class="qa"><summary>Name three things that make a page easier for everyone.</summary><div class="answer"><p>Alt text; headings in order; strong contrast; big buttons and letters; labels on boxes; the right <code>lang</code>; clear words.</p>
+</div></details></li><li><details class="qa"><summary>The padlock is there. Does it mean the site is honest?</summary><div class="answer"><p>No. It means the connection is sealed. Still check the name in the address bar.</p>
+</div></details></li><li><details class="qa"><summary>A designer wrote <code>outline: none;</code> to hide the &quot;ugly&quot; ring around buttons. Who has a problem now?</summary><div class="answer"><p>People who use the keyboard (Tab) instead of a mouse or finger: they cannot see where they are on the page. Keep the focus ring, or give a new, clear one.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Make all pictures in your site under a few hundred KB each. Write down the size before and after.</li>
+<li>Translate your page into a local language. Change <code>lang</code> to match. Ask someone in your family to read it on your phone.</li>
+<li>Write a short plan for a real site for a group in your village: who will visit, on what phones, what they need to find, static or dynamic, and what to check before paying for a domain or hosting.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with each group&#39;s <code>farm-site</code>.</li>
+<li>Phones, and a Wi-Fi router or phone hotspot (for the show-and-tell with <code>python -m http.server</code>, as in session 7).</li>
+<li>A photo straight from a phone camera (big file), for the &quot;shrink the picture&quot; activity.</li>
+<li>Free picture tools already on the laptop: <strong>Paint</strong> (Windows), <strong>Preview</strong> (Mac), or <strong>GIMP</strong> / <strong>Shotwell</strong> (Linux, free). Or on Android, many gallery apps have <strong>Resize</strong> or <strong>Edit → Save as copy</strong> at a smaller size.</li>
+<li>Assessment checklist (from the overview), one per group.</li>
+<li>Flip chart: a market plot with a shop on it and a sign with the shop&#39;s name.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: a name for the shop and a plot to build on (domains and hosting)</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Hands-on 1: shrink the picture; compare file sizes and load time</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Hands-on 2: accessibility check with a partner (&quot;read me the page&quot;)</td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>Trainer talk: hosting choices, free static hosting, HTTPS, what to check</td>
+</tr>
+<tr>
+<td>50-80 min</td>
+<td>Final project: improve, then show-and-tell from phones</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, what comes next (Docker)</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><ul>
+<li><strong>Domains and hosting</strong> role-play: one learner is the <strong>registrar</strong> with a &quot;name book&quot;; a group &quot;rents&quot; a name for one year (write the name and the date). Another learner is the <strong>host</strong> with a plot drawn on the floor in chalk. The group&#39;s paper website is placed on the plot. The <strong>DNS</strong> learner writes in the phonebook: name → plot number. A visitor uses the phonebook to find the plot. At the end of the &quot;year&quot;, if the group does not renew, the registrar crosses out the name and gives it to another group.</li>
+<li><strong>Heavy and light pages:</strong> two &quot;matatus&quot; (learners) carry paper pages to a &quot;phone&quot; across the room. One carries a page with 10 heavy books taped to it (big photos); the other a single sheet. Who arrives first?</li>
+<li><strong>Accessibility:</strong> do &quot;Read me the page&quot; with the paper posters from sessions 3 and 4.</li>
+<li><strong>Show-and-tell:</strong> groups present their paper websites as a gallery walk.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do not recommend a paid company or quote prices. Show learners <strong>how to compare</strong> (first-year price, renewal price, what is included, where support is). Prices and free plans change often.</li>
+<li>If you show GitHub Pages, do it on the trainer&#39;s own account, projected. Creating accounts is optional for learners and needs an email address and the person&#39;s own decision.</li>
+<li>The throttling menu in the Network panel is a powerful way to show &quot;village speed&quot; in a city classroom. Use it.</li>
+<li>Next topic: <strong>Docker</strong>. Tell learners: &quot;Bring your <code>farm-site</code> and <code>coop-app</code> folders. In Docker we will serve the farm site with a real web server called nginx, and pack the Flask app, the database and a storage bucket into containers.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.9" href="../../docker/step-1/"><span>I can do this. Next: <b>Why containers?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-8/">Back to A small back end</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

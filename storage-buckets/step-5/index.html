@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copies and backups · Storage Buckets</title>
+<meta name="description" content="Step 5 of Storage Buckets. Where photos and files live, and how to keep them safe.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../storage-buckets/">Storage Buckets</a></nav><h1>Copies and backups</h1><p class="where">Step 5 of 7</p><ol class="squares"><li><a href="../../storage-buckets/step-1/" data-step="5.1" aria-label="Step 1: Where do files live?" title="Where do files live?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-2/" data-step="5.2" aria-label="Step 2: Buckets, objects and keys" title="Buckets, objects and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-3/" data-step="5.3" aria-label="Step 3: Run your own storage" title="Run your own storage"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-4/" data-step="5.4" aria-label="Step 4: Private, public and share links" title="Private, public and share links"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-5/" data-step="5.5" aria-current="page" aria-label="Step 5: Copies and backups" title="Copies and backups"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-6/" data-step="5.6" aria-label="Step 6: Photo in the bucket, key in the database" title="Photo in the bucket, key in the database"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-7/" data-step="5.7" aria-label="Step 7: Project and check" title="Project and check"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/5-06.jpg" width="1280" height="720" src="../../v/5-06-keeping-files-safe.mp4" aria-label="Keeping files safe"></video>
+<figcaption><strong>Keeping files safe</strong><span>2:26 · <a href="../../v/5-06-keeping-files-safe.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Set up <strong>rclone</strong> to talk to their RustFS server (door 9000) without the console. (SB3)</li>
+<li>List buckets and objects, upload with an exact key, and download, using commands. (SB4)</li>
+<li>Upload many photos at once <strong>without overwriting</strong> existing ones. (SB7)</li>
+<li>Make a share link that expires (<code>rclone link --expire</code>). (SB5)</li>
+<li>Make a <strong>backup</strong> of a bucket to a USB stick or a second folder, and check it. (SB7)</li>
+<li>Explain <strong>3-2-1 backups</strong> and <strong>replication</strong> (a copy on a second server). (SB7)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳. The commands below are for Windows PowerShell; Linux differences are in brackets. On Windows type <code>.\rclone.exe</code>; on Linux <code>./rclone</code>. Below we write just <code>rclone</code>.</p>
+<h3 id="a-unzip-and-test-rclone-5-min">A. Unzip and test rclone (5 min)</h3>
+<ol>
+<li>Start RustFS as in Session 3 (keep the window open).</li>
+<li>In <code>storage-kit</code>, right-click the rclone zip → <strong>Extract All</strong> (Linux: <strong>Extract Here</strong>). Open the new folder (e.g. <code>rclone-v1.xx-windows-amd64</code>).</li>
+<li>Open PowerShell in this folder (click the address bar, type <code>powershell</code>, Enter). (Linux: right-click → <strong>Open in Terminal</strong>, then <code>chmod +x rclone</code>.)</li>
+<li>Type <code>.\rclone.exe version</code> (Linux: <code>./rclone version</code>). It prints its version number. The truck is ready.</li>
+</ol>
+<h3 id="b-make-the-remote-10-min">B. Make the remote (10 min)</h3>
+<p>Type in one line (all one command):</p>
+<pre><code>rclone config create coop s3 provider=Other access_key_id=rustfsadmin secret_access_key=rustfsadmin endpoint=http://127.0.0.1:9000
+</code></pre>
+<p>It prints the settings it saved, like this (the first time, a line <code>NOTICE: Config file ... not found - using defaults</code> comes first; that is fine):</p>
+<pre><code>[coop]
+type = s3
+endpoint = http://127.0.0.1:9000
+provider = Other
+access_key_id = rustfsadmin
+secret_access_key = rustfsadmin
+</code></pre>
+<p>Now test:</p>
+<pre><code>rclone lsd coop:
+</code></pre>
+<p>You see your buckets, one per line, with the date they were made:</p>
+<pre><code>          -1 2026-12-22 10:02:30        -1 coop-notices
+          -1 2026-12-22 10:01:02        -1 coop-photos
+          -1 2026-12-22 10:03:53        -1 coop-photos-v
+</code></pre>
+<p>If you get an error, read the end of the long message:</p>
+<ul>
+<li><code>connection refused</code> → RustFS isn&#39;t running, or the port isn&#39;t <code>9000</code>.</li>
+<li><code>SignatureDoesNotMatch</code> (wrong secret key) or <code>InvalidAccessKeyId</code> (wrong access key) → the keys are wrong (capitals!). Fix with <code>rclone config delete coop</code> and type B again.</li>
+</ul>
+<p>(Instead of one line, <code>rclone config</code> asks questions one at a time: choose <strong>n</strong> (new), name <code>coop</code>, storage <code>s3</code>, provider <strong>Other</strong> (or the closest S3-compatible choice), then the keys and the endpoint. Use it if typing the long line is hard.)</p>
+<p>⟳</p>
+<h3 id="c-list-upload-download-20-min">C. List, upload, download (20 min)</h3>
+<pre><code>rclone lsf -R coop:coop-photos
+</code></pre>
+<p>Lists every key in the bucket (<code>-R</code> = go into every prefix). It also lists the prefixes themselves, ending in <code>/</code> (e.g. <code>farmers/M004/</code>). Those are not objects, just the &quot;folders&quot; the keys make.</p>
+<pre><code>rclone copyto ..\photos\2026-12-22-maize.jpg coop:coop-photos/farmers/M004/2026-12-22-maize-2.jpg
+</code></pre>
+<p>Uploads one file with an <strong>exact key</strong>. (Linux: <code>../photos/...</code>.) <code>copyto</code> = &quot;copy to this exact name&quot;.</p>
+<pre><code>rclone ls coop:coop-photos/farmers/M004
+</code></pre>
+<p>Shows size and name of Peter&#39;s photos.</p>
+<pre><code>rclone copy coop:coop-photos/farmers/M004 ..\downloads\M004
+</code></pre>
+<p>Downloads everything under the prefix into a folder <code>downloads\M004</code> (made by itself). Open it in File Explorer.</p>
+<p><strong>Many photos, no overwriting:</strong> suppose the folder <code>photos\harvest-M001</code> holds 5 photos already named like <code>2026-12-22-maize.jpg</code>:</p>
+<pre><code>rclone copy ..\photos\harvest-M001 coop:coop-photos/farmers/M001 --immutable --dry-run
+</code></pre>
+<p><code>--dry-run</code> = &quot;show me what you would do, don&#39;t do it yet&quot;. It prints one line per photo, like <code>NOTICE: 2026-12-22-maize.jpg: Skipped copy as --dry-run is set (size 2.033Ki)</code>. Read the list. Then run it again <strong>without</strong> <code>--dry-run</code>.</p>
+<p><code>--immutable</code> means: &quot;if a key already exists with a <strong>different</strong> file, <strong>stop and tell me</strong>, don&#39;t pour over it.&quot; Try it: change one photo in the folder (copy another picture over it, same name) and run the command again. rclone refuses:</p>
+<pre><code>ERROR : 2026-12-22-maize.jpg: Source and destination exist but do not match: immutable file modified
+</code></pre>
+<p>(If the file is exactly the same, rclone simply skips it.)</p>
+<p>⟳</p>
+<h3 id="d-share-link-10-min">D. Share link (10 min)</h3>
+<pre><code>rclone link --expire 1h coop:coop-photos/farmers/M004/2026-12-22-maize.jpg
+</code></pre>
+<p>rclone prints a long link that starts with <code>http://127.0.0.1:9000/coop-photos/farmers/M004/...</code> and contains <code>X-Amz-Expires=3600</code>. Paste it in an incognito browser window: the photo opens. Try <code>--expire 5m</code>, wait 5 minutes, reload: the server answers <code>Request has expired</code>.</p>
+<p>A link can last at most <strong>1 week</strong>. If you ask for more (e.g. <code>--expire 8d</code>), rclone prints a NOTICE and makes it 1 week.</p>
+<p>On the <strong>trainer&#39;s class server</strong> (Session 4), the trainer uses a remote whose endpoint is the network address (e.g. <code>endpoint=http://192.168.43.20:9000</code>). Then the link opens on phones on the same Wi-Fi.</p>
+<p>⟳</p>
+<h3 id="e-backup-and-check-20-min">E. Backup and check (20 min)</h3>
+<ol>
+<li>Put in the USB stick. Find its letter in File Explorer (e.g. <code>E:</code>). (Linux: it appears under <code>/media/&lt;your-name&gt;/&lt;stick-name&gt;</code>.)</li>
+<li>Copy the whole bucket to the stick:<pre><code>rclone copy coop:coop-photos E:\backup\coop-photos --progress
+</code></pre>
+</li>
+<li>Check the copy is complete and the same:<pre><code>rclone check coop:coop-photos E:\backup\coop-photos
+</code></pre>
+The last lines say <code>0 differences found</code> and how many files match, e.g. <code>7 matching files</code>.</li>
+<li><strong>Restore test:</strong> delete one test object in the console (only a test one!), then copy it back from the backup:<pre><code>rclone copyto E:\backup\coop-photos\farmers\M004\2026-12-22-maize-2.jpg coop:coop-photos/farmers/M004/2026-12-22-maize-2.jpg
+</code></pre>
+Look in the console: it&#39;s back.</li>
+<li><strong><code>copy</code> vs <code>sync</code>, a warning:</strong> <code>rclone sync A B</code> makes B <strong>exactly like</strong> A, and that includes <strong>deleting</strong> files in B that are not in A. If A is empty by mistake, the backup gets emptied! For backups, use <code>copy</code>. If you must use <code>sync</code>, always run with <code>--dry-run</code> first.</li>
+</ol>
+<p><strong>Replication (two groups together, optional):</strong> group 1&#39;s laptop runs RustFS with <code>RUSTFS_ADDRESS=0.0.0.0:9000</code> and its own keys (as the trainer did in Session 4). Group 2 adds a second remote <code>coop2</code> with <code>endpoint=http://&lt;group 1 address&gt;:9000</code> and copies their bucket across:</p>
+<pre><code>rclone copy coop:coop-photos coop2:coop-photos-replica --progress
+</code></pre>
+<p>Now the sacks are in two stores.</p>
+<p><strong>Versions with rclone (if the console had no versions screen):</strong></p>
+<pre><code>rclone ls coop:coop-photos-v --s3-versions
+</code></pre>
+<p>Old versions show with a <code>-v</code> and the date and time (in UTC) added to the name, e.g.:</p>
+<pre><code>     2319 farmers/M004/2026-12-22-maize.jpg
+     2224 farmers/M004/2026-12-22-maize-v2026-12-22-080357-919.jpg
+</code></pre>
+<h3 id="f-tidy-up-shared-laptops-2-min">F. Tidy up (shared laptops, 2 min)</h3>
+<pre><code>rclone config delete coop
+</code></pre>
+<p>This removes the saved keys from this laptop.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Why a client:</strong></p>
+<blockquote>
+<p>&quot;The console is like going to the store office and pointing at sacks. That is fine for one or two. But when the cooperative brings <strong>200 photos</strong> after the harvest, you want a <strong>truck</strong>: you load everything at once. <strong>rclone</strong> is our truck. It uses door <strong>9000</strong>, the loading bay for programs.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;You already know commands from Python and the terminal. rclone is the same: you type exactly what you want, press Enter, and it does it.&quot;</p>
+</blockquote>
+<p><strong>The remote:</strong></p>
+<blockquote>
+<p>&quot;First we tell rclone where the store is and give it the keys. rclone calls this a <strong>remote</strong>. We&#39;ll call our remote <code>coop</code>. After that, <code>coop:coop-photos</code> means &#39;the bucket coop-photos in the coop store&#39;.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Careful: rclone writes the keys into a settings file on this laptop. On a <strong>shared</strong> laptop, delete the remote at the end of the class.&quot;</p>
+</blockquote>
+<p><strong>Backups:</strong></p>
+<blockquote>
+<p>&quot;If the cooperative&#39;s only store burns, every sack is lost. Wise farmers keep some seed in <strong>another place</strong>. Computer people say <strong>3-2-1</strong>: keep <strong>3 copies</strong> of important data, on <strong>2 different kinds</strong> of storage (for example the laptop disk and a USB stick), with <strong>1 copy in another place</strong> (another building or another server).&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Copying a bucket to a <strong>second server</strong>, all the time or every night, is called <strong>replication</strong>. It&#39;s like a second store in the next village that gets a copy of every sack.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;A backup you have never opened is only a hope. Always <strong>check</strong> that you can get files back.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Which door (port) does rclone use?&quot;</summary><div class="answer">9000 (the S3 API).</div></details></li><li><details class="qa"><summary>&quot;What is <code>coop:</code> in <code>coop:coop-photos</code>?&quot;</summary><div class="answer">The name of the remote we set up (the store address + keys).</div></details></li><li><details class="qa"><summary>&quot;<code>copy</code> or <code>sync</code> for a backup?&quot;</summary><div class="answer"><code>copy</code> (sync can delete files in the backup).</div></details></li><li><details class="qa"><summary>&quot;What does <code>--dry-run</code> do?&quot;</summary><div class="answer">Shows what would happen, changes nothing.</div></details></li><li><details class="qa"><summary>&quot;What does 3-2-1 mean?&quot;</summary><div class="answer">3 copies, 2 kinds of storage, 1 in another place.</div></details></li><li><details class="qa"><summary>&quot;What is replication?&quot;</summary><div class="answer">Keeping a copy of the bucket on a second server.</div></details></li><li><details class="qa"><summary>Practical: &quot;Upload <code>2027-01-03-beans.jpg</code> for M002 with rclone, then list M002&#39;s photos.&quot;</summary><div class="answer"><code>rclone copyto ... coop:coop-photos/farmers/M002/2027-01-03-beans.jpg</code>, then <code>rclone ls coop:coop-photos/farmers/M002</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Handout part 6: the backup plan. Fill it in for your cooperative, school or water committee: what to back up, where, how often, who checks.</li>
+<li>Think: &quot;Where are my phone&#39;s photos backed up? Is there a copy in another place?&quot;</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with RustFS from Session 3 and <code>storage-kit/rclone-...zip</code> (from <code>rclone.org/downloads</code>, copied by USB)</li>
+<li>One USB stick per group (or a second folder on the disk)</li>
+<li>Paper: the group&#39;s box <code>coop-photos</code>, a second box <code>coop-photos-backup</code>, envelopes</li>
+<li>Handout parts 5-6</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td><strong>Hands on:</strong> start RustFS; unzip rclone.</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Set up rclone (&quot;tell rclone where the store is&quot;).</td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>List, upload with keys, download.</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Share link with rclone.</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Backups: copy to USB, check, 3-2-1, replication.</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check, homework, delete rclone settings from shared laptops.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>The truck:</strong> one learner is &quot;rclone&quot;. Others give exact orders on paper slips, e.g. <code>copyto maize.jpg coop:coop-photos/farmers/M004/2026-12-22-maize-2.jpg</code>. rclone carries the envelope to the box only if the order is exact. A wrong bucket name: &quot;error&quot;.</li>
+<li><strong><code>--immutable</code>:</strong> if an envelope with the same label is already in the box, rclone refuses and says &quot;already exists&quot;.</li>
+<li><strong>Backup:</strong> copy each envelope&#39;s label onto a new envelope and put it in <code>coop-photos-backup</code>, in another corner of the room (the other building). <strong>Check:</strong> compare the two boxes label by label. Count differences.</li>
+<li><strong><code>sync</code> danger:</strong> empty the first box by &quot;mistake&quot;, then do &quot;sync&quot; to the backup: take out of the backup everything not in the first box. Everything is gone. Lesson learned.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Type commands <strong>slowly</strong> on the projector and read each part aloud: &quot;rclone, copy, from here, to there&quot;.</li>
+<li>Windows paths use <code>\</code>; bucket keys always use <code>/</code>. Point this out: &quot;The laptop uses one kind of slash; the store uses the other.&quot;</li>
+<li>rclone has many more storage types (Google Drive and others). We use only S3 here.</li>
+<li>If the class has stronger Python learners, Session 6 does the same uploads from a program and writes the key into the database.</li>
+<li>The rclone settings file holds the keys in plain text. That&#39;s why step F matters on shared laptops.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="5.5" href="../../storage-buckets/step-6/"><span>I can do this. Next: <b>Photo in the bucket, key in the database</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../storage-buckets/step-4/">Back to Private, public and share links</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

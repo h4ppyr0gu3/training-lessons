@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookups · Spreadsheets</title>
+<meta name="description" content="Step 8 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Lookups</h1><p class="where">Step 8 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-current="page" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-08.jpg" width="1280" height="720" src="../../v/3-08-lookups.mp4" aria-label="Lookups"></video>
+<figcaption><strong>Lookups</strong><span>2:33 · <a href="../../v/3-08-lookups.mp4" download>Download, 2.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Explain a <strong>lookup</strong>: &quot;find this word in a list and bring back what is next to it&quot;.</li>
+<li> Use <code>VLOOKUP</code> with <strong>exact match</strong> (<code>FALSE</code>) to get a crop&#39;s price from a price list.</li>
+<li> Explain the <strong><code>FALSE</code> trap</strong>: forgetting it can give a wrong price with no error message.</li>
+<li> Use <code>INDEX</code> + <code>MATCH</code> when the answer column is to the <strong>left</strong> of the search column.</li>
+<li> Know that <code>XLOOKUP</code> exists, and which programs have it.</li>
+<li> Explain <code>#N/A</code>, and use <code>IFERROR</code> to show &quot;Not in list&quot; instead.</li>
+<li> Use approximate match (<code>TRUE</code>) correctly for a <strong>fee table with steps</strong> (the one good use of it).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<p><strong>A. Check the Prices tab (5 min)</strong></p>
+<ol>
+<li>Open <code>market-sales.ods</code>.</li>
+<li>Click the <strong>Prices</strong> tab (made in Session 5). Check A1:B6 matches the table above, with Maize back at <strong>45</strong>.</li>
+<li>If the tab is missing: right-click <strong>Sales</strong> → <strong>Insert Sheet...</strong> → <strong>After current sheet</strong>, Name: <code>Prices</code> → <strong>OK</strong>, and type the table (Session 5, step B).</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. The Order sheet with VLOOKUP (15 min)</strong></p>
+<ol>
+<li>Insert another tab called <code>Order</code> (right-click a tab → <strong>Insert Sheet...</strong>), and give it a colour.</li>
+<li>Type:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Crop</td>
+<td>Kg</td>
+<td>Price</td>
+<td>Total</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Maize</td>
+<td>20</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Beans</td>
+<td>5</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Groundnuts</td>
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Rice</td>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><ol start="3">
+<li>Click <strong>C2</strong>. Type: <code>=VLOOKUP(A2,Prices!$A$2:$B$6,2,FALSE)</code> → Enter. Result: <strong>45</strong>.</li>
+<li>Why the <code>$</code>? So the price board does not &quot;slide down&quot; when we copy (session 3: absolute references).</li>
+<li>Click <strong>C2</strong> again. Drag the <strong>fill handle</strong> (small square, bottom right of the cell) down to <strong>C5</strong>.</li>
+<li>Results: C3 <strong>130</strong>, C4 <strong>150</strong>, C5 <strong>#N/A</strong> (Rice is not on the price board).</li>
+<li>Click <strong>D2</strong>. Type <code>=B2*C2</code> → Enter → fill down to D5.</li>
+<li>Results: D2 <strong>900</strong>, D3 <strong>650</strong>, D4 <strong>1800</strong> (12 kg × 150), D5 <strong>#N/A</strong>.</li>
+</ol>
+<blockquote>
+<p>Say: &quot;#N/A means <strong>Not Available</strong>: &#39;I looked, and it is not in the list.&#39; It is not a broken computer. It is an honest answer.&quot;</p>
+</blockquote>
+<p>⟳</p>
+<p><strong>The FALSE trap (10 min, trainer first, then each group)</strong></p>
+<ol>
+<li>In <strong>F2</strong> type <code>=VLOOKUP(&quot;Cassava&quot;,Prices!$A$2:$B$6,2,FALSE)</code> → result <strong>30</strong> (correct).</li>
+<li>In <strong>F3</strong> type <code>=VLOOKUP(&quot;Cassava&quot;,Prices!$A$2:$B$6,2,TRUE)</code> → in LibreOffice Calc this gives <strong>130</strong>: the price of beans! No error, just wrong.</li>
+<li>Ask: &quot;Would you like to sell your cassava at the beans price or buy it at that price?&quot; Let them laugh, then say: &quot;That is why we always write <code>FALSE</code>.&quot;</li>
+<li>Note for the trainer: the exact wrong number can be different in Excel or Google Sheets, because each program guesses its own way. The lesson is the same: <strong>without FALSE, an unsorted list gives wrong answers.</strong></li>
+<li>Delete F2:F3.</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. IFERROR and names from member numbers (15 min)</strong></p>
+<ol>
+<li>On the <strong>Order</strong> sheet, click <strong>C2</strong> and change the formula to:
+<code>=IFERROR(VLOOKUP(A2,Prices!$A$2:$B$6,2,FALSE),&quot;Not in list&quot;)</code></li>
+<li>Fill down to C5. C5 now shows <strong>Not in list</strong>. D5 now shows <strong>#VALUE!</strong> (you cannot multiply 3 by words). Fix D2: <code>=IFERROR(B2*C2,0)</code> and fill down. D5 shows <strong>0</strong>.</li>
+<li>Add <code>=SUM(D2:D5)</code> in <strong>D6</strong>. Result: <strong>3350</strong>.</li>
+<li>Now the co-op file. Open <code>coop-ledger.ods</code> (or the trainer&#39;s copy) with sheets <strong>Members</strong> (A member_no, B full_name, C village, D phone, E joined) and <strong>Contributions</strong> (A contribution_id, B member_no, C paid_on, D amount, E method).</li>
+<li>On <strong>Contributions</strong>, click <strong>F1</strong>, type <code>Name</code>. In <strong>F2</strong> type:
+<code>=VLOOKUP(B2,Members!$A$2:$E$9,2,FALSE)</code> → <strong>Amina Okello</strong>.</li>
+<li>Fill down to F16. Check: F13 (member M004) shows <strong>Peter Phiri</strong>.</li>
+<li>In <strong>G1</strong> type <code>Village</code>, and in <strong>G2</strong>: <code>=VLOOKUP(B2,Members!$A$2:$E$9,3,FALSE)</code> → <strong>Riverside</strong>. Fill down. (Same formula, only the column number changed from 2 to 3.)</li>
+</ol>
+<p>⟳</p>
+<p><strong>D. INDEX + MATCH (and a look at XLOOKUP) (15 min)</strong></p>
+<ol>
+<li>Question: &quot;Esther Njeri paid but forgot her member number. Find it.&quot; The name is in column B, the number in column A, on the <strong>left</strong>. <code>VLOOKUP</code> cannot read left.</li>
+<li>In an empty cell on <strong>Contributions</strong> (for example <strong>I2</strong>) type: <code>Esther Njeri</code>.</li>
+<li>In <strong>J2</strong> type: <code>=MATCH(I2,Members!$B$2:$B$9,0)</code> → <strong>7</strong> (she is the 7th name in the list). The <code>0</code> means exact, like <code>FALSE</code>.</li>
+<li>In <strong>K2</strong> type: <code>=INDEX(Members!$A$2:$A$9,J2)</code> → <strong>M007</strong>.</li>
+<li>Put both together in one cell: <code>=INDEX(Members!$A$2:$A$9,MATCH(I2,Members!$B$2:$B$9,0))</code> → <strong>M007</strong>.</li>
+<li>Price board again: <code>=INDEX(Prices!$B$2:$B$6,MATCH(&quot;Tomatoes&quot;,Prices!$A$2:$A$6,0))</code> → <strong>55</strong>.</li>
+</ol>
+<p><strong>XLOOKUP (only if your program has it):</strong></p>
+<ul>
+<li>Works in <strong>Excel 2021 / Microsoft 365</strong>, <strong>Google Sheets</strong>, and <strong>LibreOffice Calc 24.8 or newer</strong>.</li>
+<li>Check your Calc version: <strong>Help &gt; About LibreOffice</strong>. If it says 24.2, for example, <code>XLOOKUP</code> gives <code>#NAME?</code>. That is fine: <code>VLOOKUP</code> and <code>INDEX</code>+<code>MATCH</code> work everywhere.</li>
+<li>Example: <code>=XLOOKUP(A2,Prices!$A$2:$A$6,Prices!$B$2:$B$6,&quot;Not in list&quot;)</code><ul>
+<li>It says: look for A2 in the crop column, bring back from the price column, and if not found say &quot;Not in list&quot;.</li>
+<li>It is exact by default, so no <code>FALSE</code> trap, and it can read left: <code>=XLOOKUP(&quot;Esther Njeri&quot;,Members!$B$2:$B$9,Members!$A$2:$A$9)</code> → <strong>M007</strong>.</li>
+</ul>
+</li>
+</ul>
+<p>⟳</p>
+<p><strong>E. The fee table: approximate match done right (10 min)</strong></p>
+<ol>
+<li>Insert a sheet <code>Fees</code> and type the practice fee table from Materials. <strong>Check it is sorted smallest to biggest</strong> in column A.</li>
+<li>In <strong>D1</strong> type <code>Amount</code>, in <strong>E1</strong> type <code>Fee</code>.</li>
+<li>In D2:D6 type: <code>700</code>, <code>1000</code>, <code>1001</code>, <code>7500</code>, <code>25000</code>.</li>
+<li>In <strong>E2</strong> type: <code>=VLOOKUP(D2,$A$2:$B$5,2,TRUE)</code> → fill down to E6.</li>
+<li>Results: <strong>10, 10, 25, 50, 100</strong>.</li>
+<li>Say: &quot;For 7500, the computer walks down the From column: 0 yes, 1001 yes, 5001 yes, 20001 too big, stop. The last &#39;yes&#39; is 5001, so the fee is 50.&quot;</li>
+<li>Remind: &quot;These are practice numbers. Your mobile money provider has its own fee table. Always check the real one.&quot;</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The price board:</strong></p>
+<blockquote>
+<p>&quot;At the market, a customer asks: &#39;How much are beans?&#39; The seller does not think hard. She looks at her price board, finds the word <strong>Beans</strong>, and reads the number next to it: 130. That is a <strong>lookup</strong>. Find the word, read across.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Today the computer will do the same. We write the price board <strong>once</strong>, on its own sheet. Then every sale can look up its price there. If the price changes, we change it in <strong>one place</strong>, and every order follows.&quot;</p>
+</blockquote>
+<p><strong>VLOOKUP in words:</strong></p>
+<blockquote>
+<p>&quot;<code>VLOOKUP</code> means <em>vertical lookup</em>: go <strong>down</strong> a list. We tell it four things:</p>
+<ol>
+<li><strong>What</strong> am I looking for? (<code>Beans</code>)</li>
+<li><strong>Where</strong> is the list? (the price board <code>Prices!A2:B6</code>)</li>
+<li><strong>Which column</strong> has the answer? (column <strong>2</strong>: the price)</li>
+<li><strong>Exact</strong> or near? We say <code>FALSE</code> = exact. Always <code>FALSE</code> for names.&quot;</li>
+</ol>
+</blockquote>
+<p>Write on the board, large:</p>
+<pre><code>=VLOOKUP( what , where , which column , FALSE )
+</code></pre>
+<p><strong>The FALSE trap:</strong></p>
+<blockquote>
+<p>&quot;If you forget <code>FALSE</code>, the computer thinks your list is sorted A to Z and it takes a quick guess. Our list is not sorted. So it can give a <strong>wrong price</strong> and no warning. A wrong price with no warning is worse than an error. Remember: <strong>names need FALSE</strong>.&quot;</p>
+</blockquote>
+<p><strong>The register book (member names):</strong></p>
+<blockquote>
+<p>&quot;The co-op register has member number M004, and next to it, Peter Phiri. On the contributions page we only write M004. When we want the name, we look it up in the register. We do not write the name again on every payment. One fact, one place.&quot;</p>
+</blockquote>
+<p><strong>INDEX and MATCH:</strong></p>
+<blockquote>
+<p>&quot;<code>VLOOKUP</code> can only read to the <strong>right</strong>. If the number is on the right and the name on the left, <code>VLOOKUP</code> cannot go back. So we split the job in two:
+<code>MATCH</code> says <strong>which row</strong> (like &#39;it is on line 4 of the register&#39;).
+<code>INDEX</code> says <strong>give me what is on line 4</strong> in that other column.&quot;</p>
+</blockquote>
+<p><strong>Approximate match, the one good use:</strong></p>
+<blockquote>
+<p>&quot;Fees often go in steps: small amount, small fee; bigger amount, bigger fee. Here we <strong>want</strong> &#39;near&#39;: find the biggest &#39;From&#39; that is not more than my amount. For this the list <strong>must be sorted smallest to biggest</strong>, and we use <code>TRUE</code>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What are the four parts of VLOOKUP?&quot;</summary><div class="answer">What to find, where the list is, which column has the answer, FALSE for exact.</div></details></li><li><details class="qa"><summary>&quot;<code>=VLOOKUP(&quot;Beans&quot;,Prices!$A$2:$B$6,2,FALSE)</code> gives?&quot;</summary><div class="answer"><strong>130</strong></div></details></li><li><details class="qa"><summary>&quot;Why do we put <code>$</code> in <code>Prices!$A$2:$B$6</code>?&quot;</summary><div class="answer">So the list stays fixed when we fill the formula down.</div></details></li><li><details class="qa"><summary>&quot;What does <code>#N/A</code> mean in a lookup?&quot;</summary><div class="answer">The thing was not found in the list (for example Rice).</div></details></li><li><details class="qa"><summary>&quot;What happens if you forget FALSE on an unsorted list?&quot;</summary><div class="answer">It may give a wrong answer with no warning (Cassava got 130 in Calc).</div></details></li><li><details class="qa"><summary>&quot;Look up M004&#39;s name.&quot;</summary><div class="answer"><code>=VLOOKUP(&quot;M004&quot;,Members!$A$2:$E$9,2,FALSE)</code> → <strong>Peter Phiri</strong></div></details></li><li><details class="qa"><summary>&quot;Why use INDEX + MATCH to find a member number from a name?&quot;</summary><div class="answer">VLOOKUP can&#39;t read to the left; the number is left of the name.</div></details></li><li><details class="qa"><summary>&quot;Fee for sending 5000 with the practice table?&quot;</summary><div class="answer"><strong>25</strong> (5000 is below 5001).</div></details></li><li><details class="qa"><summary>Practical: &quot;Order 12 kg Groundnuts. What is the total?&quot;</summary><div class="answer">Price 150 looked up, total <strong>1800</strong>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write a price board for 5 things you buy or sell (in your exercise book). Then write 3 orders and work out each total by &quot;looking up&quot; the price with your finger.</li>
+<li>If you have a laptop at home or at the centre: add 3 more crops to the <strong>Prices</strong> sheet (with your own practice prices) and make the <strong>Order</strong> sheet use <code>A2:B9</code> instead of <code>A2:B6</code>.</li>
+<li>Practice exercises handout, <strong>Set G</strong> (lookups).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (1 per 3-4 learners). Excel or Google Sheets also work.</li>
+<li>The file <code>market-sales.ods</code> from sessions 2-7 (it has the <strong>Sales</strong> tab, and the <strong>Prices</strong> tab made in Session 5). If a group lost it, give them the trainer&#39;s copy on a USB stick.</li>
+<li>Handout: formula cheat sheet, section 4.</li>
+<li><strong>Paper:</strong> a &quot;price board&quot; card (like the one at a market stall), a register page with member numbers and names, small cards with crop names.</li>
+</ul>
+<p><strong>The Prices tab</strong> (made in Session 5; check it in step A):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Crop</td>
+<td>Price per kg</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Maize</td>
+<td>45</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Beans</td>
+<td>130</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tomatoes</td>
+<td>55</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cassava</td>
+<td>30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Groundnuts</td>
+<td>150</td>
+</tr>
+</tbody></table>
+</div><p>These are practice prices for this class. They are not real market prices.</p>
+<p><strong>The Fees sheet</strong> (step E). These are <strong>practice numbers, not any real provider&#39;s fees. Check your provider&#39;s real table.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>From</td>
+<td>Fee</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1001</td>
+<td>25</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5001</td>
+<td>50</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20001</td>
+<td>100</td>
+</tr>
+</tbody></table>
+</div><p>Meaning: send 0 to 1000 → fee 10. Send 1001 to 5000 → fee 25. Send 5001 to 20000 → fee 50. Send more than 20000 → fee 100.</p>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Market talk: the price board. Check the <strong>Prices</strong> tab from Session 5.</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Hands on A-B: <code>VLOOKUP</code> on an <strong>Order</strong> sheet.</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>The <code>FALSE</code> trap (trainer demo, then learners try it).</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>Hands on C: <code>IFERROR</code>; member names from member numbers.</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Hands on D: <code>INDEX</code> + <code>MATCH</code>; look at <code>XLOOKUP</code>.</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Hands on E: the fee table (approximate match).</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><p>Use this if laptops are not working, or as a warm-up.</p>
+<p><strong>Price board game (lookup by hand):</strong></p>
+<ol>
+<li>Stick the price board card on the wall (Maize 45, Beans 130, Tomatoes 55, Cassava 30, Groundnuts 150).</li>
+<li>One learner is the &quot;customer&quot; and holds an order card: <code>Groundnuts 12 kg</code>.</li>
+<li>Another learner is &quot;VLOOKUP&quot;: walks to the board, puts a finger on <strong>Groundnuts</strong>, moves the finger <strong>across</strong> to the price, reads <strong>150</strong>, and says &quot;12 × 150 = 1800&quot;.</li>
+<li>Order card <code>Rice 3 kg</code>: VLOOKUP walks down the list, finds nothing, and says &quot;<strong>N/A</strong>: not in list&quot;.</li>
+</ol>
+<p><strong>The FALSE trap, unplugged:</strong> a &quot;lazy clerk&quot; is told the list is in A-Z order (it is not). He opens the list in the middle, sees Tomatoes, and says &quot;Cassava comes before Tomatoes, so it must be above... I will take Beans&quot;. He gives 130. Ask: &quot;Was he right? Why not?&quot;</p>
+<p><strong>Register lookup:</strong> on a register page (M001 Amina Okello ... M008 Samuel Mensah), learners answer: &quot;Who is M006?&quot; (Joseph Tembo). &quot;What is Esther Njeri&#39;s number?&quot; (M007: here you look in the name column and read <strong>left</strong>, which is what INDEX + MATCH does).</p>
+<p><strong>Fee steps:</strong> draw stairs on the board labelled 0, 1001, 5001, 20001 with fees 10, 25, 50, 100. A learner &quot;walks up&quot; the stairs with an amount and stops on the last step that is not too high.</p>
+<h3>Trainer tips</h3><ul>
+<li><strong>Most common mistakes:</strong> forgetting <code>FALSE</code>; forgetting <code>$</code> so the list moves down when filled (the last rows give <code>#N/A</code> even though the crop is there); the column number counts from the <strong>start of the list</strong>, not from column A of the sheet.</li>
+<li><strong>Spelling and spaces matter:</strong> <code>Maize </code> (with a space at the end) will not match <code>Maize</code>. Capitals do <strong>not</strong> matter for VLOOKUP (<code>maize</code> finds <code>Maize</code>). Session 9 cleans this.</li>
+<li>Sheet names with spaces need quotes: <code>&#39;Price List&#39;!$A$2:$B$6</code>. Easier: no spaces in sheet names.</li>
+<li><strong>Separators:</strong> in some language settings, Calc uses <code>;</code> instead of <code>,</code> between the parts: <code>=VLOOKUP(A2;Prices!$A$2:$B$6;2;0)</code>. To change: <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>. Excel and Sheets follow the computer&#39;s region settings in the same way.</li>
+<li>In Calc, <code>FALSE</code> can also be written <code>0</code>. Both mean exact.</li>
+<li>Do not spend long on XLOOKUP if your laptops do not have it. INDEX + MATCH is the version that works everywhere.</li>
+<li>Link to later topics: a <strong>database JOIN</strong> (topic 04) is a lookup between tables done properly, with rules. Say: &quot;Remember this feeling. You will see it again.&quot;</li>
+<li><strong>Other-sheet addresses in Calc:</strong> this course writes them the Excel and Google Sheets way, <code>Prices!$A$2:$B$6</code>. LibreOffice Calc understands that only when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Formula syntax</strong> is set to <strong>Excel A1</strong> (done on every class laptop at setup, see the overview). With Calc&#39;s own setting (&quot;Calc A1&quot;) the same address is written <code>$Prices.$A$2:$B$6</code>, and typing <code>Prices!</code> gives <code>#NAME?</code>. Either way, the safest habit is to <strong>click</strong> the other sheet while typing the formula and let Calc write the address.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.8" href="../../spreadsheets/step-9/"><span>I can do this. Next: <b>Cleaning messy text</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-7/">Back to Totals with conditions</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

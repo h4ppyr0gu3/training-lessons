@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From address to page · How Websites Work</title>
+<meta name="description" content="Step 1 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>From address to page</h1><p class="where">Step 1 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-current="page" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-01.jpg" width="1280" height="720" src="../../v/8-01-from-address-to-page.mp4" aria-label="From address to page"></video>
+<figcaption><strong>From address to page</strong><span>2:46 · <a href="../../v/8-01-from-address-to-page.mp4" download>Download, 3.1 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/8-02.jpg" width="1280" height="720" src="../../v/8-02-reading-a-url.mp4" aria-label="Reading a URL"></video>
+<figcaption><strong>Reading a URL</strong><span>2:45 · <a href="../../v/8-02-reading-a-url.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say the 5 steps of a web visit: <strong>DNS → connect → request → response → draw</strong>. (WB1)</li>
+<li>Point to the parts of a web address: <code>https://</code>, domain, path, <code>?query</code>. (WB2)</li>
+<li>Explain that a web page is just <strong>files</strong> (text and pictures) sent from a server. (WB1)</li>
+<li>Open a web page&#39;s source (Ctrl+U) and see that it is plain text. (WB1)</li>
+<li>(If internet) Open F12 → Network and see the many files one page needs. (WB6)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: <strong>Driver</strong> (types and clicks), <strong>Navigator</strong> (reads the steps aloud), <strong>Checker</strong> (watches the screen and says what they see). Swap roles every activity.</p>
+<p><strong>Hands-on 1: A page is just text (no internet needed)</strong></p>
+<ol>
+<li>Open the browser.</li>
+<li>If there is internet: go to any simple page, for example <code>https://example.com</code>.
+If there is <strong>no</strong> internet: open any web page that is already on the laptop. For example, in the browser press <strong>Ctrl+O</strong> (open file) and pick any <code>.html</code> file (help files often have them), or use the trainer&#39;s copy of the farm page from the USB stick.</li>
+<li>Press <strong>Ctrl+U</strong> (on a Mac: <strong>Option+Cmd+U</strong>). A new tab opens with plain text.</li>
+<li>Ask: &quot;What do you see?&quot; (Words inside <code>&lt; &gt;</code> signs, and normal words.) &quot;That is HTML. That text is all the server sent. Your browser turned it into the nice page.&quot;</li>
+<li>Find the title words of the page in the text. Use <strong>Ctrl+F</strong> to search for one word you saw on the page.</li>
+</ol>
+<p><strong>Hands-on 2: Count the files (needs internet; fallback below)</strong></p>
+<ol>
+<li>Open a new tab. Press <strong>F12</strong> (or right-click the page → <strong>Inspect</strong>). A panel opens.</li>
+<li>Click the <strong>Network</strong> tab at the top of the panel.</li>
+<li>Go to <code>https://example.com</code> and press <strong>F5</strong> to reload.</li>
+<li>Each line is one file the browser asked for. Look at the <strong>Status</strong> column: <code>200</code> means OK.</li>
+<li>Now try a bigger page the group knows (a news or weather site). Watch the list grow. Look at the bottom of the panel: it shows how many requests and how much data. Ask: &quot;Why does a big page use a lot of your data bundle?&quot; (It needs many files, many pictures.)</li>
+<li>Type a wrong address on the same site, like <code>https://example.com/goats</code>. Look for status <code>404</code>.</li>
+<li>Press <strong>F12</strong> again to close the panel.</li>
+</ol>
+<blockquote>
+<p>If the internet is slow, do only <code>example.com</code> (it is tiny) and show one bigger page from the trainer&#39;s laptop.</p>
+</blockquote>
+<h3>Role-play: the web visit</h3><p>Set up the room: one learner sits as <strong>SERVER</strong> at a table at the far end, with <code>index.html</code>, <code>style.css</code> and <code>maize.jpg</code>. One learner is <strong>DNS PHONEBOOK</strong> with the phonebook sheet. 2-3 learners stand in between as <strong>ROUTERS</strong>. One learner is the <strong>BROWSER</strong>; another learner is the <strong>PERSON</strong> using the phone.</p>
+<ol>
+<li>PERSON says: &quot;Browser, show me <code>https://co-op.example/</code>.&quot;</li>
+<li>BROWSER walks to DNS: &quot;What is the number for <code>co-op.example</code>?&quot; DNS reads the phonebook: &quot;<code>203.0.113.10</code>.&quot;</li>
+<li>BROWSER writes on an envelope: <code>To: 203.0.113.10, door 443. From: (my IP). GET /</code>. Hands it to the first ROUTER. Routers pass it hop by hop to the SERVER.</li>
+<li>SERVER opens it, puts <code>index.html</code> in a new envelope, writes <code>200 OK</code> on it, and addresses it back to the browser. Routers pass it back.</li>
+<li>BROWSER reads <code>index.html</code> aloud: &quot;It says I also need <code>style.css</code> and <code>maize.jpg</code>.&quot; BROWSER sends two more envelopes: <code>GET /style.css</code>, <code>GET /maize.jpg</code>.</li>
+<li>SERVER sends them back with <code>200 OK</code>.</li>
+<li>BROWSER &quot;draws&quot; the page: tapes the three papers on the wall together for the PERSON.</li>
+<li><strong>Second round:</strong> BROWSER asks for <code>GET /goats.html</code>. SERVER has no such paper and sends back an envelope saying <code>404 Not Found</code>. BROWSER shows the PERSON a sad face.</li>
+<li><strong>Third round:</strong> the SERVER pretends to fall asleep (or the shop has a problem in the back office). SERVER sends <code>500 Server Error</code>. Ask: &quot;Whose fault is 404? Whose fault is 500?&quot; (404: the address asked for something that is not there. 500: the server had a problem.)</li>
+</ol>
+<p>Swap roles and run it again, faster. Let the slowest readers play BROWSER the second time with help.</p>
+<h3>URL cut-and-sort (paper, no computer needed)</h3><p>Give each group these strips and scissors. They cut each address into its parts and put each part in the right pile: <strong>HOW</strong> (<code>https://</code>), <strong>NAME</strong> (domain), <strong>WHERE INSIDE</strong> (path), <strong>EXTRA QUESTIONS</strong> (query).</p>
+<ol>
+<li><code>https://co-op.example/prices</code></li>
+<li><code>https://market.example/vegetables/tomatoes?day=tuesday</code></li>
+<li><code>http://192.168.1.20:8000/index.html</code></li>
+<li><code>https://weather.example/forecast?town=Kisumu&amp;days=3</code></li>
+<li><code>https://shop.example.com/</code></li>
+<li><code>https://bus.example/timetable?from=village&amp;to=town</code></li>
+</ol>
+<p>Answers:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>How</th>
+<th>Name (domain)</th>
+<th>Where inside (path)</th>
+<th>Extra questions (query)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>https://</code></td>
+<td><code>co-op.example</code></td>
+<td><code>/prices</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>https://</code></td>
+<td><code>market.example</code></td>
+<td><code>/vegetables/tomatoes</code></td>
+<td><code>day=tuesday</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>http://</code></td>
+<td><code>192.168.1.20</code> (an IP, no name) and door <code>:8000</code></td>
+<td><code>/index.html</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>https://</code></td>
+<td><code>weather.example</code></td>
+<td><code>/forecast</code></td>
+<td><code>town=Kisumu</code> and <code>days=3</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>https://</code></td>
+<td><code>shop.example.com</code></td>
+<td><code>/</code> (the front page)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>https://</code></td>
+<td><code>bus.example</code></td>
+<td><code>/timetable</code></td>
+<td><code>from=village</code> and <code>to=town</code></td>
+</tr>
+</tbody></table>
+</div><p>Point out number 3: &quot;Here there is no name, only an IP address, so no DNS is needed. And <code>:8000</code> is the <strong>port</strong>, the door number. You will use an address like this in session 6.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (link to topic 07):</strong></p>
+<blockquote>
+<p>&quot;In the Internet topic we learned that every computer has an address, an <strong>IP address</strong>, like a house number. We learned that <strong>DNS</strong> is like a phonebook: you know the name, DNS gives the number. We learned that a <strong>server</strong> is like a shop that waits for customers, and a <strong>client</strong> is the customer.</p>
+<p>Today we join it all together. What really happens when you type a web address and press Enter? It feels like magic. It is not magic. It is five small steps, and you already know most of them.&quot;</p>
+</blockquote>
+<p><strong>A web page is just files:</strong></p>
+<blockquote>
+<p>&quot;A web page is not a TV channel. It is a set of <strong>files</strong>, like papers in an envelope. One file has the words and the shape of the page. One file has the colours. Some files are pictures. The server is like a shop counter that keeps these papers. Your browser asks for them, the server hands them over, and your browser puts them together on your screen.&quot;</p>
+</blockquote>
+<p><strong>The 5 steps (draw on the flip chart as five boxes with arrows):</strong></p>
+<blockquote>
+<p>&quot;Imagine you want to buy maize from the Tumaini co-op in the next town. You only know the <strong>name</strong> of the shop.</p>
+<p><strong>Step 1: DNS.</strong> You ask someone at the matatu stage, &#39;Where is the Tumaini co-op?&#39; They tell you the plot number. The browser does the same: it asks DNS, &#39;What is the number for <code>co-op.example</code>?&#39; DNS answers: <code>203.0.113.10</code>.</p>
+<p><strong>Step 2: Connect.</strong> You get on the matatu and go to that plot. The browser opens a connection to that IP address, to <strong>door 443</strong> for <code>https</code> (or door 80 for <code>http</code>). Remember ports: they are the doors or counters of a building.</p>
+<p><strong>Step 3: Request.</strong> At the counter you say, &#39;Please give me the price list.&#39; The browser sends a <strong>request</strong>: <code>GET /prices</code>. GET means &#39;please give me&#39;.</p>
+<p><strong>Step 4: Response.</strong> The shopkeeper gives you the paper and says &#39;Here it is.&#39; The server sends a <strong>response</strong>: a number that means &#39;OK&#39; (<strong>200</strong>) and the file. If the shopkeeper says &#39;We don&#39;t have that&#39;, the number is <strong>404</strong>, &#39;not found&#39;.</p>
+<p><strong>Step 5: Draw.</strong> You go home and pin the price list on the wall where everyone can see. The browser reads the file and <strong>draws</strong> the page on your screen. If the page says it needs a picture or colours, the browser goes back and asks for those too, one by one.&quot;</p>
+</blockquote>
+<p><strong>Parts of a web address:</strong></p>
+<blockquote>
+<p>&quot;A web address is called a <strong>URL</strong>. It is like a full postal address on an envelope: country, town, street, house, and &#39;attention: Mary&#39;. Look:</p>
+<p><code>https://shop.example.com/maize/prices?size=10kg</code></p>
+<ul>
+<li><code>https://</code> is <strong>how</strong> to talk: the rules, or protocol. The <strong>s</strong> means &#39;secure&#39;: the envelope is sealed so nobody on the way can read it. You see a <strong>padlock</strong>.</li>
+<li><code>shop.example.com</code> is the <strong>domain</strong>: the name of the shop. DNS turns it into an IP address.</li>
+<li><code>/maize/prices</code> is the <strong>path</strong>: which shelf, which paper inside the shop.</li>
+<li><code>?size=10kg</code> is the <strong>query</strong>: extra questions, like &#39;the 10 kg size please&#39;. It starts with <code>?</code>. More questions are joined with <code>&amp;</code>.&quot;</li>
+</ul>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What are the 5 steps when you open a web page?</summary><div class="answer"><p>DNS (find the number), connect, request, response, draw.</p>
+</div></details></li><li><details class="qa"><summary>What does DNS do?</summary><div class="answer"><p>Turns a name like <code>co-op.example</code> into an IP address, like a phonebook.</p>
+</div></details></li><li><details class="qa"><summary>In <code>https://farm.example/eggs?colour=brown</code>, what is the path?</summary><div class="answer"><p><code>/eggs</code>.</p>
+</div></details></li><li><details class="qa"><summary>What does the <code>s</code> in <code>https</code> mean, and how do you see it?</summary><div class="answer"><p>Secure: the messages are sealed on the way. The browser shows a padlock.</p>
+</div></details></li><li><details class="qa"><summary>The server answers <code>404</code>. What happened?</summary><div class="answer"><p>The page or file was not found. Check the address.</p>
+</div></details></li><li><details class="qa"><summary>Why does one web page use more data than you expect?</summary><div class="answer"><p>The browser fetches many files: HTML, styles, scripts and pictures. Pictures are the biggest.</p>
+</div></details></li><li><details class="qa"><summary>Is a web page a picture, a video, or text?</summary><div class="answer"><p>Mostly text (HTML) that the browser turns into a page, plus picture files.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On your phone, open 3 websites you use. For each, write the domain and the path from the address bar. (In Chrome on Android, tap the address bar to see the whole address.)</li>
+<li>Look for the padlock. Is it there on all 3?</li>
+<li>Draw the 5 steps as a picture story (5 boxes) using the market or post office. Bring it next time.</li>
+<li>No phone or data? Take a matatu ticket, a letter or a receipt and mark on it which part is like the domain, the path and the query.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with a browser (1 per group).</li>
+<li>Role-play cards (make before class, big letters):<ul>
+<li><code>BROWSER</code> (2 cards), <code>DNS PHONEBOOK</code> (1), <code>SERVER: co-op.example</code> (1), <code>ROUTER</code> (2-3).</li>
+<li>A &quot;phonebook&quot; sheet: <code>co-op.example → 203.0.113.10</code>, <code>market.example → 203.0.113.20</code>.</li>
+<li>3 envelopes. On the server&#39;s table: 3 papers called <code>index.html</code>, <code>style.css</code>, <code>maize.jpg</code> (draw a maize cob on the last one).</li>
+</ul>
+</li>
+<li>Flip chart with the 5-step picture (see Trainer script).</li>
+<li>6 printed web addresses on strips of paper (for the URL activity).</li>
+</ul>
+<blockquote>
+<p>The addresses <code>203.0.113.x</code> and the domain names ending <code>.example</code> are special &quot;practice&quot; addresses that are kept for teaching. They are not real shops.</p>
+</blockquote>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: &quot;How does a letter reach the post office box?&quot; (links to topic 07)</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Hands-on 1: Ctrl+U on any page, or on a page saved on the laptop: &quot;a page is just text&quot;</td>
+</tr>
+<tr>
+<td>20-40 min</td>
+<td>Role-play: the web visit (browser, DNS, routers, server)</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>Parts of a web address: cut and sort the URL strips</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Hands-on 2: F12 → Network (with internet) or paper fallback</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Homework, preview of next session</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Keep <code>https://</code> and <code>http://</code> simple: &quot;Use <code>https</code>. Look for the padlock.&quot; Leave details of encryption for later.</li>
+<li>The role-play is the lesson. Do it twice. The second time, ask the class to shout the step name at each move: &quot;DNS!&quot;, &quot;Connect!&quot;, &quot;Request!&quot;, &quot;Response!&quot;, &quot;Draw!&quot;.</li>
+<li>Some learners may think &quot;Google is the internet&quot;. Show that typing a full address in the address bar goes <strong>straight</strong> to the site, while typing words goes to a search engine first.</li>
+<li>If the browser&#39;s developer panel looks frightening, say: &quot;This is the back of the radio. You don&#39;t need to understand every wire. Today we only look at one tab.&quot;</li>
+<li>Do not let anyone type addresses they found in messages or adverts during the class activity. Use the addresses on the cards.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.1" href="../../websites/step-2/"><span>I can do this. Next: <b>HTML: your first page</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-8/">Back to Wi-Fi, mobile data and safety</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

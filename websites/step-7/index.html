@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front end and back end · How Websites Work</title>
+<meta name="description" content="Step 7 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>Front end and back end</h1><p class="where">Step 7 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-current="page" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-07.jpg" width="1280" height="720" src="../../v/8-07-front-end-and-back-end.mp4" aria-label="Front end and back end"></video>
+<figcaption><strong>Front end and back end</strong><span>3:10 · <a href="../../v/8-07-front-end-and-back-end.mp4" download>Download, 3.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>static</strong> site (the same files for everyone) and a <strong>dynamic</strong> site (the server makes the page for each visitor). (WB7)</li>
+<li>Explain <strong>front end</strong> (what runs in the browser: HTML, CSS, JavaScript) and <strong>back end</strong> (server code + database + storage bucket). (WB7)</li>
+<li>Say where data goes on a dynamic site: a form saves a row in the <strong>database</strong>; a photo goes into the <strong>storage bucket</strong>. (WB7)</li>
+<li>Serve the <code>farm-site</code> folder with Python&#39;s built-in web server and open <code>http://localhost:8000</code>. (WB8)</li>
+<li>Open the page from a phone on the same Wi-Fi using the laptop&#39;s IP address and port. (WB8)</li>
+<li>Read status codes <strong>200</strong>, <strong>404</strong> (and know <strong>500</strong>) in the terminal and in F12 → Network. (WB7, WB6)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap after each part.</p>
+<p><strong>Hands-on 1: Serve the site with Python</strong></p>
+<ol>
+<li><p>Open a terminal <strong>inside</strong> the <code>farm-site</code> folder:</p>
+<ul>
+<li><strong>Windows:</strong> open <code>farm-site</code> in File Explorer, click the address bar at the top, type <code>cmd</code>, press Enter. A black window opens already in that folder.</li>
+<li><strong>Linux:</strong> open <code>farm-site</code> in the file manager, right-click an empty space → <strong>Open in Terminal</strong>. Or open a terminal and type <code>cd ~/Documents/farm-site</code></li>
+<li><strong>Mac:</strong> open Terminal, type <code>cd ~/Documents/farm-site</code></li>
+</ul>
+</li>
+<li><p>Type:</p>
+<pre><code>python -m http.server 8000
+</code></pre>
+<ul>
+<li>On Windows, if it says <code>python</code> is not found, type <code>py -m http.server 8000</code></li>
+<li>On Linux and Mac, if <code>python</code> is not found, type <code>python3 -m http.server 8000</code></li>
+</ul>
+</li>
+<li><p>You see something like:</p>
+<pre><code>Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
+</code></pre>
+<p>(Some computers show <code>::</code> instead of <code>0.0.0.0</code>. Both mean &quot;listening on all network cards&quot;.) If Windows shows a <strong>firewall</strong> window, tick <strong>Private networks</strong> only and click <strong>Allow access</strong>.</p>
+</li>
+<li><p>Open the browser and type in the address bar: <code>http://localhost:8000</code> and press Enter. Your farm page appears.</p>
+<blockquote>
+<p>&quot;<code>localhost</code> means &#39;this same computer&#39;. <code>8000</code> is the door number, the <strong>port</strong>. Remember ports from the Internet topic: 80 for web, 443 for secure web, 5432 for PostgreSQL, 9000 for the RustFS storage bucket. Here we choose door 8000. And look: the address now starts with <code>http://</code>, not <code>file:///</code>. The page came from a <strong>server</strong>, even if the server is on the same laptop.&quot;</p>
+</blockquote>
+</li>
+<li><p>Look at the terminal. New lines appeared, like:</p>
+<pre><code>127.0.0.1 - - [22/Dec/2026 10:15:01] &quot;GET / HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 10:15:01] &quot;GET /style.css HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 10:15:01] &quot;GET /images/maize.jpg HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 10:15:01] &quot;GET /script.js HTTP/1.1&quot; 200 -
+127.0.0.1 - - [22/Dec/2026 10:15:01] code 404, message File not found
+127.0.0.1 - - [22/Dec/2026 10:15:01] &quot;GET /favicon.ico HTTP/1.1&quot; 404 -
+</code></pre>
+<p>Read one line together: &quot;<strong>Who</strong> asked (<code>127.0.0.1</code>, this laptop), <strong>when</strong>, <strong>what</strong> (<code>GET /style.css</code>, please give me style.css), and the <strong>answer number</strong>: <code>200</code>, OK.&quot;</p>
+<blockquote>
+<p>&quot;Why did the browser ask for <code>/</code> and not <code>/index.html</code>? When the path is just <code>/</code>, the server sends <code>index.html</code> by itself. That is why the front page is always called <code>index.html</code>.&quot;</p>
+<p>&quot;And <code>favicon.ico</code>, <code>404</code>? The browser asks every site for a small icon to show on the tab. We don&#39;t have one, so: 404, not found. No problem.&quot;</p>
+</blockquote>
+</li>
+<li><p>Make a 404 on purpose: go to <code>http://localhost:8000/goats.html</code>. The browser shows &quot;Error response, Error code: 404&quot;. The terminal shows <code>404</code>.</p>
+</li>
+<li><p>Press F5 to reload the farm page. You may now see <code>304</code> in the terminal: &quot;Not modified. You already have this file and it has not changed, keep using your copy.&quot; This saves data.</p>
+</li>
+</ol>
+<p><strong>Hands-on 2: Open the site from a phone</strong></p>
+<ol>
+<li><p>Stop the server: click in the terminal and press <strong>Ctrl+C</strong>.</p>
+</li>
+<li><p>Make sure the laptop and the phones are on the <strong>same</strong> Wi-Fi (the class router or a phone hotspot). Mobile data must be <strong>off</strong> on the phones for this test, so the phone uses the Wi-Fi.</p>
+</li>
+<li><p>Find the laptop&#39;s IP address (from topic 07, see the <a href="../../internet/sheet/network-commands-cheat-sheet/">Network Commands Cheat Sheet</a>):</p>
+<ul>
+<li>Windows: <code>ipconfig</code> → look for <strong>IPv4 Address</strong> under the Wi-Fi adapter, for example <code>192.168.1.23</code></li>
+<li>Linux: <code>ip addr</code> → look for <code>inet 192.168...</code> under the Wi-Fi card (often called <code>wlan0</code> or <code>wlp...</code>)</li>
+<li>Mac: <code>ipconfig getifaddr en0</code></li>
+</ul>
+</li>
+<li><p>Start the server again, listening on all IPv4 addresses:</p>
+<pre><code>python -m http.server 8000 --bind 0.0.0.0
+</code></pre>
+<p>(<code>py</code> on Windows or <code>python3</code> on Linux/Mac, as before.)</p>
+</li>
+<li><p>On the phone&#39;s browser, type <code>http://</code> + the laptop&#39;s IP + <code>:8000</code>, for example:</p>
+<pre><code>http://192.168.1.23:8000
+</code></pre>
+</li>
+<li><p>The farm page opens on the phone! Try the calculator. It works on the phone because JavaScript runs on the phone. Tap the phone number in Contact: the dialler opens with the number ready (from session 6). Press back; do not call the example number. Tap <strong>Prices</strong> in the menu: the page jumps down.</p>
+</li>
+<li><p>Look at the terminal: the requests now come from the <strong>phone&#39;s</strong> IP address, for example <code>192.168.1.31</code>, not <code>127.0.0.1</code>.</p>
+</li>
+<li><p>Each group visits another group&#39;s site from a phone and gives one compliment and one tip.</p>
+</li>
+<li><p>When finished, press <strong>Ctrl+C</strong> to stop the server.</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>Safety habit:</strong> only run this on the class or home Wi-Fi, never on public Wi-Fi, and stop the server (Ctrl+C) when you finish. A running server is an open door: anyone on the same network can read every file in that folder. To keep it for this laptop only, use <code>--bind 127.0.0.1</code>.</p>
+</blockquote>
+<p>If the phone cannot open it: check the same Wi-Fi; check the IP again; type <code>http://</code> not <code>https://</code>; check the firewall allowed Python; some public or guest Wi-Fi blocks phones from talking to each other, so use a phone hotspot instead.</p>
+<p><strong>Hands-on 3: Status codes in the browser</strong></p>
+<ol>
+<li>Start the server again (<code>python -m http.server 8000</code>). Open <code>http://localhost:8000</code>.</li>
+<li>Press <strong>F12</strong> → <strong>Network</strong> tab → press <strong>F5</strong>.</li>
+<li>Every file is a line. Read the <strong>Status</strong> column: <code>200</code>, and maybe <code>304</code>. The <strong>favicon.ico</strong> line is red with <code>404</code>.</li>
+<li>Click the <code>style.css</code> line, then the <strong>Headers</strong> tab: see the <strong>Request URL</strong>, <strong>Request Method: GET</strong> and <strong>Status Code: 200 OK</strong>.</li>
+</ol>
+<p>Status codes to remember:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Means</th>
+<th>Market example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>200</strong></td>
+<td>OK, here it is</td>
+<td>&quot;Here is your maize.&quot;</td>
+</tr>
+<tr>
+<td><strong>304</strong></td>
+<td>Not modified, use the copy you have</td>
+<td>&quot;Same price list as yesterday, keep yours.&quot;</td>
+</tr>
+<tr>
+<td><strong>404</strong></td>
+<td>Not found</td>
+<td>&quot;We don&#39;t sell that here.&quot; Usually a wrong address or file name</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>Server error</td>
+<td>&quot;Sorry, a problem in the back office.&quot; The server code broke. We will cause one in session 8</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Numbers starting with <strong>2</strong> are good news. <strong>4</strong> means the <strong>visitor</strong> asked for something wrong. <strong>5</strong> means the <strong>server</strong> has a problem.&quot;</p>
+</blockquote>
+<h3>Role-play: a dynamic co-op site</h3><p>Set up: one learner is <code>BROWSER</code> (with the paper order form), one is <code>SERVER CODE (shopkeeper)</code>, one is <code>DATABASE</code> (holds the exercise book with a table drawn: No. | Name | Phone | Product | Kg | Photo), one is <code>BUCKET</code> (holds the box), and one is <code>STATIC SERVER</code> (holds the printed farm page and the style paper).</p>
+<ol>
+<li><strong>Static visit:</strong> BROWSER asks STATIC SERVER: &quot;GET /&quot;. STATIC SERVER hands over the same printed page. Another BROWSER asks; they get the <strong>same</strong> page. STATIC SERVER does no thinking.</li>
+<li><strong>Dynamic order:</strong> BROWSER fills the paper form: &quot;Amina, 0700 000 000, Beans, 5 kg&quot;, and attaches a photo (a drawing of a sack). BROWSER hands it to SERVER CODE: &quot;POST /order&quot;.</li>
+<li>SERVER CODE puts the photo in the BUCKET&#39;s box, and gets back its name: <code>orders/amina-sack.jpg</code>.</li>
+<li>SERVER CODE asks DATABASE to write a new row: <code>1 | Amina | 0700... | Beans | 5 | orders/amina-sack.jpg</code>. (Say aloud: &quot;INSERT INTO orders...&quot;)</li>
+<li>SERVER CODE writes a <strong>new</strong> paper: &quot;Thank you, Amina! We saved your order.&quot; and gives it to BROWSER: &quot;200 OK&quot;.</li>
+<li>A second BROWSER asks &quot;GET /orders&quot;. SERVER CODE asks DATABASE for all rows, writes a <strong>fresh</strong> list page by hand, and hands it over. Add a new order and ask again: the list is different. &quot;That is why it is called dynamic: the page is made fresh each time.&quot;</li>
+<li><strong>500:</strong> SERVER CODE tries to read the order book, but the DATABASE learner has walked away. SERVER CODE answers &quot;500, problem in the back office&quot;.</li>
+</ol>
+<p>Ask: &quot;Which parts did the customer see?&quot; (Only the papers from the server: the front end.) &quot;Which parts did the customer never see?&quot; (The order book and store room: the back end.)</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: notice board vs shopkeeper</strong></p>
+<blockquote>
+<p>&quot;At the village centre there is a <strong>notice board</strong>. The chief pins a paper: &#39;Meeting on Friday&#39;. Everyone who comes reads <strong>the same paper</strong>. Nobody writes on it. That is a <strong>static</strong> website: the same files for every visitor. Our farm page is static. Even the calculator is static, because the calculator runs on the visitor&#39;s own phone, not on the server.</p>
+<p>Now think of the <strong>shopkeeper</strong> at the co-op shop. You say: &#39;I am Amina, I want 5 kg of beans.&#39; The shopkeeper writes your order in the <strong>order book</strong>, puts your receipt together, and gives it to you. The next customer gets a <strong>different</strong> receipt. That is a <strong>dynamic</strong> website: the server makes a page for each person, and it can <strong>remember</strong> things.&quot;</p>
+</blockquote>
+<p><strong>Front end and back end</strong> (draw a market shop: the counter at the front with goods on display; behind a wall, the back office with the shopkeeper&#39;s order book and the store room):</p>
+<blockquote>
+<p>&quot;Every shop has a <strong>front</strong> and a <strong>back</strong>.</p>
+<p>The <strong>front end</strong> is what the customer sees and touches: the counter, the display, the price board. On a website, that is <strong>HTML, CSS and JavaScript</strong> running in your browser. You have built a front end!</p>
+<p>The <strong>back end</strong> is the back office. The customer does not see it. It has three parts, and you already know two of them:</p>
+<ol>
+<li><strong>Server code</strong>: the shopkeeper. A program on the server, in Python for example, that receives requests and decides what to do.</li>
+<li><strong>Database</strong>: the order book. Remember SQLite and PostgreSQL from topic 04? When you fill a form and press Send, the server code saves a <strong>row</strong> in a table.</li>
+<li><strong>Storage bucket</strong>: the store room. Remember RustFS from topic 05? When a farmer uploads a <strong>photo</strong> of their crop, the server code puts the photo file in a bucket, and writes the photo&#39;s name in the database, so it can find it again.</li>
+</ol>
+<p>Facebook, mobile money, the bus booking site: all dynamic. They have a front end you see, and a big back end you don&#39;t.&quot;</p>
+</blockquote>
+<p><strong>A web server is just a program:</strong></p>
+<blockquote>
+<p>&quot;To share our page with other phones, we need a <strong>server</strong>. A server is not a special magic box. It is just a <strong>program</strong> that waits at a door (a port) and hands out files when asked. Python has a small one built in. Today the laptop becomes the server.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the difference between a static and a dynamic site?</summary><div class="answer"><p>Static: the same files for everyone, no saving. Dynamic: the server makes a page for each visitor and can save data.</p>
+</div></details></li><li><details class="qa"><summary>Our farm page has a JavaScript calculator. Is it static or dynamic?</summary><div class="answer"><p>Static. The files are the same for everyone; the maths runs on the visitor&#39;s phone.</p>
+</div></details></li><li><details class="qa"><summary>Name the three parts of a back end.</summary><div class="answer"><p>Server code, database, storage bucket.</p>
+</div></details></li><li><details class="qa"><summary>A farmer sends an order with a photo of their crop. Where does the order go? Where does the photo go?</summary><div class="answer"><p>The order is a row in the database. The photo goes in the storage bucket, and its name is saved in the database row.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>http://localhost:8000</code> mean?</summary><div class="answer"><p>Use HTTP, talk to this same computer, door (port) 8000.</p>
+</div></details></li><li><details class="qa"><summary>Your friend&#39;s phone should open your laptop&#39;s site. What address do they type?</summary><div class="answer"><p><code>http://</code> + your laptop&#39;s IP + <code>:8000</code>, for example <code>http://192.168.1.23:8000</code>.</p>
+</div></details></li><li><details class="qa"><summary>What do 200, 404 and 500 mean?</summary><div class="answer"><p>OK; not found (visitor&#39;s mistake); server error (server&#39;s problem).</p>
+</div></details></li><li><details class="qa"><summary>Why stop the server when you finish?</summary><div class="answer"><p>While it runs, anyone on the same network can read the files in that folder. Close the door when you leave.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>At home or on a phone hotspot, run the server again and open the page from another phone.</li>
+<li>Write 5 websites or apps you use. Next to each, write &quot;static&quot; or &quot;dynamic&quot; and why.</li>
+<li>Draw the market shop picture: front end at the counter, back end behind the wall. Label: HTML, CSS, JavaScript, server code, database, bucket.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Python 3 and each group&#39;s finished <code>farm-site</code> folder.</li>
+<li>A Wi-Fi router or a phone hotspot (internet not needed). Laptops and phones join the same network.</li>
+<li>Learners&#39; Android phones.</li>
+<li>Flip chart: the market shop drawing (see Trainer script).</li>
+<li>Role-play cards: <code>BROWSER</code>, <code>SERVER CODE (shopkeeper)</code>, <code>DATABASE (order book)</code>, <code>BUCKET (store room)</code>, <code>STATIC SERVER (notice board)</code>. An exercise book for the order book, a box for the store room, a few photos or drawings.</li>
+<li>Previous topics&#39; handouts on databases and storage buckets (topics 04 and 05), for reference.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: notice board vs shopkeeper</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Hands-on 1: serve <code>farm-site</code> with Python; status codes in the terminal</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Hands-on 2: open the site on a phone over Wi-Fi</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>Trainer explains front end and back end with the market shop drawing</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Role-play: a dynamic co-op site with a database and a bucket</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Hands-on 3: status codes in F12 → Network; sort websites into static/dynamic</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><ul>
+<li>Do the role-play above (it needs no computer).</li>
+<li>Then each group draws two columns on paper, <strong>STATIC</strong> and <strong>DYNAMIC</strong>, and sorts these: the co-op price page; a bus booking site; a school&#39;s &quot;About us&quot; page; mobile money statement page; a church events poster page; a market chat group; a recipe page; a weather forecast for your town. Discuss: &quot;Does the page change for each person, or does it save things?&quot;</li>
+</ul>
+<p>Suggested answers: Static: co-op price page, school &quot;About us&quot;, church poster page, recipe page. Dynamic: bus booking, mobile money statement, chat group, weather forecast (made from new data all the time).</p>
+<h3>Trainer tips</h3><ul>
+<li>Have a backup: if Wi-Fi is not available, skip the phone test and do the Network tab and role-play. The ideas are the same.</li>
+<li>Public or guest Wi-Fi often blocks devices from seeing each other (&quot;client isolation&quot;). A phone hotspot from the trainer&#39;s phone almost always works and needs no data for this.</li>
+<li>If many laptops start servers on the same Wi-Fi, they do not clash: each laptop has its own IP. Port 8000 on one laptop is a different door from port 8000 on another.</li>
+<li>&quot;Address already in use&quot;: an old server is still running in another window. Close it, or use port 8001.</li>
+<li>The <code>::</code> vs <code>0.0.0.0</code> message: <code>::</code> is the IPv6 way of saying &quot;all addresses&quot;. Topic 07 mentioned IPv6 briefly; no need to go deeper.</li>
+<li>Do not show learners how to put a laptop server on the public internet. A real public site goes on proper hosting (session 9).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.7" href="../../websites/step-8/"><span>I can do this. Next: <b>A small back end</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-6/">Back to Hover, focus and cursors</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

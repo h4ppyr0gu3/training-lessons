@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train your first model · AI and Algorithms</title>
+<meta name="description" content="Step 5 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Train your first model</h1><p class="where">Step 5 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-current="page" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-06.jpg" width="1280" height="720" src="../../v/10-06-teachable-machine.mp4" aria-label="Teachable Machine"></video>
+<figcaption><strong>Teachable Machine</strong><span>3:34 · <a href="../../v/10-06-teachable-machine.mp4" download>Download, 5.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Open Google Teachable Machine and start an <strong>Image Project</strong>.</li>
+<li>Make 2 classes, give them names, and add examples with the webcam or by uploading photos.</li>
+<li>Press <strong>Train Model</strong> and test the model with new objects in <strong>Preview</strong>.</li>
+<li>Read the confidence bars and explain that &quot;high confidence&quot; does not mean &quot;always right&quot;.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity: Ripe vs Not ripe (35 min)</h3><p>Give roles. Swap roles every 10 minutes so everybody uses the mouse.</p>
+<ul>
+<li><strong>Mouse</strong>: clicks the buttons</li>
+<li><strong>Camera</strong>: holds the objects in front of the webcam</li>
+<li><strong>Checker</strong>: counts photos and writes results on paper</li>
+<li><strong>Speaker</strong>: reports to the class at the end</li>
+</ul>
+<p>Steps (also on the handout):</p>
+<ol>
+<li>Rename <strong>Class 1</strong> to <strong>Ripe</strong> and <strong>Class 2</strong> to <strong>Not ripe</strong>.</li>
+<li><strong>Ripe:</strong> click <strong>Webcam</strong>, hold the button, turn the fruit slowly. Use <strong>3 different ripe tomatoes</strong>. Aim for about <strong>50–100 photos</strong>.</li>
+<li><strong>Not ripe:</strong> the same, with <strong>3 different green tomatoes</strong>. Try to get about the same number of photos as Ripe.</li>
+<li>Checker writes: &quot;Ripe: ___ photos, Not ripe: ___ photos.&quot;</li>
+<li>Click <strong>Train Model</strong>. Wait. Do not close the tab.</li>
+<li>Test with the <strong>tomatoes you did not use</strong> for training (keep 1 ripe and 1 green aside from the start). Checker writes each guess and whether it was right.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test object</th>
+<th>Model guess</th>
+<th>Confidence %</th>
+<th>Right? ✓ / ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ripe tomato (new)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Green tomato (new)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Half-ripe tomato</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nothing (empty paper)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><h3>Testing game: Try to trick your model (15 min)</h3><p>Each group tries to make its model wrong. Ideas:</p>
+<ul>
+<li>Show <strong>nothing</strong>: an empty background. What does it say? (It <strong>must</strong> choose one of the two classes, because it only knows two baskets.)</li>
+<li>Show a <strong>red cloth</strong> or a red cup. Does it say &quot;Ripe&quot;? (It may have learned &quot;red = ripe&quot;, not &quot;tomato&quot;.)</li>
+<li>Show a <strong>half-ripe</strong> tomato. Do the bars go to about 50/50?</li>
+<li>Cover the camera with a hand or switch off the light.</li>
+</ul>
+<p>Say:</p>
+<blockquote>
+<p>&quot;The model is not wrong because it is stupid. It is wrong because it only learned from what we showed it. It thinks &#39;red thing = ripe&#39;. If you only ever saw red ripe tomatoes, you might think the same.&quot;</p>
+</blockquote>
+<p><strong>Fix it:</strong> add a third class called <strong>Nothing</strong> with photos of the empty background, then train again. Does the empty paper now say &quot;Nothing&quot;?</p>
+<h3>Sharing (10 min)</h3><p>Each Speaker answers:</p>
+<ol>
+<li>How many photos did you use for each class?</li>
+<li>How many test objects did it get right?</li>
+<li>How did you trick it?</li>
+</ol>
+<h3>Saving the work (optional)</h3><ul>
+<li>Menu (☰ top left) → <strong>Download project as file</strong> saves a <code>.tm</code> file to the laptop. Next time: ☰ → <strong>Open project from file</strong>. No account needed.</li>
+<li>☰ → <strong>Save project to Drive</strong> needs a Google account and internet.</li>
+<li>If neither is possible, that is fine: retraining takes only a few minutes.</li>
+</ul>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Recap (say):</strong></p>
+<blockquote>
+<p>&quot;In session 2 we sorted leaves into two bowls. In sessions 3 and 4 we saw how a computer learns: guess, see how wrong, turn the dials a little, again and again. Last time the examples were rows of numbers in a table. Today the examples are photos. Today we teach the <strong>computer</strong> to sort, and it will do that loop for us when we press <strong>Train Model</strong>. We will show it examples, like showing a young herder many cows: &#39;This one is healthy, this one is sick.&#39; Then we test: can it guess a cow it has never seen?&quot;</p>
+</blockquote>
+<p><strong>Introduce Teachable Machine (say):</strong></p>
+<blockquote>
+<p>&quot;This is a free website from Google. It is called Teachable Machine. Teachable means &#39;can be taught&#39;. There is no coding. The photos stay on this laptop unless we choose to save them online.&quot;</p>
+</blockquote>
+<p>Point to the three parts of the screen and name them with a farm picture:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part of the screen</th>
+<th>Farm picture</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Class 1, Class 2</strong> boxes (left)</td>
+<td>Two baskets</td>
+<td>Where we put examples</td>
+</tr>
+<tr>
+<td><strong>Training</strong> box (middle), button <strong>Train Model</strong></td>
+<td>The teacher</td>
+<td>The computer studies the examples</td>
+</tr>
+<tr>
+<td><strong>Preview</strong> box (right)</td>
+<td>The exam</td>
+<td>We show something new and it guesses. It stays empty until the model is trained</td>
+</tr>
+</tbody></table>
+</div></div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a &quot;class&quot; in Teachable Machine?</summary><div class="answer">A group or basket of examples, e.g. &quot;Ripe&quot;</div></details></li><li><details class="qa"><summary>What do we press to teach the computer?</summary><div class="answer"><strong>Train Model</strong></div></details></li><li><details class="qa"><summary>What is the computer doing while it trains?</summary><div class="answer">The training loop from session 3: guess, measure how wrong, turn the dials (weights) a little, repeat, many times</div></details></li><li><details class="qa"><summary>Why do we keep some tomatoes aside and not use them for training?</summary><div class="answer">To test the model on things it has never seen. Like an exam with new questions</div></details></li><li><details class="qa"><summary>The model says &quot;Ripe 99%&quot; for a red cup. Is the model right?</summary><div class="answer">No. It is very sure but wrong. Confidence is not the same as correct</div></details></li><li><details class="qa"><summary>When we showed empty paper, why did it still say Ripe or Not ripe?</summary><div class="answer">It only knows the classes we gave it. It must choose one. We can add a &quot;Nothing&quot; class</div></details></li><li><details class="qa"><summary>Why use 3 different tomatoes, not 1?</summary><div class="answer">So it learns &quot;tomato that is ripe&quot;, not &quot;this one tomato&quot;</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Take <strong>20 photos</strong> on your phone of the leaves you collected: <strong>10 healthy, 10 sick</strong>. Rules:<ul>
+<li>One leaf per photo, filling most of the picture.</li>
+<li>Different leaves, not the same leaf 10 times.</li>
+<li>Some in sunshine, some in shade (we will see why in session 7).</li>
+</ul>
+</li>
+<li>Put healthy and sick photos in two different albums or folders if you can.</li>
+<li>Wash your hands after handling sick leaves.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Chrome, Edge or Firefox and a webcam, 1 per group</li>
+<li>Teachable Machine already open on every laptop: <strong>teachablemachine.withgoogle.com</strong> → <strong>Get Started</strong> → <strong>Image Project</strong> → <strong>Standard image model</strong>. Do this <strong>before class</strong> while the internet works.</li>
+<li>Real objects per group: e.g. 5–6 <strong>ripe tomatoes</strong> and 5–6 <strong>green tomatoes</strong>; or <strong>maize cobs</strong> and <strong>bean pods</strong>; or <strong>eggs</strong> and <strong>stones</strong>. Two kinds of thing that look clearly different.</li>
+<li>Plain background: a sheet of white paper or a cloth</li>
+<li>Handout: <code>ai-basics-and-teachable-machine-guide.md</code></li>
+<li>Role cards: <strong>Mouse</strong>, <strong>Camera</strong>, <strong>Checker</strong>, <strong>Speaker</strong></li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Recap sessions 2, 3 and 4; homework stories</td>
+</tr>
+<tr>
+<td>10–20 min</td>
+<td>Trainer demo on one laptop (whole class watches)</td>
+</tr>
+<tr>
+<td>20–55 min</td>
+<td><strong>Hands-on:</strong> groups train &quot;Ripe vs Not ripe&quot;</td>
+</tr>
+<tr>
+<td>55–70 min</td>
+<td>Testing game: try to trick your model</td>
+</tr>
+<tr>
+<td>70–80 min</td>
+<td>Groups share results</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer demo (10 min)</h3><ol>
+<li>Click on the words <strong>Class 1</strong> (the pencil icon) and type <strong>Ripe</strong>. Click <strong>Class 2</strong> and type <strong>Not ripe</strong>.</li>
+<li>Under <strong>Ripe</strong>, click <strong>Webcam</strong>. Allow the camera if the browser asks.</li>
+<li>Hold a ripe tomato in front of the camera on the white paper. <strong>Hold down</strong> the <strong>Hold to Record</strong> button and slowly turn the tomato. Let go after about 3 seconds. Say: &quot;Look, about 30 photos already!&quot;</li>
+<li>Do the same for <strong>Not ripe</strong> with a green tomato.</li>
+<li>Click <strong>Train Model</strong>. Say: &quot;Do not change tabs or close the window while it trains.&quot; While it works, say: &quot;Inside, it is playing our string game from session 3: guess, measure how wrong, turn many dials a little, and again, many times. We cannot see the dials, but they are there.&quot;</li>
+<li>When training ends, <strong>Preview</strong> (right) switches on by itself: <strong>Input</strong> is <strong>ON</strong> and the drop-down says <strong>Webcam</strong>. Hold up a new tomato. Show the bars, for example &quot;Ripe 97%&quot;. Say: &quot;It is very sure. Now let us see if it is right.&quot;</li>
+</ol>
+<h3>Unplugged fallback</h3><p><strong>&quot;The Trainee&quot; game</strong> (no computer):</p>
+<ol>
+<li>One learner is &quot;the computer&quot;. They sit with their eyes closed.</li>
+<li>The group shows them 6 real objects one at a time, saying &quot;Ripe&quot; or &quot;Not ripe&quot; for each. (&quot;Training&quot;.)</li>
+<li>Then they show 4 new objects and the learner must guess. The Checker scores right and wrong on paper.</li>
+<li>Trick them: show a red stone. Did they say &quot;Ripe&quot;? Ask: &quot;Why?&quot; Answer: they learned &quot;red = ripe&quot;.</li>
+<li>Draw the Teachable Machine screen on the flip chart (two baskets, a teacher, an exam paper) so learners know what they will see later.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li><strong>Internet:</strong> open Teachable Machine on every laptop <strong>before</strong> learners arrive. Once the page has loaded, training works on the laptop. If a page is closed by mistake, it may need internet again to reopen.</li>
+<li>If laptops are old and slow, use fewer photos (about 30 per class) and the training will be faster.</li>
+<li>If there is no webcam, use the <strong>Upload</strong> button with photos copied from phones by USB cable.</li>
+<li>If the browser asks &quot;Allow camera?&quot; click <strong>Allow</strong>. If it was blocked, click the camera icon in the address bar to allow it. If the camera still does not work, Teachable Machine shows &quot;There was an error opening your webcam&quot;: use <strong>Upload</strong> instead.</li>
+<li><strong>Advanced</strong> (under Train Model) shows <strong>Epochs</strong> and <strong>Learning Rate</strong>. Leave them alone. If a fast group asks: Epochs = how many rounds of the training loop; Learning Rate = how big each turn of the dial is (Session 3: too big and it jumps past). If someone changed them, click <strong>Reset Defaults</strong>.</li>
+<li>Fast groups, after training: <strong>Advanced</strong> → <strong>Under the hood</strong> shows a &quot;Loss per epoch&quot; graph. Loss means &quot;how wrong&quot;. It goes down round after round, just like the total gap in the string game. Teachable Machine also keeps about 15 out of every 100 photos aside to test itself (it calls them &quot;test samples&quot;). We still test with our <strong>own</strong> new objects.</li>
+<li>Teachable Machine crops every photo to a square from the centre. Keep the fruit or leaf in the <strong>middle</strong> of the picture.</li>
+<li>The small gear next to <strong>Hold to Record</strong> has camera settings. Leave them as they are; if someone switched &quot;Hold to record&quot; off, the button says <strong>Record 6 Seconds</strong> instead. Switch it back on, or just click and wait.</li>
+<li>Watch for one learner doing everything. Call &quot;<strong>Swap!</strong>&quot; every 10 minutes.</li>
+<li>Praise groups who find a mistake. Finding mistakes is the real skill.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.5" href="../../ai/step-6/"><span>I can do this. Next: <b>Leaf health project</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-4/">Back to Predict from examples</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

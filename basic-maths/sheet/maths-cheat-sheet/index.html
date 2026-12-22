@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" style="--topic:#B83A0A;--soft:#FBE3D3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths Cheat Sheet · Basic Maths</title>
+<meta name="description" content="Maths Cheat Sheet. A help page for Basic Maths.">
+<meta name="theme-color" content="#B83A0A">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../basic-maths/">Basic Maths</a></nav><h1>Maths Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this sheet for the whole course. Each section has: the idea, a market example, and <strong>what the computer shows</strong> (LibreOffice Calc and Python). &quot;Spreadsheet&quot; below means LibreOffice Calc; Excel and Google Sheets work the same way.</p>
+<h2 id="1-the-order-of-sums">1. The order of sums</h2>
+<p><strong>Brackets first, then powers, then × and ÷, then + and −.</strong> (BODMAS / PEMDAS)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sum</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2 + 3 × 4</code></td>
+<td>14</td>
+<td>× first: 12, then + 2</td>
+</tr>
+<tr>
+<td><code>(2 + 3) × 4</code></td>
+<td>20</td>
+<td>brackets first</td>
+</tr>
+<tr>
+<td><code>200 + 3 × 450</code></td>
+<td>1,550</td>
+<td>3 bags at 450, plus 200 transport</td>
+</tr>
+</tbody></table>
+</div><p>When in doubt, use brackets.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Times</th>
+<th>Divide</th>
+<th>Power</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Paper</td>
+<td>×</td>
+<td>÷</td>
+<td>2³</td>
+</tr>
+<tr>
+<td>Spreadsheet</td>
+<td><code>*</code></td>
+<td><code>/</code></td>
+<td><code>^</code> (<code>=2^3</code>)</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><code>*</code></td>
+<td><code>/</code></td>
+<td><code>**</code> (<code>2 ** 3</code>)</td>
+</tr>
+</tbody></table>
+</div><p>Spreadsheet formulas start with <code>=</code>: <code>=2+3*4</code> shows 14.</p>
+<h2 id="2-negative-numbers">2. Negative numbers</h2>
+<p>Below zero: a <strong>debt</strong>, a <strong>loss</strong>, a <strong>cold</strong> temperature. On the money line, earning walks right, spending walks left.</p>
+<ul>
+<li>Have 200, spend 350: <code>200 − 350 = −150</code> (you owe 150).</li>
+<li>Cost 1,500, sales 1,200: profit <code>= −300</code> (a loss of 300).</li>
+<li>−3 degrees, warms by 5: <code>−3 + 5 = 2</code> degrees.</li>
+</ul>
+<h2 id="3-fractions-decimals-percentages">3. Fractions, decimals, percentages</h2>
+<p><strong>Per cent = out of 100.</strong> Decimal × 100 = percent. Percent ÷ 100 = decimal.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Fraction</th>
+<th>Decimal</th>
+<th>Percent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1/2</td>
+<td>0.5</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>1/4</td>
+<td>0.25</td>
+<td>25%</td>
+</tr>
+<tr>
+<td>3/4</td>
+<td>0.75</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>1/10</td>
+<td>0.1</td>
+<td>10%</td>
+</tr>
+<tr>
+<td>1/5</td>
+<td>0.2</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>1/100</td>
+<td>0.01</td>
+<td>1%</td>
+</tr>
+</tbody></table>
+</div><p><strong>Always ask: percent OF WHAT?</strong></p>
+<p><strong>Percent of an amount = amount × percent ÷ 100.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Example</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fee</td>
+<td>3% fee on sending 2,000</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Discount</td>
+<td>10% off 850</td>
+<td>pay 765</td>
+</tr>
+<tr>
+<td>Interest</td>
+<td>20% on a loan of 10,000</td>
+<td>pay back 12,000</td>
+</tr>
+<tr>
+<td>Profit %</td>
+<td>buy 400, sell 500</td>
+<td>profit 100 = 25% of the cost</td>
+</tr>
+<tr>
+<td>Part of a group</td>
+<td>12 of 40 members</td>
+<td>12 ÷ 40 × 100 = 30%</td>
+</tr>
+</tbody></table>
+</div><p>Spreadsheet: <code>=2000*3%</code> → 60. Python: <code>2000 * 3 / 100</code> → <code>60.0</code>.</p>
+<h2 id="4-three-kinds-of-division">4. Three kinds of division</h2>
+<p>7 mangoes, 2 children:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Kind</th>
+<th>Answer</th>
+<th>Spreadsheet</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Can we cut? How much each?</td>
+<td>Exact</td>
+<td>3.5</td>
+<td><code>=7/2</code></td>
+<td><code>7 / 2</code> → <code>3.5</code></td>
+</tr>
+<tr>
+<td>How many whole each?</td>
+<td>Whole groups</td>
+<td>3</td>
+<td><code>=QUOTIENT(7,2)</code></td>
+<td><code>7 // 2</code> → <code>3</code></td>
+</tr>
+<tr>
+<td>How many left over?</td>
+<td>Remainder (mod)</td>
+<td>1</td>
+<td><code>=MOD(7,2)</code></td>
+<td><code>7 % 2</code> → <code>1</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Check:</strong> whole × groups + left over = start: <code>3 × 2 + 1 = 7</code>.</p>
+<p><strong>Careful:</strong> in Python, <code>%</code> means <strong>left over</strong>, not per cent.</p>
+<p><strong>Uses of the remainder (mod):</strong></p>
+<ul>
+<li><strong>Even/odd:</strong> <code>n mod 2</code> is 0 → even, 1 → odd.</li>
+<li><strong>Every 3rd sack:</strong> sack number <code>mod 3 = 0</code> → 3, 6, 9, 12...</li>
+<li><strong>Clock:</strong> <code>14 mod 12 = 2</code> → 2 o&#39;clock.</li>
+<li><strong>Day of the week:</strong> Monday = 0 ... Sunday = 6. In 10 days from Monday: <code>(0 + 10) mod 7 = 3</code> → Thursday.</li>
+</ul>
+<p><strong>Need a place for the leftover?</strong> Round up: 50 sacks, lorry takes 12 → <code>50 // 12 = 4</code>, 2 left → <strong>5 trips</strong>.</p>
+<h2 id="5-zero-and-rounding">5. Zero and rounding</h2>
+<p><strong>You cannot divide by zero.</strong> Sharing 6 mangoes among 0 people has no answer. Check: <code>? × 0 = 6</code>, but anything × 0 = 0.</p>
+<p>Sharing 6 among 5, 2, 1, 0.5, 0.1, 0.01 gives 1.2, 3, 6, 12, 60, 600: the answer grows without limit. At 0: no answer.</p>
+<ul>
+<li>Zero on top is fine: <code>0 ÷ 6 = 0</code>.</li>
+<li>Spreadsheet: <code>=6/0</code> → <code>#DIV/0!</code> (often an empty cell).</li>
+<li>Python: <code>6 / 0</code> → <code>ZeroDivisionError: division by zero</code>.</li>
+</ul>
+<p><strong>Rounding:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Rule</th>
+<th>Example</th>
+<th>Spreadsheet</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nearest</td>
+<td>5 and above goes up</td>
+<td>47 → 50; 43 → 40</td>
+<td><code>=ROUND(47,-1)</code></td>
+<td><code>round(47, -1)</code> → <code>50</code></td>
+</tr>
+<tr>
+<td>Up</td>
+<td>when you would be short</td>
+<td>4.17 trips → 5</td>
+<td><code>=ROUNDUP(4.17,0)</code></td>
+<td><code>math.ceil(4.17)</code> → <code>5</code></td>
+</tr>
+<tr>
+<td>Down</td>
+<td>when you can&#39;t afford part</td>
+<td>3.33 bags → 3</td>
+<td><code>=ROUNDDOWN(3.33,0)</code></td>
+<td><code>math.floor(3.33)</code> → <code>3</code></td>
+</tr>
+<tr>
+<td>Money</td>
+<td>2 decimal places: look at the 3rd</td>
+<td>70.368 → 70.37</td>
+<td><code>=ROUND(70.368,2)</code></td>
+<td><code>round(70.368, 2)</code> → <code>70.37</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Careful with exact halves in Python:</strong> Python&#39;s <code>round()</code> sends an exact half to the <strong>even</strong> number: <code>round(2.5)</code> → <code>2</code>, <code>round(45, -1)</code> → <code>40</code>. LibreOffice Calc follows our rule: <code>=ROUND(2.5,0)</code> → 3, <code>=ROUND(45,-1)</code> → 50.</p>
+<p><strong>Computers and decimals:</strong> some decimals can&#39;t be stored exactly. Python: <code>0.1 + 0.2</code> → <code>0.30000000000000004</code>. Always round money before showing it.</p>
+<h2 id="6-powers-doubling-and-halving">6. Powers, doubling and halving</h2>
+<p><strong>Power</strong> = how many times we multiply: <code>2³ = 2 × 2 × 2 = 8</code>. <strong>Square:</strong> <code>5² = 5 × 5 = 25</code>.</p>
+<p><code>10³ = 1,000</code> (thousand) · <code>10⁶ = 1,000,000</code> (million) · <code>2¹⁰ = 1,024</code> (about a thousand)</p>
+<p><strong>Doubling</strong> gets huge fast (exponential growth): 1, 2, 4, 8, 16, 32... Day 30 of doubling pay: 536,870,912.</p>
+<p><strong>Logarithm</strong> = how many halvings (or doublings) to get there:</p>
+<ul>
+<li><code>log₂ 8 = 3</code> (8 → 4 → 2 → 1)</li>
+<li><code>log₂ 1,000</code> is about 10 · <code>log₂ 1,000,000</code> is about 20</li>
+<li>Guess my number 1-1,000: at most 10 guesses, always guessing the middle.</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>n²</th>
+<th>2ⁿ</th>
+<th>log₂ n</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>16</td>
+<td>16</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>64</td>
+<td>256</td>
+<td>3</td>
+</tr>
+<tr>
+<td>16</td>
+<td>256</td>
+<td>65,536</td>
+<td>4</td>
+</tr>
+<tr>
+<td>32</td>
+<td>1,024</td>
+<td>4,294,967,296</td>
+<td>5</td>
+</tr>
+</tbody></table>
+</div><p>Spreadsheet: <code>=2^10</code> → 1024, <code>=LOG(8,2)</code> → 3. Python: <code>2 ** 10</code> → <code>1024</code>, <code>math.log2(8)</code> → <code>3.0</code>.</p>
+<h2 id="7-averages-and-charts">7. Averages and charts</h2>
+<p>Tomato prices this week: 40, 45, 50, 45, 60, 45, 80</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>How</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mean</strong> (fair share)</td>
+<td>add all, divide by how many: 365 ÷ 7</td>
+<td>52.14</td>
+</tr>
+<tr>
+<td><strong>Median</strong> (middle)</td>
+<td>put in order: 40, 45, 45, <strong>45</strong>, 50, 60, 80</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>Mode</strong> (most common)</td>
+<td>the one that comes most often</td>
+<td>45</td>
+</tr>
+<tr>
+<td><strong>Range</strong> (spread)</td>
+<td>biggest − smallest: 80 − 40</td>
+<td>40</td>
+</tr>
+</tbody></table>
+</div><p>One very big number pulls the <strong>mean</strong> up. The <strong>median</strong> is fairer then.</p>
+<p><strong>Charts:</strong> bar chart: taller bar = more. Line chart: shows change over time; up = rising. Always check the numbers on the side start at 0.</p>
+<p>Spreadsheet: <code>=AVERAGE(A1:A7)</code>, <code>=MEDIAN(A1:A7)</code>, <code>=MODE(A1:A7)</code>, <code>=MAX(A1:A7)-MIN(A1:A7)</code>. Python: <code>statistics.mean(prices)</code>, <code>statistics.median(prices)</code>, <code>statistics.mode(prices)</code>.</p>
+<h2 id="8-binary-and-bytes">8. Binary and bytes</h2>
+<p>Computers count with only <strong>0 (off)</strong> and <strong>1 (on)</strong>. Each place is worth double: <strong>8 4 2 1</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Binary</td>
+<td>0000</td>
+<td>0001</td>
+<td>0010</td>
+<td>0011</td>
+<td>0100</td>
+<td>0101</td>
+<td>0110</td>
+<td>0111</td>
+<td>1000</td>
+<td>1001</td>
+<td>1010</td>
+<td>1011</td>
+<td>1100</td>
+<td>1101</td>
+<td>1110</td>
+<td>1111</td>
+</tr>
+</tbody></table>
+</div><p><code>1101</code> = 8 + 4 + 1 = <strong>13</strong>. Spreadsheet: <code>=DEC2BIN(13)</code> → 1101. Python: <code>bin(13)</code> → <code>&#39;0b1101&#39;</code>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Size</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit (b)</td>
+<td>one 0 or 1</td>
+<td></td>
+</tr>
+<tr>
+<td>byte (B)</td>
+<td>8 bits</td>
+<td>one letter</td>
+</tr>
+<tr>
+<td>KB (kilobyte)</td>
+<td>1,000 bytes</td>
+<td>a short page of text</td>
+</tr>
+<tr>
+<td>MB (megabyte)</td>
+<td>1,000 KB</td>
+<td>a phone photo: about 2-5 MB</td>
+</tr>
+<tr>
+<td>GB (gigabyte)</td>
+<td>1,000 MB</td>
+<td>a film: about 1 GB or more</td>
+</tr>
+</tbody></table>
+</div><p>Some computers and phone companies use 1,024 instead of 1,000. For planning, 1,000 is close enough. Small <strong>b</strong> = bits, big <strong>B</strong> = bytes.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

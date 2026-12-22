@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lists, pictures, links, tables · How Websites Work</title>
+<meta name="description" content="Step 3 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>Lists, pictures, links, tables</h1><p class="where">Step 3 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-current="page" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-09.jpg" width="1280" height="720" src="../../v/8-09-links.mp4" aria-label="Links"></video>
+<figcaption><strong>Links</strong><span>3:14 · <a href="../../v/8-09-links.mp4" download>Download, 4.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Add a list with <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code>. (WB3)</li>
+<li>Add a picture with <code>&lt;img&gt;</code>, and explain why <code>alt</code> text matters. (WB3)</li>
+<li>Add a link with <code>&lt;a href=&quot;...&quot;&gt;</code>, to another site and to another page in their own folder. (WB3, WB11: absolute and relative links)</li>
+<li>Build a price table with <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>. (WB3)</li>
+<li>Keep files tidy: an <code>images</code> folder, small letters, no spaces in file names. (WB3)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: Driver, Navigator, Checker. Swap after each hands-on part. Open the <code>farm-site</code> folder in the editor and <code>index.html</code> in the browser, side by side if the screen is big enough.</p>
+<p><strong>Hands-on 1: A list</strong></p>
+<p>After the &quot;About us&quot; paragraph, add:</p>
+<pre><code class="language-html">  &lt;h2&gt;What we sell&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Maize&lt;/li&gt;
+    &lt;li&gt;Beans&lt;/li&gt;
+    &lt;li&gt;Tomatoes&lt;/li&gt;
+    &lt;li&gt;Eggs&lt;/li&gt;
+  &lt;/ul&gt;
+</code></pre>
+<p>Save, switch, refresh. Each item has a dot (a bullet) in front.</p>
+<p>Try: change <code>&lt;ul&gt;</code> and <code>&lt;/ul&gt;</code> to <code>&lt;ol&gt;</code> and <code>&lt;/ol&gt;</code>. Save, switch, refresh. Now the items have numbers. &quot;<code>ul</code> = list with dots (unordered). <code>ol</code> = list with numbers (ordered), good for steps, like a recipe.&quot; Change it back to <code>ul</code>.</p>
+<p><strong>Hands-on 2: A picture</strong></p>
+<ol>
+<li>In the file manager, open <code>farm-site</code>. Make a new folder inside it called <code>images</code>.</li>
+<li>Copy your photo into <code>images</code>. Rename it <code>maize.jpg</code> (small letters).<ul>
+<li>If Windows hides the end of the name, check that it is not <code>maize.jpg.jpg</code>.</li>
+<li>If the photo ends in <code>.jpeg</code> or <code>.png</code>, that is fine, but then use that exact name in the code.</li>
+</ul>
+</li>
+<li>In <code>index.html</code>, after the &quot;About us&quot; paragraph and <strong>before</strong> &quot;What we sell&quot;, add:</li>
+</ol>
+<pre><code class="language-html">  &lt;img src=&quot;images/maize.jpg&quot; alt=&quot;Green maize plants growing in a field&quot; width=&quot;400&quot;&gt;
+</code></pre>
+<ol start="4">
+<li>Save, switch, refresh. The picture appears.</li>
+<li>Test the alt text: change <code>maize.jpg</code> to <code>maze.jpg</code> (a wrong name). Save, refresh. The picture breaks and the alt words show instead. This is what a person on a very slow network may see. Change it back.</li>
+</ol>
+<p>Explain the parts:</p>
+<ul>
+<li><code>img</code> has <strong>no closing tag</strong> (it is a window, not a door).</li>
+<li><code>src</code> = source, where the picture is: in the <code>images</code> folder, called <code>maize.jpg</code>. Use <code>/</code> between the folder and file, even on Windows.</li>
+<li><code>alt</code> = words that describe the picture.</li>
+<li><code>width=&quot;400&quot;</code> = make it 400 dots (pixels) wide, so a big phone photo does not fill the screen. In session 4 CSS will make it fit phones too.</li>
+</ul>
+<p><strong>Hands-on 3: Links</strong></p>
+<p><em>A link to another website.</em> Under the Contact paragraph, add:</p>
+<pre><code class="language-html">  &lt;p&gt;&lt;a href=&quot;https://www.fao.org&quot;&gt;Learn more about farming (FAO website)&lt;/a&gt;&lt;/p&gt;
+</code></pre>
+<p>Save, refresh. The words are blue and underlined. Click it. With internet, the FAO (Food and Agriculture Organization) site opens. Without internet, the browser shows an error: that is fine, the link is correct, the road is just closed today. Press the <strong>Back</strong> button.</p>
+<blockquote>
+<p>&quot;<code>a</code> stands for <strong>anchor</strong>. <code>href</code> is <strong>where it goes</strong>. The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> are what people click. Write clear words like &#39;Our prices&#39;, never &#39;click here&#39;.&quot;</p>
+</blockquote>
+<p><em>A link to our own second page (works with no internet).</em></p>
+<ol>
+<li>Make a new file <code>eggs.html</code> in <code>farm-site</code>:</li>
+</ol>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Eggs - Tumaini Farmers Co-op&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Our eggs&lt;/h1&gt;
+  &lt;p&gt;Fresh eggs from village hens, every morning.&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<ol start="2">
+<li>In <code>index.html</code>, change the line <code>&lt;li&gt;Eggs&lt;/li&gt;</code> to:</li>
+</ol>
+<pre><code class="language-html">    &lt;li&gt;&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;&lt;/li&gt;
+</code></pre>
+<ol start="3">
+<li>Save both files. Refresh. Click &quot;Eggs&quot;, then &quot;Back to the home page&quot;. &quot;Two pages, joined by links. That is a web site.&quot;</li>
+</ol>
+<blockquote>
+<p>&quot;Look at the two kinds of address we used. <code>https://www.fao.org</code> is a <strong>full</strong> address, with the <code>https://</code> and the domain: we call it an <strong>absolute</strong> link. It is like giving a visitor the whole address: town, street, house. <code>eggs.html</code> has no domain. It means &#39;in the same folder as this page&#39;: we call it a <strong>relative</strong> link. It is like saying &#39;the house next door&#39;. Use relative links for your own pages, so the site still works when you move the whole folder to a USB stick or a server. In session 6 we meet more kinds of link: jumping down the same page, calling a phone and writing an email.&quot;</p>
+</blockquote>
+<p><strong>Hands-on 4: The price table</strong></p>
+<p>After the list, add:</p>
+<pre><code class="language-html">  &lt;h2&gt;Prices&lt;/h2&gt;
+  &lt;p&gt;Example prices only. Use your local prices.&lt;/p&gt;
+  &lt;table&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Product&lt;/th&gt;
+      &lt;th&gt;Price per kg&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Maize&lt;/td&gt;
+      &lt;td&gt;50&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Beans&lt;/td&gt;
+      &lt;td&gt;120&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Tomatoes&lt;/td&gt;
+      &lt;td&gt;80&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+</code></pre>
+<p>Save, refresh. The table shows, but with no lines. &quot;The walls are built but not painted. Next session CSS will draw the lines and colours.&quot;</p>
+<p>Quick fix to see it now: change <code>&lt;table&gt;</code> to <code>&lt;table border=&quot;1&quot;&gt;</code>. Refresh. Lines appear. (In session 4 we take <code>border=&quot;1&quot;</code> out and use CSS instead, which is the modern way.)</p>
+<p>Now groups <strong>change the prices to real local prices</strong> that they agree on, and add one more row (for example &quot;Groundnuts&quot; or &quot;Sukuma&quot;).</p>
+<p>Compare your page with the session 3 checkpoint on the <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;When you go to the market, what do you carry? A <strong>list</strong>: sugar, salt, soap. A list is many small things, one under the other. On a web page we make a list with two tags: <code>&lt;ul&gt;</code> is the whole list, the paper. <code>&lt;li&gt;</code> is each <strong>list item</strong>, each line.</p>
+<p>At the shop, there is a <strong>price board</strong> on the wall: product on one side, price on the other, in rows. That is a <strong>table</strong>.</p>
+<p>Next to the shop door there is a sign with a picture of a bag of maize. That is an <strong>image</strong>.</p>
+<p>And when someone at the bus stage says &#39;for maize, go to Mama Joy&#39;s shop&#39;, that is a <strong>link</strong>: it sends you to another place.&quot;</p>
+</blockquote>
+<p><strong>Pictures and alt text:</strong></p>
+<blockquote>
+<p>&quot;The picture is <strong>not inside</strong> the HTML file. The HTML only says where to find it, like a note saying &#39;the photo is in the box on the shelf&#39;. The browser goes and gets it.</p>
+<p>We also write <strong>alt text</strong>: a few words saying what the picture shows. Why? Some people cannot see well and use a phone that <strong>reads the page aloud</strong>. Alt text is what it reads. And when the network is slow and the picture does not arrive, the alt text shows instead. It is like writing on a parcel what is inside.&quot;</p>
+</blockquote>
+<p><strong>Tables:</strong></p>
+<blockquote>
+<p>&quot;A table is rows and cells. <code>&lt;table&gt;</code> is the whole board. <code>&lt;tr&gt;</code> is one <strong>row</strong>. Inside a row, <code>&lt;th&gt;</code> is a <strong>heading cell</strong> (bold, at the top), <code>&lt;td&gt;</code> is a normal <strong>data cell</strong>. You already know this from spreadsheets: a row, cells across.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the difference between <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code>?</summary><div class="answer"><p><code>&lt;ul&gt;</code> is the whole list. <code>&lt;li&gt;</code> is one item in it.</p>
+</div></details></li><li><details class="qa"><summary>Your picture does not show. Name 3 things to check.</summary><div class="answer"><p>The file name is exactly the same (small letters, <code>.jpg</code> vs <code>.jpeg</code>). The picture is in the <code>images</code> folder. The <code>src</code> says <code>images/maize.jpg</code> with a forward slash <code>/</code>.</p>
+</div></details></li><li><details class="qa"><summary>Why do we write alt text?</summary><div class="answer"><p>So people who use a screen reader hear what the picture shows, and so words show if the picture does not load on a slow network.</p>
+</div></details></li><li><details class="qa"><summary>In <code>&lt;a href=&quot;eggs.html&quot;&gt;Our eggs&lt;/a&gt;</code>, what does the person click, and where do they go?</summary><div class="answer"><p>They click &quot;Our eggs&quot; and go to the <code>eggs.html</code> page.
+Is it an absolute or a relative link? Relative: there is no <code>https://</code> and no domain, so the browser looks in the same folder.</p>
+</div></details></li><li><details class="qa"><summary>In a table, what is <code>&lt;tr&gt;</code>? <code>&lt;th&gt;</code>? <code>&lt;td&gt;</code>?</summary><div class="answer"><p>A row. A heading cell. A normal data cell.</p>
+</div></details></li><li><details class="qa"><summary>Which tags have no closing tag?</summary><div class="answer"><p><code>&lt;img&gt;</code> and <code>&lt;meta&gt;</code> (also <code>&lt;br&gt;</code> and <code>&lt;input&gt;</code>, which we meet later).</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Add a second picture (for example <code>images/beans.jpg</code>) with good alt text.</li>
+<li>Add a table of <strong>opening days</strong>: Day | Place (for example Tuesday | Town market, Friday | Village centre).</li>
+<li>Make one more page (<code>contact.html</code>) and link to it from the home page.</li>
+<li>No computer at home: draw your page on paper with the tags in the margin (like the paper fallback).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with each group&#39;s <code>farm-site</code> folder from session 2.</li>
+<li>One photo per group, named <code>maize.jpg</code> (a crop, a field, the market). Learners take it on a phone and copy it by USB cable, Bluetooth or USB stick. Trainer brings spare photos on a USB stick.</li>
+<li>Printed <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>.</li>
+<li>Flip chart with a drawn price table: Product | Price per kg, with 3 rows.</li>
+<li>Paper fallback: a big sheet of paper per group, scissors, glue or tape, old magazine pictures or drawings.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: a shopping list, a shop sign, a price board</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Hands-on 1: a list of what we sell</td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>Hands-on 2: copy in the photo and add it with alt text</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Hands-on 3: links (another site, and our own second page)</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Hands-on 4: the price table</td>
+</tr>
+<tr>
+<td>75-82 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Homework, back up <code>farm-site</code> to USB</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><p>Each group makes the web page on a big sheet of paper, as a poster, <strong>with the tags written in the margin</strong>:</p>
+<ol>
+<li>Write <code>&lt;h1&gt;</code> in the margin and the co-op name big next to it.</li>
+<li>Glue or draw a picture; in the margin write <code>&lt;img src=&quot;images/maize.jpg&quot; alt=&quot;...&quot;&gt;</code> and write the alt words under the picture.</li>
+<li>Make a list with dots; in the margin write <code>&lt;ul&gt;</code> at the top, <code>&lt;li&gt;</code> beside each line, <code>&lt;/ul&gt;</code> at the end.</li>
+<li>Draw a price table with lines; mark <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code> and <code>&lt;td&gt;</code>.</li>
+<li>Draw a link as underlined blue words with an arrow to a second sheet of paper (&quot;eggs page&quot;).</li>
+</ol>
+<p>Then <strong>cover the picture</strong> with a piece of paper. Can a partner still know what the picture was, from the alt text? If not, improve the alt text.</p>
+<h3>Trainer tips</h3><ul>
+<li>Most picture problems are names: <code>Maize.JPG</code>, <code>maize.jpg.jpg</code>, <code>maize .jpg</code> (a space). On a laptop it may work, but on a real server capital letters matter. Make &quot;small letters, no spaces&quot; a class rule.</li>
+<li>Phone photos are big files (several megabytes). That is fine today. In session 9 we will shrink them, because a big photo eats data bundles.</li>
+<li>Learners who finish early: make the eggs page nicer, add a list of egg sizes, and a table.</li>
+<li>Spreadsheet link: remind learners that a table in HTML is the same idea as a sheet in topic 03; the difference is that here you type the rows by hand.</li>
+<li>End every session with a USB backup of <code>farm-site</code>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.3" href="../../websites/step-4/"><span>I can do this. Next: <b>CSS: the paint</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-2/">Back to HTML: your first page</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

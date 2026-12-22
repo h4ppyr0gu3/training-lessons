@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compose Project Build Card: The Whole Co-op System · Docker</title>
+<meta name="description" content="Compose Project Build Card: The Whole Co-op System. A help page for Docker.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../docker/">Docker</a></nav><h1>Compose Project Build Card: The Whole Co-op System</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>One command starts <strong>three boxes</strong> that work together:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Service (box)</th>
+<th>What it is</th>
+<th>From topic</th>
+<th>Door (port)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>web</code></td>
+<td>Our Flask co-op app, version 2</td>
+<td>08 Websites</td>
+<td>5000</td>
+</tr>
+<tr>
+<td><code>db</code></td>
+<td>PostgreSQL, keeps the orders</td>
+<td>04 Databases</td>
+<td>5432 (inside only)</td>
+</tr>
+<tr>
+<td><code>storage</code></td>
+<td>RustFS, keeps the produce photos in a bucket (the same storage server as topic 05)</td>
+<td>05 Storage Buckets</td>
+<td>9000 (S3, for programs), 9001 (console, for people)</td>
+</tr>
+</tbody></table>
+</div><p>Use with sessions 6, 7 and 8.</p>
+<h2 id="1-the-folder">1. The folder</h2>
+<pre><code>coop-project/
+  compose.yaml       the plan for all three boxes
+  .env               the passwords (secret, never share, never pack)
+  .env.example       a copy with fake values, safe to share
+  .gitignore         tells Git never to save .env
+  coop-app/
+    Dockerfile       the recipe for the web image
+    .dockerignore    things NOT to pack in the image
+    requirements.txt the Python packages
+    app.py           the app, version 2
+</code></pre>
+<p>Make <code>coop-project</code> in <strong>Documents</strong>. Copy your <code>coop-app</code> folder from topic 08 <strong>into</strong> it, then change <code>requirements.txt</code> and <code>app.py</code> as below. (Keep your old topic 08 folder too.)</p>
+<p>Files that start with a dot (<code>.env</code>, <code>.gitignore</code>, <code>.dockerignore</code>) are hidden on some computers. In VS Code you can still see and make them. In Windows Notepad, save with &quot;Save as type: <strong>All files</strong>&quot; and the name in quotes, e.g. <code>&quot;.env&quot;</code>.</p>
+<h2 id="2-coop-appdockerfile">2. coop-app/Dockerfile</h2>
+<p>Same as session 6.</p>
+<pre><code class="language-dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD [&quot;flask&quot;, &quot;--app&quot;, &quot;app&quot;, &quot;run&quot;, &quot;--host=0.0.0.0&quot;, &quot;--port=5000&quot;]
+</code></pre>
+<h2 id="3-coop-appdockerignore">3. coop-app/.dockerignore</h2>
+<pre><code>__pycache__/
+*.pyc
+.env
+orders.db
+.venv/
+venv/
+wheels/
+</code></pre>
+<h2 id="4-coop-apprequirementstxt">4. coop-app/requirements.txt</h2>
+<pre><code>flask
+psycopg[binary]
+boto3
+</code></pre>
+<ul>
+<li><code>flask</code>: the web app (topic 08)</li>
+<li><code>psycopg[binary]</code>: lets Python talk to PostgreSQL</li>
+<li><code>boto3</code>: lets Python put files into an S3 bucket (the same package as topic 05, session 6)</li>
+</ul>
+<h2 id="5-coop-appapppy-version-2">5. coop-app/app.py (version 2)</h2>
+<p>Same pages as topic 08 (<code>/</code>, <code>/order</code>, <code>/orders</code>), plus a photo. Orders go to <strong>PostgreSQL</strong>, photos go to the bucket <code>produce-photos</code> in <strong>RustFS</strong>. Each photo&#39;s key goes into the order&#39;s row, just like topic 05. All settings come from environment variables (delivery notes), so there are <strong>no passwords in the code</strong>.</p>
+<pre><code class="language-python"># Tumaini Farmers Co-op: order app, version 2
+# Orders go to PostgreSQL. Produce photos go to a bucket in RustFS (S3).
+import os
+import time
+import uuid
+
+import boto3
+import psycopg
+from botocore.config import Config
+from flask import Flask, Response, redirect, render_template_string, request
+
+app = Flask(__name__)
+
+# All settings come from environment variables (the &quot;delivery note&quot;).
+DATABASE_URL = os.environ[&quot;DATABASE_URL&quot;]
+BUCKET = os.environ.get(&quot;S3_BUCKET&quot;, &quot;produce-photos&quot;)
+store = boto3.client(
+    &quot;s3&quot;,
+    endpoint_url=os.environ[&quot;S3_ENDPOINT&quot;],      # for example &quot;http://storage:9000&quot;
+    aws_access_key_id=os.environ[&quot;S3_ACCESS_KEY&quot;],
+    aws_secret_access_key=os.environ[&quot;S3_SECRET_KEY&quot;],
+    region_name=&quot;us-east-1&quot;,
+    config=Config(
+        s3={&quot;addressing_style&quot;: &quot;path&quot;},
+        request_checksum_calculation=&quot;when_required&quot;,
+        response_checksum_validation=&quot;when_required&quot;,
+    ),
+)
+
+
+def setup():
+    &quot;&quot;&quot;Make the table and the bucket. Wait if db or storage is still starting.&quot;&quot;&quot;
+    for attempt in range(30):
+        try:
+            with psycopg.connect(DATABASE_URL) as conn:
+                conn.execute(
+                    &quot;&quot;&quot;CREATE TABLE IF NOT EXISTS orders (
+                           id SERIAL PRIMARY KEY,
+                           name TEXT NOT NULL,
+                           phone TEXT NOT NULL,
+                           product TEXT NOT NULL,
+                           kg NUMERIC NOT NULL,
+                           photo TEXT)&quot;&quot;&quot;
+                )
+            names = [b[&quot;Name&quot;] for b in store.list_buckets().get(&quot;Buckets&quot;, [])]
+            if BUCKET not in names:
+                store.create_bucket(Bucket=BUCKET)
+            print(&quot;Database and bucket are ready.&quot;, flush=True)
+            return
+        except Exception as error:
+            print(&quot;Waiting for db and storage...&quot;, error, flush=True)
+            time.sleep(2)
+    raise SystemExit(&quot;Could not reach the database or storage.&quot;)
+
+
+setup()
+
+PAGE = &quot;&quot;&quot;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Tumaini Farmers Co-op&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+  {{ body|safe }}
+&lt;/body&gt;
+&lt;/html&gt;&quot;&quot;&quot;
+
+FORM = &quot;&quot;&quot;
+&lt;h2&gt;Place an order&lt;/h2&gt;
+&lt;form action=&quot;/order&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+  &lt;p&gt;&lt;label&gt;Name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Phone &lt;input name=&quot;phone&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Product
+    &lt;select name=&quot;product&quot;&gt;
+      &lt;option&gt;Maize&lt;/option&gt;&lt;option&gt;Beans&lt;/option&gt;&lt;option&gt;Tomatoes&lt;/option&gt;
+    &lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Kilograms &lt;input name=&quot;kg&quot; type=&quot;number&quot; min=&quot;1&quot; step=&quot;0.5&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Photo (optional) &lt;input name=&quot;photo&quot; type=&quot;file&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;button type=&quot;submit&quot;&gt;Send order&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;
+&lt;p&gt;&lt;a href=&quot;/orders&quot;&gt;See all orders&lt;/a&gt;&lt;/p&gt;
+&quot;&quot;&quot;
+
+
+@app.route(&quot;/&quot;)
+def home():
+    return render_template_string(PAGE, body=FORM)
+
+
+@app.route(&quot;/order&quot;, methods=[&quot;POST&quot;])
+def order():
+    photo_key = None
+    photo = request.files.get(&quot;photo&quot;)
+    if photo and photo.filename:
+        # A key that never clashes (topic 05): a random part + the file name.
+        photo_key = uuid.uuid4().hex + &quot;-&quot; + photo.filename.replace(&quot; &quot;, &quot;_&quot;)
+        store.put_object(
+            Bucket=BUCKET,
+            Key=photo_key,
+            Body=photo.read(),
+            ContentType=photo.mimetype or &quot;application/octet-stream&quot;,
+        )
+    with psycopg.connect(DATABASE_URL) as conn:
+        conn.execute(
+            &quot;INSERT INTO orders (name, phone, product, kg, photo) VALUES (%s, %s, %s, %s, %s)&quot;,
+            (request.form[&quot;name&quot;], request.form[&quot;phone&quot;], request.form[&quot;product&quot;],
+             request.form[&quot;kg&quot;], photo_key),
+        )
+    return redirect(&quot;/orders&quot;)
+
+
+@app.route(&quot;/orders&quot;)
+def orders():
+    with psycopg.connect(DATABASE_URL) as conn:
+        rows = conn.execute(
+            &quot;SELECT id, name, phone, product, kg, photo FROM orders ORDER BY id&quot;
+        ).fetchall()
+    body = render_template_string(
+        &quot;&quot;&quot;&lt;h2&gt;All orders&lt;/h2&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;#&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;kg&lt;/th&gt;&lt;th&gt;Photo&lt;/th&gt;&lt;/tr&gt;
+  {% for r in rows %}
+  &lt;tr&gt;&lt;td&gt;{{ r[0] }}&lt;/td&gt;&lt;td&gt;{{ r[1] }}&lt;/td&gt;&lt;td&gt;{{ r[2] }}&lt;/td&gt;&lt;td&gt;{{ r[3] }}&lt;/td&gt;&lt;td&gt;{{ r[4] }}&lt;/td&gt;
+      &lt;td&gt;{% if r[5] %}&lt;a href=&quot;/photo/{{ r[5] }}&quot;&gt;view&lt;/a&gt;{% endif %}&lt;/td&gt;&lt;/tr&gt;
+  {% endfor %}
+&lt;/table&gt;
+&lt;p&gt;&lt;a href=&quot;/&quot;&gt;New order&lt;/a&gt;&lt;/p&gt;&quot;&quot;&quot;,
+        rows=rows,
+    )
+    return render_template_string(PAGE, body=body)
+
+
+@app.route(&quot;/photo/&lt;key&gt;&quot;)
+def photo(key):
+    result = store.get_object(Bucket=BUCKET, Key=key)
+    return Response(result[&quot;Body&quot;].read(), mimetype=result.get(&quot;ContentType&quot;))
+
+
+if __name__ == &quot;__main__&quot;:
+    app.run(debug=True)
+</code></pre>
+<h2 id="6-composeyaml">6. compose.yaml</h2>
+<pre><code class="language-yaml">services:
+  web:
+    build: ./coop-app            # build our own image from coop-app/Dockerfile
+    ports:
+      - &quot;5000:5000&quot;
+    environment:
+      # &quot;db&quot; and &quot;storage&quot; are the names of the other services below.
+      # Docker&#39;s own phonebook (DNS) turns them into the right addresses.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      S3_ENDPOINT: http://storage:9000
+      S3_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      S3_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      S3_BUCKET: produce-photos
+    depends_on:
+      - db
+      - storage
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - dbdata:/var/lib/postgresql/data   # store room for the database
+    # No &quot;ports:&quot; here: only the web app needs to reach the database.
+    restart: unless-stopped
+
+  storage:
+    image: rustfs/rustfs:1.1.0           # the same RustFS as topic 05
+    environment:
+      RUSTFS_ACCESS_KEY: ${RUSTFS_ACCESS_KEY}
+      RUSTFS_SECRET_KEY: ${RUSTFS_SECRET_KEY}
+      RUSTFS_CONSOLE_ENABLE: &quot;true&quot;
+    ports:
+      - &quot;9000:9000&quot;    # the bucket door (S3 API), for programs, as in topic 05
+      - &quot;9001:9001&quot;    # the RustFS web console, for people
+    volumes:
+      - photodata:/data                    # store room for the photos
+    restart: unless-stopped
+
+volumes:            # the named store rooms (session 5)
+  dbdata:
+  photodata:
+</code></pre>
+<h2 id="7-envexample-copy-it-to-env-then-change-the-passwords">7. .env.example (copy it to .env, then change the passwords)</h2>
+<pre><code>POSTGRES_USER=coop
+POSTGRES_PASSWORD=change-me-db-123
+POSTGRES_DB=coop
+RUSTFS_ACCESS_KEY=coopadmin
+RUSTFS_SECRET_KEY=change-me-store-123
+</code></pre>
+<p>Rules for <code>.env</code>:</p>
+<ul>
+<li>Copy: Mac/Linux <code>cp .env.example .env</code>; Windows PowerShell <code>Copy-Item .env.example .env</code>. Then change both passwords.</li>
+<li>Use only letters, numbers and dashes in passwords here (signs like <code>@</code>, <code>:</code> or <code>/</code> break the database address).</li>
+<li><code>RUSTFS_ACCESS_KEY</code> is the console user name and <code>RUSTFS_SECRET_KEY</code> its password. Make the secret key <strong>at least 8 characters</strong>.</li>
+<li><strong>Never</strong> put <code>.env</code> in an image, a WhatsApp message, or on GitHub.</li>
+</ul>
+<h2 id="8-gitignore">8. .gitignore</h2>
+<pre><code>.env
+__pycache__/
+*.pyc
+venv/
+.venv/
+</code></pre>
+<h2 id="9-run-it">9. Run it</h2>
+<p>In a terminal, inside <code>coop-project</code> (where <code>compose.yaml</code> is):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Do this</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Build and start everything in the background</td>
+<td><code>docker compose up -d --build</code></td>
+</tr>
+<tr>
+<td>See the three boxes</td>
+<td><code>docker compose ps</code></td>
+</tr>
+<tr>
+<td>Read the web app&#39;s diary</td>
+<td><code>docker compose logs web</code></td>
+</tr>
+<tr>
+<td>Follow the diary live (Ctrl+C to stop watching)</td>
+<td><code>docker compose logs -f web</code></td>
+</tr>
+<tr>
+<td>Stop and remove the boxes (store rooms are <strong>kept</strong>)</td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr>
+<td>Stop, remove <strong>and delete all data</strong> (careful!)</td>
+<td><code>docker compose down -v</code></td>
+</tr>
+</tbody></table>
+</div><p>When it works, <code>docker compose logs web</code> shows:</p>
+<pre><code>web-1  | Database and bucket are ready.
+web-1  |  * Serving Flask app &#39;app&#39;
+web-1  |  * Debug mode: off
+web-1  | WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+web-1  |  * Running on all addresses (0.0.0.0)
+</code></pre>
+<p>A few <code>Waiting for db and storage...</code> lines first are normal: the app waits while PostgreSQL and RustFS start.</p>
+<h2 id="10-test-it">10. Test it</h2>
+<ol>
+<li>Open <code>http://localhost:5000</code>. Fill the form, choose a photo (any small <code>.jpg</code>, e.g. <code>maize.jpg</code> from <code>farm-site/images</code>), press <strong>Send order</strong>.</li>
+<li>You land on <code>/orders</code>. Your order is in the table with a <strong>view</strong> link. Click it: your photo opens. It came from the bucket.</li>
+<li><strong>Find the order in PostgreSQL:</strong><pre><code>docker compose exec db psql -U coop -d coop -c &quot;SELECT * FROM orders;&quot;
+</code></pre>
+</li>
+<li><strong>Find the photo in RustFS:</strong> open <code>http://localhost:9001</code> (it moves on to <code>/rustfs/console/</code> by itself). Log in: <strong>Account</strong> = <code>RUSTFS_ACCESS_KEY</code>, <strong>Key</strong> = <code>RUSTFS_SECRET_KEY</code> from your <code>.env</code>. Open the bucket <code>produce-photos</code>: the object&#39;s key is the same as the <code>photo</code> column. If the console does not load, step 2 already proved the photo is in the bucket.</li>
+<li><strong>Prove the data survives:</strong> <code>docker compose down</code>, then <code>docker compose up -d</code>. Open <code>/orders</code>: everything is still there (volumes <code>dbdata</code> and <code>photodata</code>).</li>
+<li>On a phone on the same Wi-Fi: <code>http://&lt;laptop IP&gt;:5000</code>. Take a photo of a real crop and send an order.</li>
+</ol>
+<h2 id="11-problems-and-fixes">11. Problems and fixes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>port is already allocated</code> on 5000</td>
+<td>Another program uses it (on a Mac often AirPlay Receiver). In <code>compose.yaml</code> change <code>&quot;5000:5000&quot;</code> to <code>&quot;5050:5000&quot;</code> and open <code>http://localhost:5050</code></td>
+</tr>
+<tr>
+<td><code>docker compose logs web</code> keeps saying <code>Waiting for db and storage...</code></td>
+<td>Run <code>docker compose logs db</code> and <code>docker compose logs storage</code>. Usual cause: the storage box stops at once because the secret key is too short. Its log says <code>RUSTFS_SECRET_KEY must be at least 8 bytes</code>. Make it longer in <code>.env</code>, then <code>docker compose up -d</code></td>
+</tr>
+<tr>
+<td><code>pull access denied</code> or <code>not found</code> for the storage image</td>
+<td>Check the spelling <code>rustfs/rustfs:1.1.0</code>. Ask the trainer which RustFS version topic 05 uses and change <code>image:</code> under <code>storage</code></td>
+</tr>
+<tr>
+<td><code>port is already allocated</code> on 9000 or 9001</td>
+<td>Another storage server (maybe the RustFS you started in topic 05) is still running. Close it, or change only the left numbers, e.g. <code>&quot;9100:9000&quot;</code> and <code>&quot;9101:9001&quot;</code>, and open <code>http://localhost:9101</code></td>
+</tr>
+<tr>
+<td><code>password authentication failed</code></td>
+<td>You changed <code>POSTGRES_PASSWORD</code> in <code>.env</code> <strong>after</strong> the first start. The database keeps the first password. For practice: <code>docker compose down -v</code> (this deletes the data!) then <code>up -d</code> again</td>
+</tr>
+<tr>
+<td><code>KeyError: &#39;DATABASE_URL&#39;</code> in the web logs</td>
+<td>You ran <code>python app.py</code> by itself. Version 2 must run with <code>docker compose</code>, which gives it its delivery notes</td>
+</tr>
+<tr>
+<td>Changes to <code>app.py</code> do not show</td>
+<td>Rebuild: <code>docker compose up -d --build</code></td>
+</tr>
+</tbody></table>
+</div></div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionaries and sets · Speed and Big O</title>
+<meta name="description" content="Step 6 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Dictionaries and sets</h1><p class="where">Step 6 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-current="page" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-08.jpg" width="1280" height="720" src="../../v/11-08-dictionaries-and-sets.mp4" aria-label="Dictionaries and sets"></video>
+<figcaption><strong>Dictionaries and sets</strong><span>3:05 · <a href="../../v/11-08-dictionaries-and-sets.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>hash table</strong> as labelled bins: you go straight to the right bin instead of searching every sack (AV6).</li>
+<li>Use a <strong>set</strong> to answer &quot;have I seen this before?&quot; in one look, and a <strong>dictionary</strong> to look up a value by its label (AV6).</li>
+<li>Say the trade: sets and dictionaries use <strong>more memory</strong> to save <strong>time</strong> (AV6, AV10).</li>
+<li>Time small pieces of code with <code>timeit</code> (AV7).</li>
+<li>Generate the 50,000 co-op records with <code>make_records.py</code> (needed for sessions 6 and 9).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Shell practice: sets and dictionaries (10 min)</h3><p>Learners type in the Thonny <strong>Shell</strong> (bottom part), one line at a time. The output is shown after <code>→</code>.</p>
+<pre><code class="language-python">seen = set()                 # an empty set (NOT {} - that makes a dictionary)
+seen.add(&quot;0712345678&quot;)
+seen.add(&quot;0799000111&quot;)
+seen.add(&quot;0712345678&quot;)       # adding again does nothing: a set has no repeats
+len(seen)                    # → 2
+&quot;0712345678&quot; in seen         # → True   (one look)
+&quot;0700000000&quot; in seen         # → False
+
+price_of = {&quot;maize&quot;: 450, &quot;beans&quot;: 900}   # label: value
+price_of[&quot;maize&quot;]                         # → 450
+price_of[&quot;rice&quot;] = 1200                   # add a new label
+&quot;beans&quot; in price_of                       # → True (looks at the labels)
+price_of.get(&quot;salt&quot;, 0)                   # → 0   (0 if the label is missing)
+</code></pre>
+<blockquote>
+<p>&quot;<code>set()</code> makes an empty set. <code>{}</code> makes an empty <strong>dictionary</strong>. Easy to mix up: write it on your cheat sheet.&quot;</p>
+</blockquote>
+<h3>Hands-on activity A: make the 50,000 records (10 min)</h3><ol>
+<li>Open <code>speed-lab/make_records.py</code>. Navigator reads the comments aloud.</li>
+</ol>
+<pre><code class="language-python"># make_records.py
+# Makes 50,000 fake co-op member records and saves them to coop_records.csv.
+# The seed is fixed, so every laptop makes exactly the same file.
+import csv
+import random
+
+random.seed(2026)
+
+HOW_MANY = 50_000
+DOUBLE_SIGNUPS = 400   # people who signed up twice by mistake
+
+first_names = [&quot;Amina&quot;, &quot;Joseph&quot;, &quot;Grace&quot;, &quot;Peter&quot;, &quot;Fatuma&quot;, &quot;John&quot;, &quot;Mary&quot;,
+               &quot;Daniel&quot;, &quot;Esther&quot;, &quot;Moses&quot;, &quot;Ruth&quot;, &quot;Samuel&quot;, &quot;Agnes&quot;, &quot;David&quot;,
+               &quot;Halima&quot;, &quot;Isaac&quot;, &quot;Joyce&quot;, &quot;Musa&quot;, &quot;Rose&quot;, &quot;Thomas&quot;]
+last_names = [&quot;Okello&quot;, &quot;Tembo&quot;, &quot;Banda&quot;, &quot;Mwangi&quot;, &quot;Phiri&quot;, &quot;Odhiambo&quot;,
+              &quot;Mensah&quot;, &quot;Nkosi&quot;, &quot;Juma&quot;, &quot;Achieng&quot;, &quot;Moyo&quot;, &quot;Kamau&quot;, &quot;Bello&quot;,
+              &quot;Otieno&quot;, &quot;Zulu&quot;, &quot;Wanjiru&quot;, &quot;Mutua&quot;, &quot;Sesay&quot;, &quot;Kariuki&quot;, &quot;Ali&quot;]
+villages = [&quot;Riverside&quot;, &quot;Hillside&quot;, &quot;Valley&quot;, &quot;Lakeside&quot;, &quot;Market Town&quot;,
+            &quot;Upper Farm&quot;, &quot;Lower Farm&quot;, &quot;Borehole Corner&quot;]
+
+records = []
+used_phones = set()
+for i in range(1, HOW_MANY - DOUBLE_SIGNUPS + 1):
+    phone = &quot;07&quot; + str(random.randint(10_000_000, 99_999_999))
+    while phone in used_phones:          # every real person has their own phone
+        phone = &quot;07&quot; + str(random.randint(10_000_000, 99_999_999))
+    used_phones.add(phone)
+    records.append({
+        &quot;member_no&quot;: &quot;M&quot; + str(i).zfill(5),
+        &quot;full_name&quot;: random.choice(first_names) + &quot; &quot; + random.choice(last_names),
+        &quot;village&quot;: random.choice(villages),
+        &quot;phone&quot;: phone,
+        &quot;joined&quot;: &quot;20&quot; + str(random.randint(18, 26)) + &quot;-&quot;
+                  + str(random.randint(1, 12)).zfill(2) + &quot;-&quot;
+                  + str(random.randint(1, 28)).zfill(2),
+    })
+
+# Some people signed up a second time: same name, village and phone,
+# but a new member number.
+for person in random.sample(records, DOUBLE_SIGNUPS):
+    copy = dict(person)
+    copy[&quot;member_no&quot;] = &quot;M&quot; + str(len(records) + 1).zfill(5)
+    records.append(copy)
+
+random.shuffle(records)   # mix them so the copies are not all at the end
+
+with open(&quot;coop_records.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.DictWriter(f, fieldnames=[&quot;member_no&quot;, &quot;full_name&quot;,
+                                           &quot;village&quot;, &quot;phone&quot;, &quot;joined&quot;])
+    writer.writeheader()
+    writer.writerows(records)
+
+print(&quot;Saved&quot;, len(records), &quot;records to coop_records.csv&quot;)
+</code></pre>
+<ol start="2">
+<li>Explain three new things:<ul>
+<li><code>random.seed(2026)</code>: &quot;The dice are &#39;random&#39;, but the seed makes every laptop throw exactly the same dice. So every group gets the same file and the same answers.&quot;</li>
+<li>400 people &quot;signed up twice&quot;: same name, village and phone, but a <strong>new</strong> member number. These are the duplicates we must find.</li>
+<li><code>csv.DictWriter</code> writes the records as a CSV file: a spreadsheet saved as plain text, one record per line.</li>
+</ul>
+</li>
+<li>Run it. It prints <code>Saved 50000 records to coop_records.csv</code>. ⟳</li>
+<li>Open <code>coop_records.csv</code> in a spreadsheet or Thonny to look at it. The first lines (every laptop gets these same lines):</li>
+</ol>
+<pre><code>member_no,full_name,village,phone,joined
+M48988,Thomas Moyo,Lakeside,0721015520,2021-01-09
+M48109,Daniel Zulu,Lower Farm,0758311030,2025-06-12
+M24180,Esther Moyo,Valley,0735664638,2020-01-28
+</code></pre>
+<h3>Hands-on activity B: group by phone with a dictionary (10 min)</h3><pre><code class="language-python"># dict_demo.py
+# Group members by phone with a dictionary: which member numbers share a phone?
+import csv
+
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:
+    records = list(csv.DictReader(f))
+
+by_phone = {}                                   # phone -&gt; list of member numbers
+for record in records:
+    phone = record[&quot;phone&quot;]
+    if phone not in by_phone:                   # &#39;in&#39; on a dict: one look
+        by_phone[phone] = []
+    by_phone[phone].append(record[&quot;member_no&quot;])
+
+shared = 0
+for phone in by_phone:
+    members = by_phone[phone]
+    if len(members) &gt; 1:
+        shared = shared + 1
+        if shared &lt;= 3:                         # show only the first 3
+            print(phone, members)
+print(&quot;Phones used by more than one member number:&quot;, shared)
+</code></pre>
+<p><code>csv.DictReader</code> reads each line of the CSV into a small dictionary, like <code>{&quot;member_no&quot;: &quot;M48988&quot;, &quot;full_name&quot;: &quot;Thomas Moyo&quot;, ...}</code>. So <code>record[&quot;phone&quot;]</code> gives that member&#39;s phone.</p>
+<p>Output (same on every laptop):</p>
+<pre><code>0777234982 [&#39;M49967&#39;, &#39;M00330&#39;]
+0791395375 [&#39;M49622&#39;, &#39;M48088&#39;]
+0730281661 [&#39;M49918&#39;, &#39;M05664&#39;]
+Phones used by more than one member number: 400
+</code></pre>
+<p>Ask: &quot;Is there a loop inside a loop?&quot; (No. One <code>for</code> over the records, and <code>in</code> on a <strong>dictionary</strong>, which is one look. Then one <code>for</code> over the phones. So O(n).) &quot;It found all 400 double sign-ups, and it even tells us which two member numbers belong together.&quot;</p>
+<h3>Hands-on activity C: <code>timeit</code> (10 min)</h3><p><code>time.perf_counter()</code> times one run. For very small, fast code, one run is too short to measure well. <code>timeit</code> runs the code many times and gives the total.</p>
+<pre><code class="language-python"># timeit_demo.py
+# timeit runs a small piece of code many times and gives the total time.
+import timeit
+
+setup = &quot;&quot;&quot;
+phones_list = [str(700000000 + i) for i in range(100_000)]
+phones_set = set(phones_list)
+missing = &quot;999999999&quot;
+&quot;&quot;&quot;
+
+list_time = timeit.timeit(&quot;missing in phones_list&quot;, setup=setup, number=100)
+set_time = timeit.timeit(&quot;missing in phones_set&quot;, setup=setup, number=100)
+
+print(&quot;100 looks in a list of 100,000:&quot;, round(list_time * 1000, 3), &quot;ms&quot;)
+print(&quot;100 looks in a set  of 100,000:&quot;, round(set_time * 1000, 3), &quot;ms&quot;)
+print(&quot;The set was about&quot;, round(list_time / set_time), &quot;times faster&quot;)
+</code></pre>
+<p>Output on our test laptop:</p>
+<pre><code>100 looks in a list of 100,000: 161.002 ms
+100 looks in a set  of 100,000: 0.004 ms
+The set was about 39971 times faster
+</code></pre>
+<blockquote>
+<p>&quot;The &#39;times faster&#39; number changes a lot from run to run (on our test laptop we saw about 21,000, about 24,000 and about 40,000), because the set time is so tiny the clock can hardly see it. The message never changes: for &#39;is it in there?&#39; with big data, a set wins by thousands of times.&quot;</p>
+</blockquote>
+<p>⟳ Change <code>range(100_000)</code> to <code>range(200_000)</code>. Predict: the list time about doubles (O(n)); the set time stays about the same (O(1)).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The bins (hashing), act it out:</strong></p>
+<blockquote>
+<p>&quot;The co-op store has 100 phone slips in one big pile. &#39;Is 0712 345 678 here?&#39; You must walk the pile: up to 100 looks. That&#39;s a list.</p>
+<p>Now a better store. We have 10 bins, labelled 0 to 9. <strong>Rule: put each slip in the bin that matches the last digit of its phone number.</strong> 0712 345 678 ends in 8: bin 8. Remember Basic Maths? The last digit is the <strong>remainder</strong> when you divide by 10: 712345678 mod 10 = 8.</p>
+<p>Now: &#39;Is 0712 345 678 here?&#39; I don&#39;t walk the pile. I work out the bin, 8, go straight there, and look only in bin 8: about 10 slips instead of 100. With more bins, each bin has only one or two slips. Then the answer is <strong>one look</strong>, however many slips the store has.&quot;</p>
+</blockquote>
+<p>Do it: learners sort the 100 slips into the 10 cups by last digit. Then race: one learner searches the unsorted pile for a number, another uses the bins.</p>
+<blockquote>
+<p>&quot;Python does this for us with a smart rule called a <strong>hash</strong>. It turns any value into a bin number. A <strong>set</strong> is a store of bins holding values. A <strong>dictionary</strong> is a store of bins where each label has something attached, like a member number with a name attached. Looking in a set or dictionary is about <strong>O(1)</strong>: one look, even with a million items.&quot;</p>
+</blockquote>
+<p><strong>The price: memory.</strong></p>
+<blockquote>
+<p>&quot;The bins take space. A store with bins is bigger than one pile. A set or dictionary uses more of the computer&#39;s memory than a list. On our test laptop, the box for 100,000 phone numbers took about 0.8 MB as a list and about 4.2 MB as a set. Today&#39;s laptops have thousands of MB, so we usually happily pay memory to save time. But it <strong>is</strong> a trade.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Why is <code>x in my_set</code> fast but <code>x in my_list</code> slow for big data?</summary><div class="answer">The set goes straight to the right bin (one look, O(1)). The list walks every item (O(n)).</div></details></li><li><details class="qa"><summary>What does <code>set()</code> give? What does <code>{}</code> give?</summary><div class="answer">An empty set. An empty dictionary.</div></details></li><li><details class="qa"><summary><code>s = set()</code>, then <code>s.add(5)</code> twice. <code>len(s)</code>?</summary><div class="answer"><ol>
+<li>A set keeps no repeats.</li>
+</ol>
+</div></details></li><li><details class="qa"><summary><code>stock = {&quot;maize&quot;: 40, &quot;beans&quot;: 12}</code>. What is <code>stock[&quot;beans&quot;]</code>?</summary><div class="answer">12</div></details></li><li><details class="qa"><summary>What do we pay for the speed of a set?</summary><div class="answer">More memory.</div></details></li><li><details class="qa"><summary>Bins by last digit of a phone number: which bin for 0712 345 673?</summary><div class="answer">Bin 3 (the remainder when divided by 10).</div></details></li><li><details class="qa"><summary>When is <code>timeit</code> better than one <code>perf_counter</code> measurement?</summary><div class="answer">For small, fast code: it runs it many times, so the time is big enough to measure.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><p>&quot;Find the Slow Part&quot; sheet, questions 5-7.</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>100 paper slips with 10-digit phone numbers (made-up, e.g. 0712 345 678).</li>
+<li>10 cups or boxes labelled 0 to 9 (the &quot;bins&quot;).</li>
+<li>Laptops with <code>make_records.py</code>, <code>dict_demo.py</code>, <code>timeit_demo.py</code>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Review: hidden loops; &quot;<code>in</code> on a list is a walk&quot;</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Unplugged: the labelled bins (hashing) (video 11.8)</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>Sets and dictionaries in the Thonny Shell</td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>Make the 50,000 records</td>
+</tr>
+<tr>
+<td>50-70 min</td>
+<td><code>dict_demo.py</code> and <code>timeit_demo.py</code></td>
+</tr>
+<tr>
+<td>70-85 min</td>
+<td>Check for understanding, practice sheet questions 5-7</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>The bins game with 100 slips (or with 200 learners&#39; names by first letter: 26 bins).</li>
+<li>Write the Shell lines on the board; learners say each answer before you reveal it.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do <strong>not</strong> show the fixed duplicate finder for the 50,000 records today. That is the learners&#39; own job in the capstone (session 9). Today they learn the tools.</li>
+<li>Only things that never change (text, numbers) can go in a set or be dictionary labels. Putting a list in a set gives <code>TypeError: unhashable type: &#39;list&#39;</code>. If someone sees it: &quot;Lists can change, so Python can&#39;t give them a fixed bin.&quot;</li>
+<li>If someone prints <code>hash(&quot;maize&quot;)</code>, the number changes every time Python starts. That&#39;s on purpose (it&#39;s a safety feature). Bins inside one run stay the same, which is all we need.</li>
+<li>Sets don&#39;t keep order. <code>print(seen)</code> may show items in any order. Use a list when order matters, a set when &quot;is it there?&quot; matters.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.6" href="../../advanced-programming/step-7/"><span>I can do this. Next: <b>Database indexes</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-5/">Back to Sorting race</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in our world · AI and Algorithms</title>
+<meta name="description" content="Step 12 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>AI in our world</h1><p class="where">Step 12 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-current="page" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Name AI tools useful for farming and daily life (crop disease apps, weather forecasts, translation, photo search) and say what each is good and bad at.</li>
+<li>Try one crop or plant app on a real leaf and judge the answer.</li>
+<li>Explain what a <strong>deepfake</strong> is and give 3 warning signs of an AI scam (fake voice, fake video, fake photo, fake message).</li>
+<li>Know what to do: <strong>Stop, Check, Call back, Code word.</strong></li>
+<li>Discuss fairness and privacy questions about AI in their community.</li>
+<li>Show their final leaf model (course showcase).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: Try a crop app (20 min)</h3><ol>
+<li>Groups gather around a phone with the app.</li>
+<li>Take a photo of a <strong>sick</strong> leaf as the app asks (good light, leaf fills the picture).</li>
+<li>Write down: what the app says, how sure it says it is, what it suggests.</li>
+<li>Now try the <strong>same leaf in bad light</strong>, and a <strong>healthy</strong> leaf. Does the answer change?</li>
+<li>Compare with your own Teachable Machine model from Sessions 6–7. Same mistakes? (Dark, background, local variety.)</li>
+<li>Discuss: &quot;Would you buy a chemical just from this? Who would you ask first?&quot; (Extension officer, agro-dealer, the product label.)</li>
+</ol>
+<blockquote>
+<p><strong>Privacy check:</strong> Before installing any app, look at what it asks for. Does a leaf app need your contacts? (No.) Only allow what makes sense: a leaf app needs the camera; it does not need your contacts or messages.</p>
+</blockquote>
+<h3>Hands-on 2: Real or fake? (25 min)</h3><p><strong>Explain deepfakes (say):</strong></p>
+<blockquote>
+<p>&quot;AI can now make <strong>photos, voices and videos</strong> that look and sound real. This is called a <strong>deepfake</strong>. With a few seconds of someone&#39;s voice from a WhatsApp voice note or a video, a criminal can make a fake voice that sounds like your son, your uncle, or a pastor. It is like a mask that looks and sounds like someone you trust.
+Criminals use this to ask for money. So we learn <strong>4 steps</strong>: <strong>Stop. Check. Call back. Code word.</strong>&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Stop</strong></td>
+<td>Do not act fast. Scammers make you hurry: &quot;Now! Emergency! Tell nobody!&quot;</td>
+</tr>
+<tr>
+<td><strong>Check</strong></td>
+<td>Is something strange? Odd voice, odd words, a new number, a request for money, PINs or codes</td>
+</tr>
+<tr>
+<td><strong>Call back</strong></td>
+<td>Hang up. Call the person on the number <strong>you already have</strong> saved. Or ask another family member</td>
+</tr>
+<tr>
+<td><strong>Code word</strong></td>
+<td>Agree a secret family word. In a real emergency, the real person knows it</td>
+</tr>
+</tbody></table>
+</div><p><strong>Scam story cards.</strong> Read each one. Groups say: <strong>Real</strong>, <strong>Fake</strong>, or <strong>Check first</strong>, and what to do.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Story</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>A voice note from a new number. It sounds exactly like your nephew: &quot;I&#39;m in trouble at the police station, send money now to this number, don&#39;t tell Mum.&quot;</td>
+<td><strong>Fake / check first.</strong> Urgent, secret, money, new number. Call your nephew on his saved number. Ask the code word</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A video on social media shows a famous politician saying a crop will be banned next week. No news station reports it.</td>
+<td><strong>Check first.</strong> Could be a deepfake. Look for the story on a trusted radio or news source</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A message: &quot;Congratulations! An AI app chose you for a free farm loan. Send your ID photo and PIN to claim.&quot;</td>
+<td><strong>Fake.</strong> Nobody needs your PIN. Never send ID photos to strangers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Your co-op chairperson tells you at a meeting, face to face, that seed will arrive on Friday.</td>
+<td><strong>Real</strong> (normal information from a known person)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A photo of a giant cow, twice the size of a lorry, shared on WhatsApp &quot;from a farm in the next district&quot;.</td>
+<td><strong>Fake.</strong> Too strange to be true. AI images often have odd details: hands, text, shadows</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A video call from &quot;the bank&quot;. The person looks a bit stiff, and asks you to read the code from your SMS.</td>
+<td><strong>Fake.</strong> Banks do not ask for SMS codes. Hang up. Call the bank&#39;s official number</td>
+</tr>
+<tr>
+<td>7</td>
+<td>An advert: a famous singer says, &quot;I made money with this investment app, send 1,000 and get 10,000 tomorrow.&quot;</td>
+<td><strong>Fake.</strong> Famous faces and voices are easy to fake. &quot;Too good to be true&quot; is a warning</td>
+</tr>
+</tbody></table>
+</div><p><strong>Warning signs of AI fakes</strong> (write on flip chart):</p>
+<ul>
+<li>Hurry, secret, money, prize, codes or PINs</li>
+<li>New number or strange account</li>
+<li>Voice slightly flat or strange; video where the mouth does not match the words, blinking looks odd, edges blur</li>
+<li>Photos with strange hands, fingers, writing or shadows</li>
+<li>&quot;Too good to be true&quot;</li>
+</ul>
+<p>If you have a projector, show 2–3 AI-made images and 2–3 real photos mixed. Learners vote real or fake. Show the answer. Say: &quot;Even experts get some wrong. That is why we <strong>check the source</strong>, not just our eyes.&quot;</p>
+<h3>Ethics circle (15 min)</h3><p>Sit in a circle. Ask each question. No wrong answers. Trainer guides gently.</p>
+<ol>
+<li><strong>Privacy:</strong> &quot;A company offers a free farm app. It wants your location, contacts and photos. Do you accept? What do they get from you?&quot;
+<em>Guide to:</em> Free apps often collect data. Only allow what is needed. Read what it asks.</li>
+<li><strong>Fairness:</strong> &quot;An AI decides who gets a farm loan. It refuses many women farmers. Is that fair? What should happen?&quot;
+<em>Guide to:</em> A person should be able to check and change the decision. Data must include all kinds of people (Session 7).</li>
+<li><strong>Consent:</strong> &quot;Is it OK to make a funny AI video of your neighbour without asking?&quot;
+<em>Guide to:</em> No. Their face and voice belong to them. It can hurt them and may be against the law.</li>
+<li><strong>Jobs:</strong> &quot;Will AI take farm or office jobs?&quot;
+<em>Guide to:</em> Some tasks will change. People who can use AI <strong>and check it</strong> are useful. The farmer, nurse, mechanic still decide.</li>
+</ol>
+<p>Close with:</p>
+<blockquote>
+<p>&quot;AI is a tool, like a hoe or a mobile phone. It can help or harm. <strong>We</strong> choose how we use it.&quot;</p>
+</blockquote>
+<h3>Final showcase and practical check (20 min)</h3><ul>
+<li>Each group shows its leaf model (or paper model) in 2 minutes: classes, photos, before/after score, one lesson learned.</li>
+<li>Trainer walks round with the assessment checklist from <code>00-overview.md</code> and asks each learner 2–3 of the check questions out loud.</li>
+<li><strong>Final check of the three assessment tasks</strong> (from the learning plan&#39;s &quot;How we check&quot;). Look at the record sheet. Each learner should already have:<ol>
+<li>sorted the ten &quot;Rule or learn?&quot; cards and explained two (session 2),</li>
+<li>trained a model that works in sun <strong>and</strong> shade (session 7),</li>
+<li>tested AI-written harvest-sharing code with 0 members and fixed the <code>ZeroDivisionError</code> (session 11).
+Anyone who missed a task does it now: tasks 1 and 3 work on paper; task 2 needs a laptop with their saved <code>.tm</code> file or the mixed photo set.</li>
+</ol>
+</li>
+</ul>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>AI around us (say):</strong></p>
+<blockquote>
+<p>&quot;In Session 2 we found AI in the phone keyboard. Let us find more. Shout out where you think AI is used around us.&quot;</p>
+</blockquote>
+<p>Collect answers on the flip chart. Add any that are missing:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>AI tool</th>
+<th>What it does</th>
+<th>Good at</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Crop disease / plant apps</strong></td>
+<td>Look at a leaf photo and guess the problem</td>
+<td>Fast first idea in the field</td>
+<td>Can be wrong for local varieties; check with an extension officer before buying chemicals</td>
+</tr>
+<tr>
+<td><strong>Weather forecasts</strong></td>
+<td>Computers learn from many years of weather data to predict rain and heat</td>
+<td>Planning planting, spraying, harvest</td>
+<td>A forecast is a guess. Local hills, lakes and forests can change the weather</td>
+</tr>
+<tr>
+<td><strong>Translation and voice typing</strong></td>
+<td>Change words between languages; turn speech into text</td>
+<td>Reading notices, talking to buyers</td>
+<td>Weaker for local languages and accents</td>
+</tr>
+<tr>
+<td><strong>Phone photo search</strong></td>
+<td>&quot;What is this?&quot; from a photo</td>
+<td>Plants, insects, objects</td>
+<td>Can be wrong; never trust it to say a mushroom or berry is safe to eat</td>
+</tr>
+<tr>
+<td><strong>Spam and fraud filters</strong></td>
+<td>Hide junk messages; flag strange mobile money activity</td>
+<td>Protecting you quietly</td>
+<td>Some scams still get through</td>
+</tr>
+<tr>
+<td><strong>Face unlock</strong></td>
+<td>Recognise your face to open the phone</td>
+<td>Fast</td>
+<td>A PIN is still needed; use one</td>
+</tr>
+<tr>
+<td><strong>Chatbots</strong></td>
+<td>Answer questions, draft text</td>
+<td>Explaining, drafting</td>
+<td>Confidently wrong sometimes; never type private things</td>
+</tr>
+</tbody></table>
+</div><p>Say:</p>
+<blockquote>
+<p>&quot;Remember the rain farmer. Each of these learned from many examples. Each can be wrong. You use them as <strong>helpers</strong>. You make the decision.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Name 3 AI tools that can help a farmer.</summary><div class="answer">Any three: crop disease app, weather forecast, translation, photo search, chatbot</div></details></li><li><details class="qa"><summary>The crop app says &quot;Disease X, use chemical Y&quot;. What do you do?</summary><div class="answer">Treat it as a first idea. Check with an extension officer or agro-dealer and follow the product label</div></details></li><li><details class="qa"><summary>What is a deepfake?</summary><div class="answer">A fake photo, voice or video made with AI that looks or sounds real</div></details></li><li><details class="qa"><summary>Your &quot;nephew&quot; calls from a new number asking for money urgently. What 4 steps?</summary><div class="answer">Stop, Check, Call back on his saved number, ask the Code word</div></details></li><li><details class="qa"><summary>Give 2 warning signs of a scam.</summary><div class="answer">Any two: hurry, secret, asks for money/PIN/code, new number, too good to be true, strange voice or video</div></details></li><li><details class="qa"><summary>Is it OK to make an AI video of someone without asking?</summary><div class="answer">No. Their face and voice belong to them</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Agree a <strong>family code word</strong> with your family this week. Tell them about voice scams.</li>
+<li>Show one family member how a crop or plant app works, and tell them to <strong>check</strong> before buying chemicals.</li>
+<li>Keep your Teachable Machine <code>.tm</code> file. Try a new model at home or at a cyber café: ripe vs unripe mangoes, or your goats vs sheep.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Learners&#39; Android phones; internet if possible</li>
+<li>A crop disease or plant ID app installed on 2–3 phones <strong>before class</strong> (for example Plantix, PlantVillage Nuru or Google Lens; check what works and is free in your country)</li>
+<li>Real leaves (healthy and sick)</li>
+<li>Scam story cards (below)</li>
+<li>If possible: 2–3 example AI-made images or videos to show on the projector (search for &quot;AI generated image examples&quot; before class; save them offline)</li>
+<li>Handout: <code>spot-the-ai-scam.md</code></li>
+<li>Course assessment checklist from <code>00-overview.md</code></li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>AI around us: what do we already use?</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td><strong>Hands-on 1:</strong> Try a crop app on real leaves</td>
+</tr>
+<tr>
+<td>30–55 min</td>
+<td><strong>Hands-on 2:</strong> Real or fake? Scam stories and deepfakes</td>
+</tr>
+<tr>
+<td>55–70 min</td>
+<td>Ethics circle: fair, private, our choice</td>
+</tr>
+<tr>
+<td>70–90 min</td>
+<td>Final showcase and practical check</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li><strong>Crop app:</strong> skip the live test. Show printed screenshots (prepared before class) of an app giving a right answer and a wrong answer. Discuss: &quot;Which do you trust? Why?&quot;</li>
+<li><strong>Scams:</strong> fully unplugged. Role play: one learner reads story card 1 as a phone call in a worried voice; the other must use <strong>Stop, Check, Call back, Code word</strong>.</li>
+<li><strong>Real or fake images:</strong> print 4 images (2 AI-made, 2 real) before class, or describe them.</li>
+<li><strong>Showcase:</strong> groups show their paper models and &quot;before/after&quot; rule sheets from Sessions 6–7.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li><strong>Do not name real people</strong> in fake examples. Use &quot;a famous singer&quot;, &quot;a politician&quot;. Do not make deepfakes of learners or anyone real in class.</li>
+<li>Some learners may have already lost money to a scam. Be kind. Say: &quot;These tricks are made by professionals. Anyone can be fooled. Talking about it protects others.&quot;</li>
+<li>Check which crop apps work offline, in local languages and on older Android phones before recommending one. App availability changes.</li>
+<li>Local fraud reporting: find out before class where people report scams in your country (police, mobile network, bank) and write it on the handout.</li>
+<li>End the course positively: hand out the four handouts as a pack and congratulate learners on building and testing their own AI.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.12" href="../../advanced-programming/step-1/"><span>I can do this. Next: <b>Counting steps</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-11/">Back to AI writes code; you check it</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

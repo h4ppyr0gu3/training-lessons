@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript: a calculator · How Websites Work</title>
+<meta name="description" content="Step 5 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>JavaScript: a calculator</h1><p class="where">Step 5 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-current="page" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-05.jpg" width="1280" height="720" src="../../v/8-05-javascript-the-electricity.mp4" aria-label="JavaScript: the electricity"></video>
+<figcaption><strong>JavaScript: the electricity</strong><span>2:42 · <a href="../../v/8-05-javascript-the-electricity.mp4" download>Download, 3.0 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/8-06.jpg" width="1280" height="720" src="../../v/8-06-look-inside-any-page.mp4" aria-label="Look inside any page"></video>
+<figcaption><strong>Look inside any page</strong><span>2:25 · <a href="../../v/8-06-look-inside-any-page.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain JavaScript as the <strong>electricity</strong> of the house: things happen when you click. (WB5)</li>
+<li>Add a <code>script.js</code> file to the page. (WB5)</li>
+<li>Give an HTML part an <code>id</code> and find it from JavaScript with <code>document.getElementById</code>. (WB5)</li>
+<li>Make a button do something with <code>addEventListener(&quot;click&quot;, ...)</code>. (WB5)</li>
+<li>Build a price calculator: price per kg × kg = total. (WB5)</li>
+<li>Use the <strong>Console</strong> (F12) to see messages and read errors. (WB6)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap after each part.</p>
+<p><strong>Hands-on 1: The first switch</strong></p>
+<ol>
+<li>In <code>index.html</code>, inside <code>&lt;main&gt;</code>, before the Contact heading, add:</li>
+</ol>
+<pre><code class="language-html">    &lt;h2&gt;Price calculator&lt;/h2&gt;
+    &lt;button id=&quot;calc-button&quot;&gt;Calculate&lt;/button&gt;
+    &lt;p id=&quot;answer&quot;&gt;Total: 0&lt;/p&gt;
+</code></pre>
+<ol start="2">
+<li>Just before <code>&lt;/body&gt;</code> (after the footer), add:</li>
+</ol>
+<pre><code class="language-html">  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<blockquote>
+<p>&quot;We put the script at the <strong>bottom</strong>, so the walls are built before the electrician comes. If the script runs first, the button does not exist yet.&quot;</p>
+</blockquote>
+<ol start="3">
+<li>Make a new file <code>script.js</code> in <code>farm-site</code>:</li>
+</ol>
+<pre><code class="language-javascript">// Tumaini Farmers Co-op: the electricity
+
+let button = document.getElementById(&quot;calc-button&quot;);
+
+button.addEventListener(&quot;click&quot;, function () {
+  document.getElementById(&quot;answer&quot;).textContent = &quot;The button works!&quot;;
+});
+</code></pre>
+<ol start="4">
+<li>Save all files. Switch, refresh. Click <strong>Calculate</strong>. The words change to &quot;The button works!&quot;</li>
+</ol>
+<p>Explain line by line:</p>
+<ul>
+<li><code>//</code> is a note for people (like <code>#</code> in Python).</li>
+<li><code>let button = ...</code> makes a variable (a labelled tin), like <code>button = ...</code> in Python.</li>
+<li><code>textContent</code> is the words inside that part of the page. We put new words in.</li>
+<li>Each instruction ends with <code>;</code>.</li>
+</ul>
+<p><strong>Hands-on 2: The price calculator</strong></p>
+<ol>
+<li>In <code>index.html</code>, change the calculator part so it has a product choice and a kg box:</li>
+</ol>
+<pre><code class="language-html">    &lt;h2&gt;Price calculator&lt;/h2&gt;
+    &lt;label for=&quot;product&quot;&gt;Product&lt;/label&gt;
+    &lt;select id=&quot;product&quot;&gt;
+      &lt;option value=&quot;50&quot;&gt;Maize&lt;/option&gt;
+      &lt;option value=&quot;120&quot;&gt;Beans&lt;/option&gt;
+      &lt;option value=&quot;80&quot;&gt;Tomatoes&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label for=&quot;kg&quot;&gt;How many kg?&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;kg&quot; min=&quot;0&quot; value=&quot;1&quot;&gt;
+    &lt;button id=&quot;calc-button&quot;&gt;Calculate&lt;/button&gt;
+    &lt;p id=&quot;answer&quot;&gt;Total: 0&lt;/p&gt;
+</code></pre>
+<blockquote>
+<p>&quot;<code>&lt;select&gt;</code> makes a drop-down list. Each <code>&lt;option&gt;</code> has a <code>value</code>: the price per kg that the computer uses. The words between the tags are what the person sees. <code>&lt;label for=&quot;kg&quot;&gt;</code> is the name written next to a box; <code>for</code> must match the box&#39;s <code>id</code>. Then tapping the label also selects the box, which helps on phones and for screen readers. <code>&lt;input type=&quot;number&quot;&gt;</code> makes a box where a phone shows the number keypad.&quot;</p>
+</blockquote>
+<p>Use the <strong>same prices</strong> as in your price table.</p>
+<ol start="2">
+<li>Replace everything in <code>script.js</code> with:</li>
+</ol>
+<pre><code class="language-javascript">// Tumaini Farmers Co-op: the electricity
+
+let button = document.getElementById(&quot;calc-button&quot;);
+
+button.addEventListener(&quot;click&quot;, function () {
+  let price = Number(document.getElementById(&quot;product&quot;).value);
+  let kg = Number(document.getElementById(&quot;kg&quot;).value);
+  let total = price * kg;
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Total: &quot; + total;
+  console.log(&quot;Price &quot; + price + &quot; x &quot; + kg + &quot; kg = &quot; + total);
+});
+</code></pre>
+<ol start="3">
+<li>Save, switch, refresh. Choose <strong>Beans</strong>, type <code>3</code>, click <strong>Calculate</strong>. It shows <code>Total: 360</code>.</li>
+<li>Try Maize, 10 kg → <code>Total: 500</code>. Tomatoes, 2.5 kg → <code>Total: 200</code>.</li>
+</ol>
+<p>Explain:</p>
+<ul>
+<li><code>.value</code> reads what is chosen or typed.</li>
+<li><code>Number(...)</code> turns text into a number. &quot;Remember Python&#39;s <code>int()</code>? A box on a web page always gives <strong>text</strong>, like <code>input()</code> in Python. Without <code>Number</code>, <code>&quot;50&quot; * &quot;2&quot;</code> still works in JavaScript, but <code>&quot;50&quot; + &quot;2&quot;</code> gives <code>&quot;502&quot;</code>. To be safe, always turn it into a number first.&quot;</li>
+<li><code>*</code> multiplies, as in Python.</li>
+<li><code>&quot;Total: &quot; + total</code> joins words and the number into one sentence.</li>
+</ul>
+<ol start="5">
+<li>Add the CSS for the new parts. At the end of <code>style.css</code> add:</li>
+</ol>
+<pre><code class="language-css">label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+select, input, button {
+  font-size: 18px;
+  padding: 10px;
+  margin-top: 4px;
+}
+
+button {
+  display: block;
+  margin-top: 16px;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}
+
+#answer {
+  font-size: 22px;
+  font-weight: bold;
+}
+</code></pre>
+<blockquote>
+<p>&quot;<code>#answer</code> with a <code>#</code> paints the one thing with <code>id=&quot;answer&quot;</code>. A dot <code>.</code> is for a class, a <code>#</code> is for an id. <code>button:hover</code> is the colour when the mouse is over the button. Big buttons are easier to tap on a phone.&quot;</p>
+</blockquote>
+<p>Save, refresh. Your site now matches the finished <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>.</p>
+<p><strong>Hands-on 3: The Console and a bug hunt</strong></p>
+<ol>
+<li>Press <strong>F12</strong> and click the <strong>Console</strong> tab.</li>
+<li>Click <strong>Calculate</strong>. The Console shows the line from <code>console.log</code>, for example <code>Price 120 x 3 kg = 360</code>. &quot;<code>console.log</code> is like Python&#39;s <code>print</code>, but it prints into this hidden panel. Programmers use it to check what is happening.&quot;</li>
+<li>Type in the Console: <code>5 * 120</code> and press Enter. It answers <code>600</code>. The Console is also a calculator that speaks JavaScript.</li>
+<li><strong>Make a bug on purpose.</strong> In <code>script.js</code>, change <code>&quot;calc-button&quot;</code> to <code>&quot;calc-buton&quot;</code> (one <code>t</code>). Save, refresh.</li>
+<li>Look at the Console: a red error appears, something like <code>Cannot read properties of null (reading &#39;addEventListener&#39;)</code> (Firefox: <code>button is null</code>), with <code>script.js:5</code> (line 5). &quot;The computer says: I looked for <code>calc-buton</code> and found <strong>nothing</strong> (<code>null</code>). On line 5 I could not connect the switch to nothing.&quot;</li>
+<li>Fix the spelling, save, refresh. The error is gone and the button works.</li>
+</ol>
+<p>More bugs to try (one at a time, then fix):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Bug</th>
+<th>What you see</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>In HTML change <code>id=&quot;answer&quot;</code> to <code>id=&quot;Answer&quot;</code></td>
+<td>Console error, the answer does not change</td>
+<td>Ids must match exactly, small letters</td>
+</tr>
+<tr>
+<td>Remove the <code>&lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;</code> line</td>
+<td>Nothing happens, no error</td>
+<td>The electricity is not connected; put it back</td>
+</tr>
+<tr>
+<td>Remove <code>Number(</code> and its <code>)</code> around the kg line, type <code>2</code> and choose Maize</td>
+<td>Still <code>100</code>; JavaScript turns text into a number for <code>*</code>. Then change <code>*</code> to <code>+</code>: shows <code>502</code></td>
+<td>Keep <code>Number()</code> so the sum is always right</td>
+</tr>
+<tr>
+<td>Remove the last <code>});</code></td>
+<td>Console: <code>Unexpected end of input</code></td>
+<td>Every <code>(</code> and <code>{</code> needs its partner</td>
+</tr>
+</tbody></table>
+</div><h3>Role-play: the calculator as people (no computer needed)</h3><p>Four learners stand in a line with cards: <code>PRICE BOX</code> (holds a paper with a price, e.g. 120), <code>KG BOX</code> (holds a paper with a number, e.g. 3), <code>ANSWER BOARD</code> (holds the chalkboard), and the <code>JAVASCRIPT</code> worker (holds the phone calculator). A fifth learner is <code>BUTTON</code> with the bell.</p>
+<ol>
+<li>The trainer reads the script slowly, line by line. The JAVASCRIPT worker does only what is read, nothing more.</li>
+<li>Nothing happens until the BUTTON rings the bell. (&quot;addEventListener: wait for the click.&quot;)</li>
+<li>Bell! &quot;<code>let price = Number(... product ...)</code>&quot;: JAVASCRIPT walks to PRICE BOX, reads 120, writes it on hand: price = 120.</li>
+<li>&quot;<code>let kg = ...</code>&quot;: walks to KG BOX, reads 3.</li>
+<li>&quot;<code>let total = price * kg</code>&quot;: uses the calculator: 360.</li>
+<li>&quot;<code>answer.textContent = &quot;Total: &quot; + total</code>&quot;: writes <code>Total: 360</code> on the ANSWER BOARD and shows the class.</li>
+<li>Second round with a bug: the trainer says &quot;find <code>answr</code>&quot;. JAVASCRIPT looks for a card called <code>answr</code>, finds nobody, stops and raises a hand: &quot;Error on line 9!&quot;</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Our house has walls (HTML) and paint (CSS). Now we bring <strong>electricity</strong>. When you press a switch, the bulb lights. Nothing happens until someone presses the switch. Then the wire carries the message to the bulb.</p>
+<p><strong>JavaScript</strong> is the electricity of a web page. It waits. When someone <strong>clicks</strong> a button, it runs a few instructions: read the numbers, do the sum, show the answer.</p>
+<p>You already know programming from Python. JavaScript is a different language, but the ideas are the same: variables, sums, if. Only the spelling is different. JavaScript is not the same as Java; the names are just similar.&quot;</p>
+</blockquote>
+<p><strong>How JavaScript finds things:</strong></p>
+<blockquote>
+<p>&quot;To change something on the page, JavaScript must find it first. We give that part an <strong>id</strong>: a unique name, like a house number in the village. Only one house has number 12. In HTML we write <code>id=&quot;answer&quot;</code>. In JavaScript we say <code>document.getElementById(&quot;answer&quot;)</code>: &#39;in this page, find the thing called answer&#39;. The two names must match <strong>exactly</strong>, small and capital letters too.&quot;</p>
+</blockquote>
+<p><strong>Listening for the click:</strong></p>
+<blockquote>
+<p>&quot;<code>addEventListener(&quot;click&quot;, ...)</code> means: &#39;listen; when this button is clicked, do these steps&#39;. It is like telling the shop boy: &#39;when a customer rings the bell, bring the price list&#39;. He waits until the bell rings.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>In the house picture, what is JavaScript?</summary><div class="answer"><p>The electricity: things happen when you click.</p>
+</div></details></li><li><details class="qa"><summary>Why do we write <code>id=&quot;kg&quot;</code> in HTML?</summary><div class="answer"><p>So JavaScript can find that one box with <code>document.getElementById(&quot;kg&quot;)</code>.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>addEventListener(&quot;click&quot;, ...)</code> do?</summary><div class="answer"><p>It waits, and when the button is clicked it runs the steps inside.</p>
+</div></details></li><li><details class="qa"><summary>Why do we use <code>Number(...)</code>?</summary><div class="answer"><p>What you type in a box is text. <code>Number</code> turns it into a number so the maths is right.</p>
+</div></details></li><li><details class="qa"><summary>The button does nothing. Where do you look first?</summary><div class="answer"><p>F12 → Console, read the red error and the line number.</p>
+</div></details></li><li><details class="qa"><summary>What is the JavaScript version of Python&#39;s <code>print</code>?</summary><div class="answer"><p><code>console.log(...)</code>.</p>
+</div></details></li><li><details class="qa"><summary>Beans cost 120 per kg in our example. What should 4 kg show?</summary><div class="answer"><p><code>Total: 480</code>.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Add a fourth product to the <code>&lt;select&gt;</code> (for example eggs by the tray, or groundnuts) with your local price. Also add it to the price table.</li>
+<li>Hard: show a message if the kg is 0 or empty. Add before the <code>total</code> line:<pre><code class="language-javascript">if (kg &lt;= 0) {
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Please type how many kg.&quot;;
+  return;
+}
+</code></pre>
+(<code>if</code> works like in Python, but uses <code>( )</code> and <code>{ }</code> instead of <code>:</code> and indentation. <code>return</code> stops the steps here.)</li>
+<li>Paper: write the steps of the calculator as a recipe in your own language, like in topic 02.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with each group&#39;s <code>farm-site</code> folder from session 4.</li>
+<li>Printed <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a> (session 5 = the finished site).</li>
+<li>Python cheat sheet from topic 02 (to compare).</li>
+<li>For the role-play: a torch or a bell, cards labelled <code>BUTTON</code>, <code>PRICE BOX</code>, <code>KG BOX</code>, <code>ANSWER BOARD</code>, a small chalkboard or paper for the answer board, a calculator or phone calculator.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: the switch and the bulb</td>
+</tr>
+<tr>
+<td>8-20 min</td>
+<td>Hands-on 1: first script: a button that changes words</td>
+</tr>
+<tr>
+<td>20-30 min</td>
+<td>Role-play: the calculator as people</td>
+</tr>
+<tr>
+<td>30-55 min</td>
+<td>Hands-on 2: the price calculator</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Hands-on 3: the Console and a bug hunt</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Groups change prices and products to their own</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework, USB backup</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>The commonest error by far is an <code>id</code> mismatch. Teach learners to copy-paste ids between files instead of retyping.</li>
+<li>If learners mix Python and JavaScript (<code>print</code> instead of <code>console.log</code>, <code>:</code> instead of <code>{</code>), praise the link: &quot;Yes, same idea, different spelling.&quot;</li>
+<li>JavaScript runs <strong>in the browser</strong>, on the visitor&#39;s own phone or laptop. The server is not involved. This matters in session 7: the calculator works even on a static site.</li>
+<li>The prices in the <code>&lt;option value=&quot;...&quot;&gt;</code> must be numbers only: no currency signs, no commas.</li>
+<li>Learners who finish early: add a second button &quot;Clear&quot; that sets the kg box back to 1 and the answer to <code>Total: 0</code>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.5" href="../../websites/step-6/"><span>I can do this. Next: <b>Hover, focus and cursors</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-4/">Back to CSS: the paint</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

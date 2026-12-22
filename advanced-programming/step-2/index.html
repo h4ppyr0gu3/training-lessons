@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big O in plain words · Speed and Big O</title>
+<meta name="description" content="Step 2 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Big O in plain words</h1><p class="where">Step 2 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-current="page" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-03.jpg" width="1280" height="720" src="../../v/11-03-big-o-in-plain-words.mp4" aria-label="Big O in plain words"></video>
+<figcaption><strong>Big O in plain words</strong><span>2:58 · <a href="../../v/11-03-big-o-in-plain-words.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Name the six common growth shapes and give a farm picture for each: <strong>O(1)</strong>, <strong>O(log n)</strong>, <strong>O(n)</strong>, <strong>O(n log n)</strong>, <strong>O(n²)</strong>, <strong>O(2ⁿ)</strong> (AV2).</li>
+<li>Match a short piece of code to its Big O (AV2, AV1).</li>
+<li>Say why O(n²) and O(2ⁿ) become a problem for big data, using the growth race (AV1, AV2).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Growth race: the big table (15 min)</h3><p>Point at the Growth Race chart from session 1 (the four runners from <a href="../../basic-maths/step-6/">Basic Maths session 6</a>). &quot;Same race, bigger numbers.&quot; Write this on the flip chart. Say: &quot;Let us <strong>pretend</strong> the computer does one million steps every second.&quot;</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>n (records)</th>
+<th>O(1)</th>
+<th>O(log n)</th>
+<th>O(n)</th>
+<th>O(n log n)</th>
+<th>O(n²)</th>
+<th>O(2ⁿ)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>1 step</td>
+<td>about 3</td>
+<td>10</td>
+<td>about 33</td>
+<td>100</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>1</td>
+<td>about 10</td>
+<td>1,000</td>
+<td>about 10,000</td>
+<td>1,000,000 (<strong>1 second</strong>)</td>
+<td>a number with 302 digits: never finishes</td>
+</tr>
+<tr>
+<td>1,000,000</td>
+<td>1</td>
+<td>about 20</td>
+<td>1,000,000 (<strong>1 second</strong>)</td>
+<td>about 20,000,000 (<strong>20 seconds</strong>)</td>
+<td>1,000,000,000,000 (<strong>about 11½ days</strong>)</td>
+<td>impossible</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;With 10 records, everything is instant. Nobody notices a bad method. With a million records, O(n) takes one second, but O(n²) takes eleven days! That is why a program that worked fine at the start gets painfully slow as the co-op grows.&quot;</p>
+</blockquote>
+<p>How the 11½ days comes out: 1,000,000,000,000 steps ÷ 1,000,000 steps per second = 1,000,000 seconds. ÷ 60 ÷ 60 ÷ 24 = 11.57 days. (Do this on a phone calculator with the learners. It uses Topic 0 skills.)</p>
+<h3>Hands-on activity A: card-matching game (unplugged, 20 min)</h3><p>Before class, make one set of 18 cards per group:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Big O card</th>
+<th>Farm picture card (draw it simply)</th>
+<th>Code card</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>O(1)</td>
+<td>One hand taking the top sack off a pile</td>
+<td><code>first = sacks[0]</code></td>
+</tr>
+<tr>
+<td>O(log n)</td>
+<td>A line of sacks, the middle one circled, half crossed out</td>
+<td><code>while low &lt;= high:</code> / <code>    middle = (low + high) // 2</code> / <code>    ...throw away half...</code></td>
+</tr>
+<tr>
+<td>O(n)</td>
+<td>Goats going through a gate one by one</td>
+<td><code>for goat in herd:</code> / <code>    count = count + 1</code></td>
+</tr>
+<tr>
+<td>O(n log n)</td>
+<td>Two sorted queues merging into one</td>
+<td><code>ordered = sorted(weights)</code></td>
+</tr>
+<tr>
+<td>O(n²)</td>
+<td>People in a circle, lines joining every person to every person</td>
+<td><code>for a in members:</code> / <code>    for b in members:</code> / <code>        if a == b: ...</code></td>
+</tr>
+<tr>
+<td>O(2ⁿ)</td>
+<td>A tree that splits in two again and again (&quot;take goat? yes/no&quot;)</td>
+<td><code>def fib(n):</code> / <code>    return fib(n - 1) + fib(n - 2)</code></td>
+</tr>
+</tbody></table>
+</div><p>Steps:</p>
+<ol>
+<li>Groups of 3. Mix the 18 cards and lay them face up.</li>
+<li>Make 6 rows: each row has one Big O card, its farm picture and its code.</li>
+<li>When a group finishes, they put their 6 rows in order <strong>from the slowest-growing to the fastest-growing</strong>: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ).</li>
+<li>The trainer checks each group. Ask one person in each group: &quot;Why is this code O(n²)?&quot; (&quot;Loop inside a loop over the same list.&quot;)</li>
+</ol>
+<h3>Hands-on activity B (optional, laptops, 10 min)</h3><p>Open Thonny&#39;s <strong>Shell</strong> (the bottom part) and type these lines. They show how fast each column grows:</p>
+<pre><code class="language-python">import math
+for n in [10, 1000, 1000000]:
+    print(n, round(math.log2(n)), n, round(n * math.log2(n)), n * n)
+</code></pre>
+<p>Output:</p>
+<pre><code>10 3 10 33 100
+1000 10 1000 9966 1000000
+1000000 20 1000000 19931569 1000000000000
+</code></pre>
+<p>Then try <code>2 ** 30</code> (gives <code>1073741824</code>) and <code>len(str(2 ** 1000))</code> (gives <code>302</code>: the number of digits in 2¹⁰⁰⁰).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>What Big O means:</strong></p>
+<blockquote>
+<p>&quot;Last time we saw three jobs. One stayed the same. One doubled when the data doubled. One went four times bigger. Programmers give each kind of growth a <strong>nickname</strong>. The nickname starts with a big letter O. O is for &#39;order&#39;, like &#39;this job is of the order of n&#39;. <strong>n</strong> is just &#39;how many&#39;: how many sacks, members, records.</p>
+<p>Big O is not seconds. It is the <strong>shape</strong> of the growth. A bicycle and a lorry on the same road: the lorry is faster, but if the road is twice as long, both take twice as long. Big O is the road, not the vehicle.&quot;</p>
+</blockquote>
+<p><strong>The six cards. Act out each one. Write the card on the board, then say:</strong></p>
+<p><strong>O(1): constant. &quot;Take the top sack.&quot;</strong></p>
+<blockquote>
+<p>&quot;Take the top sack from the pile. 10 sacks or 10,000 sacks: one step. This runner does not even need to run. Opening the co-op gate takes the same time however many goats are inside. In code: <code>sacks[0]</code>, or looking up something in a dictionary by its label (session 6).&quot;</p>
+</blockquote>
+<p><strong>O(log n): logarithmic. &quot;Halving search.&quot;</strong></p>
+<blockquote>
+<p>&quot;Remember guess-my-number from Basic Maths? 1 to 1,000 needs about 10 guesses, because each guess throws away half. A sorted line of 1,000 sacks: look at the middle, throw away the wrong half, again and again. 10 looks. A million sacks: only 20 looks. When the data doubles, it costs only <strong>one more step</strong>. This is the <strong>tortoise</strong> from the growth race: it barely moves, and that is good news for us.&quot;</p>
+</blockquote>
+<p>Demo: lay 30 numbered cards face down in order. A learner finds card 23 by turning the middle card, then the middle of the half that is left. It takes at most 5 turns (log₂ 30 is about 5).</p>
+<p><strong>O(n): linear. &quot;Check every sack once.&quot;</strong></p>
+<blockquote>
+<p>&quot;Counting goats through the gate: each goat once. 100 goats, 100 steps. 200 goats, 200 steps. Double the data, double the work. A <code>for</code> loop over a list is usually O(n). This is fair and normal: the runner who is <strong>walking</strong>.&quot;</p>
+</blockquote>
+<p><strong>O(n log n): &quot;Good sorting.&quot;</strong></p>
+<blockquote>
+<p>&quot;To put 1,000 mango baskets in order by weight, a clever way is: split the baskets into two halves, sort each half, then merge the two sorted lines, like two queues joining into one by always taking the lighter basket at the front. Splitting in half again and again takes about log n rounds, and each round touches all n baskets. So n × log n. A bit more than n, much less than n². Python&#39;s <code>sorted()</code> works like this (session 5).&quot;</p>
+</blockquote>
+<p><strong>O(n²): quadratic. &quot;Compare every member with every other.&quot;</strong></p>
+<blockquote>
+<p>&quot;At the co-op meeting, every member shakes hands with every other member. 10 members: 45 handshakes, about half of 10 × 10. 100 members: 4,950, about half of 100 × 100. The beans in session 1, job 3. In code: a loop inside a loop over the same list. Double the data: <strong>four times</strong> the work. In the growth race from Basic Maths, this is the runner who is <strong>running</strong>.&quot;</p>
+</blockquote>
+<p><strong>O(2ⁿ): exponential. &quot;Try every combination.&quot;</strong></p>
+<blockquote>
+<p>&quot;You have goats of different weights, and the buyer wants exactly 300 kg. Which goats do you take? For each goat: take it or leave it. That is 2 choices. 2 goats: 4 combinations. 10 goats: 1,024. 30 goats: more than a thousand million. Each <strong>one</strong> extra goat <strong>doubles</strong> the work, like the beans on the board in Basic Maths that ran out after a few squares. This is the <strong>rocket</strong> from the growth race, and the most dangerous one.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Which Big O is &#39;check every sack once&#39;?&quot;</summary><div class="answer">O(n)</div></details></li><li><details class="qa"><summary>&quot;Which Big O is &#39;compare every member with every other member&#39;?&quot;</summary><div class="answer">O(n²)</div></details></li><li><details class="qa"><summary>&quot;Binary search on 1,000,000 sorted sacks takes about how many looks?&quot;</summary><div class="answer">About 20 (O(log n)).</div></details></li><li><details class="qa"><summary>&quot;You add <strong>one</strong> more goat to the &#39;try every combination&#39; problem. What happens to the work?&quot;</summary><div class="answer">It doubles (O(2ⁿ)).</div></details></li><li><details class="qa"><summary>&quot;Data grows from 1,000 to 2,000. An O(n²) program took 1 second. About how long now?&quot;</summary><div class="answer">About 4 seconds (2 × 2 = 4).</div></details></li><li><details class="qa"><summary>&quot;Put in order, slowest-growing first: O(n²), O(1), O(n), O(log n)&quot;</summary><div class="answer">O(1), O(log n), O(n), O(n²)</div></details></li><li><details class="qa"><summary>&quot;Is Big O the number of seconds?&quot;</summary><div class="answer">No, it is how the work <strong>grows</strong> when the data grows.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><p>On the Big O Cheat Sheet, cover the farm pictures with paper. For each Big O, say a farm picture <strong>of your own</strong>. Examples learners have given: O(1) &quot;ringing the bell for the meeting&quot;, O(n) &quot;greeting every member as they enter&quot;, O(n²) &quot;every family visits every other family at the festival&quot;.</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>The <strong>Growth Race</strong> flip chart from session 1.</li>
+<li>18 cards per group (make them before class from paper; see activity A): 6 <strong>Big O cards</strong>, 6 <strong>farm picture cards</strong>, 6 <strong>code cards</strong>.</li>
+<li>30 numbered cards or slips (for the halving demo).</li>
+<li>Printed Big O Cheat Sheet.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Review session 1: the beans table (1 / n / n²)</td>
+</tr>
+<tr>
+<td>10-40 min</td>
+<td>The six Big O cards, each acted out (video 11.3)</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>Growth race: &quot;1 million records, 1 million steps a second&quot;</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Card-matching game (unplugged)</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>Activity A and the growth race need no power. Use a phone calculator for the 11½ days.</p>
+<h3>Trainer tips</h3><ul>
+<li>Introduce the symbol <strong>after</strong> the picture every time. Picture first, nickname second.</li>
+<li>Say the Topic 0 runner with each symbol until it sticks: O(log n) tortoise, O(n) walking, O(n²) running, O(2ⁿ) rocket. O(1) stands still; O(n log n) walks a little faster than walking.</li>
+<li>Learners often confuse O(log n) and O(n log n). Say: &quot;log n alone is the <strong>halving</strong> game, very fast. n log n is <strong>good sorting</strong>: n times a small number.&quot;</li>
+<li>We ignore small details on purpose: n² and &quot;about half of n²&quot; are both called O(n²). &quot;We care about the shape, like knowing it&#39;s a mountain, not its exact height.&quot;</li>
+<li>Keep the growth race table on the wall. Point to it in every later session.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.2" href="../../advanced-programming/step-3/"><span>I can do this. Next: <b>Loops inside loops</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-1/">Back to Counting steps</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own projects · Programming</title>
+<meta name="description" content="Step 10 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>Your own projects</h1><p class="where">Step 10 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-current="page" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Build <strong>market calculator v2</strong>, the grown-up version of the market calculator from sessions 5 and 7: several items in a loop until a blank line, the amounts kept in a list, a running total, the number of items and the average price per kg. It does not crash on a word instead of a number (<code>try</code> / <code>except ValueError</code>) or when there are no items (check before dividing).</li>
+<li>Run it from the terminal with <code>python market2.py</code>.</li>
+<li>Type, run and test a second small program that solves a real problem (optional projects A-D).</li>
+<li>Change a program to fit their own life (their crop, their market, their market days).</li>
+<li>Test a program with normal answers and edge cases (zero, a word, a minus number), and fix bugs using the error museum skills from session 9.</li>
+<li>Show their program to the group and explain what 2-3 lines do.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Headline project: Market Calculator v2 (<code>market2.py</code>), everyone</h3><p>Every group builds this first. It is the program in the learning plan&#39;s milestones: the market calculator grows up. Build it in two steps. Keep <code>market.py</code> as it is; save the new program as <code>market2.py</code> in <code>programs</code>.</p>
+<h3 id="step-1-many-items-a-running-total-market2py-first-version">Step 1: many items, a running total (<code>market2.py</code>, first version)</h3>
+<pre><code class="language-python">total = 0
+while True:
+    kg_text = input(&quot;How many kg? &quot;)
+    if kg_text == &quot;&quot;:
+        break
+    kg = float(kg_text)
+    price = float(input(&quot;Price per kg? &quot;))
+    total = total + kg * price
+    print(&quot;Total so far:&quot;, total)
+print(&quot;Total to pay:&quot;, total)
+</code></pre>
+<p>Test run (example prices only; press Enter on the empty line to finish):</p>
+<pre><code>How many kg? 2.5
+Price per kg? 120
+Total so far: 300.0
+How many kg? 3
+Price per kg? 80
+Total so far: 540.0
+How many kg? 
+Total to pay: 540.0
+</code></pre>
+<p>New words:</p>
+<ul>
+<li><code>while True:</code> is a loop that goes on and on, like Scratch&#39;s <code>forever</code>.</li>
+<li><code>kg_text == &quot;&quot;</code> asks: &quot;Did she type nothing at all?&quot; Two quotes with nothing between them is <strong>empty text</strong>.</li>
+<li><code>break</code> means <strong>leave the loop now</strong>. The program jumps to the first line after the loop (the line that is not pushed in).</li>
+<li>We keep the answer as text first (<code>kg_text</code>), because an empty answer cannot become a number: <code>float(&quot;&quot;)</code> is a <code>ValueError</code>.</li>
+</ul>
+<p>Now break it on purpose: type <code>two</code> for the kg. The program crashes with <code>ValueError: could not convert string to float: &#39;two&#39;</code>. Ask: &quot;Which museum station was this?&quot; Step 2 fixes it.</p>
+<h3 id="step-2-the-full-program-market2py">Step 2: the full program (<code>market2.py</code>)</h3>
+<pre><code class="language-python">print(&quot;=== Market Calculator v2 ===&quot;)
+print(&quot;Press Enter on an empty line when you have finished.&quot;)
+
+amounts = []
+total = 0
+total_kg = 0
+
+while True:
+    kg_text = input(&quot;How many kg? &quot;)
+    if kg_text == &quot;&quot;:
+        break
+    try:
+        kg = float(kg_text)
+        price = float(input(&quot;Price per kg? &quot;))
+    except ValueError:
+        print(&quot;Please type a number, like 2.5. Let&#39;s do that item again.&quot;)
+        continue
+    amount = kg * price
+    amounts.append(amount)
+    total = total + amount
+    total_kg = total_kg + kg
+    print(&quot;This item:&quot;, round(amount, 2))
+    print(&quot;Total so far:&quot;, round(total, 2))
+
+print(&quot;Number of items:&quot;, len(amounts))
+print(&quot;Total to pay:&quot;, round(total, 2))
+if total_kg &gt; 0:
+    print(&quot;Average price per kg:&quot;, round(total / total_kg, 2))
+else:
+    print(&quot;No kg entered, so there is no average price.&quot;)
+</code></pre>
+<p><strong>What the new lines do</strong></p>
+<ul>
+<li><code>amounts = []</code>: an empty <strong>list</strong>, a row of tins with nothing in it yet. <code>amounts.append(amount)</code> adds each item&#39;s money to the end of the row.</li>
+<li><code>total_kg</code>: a second tin that adds up all the kg.</li>
+<li><code>try:</code> / <code>except ValueError:</code>: &quot;Try to turn the answers into numbers. If someone types a word, do not crash: say so instead.&quot; (The net under the ladder, from the error museum.)</li>
+<li><code>continue</code>: <strong>go back to the top of the loop now</strong> and ask again. The bad item is not added.</li>
+<li><code>len(amounts)</code>: how many tins are in the row, so how many items.</li>
+<li><code>if total_kg &gt; 0:</code>: <strong>check before you divide.</strong> With no items, <code>total_kg</code> is 0, and you cannot share money among 0 kg.</li>
+<li><code>round(..., 2)</code>: money with 2 numbers after the dot.</li>
+<li>Average price per kg = all the money ÷ all the kg. That is the price she paid for 1 kg, on average.</li>
+</ul>
+<p><strong>Test run 1, a normal customer</strong> (example prices only):</p>
+<pre><code>=== Market Calculator v2 ===
+Press Enter on an empty line when you have finished.
+How many kg? 2.5
+Price per kg? 120
+This item: 300.0
+Total so far: 300.0
+How many kg? 3
+Price per kg? 80
+This item: 240.0
+Total so far: 540.0
+How many kg? 1.5
+Price per kg? 200
+This item: 300.0
+Total so far: 840.0
+How many kg? 
+Number of items: 3
+Total to pay: 840.0
+Average price per kg: 120.0
+</code></pre>
+<p>Check by hand: 300 + 240 + 300 = 840. All the kg: 2.5 + 3 + 1.5 = 7. 840 ÷ 7 = 120.</p>
+<p><strong>Test run 2, words instead of numbers:</strong></p>
+<pre><code>=== Market Calculator v2 ===
+Press Enter on an empty line when you have finished.
+How many kg? two
+Please type a number, like 2.5. Let&#39;s do that item again.
+How many kg? 2
+Price per kg? ten
+Please type a number, like 2.5. Let&#39;s do that item again.
+How many kg? 2
+Price per kg? 50
+This item: 100.0
+Total so far: 100.0
+How many kg? 
+Number of items: 1
+Total to pay: 100.0
+Average price per kg: 50.0
+</code></pre>
+<p><strong>Test run 3, no items at all</strong> (press Enter straight away):</p>
+<pre><code>=== Market Calculator v2 ===
+Press Enter on an empty line when you have finished.
+How many kg? 
+Number of items: 0
+Total to pay: 0
+No kg entered, so there is no average price.
+</code></pre>
+<p>No crash. Without the <code>if total_kg &gt; 0:</code> check, this run ends in <code>ZeroDivisionError: division by zero</code>. Try it: put a <code>#</code> in front of the <code>if</code>, <code>else</code> and last <code>print</code> lines, take the 4 spaces off the average line, and run again. Then put it back.</p>
+<p>Point out: <code>Total to pay: 0</code> (no dot) in run 3 but <code>840.0</code> in run 1. The tin started as the integer <code>0</code>; adding a float made it a float. Same amount, different type.</p>
+<p><strong>Run it from the terminal:</strong></p>
+<pre><code>cd programs
+python market2.py
+</code></pre>
+<p>(Linux: <code>python3 market2.py</code>.) Use ↑ to run it again for the next customer. Ctrl+C stops it at any time.</p>
+<p><strong>Change it</strong> (fast groups):</p>
+<ul>
+<li>Ask for the item name too (<code>name = input(&quot;Item: &quot;)</code>) and print it with each line.</li>
+<li>At the end, print every amount in the list with a <code>for</code> loop: <code>for a in amounts:</code>.</li>
+<li>Print the most expensive item with <code>max(amounts)</code>.</li>
+</ul>
+<h3>Option projects (choose one after v2)</h3><p>Each group picks <strong>one</strong>. Fast groups can do a second. Full code with explanations is on the handout. Here is the code and a test run for the trainer.</p>
+<h3 id="project-a-goat-calculator-goatpy">Project A: Goat Calculator (<code>goat.py</code>)</h3>
+<p>Ask how many goats, the price, and how many to sell. Tell the money and how many are left.</p>
+<pre><code class="language-python">print(&quot;=== Goat Calculator ===&quot;)
+goats = int(input(&quot;How many goats do you have? &quot;))
+price = int(input(&quot;Price of one goat at your market: &quot;))
+sell = int(input(&quot;How many goats do you want to sell? &quot;))
+
+if sell &gt; goats:
+    print(&quot;You cannot sell more goats than you have!&quot;)
+else:
+    money = sell * price
+    left = goats - sell
+    print(&quot;Money from the sale:&quot;, money)
+    print(&quot;Goats left:&quot;, left)
+    if left &lt; 5:
+        print(&quot;Warning: your herd is getting small.&quot;)
+</code></pre>
+<p>Test run (example numbers only):</p>
+<pre><code>=== Goat Calculator ===
+How many goats do you have? 12
+Price of one goat at your market: 5000
+How many goats do you want to sell? 4
+Money from the sale: 20000
+Goats left: 8
+</code></pre>
+<p>Ideas to change it: chickens instead of goats; add the cost of transport to market and take it away from the money; change the warning number.</p>
+<h3 id="project-b-market-price-converter-pricepy">Project B: Market Price Converter (<code>price.py</code>)</h3>
+<p>A trader buys a full bag and sells by the kg. The program works out the price per kg and what a customer pays.</p>
+<pre><code class="language-python">print(&quot;=== Market Price Converter ===&quot;)
+bag_price = float(input(&quot;Price of one full bag: &quot;))
+bag_kg = float(input(&quot;How many kg in one bag? &quot;))
+
+price_per_kg = bag_price / bag_kg
+print(&quot;Price for 1 kg:&quot;, round(price_per_kg, 2))
+
+want_kg = float(input(&quot;How many kg does the customer want? &quot;))
+cost = want_kg * price_per_kg
+print(&quot;Customer pays:&quot;, round(cost, 2))
+</code></pre>
+<p>Test run (example numbers only):</p>
+<pre><code>=== Market Price Converter ===
+Price of one full bag: 4500
+How many kg in one bag? 90
+Price for 1 kg: 50.0
+How many kg does the customer want? 5
+Customer pays: 250.0
+</code></pre>
+<p><code>round(x, 2)</code> keeps 2 numbers after the dot, like cents. Ideas to change it: add a profit amount per kg; use the local measure (tin, cup, basin) instead of kg.</p>
+<h3 id="project-c-quiz-quizpy">Project C: Quiz (<code>quiz.py</code>)</h3>
+<p>Questions and answers in two lists. The program counts the score.</p>
+<pre><code class="language-python">print(&quot;=== Farm and Computer Quiz ===&quot;)
+questions = [
+    &quot;How many legs does a goat have? &quot;,
+    &quot;Which key undoes a mistake together with Z? (Ctrl or Alt) &quot;,
+    &quot;Is a phone number text or number? &quot;,
+]
+answers = [&quot;4&quot;, &quot;ctrl&quot;, &quot;text&quot;]
+
+score = 0
+for i in range(len(questions)):
+    reply = input(questions[i]).strip().lower()
+    if reply == answers[i]:
+        print(&quot;Correct!&quot;)
+        score = score + 1
+    else:
+        print(&quot;Not quite. The answer is:&quot;, answers[i])
+
+print(&quot;Your score:&quot;, score, &quot;out of&quot;, len(questions))
+</code></pre>
+<p>Test run:</p>
+<pre><code>=== Farm and Computer Quiz ===
+How many legs does a goat have? 4
+Correct!
+Which key undoes a mistake together with Z? (Ctrl or Alt) Ctrl
+Correct!
+Is a phone number text or number? number
+Not quite. The answer is: text
+Your score: 2 out of 3
+</code></pre>
+<p>Note: <code>Ctrl </code> with a capital and a space is still correct, because of <code>.strip().lower()</code>. Answers in the <code>answers</code> list must be written in <strong>small letters</strong>. Ideas to change it: questions in the local language; questions about crops, animals or the market.</p>
+<h3 id="project-d-market-stall-profit-calculator-stallpy">Project D: Market Stall Profit Calculator (<code>stall.py</code>)</h3>
+<p>A trader goes to market 3 days a week. Each day: money taken minus costs (stock, transport, stall fee) = profit. The program adds the days up and gives advice.</p>
+<pre><code class="language-python">print(&quot;=== Market Stall Profit ===&quot;)
+days = [&quot;Tuesday&quot;, &quot;Thursday&quot;, &quot;Saturday&quot;]
+total = 0
+
+for day in days:
+    takings = int(input(day + &quot; - money taken: &quot;))
+    costs = int(input(day + &quot; - costs: &quot;))
+    profit = takings - costs
+    print(day, &quot;profit:&quot;, profit)
+    total = total + profit
+
+print(&quot;Total profit for the week:&quot;, total)
+if total &gt; 0:
+    print(&quot;Well done. The stall made money.&quot;)
+elif total == 0:
+    print(&quot;No profit, no loss.&quot;)
+else:
+    print(&quot;Loss. Check your prices and your costs.&quot;)
+</code></pre>
+<p>Test run (example numbers only):</p>
+<pre><code>=== Market Stall Profit ===
+Tuesday - money taken: 3000
+Tuesday - costs: 2000
+Tuesday profit: 1000
+Thursday - money taken: 2500
+Thursday - costs: 2800
+Thursday profit: -300
+Saturday - money taken: 4000
+Saturday - costs: 2500
+Saturday profit: 1500
+Total profit for the week: 2200
+Well done. The stall made money.
+</code></pre>
+<p>Explain the minus number on Thursday: costs were bigger than the money taken, so the profit is <code>-300</code>. A minus profit is a <strong>loss</strong>. Check it by hand with the group: 1000 - 300 + 1500 = 2200.</p>
+<p>Point out the three ideas working together: a <strong>list</strong> of days, a <strong>loop</strong> that asks the same questions for each day, and a <strong>tin</strong> <code>total</code> that grows each time round. <code>day + &quot; - money taken: &quot;</code> joins two pieces of <strong>text</strong> to make the question.</p>
+<p>Ideas to change it: use your own market days; add a fourth day with <code>.append()</code>; for a dairy farmer, change it to litres of milk per cow (morning + evening) and the total for the week.</p>
+<h3>Hands-on activity (step by step)</h3><ol>
+<li><p><strong>Market calculator v2 first:</strong> every group types Step 1, runs it, breaks it with a word, then types Step 2. Slow typists load <code>market2.py</code> from the USB stick and read it line by line. Fill in the test table below for v2 (normal, a word, nothing at all, a big number, 0 kg). Then run it <strong>from the terminal</strong>.</p>
+</li>
+<li><p><strong>Choose:</strong> each group chooses A, B, C or D. Write the group name and project on the board.</p>
+</li>
+<li><p><strong>Type or load:</strong> the Driver types from the handout while the Navigator reads each line out loud, including the symbols (&quot;open bracket, quote...&quot;). Slow typists: load the file from the USB stick and read it line by line instead.</p>
+</li>
+<li><p><strong>Save</strong> in <code>programs</code> with the project name, then <strong>Run</strong> (F5). Run the finished program once from the terminal too: <code>python goat.py</code> (Linux: <code>python3 goat.py</code>).</p>
+</li>
+<li><p><strong>Fix errors:</strong> read the last red line; find the line number; check the &quot;big three&quot; (colon, indent, <code>=</code> vs <code>==</code>) and pairs of brackets and quotes.</p>
+</li>
+<li><p><strong>Test table:</strong> copy this on paper and fill it in:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What I typed</th>
+<th>What the program said</th>
+<th>Correct? (check with a phone calculator)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Normal</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Big number</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Zero</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A minus number</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>A word instead of a number</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>For &quot;a word instead of a number&quot; the program crashes with <code>ValueError</code>. For &quot;zero&quot;, Project B (bag of 0 kg) crashes with <code>ZeroDivisionError</code>. Ask: &quot;Which museum station was this?&quot; Fast groups fix it with what they learned in session 9: <code>if bag_kg &gt; 0:</code> or <code>try</code> / <code>except</code>. See the challenges on the handout.</p>
+</li>
+<li><p><strong>Change it:</strong> change at least <strong>one</strong> thing to fit your life: a question, a number, a message, the language.</p>
+</li>
+<li><p><strong>Show-and-tell:</strong> each group runs their program <strong>from the terminal</strong> on one laptop, everyone watches. The group explains 2-3 lines. Others ask one question.</p>
+</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;You have learned all the tools: print, input, tins, types, int, if, loops and lists, and you know how to read an error. A carpenter who knows the saw, the hammer and the nails can now build a chair. Today we build real things.</p>
+<p>Every program is: <strong>ask</strong> (input), <strong>think</strong> (calculate and decide), <strong>tell</strong> (print). Like a market trader: the customer asks for 3 kg, the trader works out the price, the trader tells the price.&quot;</p>
+</blockquote>
+<p><strong>Testing:</strong></p>
+<blockquote>
+<p>&quot;Before you trust a program, test it. A farmer checks the water tank for leaks before the dry season; you don&#39;t wait until the water is gone. We test with a normal answer, a big answer, a zero, a minus number, and a wrong answer like a word instead of a number. Zero is the one that most often breaks a program. Then we check the answer with a phone calculator.&quot;</p>
+</blockquote>
+<p><strong>Market calculator v2:</strong></p>
+<blockquote>
+<p>&quot;Remember <code>market.py</code>? It asks for one item: kg, price, total. But a real customer buys tomatoes <strong>and</strong> onions <strong>and</strong> beans. We need the questions again and again (a <strong>loop</strong>), a tin that grows (a <strong>total</strong>), a row of tins for every amount (a <strong>list</strong>), and a way to stop when the customer has finished: she presses Enter on an empty line, like saying &#39;that&#39;s all&#39;.</p>
+<p>And it must never crash in front of a customer. Remember the error museum: a word instead of a number gives <code>ValueError</code>, sharing among nothing gives <code>ZeroDivisionError</code>. Today we put a net under both.&quot;</p>
+</blockquote>
+<p><strong>Your own numbers:</strong></p>
+<blockquote>
+<p>&quot;The prices in the examples are only examples. Prices change from market to market and month to month. When you use the program, type <strong>your</strong> local price.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>Every program we wrote does three things. What are they?</li>
+</ol>
+</summary><div class="answer">Ask (input), think (calculate / decide), tell (print).</div></details></li><li><details class="qa"><summary>1a. In <code>market2.py</code>, how does the customer say &quot;that&#39;s all&quot;? Which line notices it?</summary><div class="answer">She presses Enter on an empty line. <code>if kg_text == &quot;&quot;:</code> then <code>break</code> leaves the loop.</div></details></li><li><details class="qa"><summary>1b. In <code>market2.py</code>, what happens if she types <code>two</code> for the kg? Which lines stop the crash?</summary><div class="answer">It says &quot;Please type a number...&quot; and asks again. <code>try:</code> / <code>except ValueError:</code> catch the error; <code>continue</code> goes back to the top of the loop.</div></details></li><li><details class="qa"><summary>1c. Why do we check <code>if total_kg &gt; 0:</code> before the average?</summary><div class="answer">With no items, <code>total_kg</code> is 0. Dividing by 0 gives <code>ZeroDivisionError</code>.</div></details></li><li><details class="qa"><summary>1d. What does <code>len(amounts)</code> tell us?</summary><div class="answer">How many items are in the list, so how many items she bought.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>In <code>stall.py</code>, on one day the money taken is 2500 and the costs are 2800. What profit is printed? What does it mean?</li>
+</ol>
+</summary><div class="answer"><code>-300</code>. A minus profit means a loss: the costs were bigger than the money taken.</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>In <code>quiz.py</code>, why do we use <code>.strip().lower()</code>?</li>
+</ol>
+</summary><div class="answer">So <code>Text</code>, <code>TEXT</code> and <code>text </code> with a space all count as correct.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>In <code>goat.py</code>, what happens if you try to sell 15 goats but have 12?</li>
+</ol>
+</summary><div class="answer">It says &quot;You cannot sell more goats than you have!&quot;</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>In <code>price.py</code> you type <code>0</code> for the kg in one bag. What happens? How do you fix it?</li>
+</ol>
+</summary><div class="answer">It crashes with <code>ZeroDivisionError: float division by zero</code>. Check first: <code>if bag_kg &gt; 0:</code> before dividing, <code>else:</code> print a message.</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>Practical: change one project so it fits your life, run it, and explain one line.</li>
+</ol>
+</summary><div class="answer">Program runs; learner explains the line correctly.</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>Practical: run <code>market2.py</code> from the terminal for your own 3 market items, then once with no items.</li>
+</ol>
+</summary><div class="answer"><code>python market2.py</code>; the totals match a phone calculator; no crash with no items.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Finish the change you started. Write down on paper what you changed.</li>
+<li>Think of one more problem in your life a small program could help with (counting eggs, saving money each week, water used per day). Write the <strong>ask / think / tell</strong> for it.</li>
+<li>Try the extra challenges on the Python Practice Projects handout.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Thonny, the <code>programs</code> folder and the terminal.</li>
+<li>Printed <strong>Python Practice Projects</strong> handout (the full code for market calculator v2 and the 4 option projects).</li>
+<li>USB stick with the project files already typed (<code>market2.py</code>, <code>goat.py</code>, <code>price.py</code>, <code>quiz.py</code>, <code>stall.py</code>), for groups whose typing is slow.</li>
+<li>Each group&#39;s <code>market.py</code> from session 7, and their market lists from the session 5 homework (items, kg, price per kg).</li>
+<li>Flip chart: the &quot;test table&quot; (below).</li>
+<li>Calculators or phones, to check the program&#39;s answers by hand.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: &quot;A customer buys more than one thing. What must <code>market.py</code> do now?&quot;</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Market calculator v2, step 1: a loop until a blank line, with a running total</td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>Step 2: the list, the count, the average with a zero check, and <code>try</code> / <code>except</code></td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Test v2 with the test table; run it from the terminal</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Option projects A-D: choose one, type or load it, run, test, change it to fit your life</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Show-and-tell: each group runs v2 or its option project for everyone, from the terminal</td>
+</tr>
+</tbody></table>
+</div><p>If you use two sessions: session A = market calculator v2, all of it, tested and run from the terminal. Session B = one option project, change it, show-and-tell, and the check for understanding.</p>
+<h3>Unplugged fallback</h3><ol>
+<li>Each group gets the project code on paper.</li>
+<li>One learner is &quot;Python&quot;, one is the &quot;user&quot;, one keeps the tins (variables), one is the &quot;screen&quot; and writes the output on paper.</li>
+<li>Walk through the program line by line with real numbers. Check the result with a phone calculator.</li>
+<li>Then the group writes the <strong>changed</strong> version on paper and walks through it again.</li>
+<li>Show-and-tell works the same: the group &quot;runs&quot; their paper program in front of everyone.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Market calculator v2 is the headline: every learner should run it and explain at least the <code>break</code>, the <code>try</code> / <code>except</code> and the <code>if total_kg &gt; 0:</code> lines. The option projects are extra.</li>
+<li><code>break</code> and <code>continue</code> are new. Act them out: a learner walks round a circle of chairs (the loop); &quot;break&quot; = walk out of the circle; &quot;continue&quot; = go straight back to the first chair.</li>
+<li>Hand-typed code is good practice, but don&#39;t let slow typing kill the fun. Load from USB if a group is stuck after 20 minutes.</li>
+<li>Prices in examples are <strong>made up</strong>. Always tell learners to use their own local prices.</li>
+<li>For the stall project, let learners use their own real (or realistic) takings and costs. Do not suggest what a &quot;normal&quot; profit is; it differs by market and product.</li>
+<li>The quiz is the most popular with mixed-literacy groups: they can record questions in the local language.</li>
+<li>Keep the best programs from each group on the USB stick and show them to the next class.</li>
+<li>Run the <a href="../../programming/step-12/">final check</a> (spoken request + three planted bugs) after this session, or in its second half if you split it.</li>
+<li>Optional next step for keen groups: <a href="../../programming/step-11/">Session 11, micro:bit</a>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.10" href="../../programming/step-11/"><span>I can do this. Next: <b>Extra: micro:bit</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-9/">Back to Types and errors</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

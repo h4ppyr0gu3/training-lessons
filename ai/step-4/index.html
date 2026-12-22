@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predict from examples · AI and Algorithms</title>
+<meta name="description" content="Step 4 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Predict from examples</h1><p class="where">Step 4 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-current="page" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-04b.jpg" width="1280" height="720" src="../../v/10-04b-predict-from-examples.mp4" aria-label="Predict from examples"></video>
+<figcaption><strong>Predict from examples</strong><span>3:47 · <a href="../../v/10-04b-predict-from-examples.mp4" download>Download, 5.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Read a table of past examples: the <strong>inputs</strong> (also called <strong>features</strong>) <em>w, x, y</em>, and the <strong>answer</strong> (the <strong>target</strong>) <em>z</em>.</li>
+<li>Explain <strong>prediction from examples</strong> (<strong>supervised learning</strong>): the model learns the pattern from rows where the answer is known. Then, given a new <em>w, x, y</em>, it <strong>predicts</strong> <em>z</em>.</li>
+<li>Keep some rows back as <strong>testing rows</strong>, so the model is never marked on its own homework.</li>
+<li>Make a prediction in LibreOffice Calc with <code>=TREND()</code>, and read the dials with <code>=LINEST()</code>.</li>
+<li>Watch the training loop from session 3 learn <strong>four dials</strong> at once in Python.</li>
+<li>Explain how <strong>Facebook and other free apps make money</strong> with the same kind of table: they predict who will click an advert, and the advertiser pays. Give one benefit and one cost.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: guess the harvest (20 min, paper)</h3><ol>
+<li>Give each group the past seasons table with rows 1 to 8 showing. Rows 9 and 10 stay in the envelope.</li>
+<li>Read the table aloud together. &quot;Season 1 had 22 rain days, 1 bag of fertiliser, 10 kg of seed. The harvest was 1100 kg.&quot;</li>
+<li>Say: &quot;<strong>Season 9</strong> had 27 rain days, 4 bags, 19 kg of seed. Do not open the envelope. Guess the harvest. Write your guess.&quot;</li>
+<li>Then: &quot;<strong>Explain how you guessed.</strong>&quot; Write the reasons on the flip chart. Expect:<ul>
+<li>&quot;More rain days, bigger harvest.&quot;</li>
+<li>&quot;More fertiliser, bigger harvest.&quot;</li>
+<li>&quot;Season 9 looks a bit like season 6, so I guessed near 3000.&quot;</li>
+<li>&quot;I took the middle of seasons 3 and 6.&quot;</li>
+</ul>
+</li>
+<li>Say: &quot;<strong>That reasoning is your model.</strong> You did not have a rule. You learned it from the rows. The computer does the same, but with numbers: how much does each rain day add? Each bag? Each kg of seed?&quot;</li>
+<li>Now <strong>open the envelope</strong>. Read the real harvest for season 9 (2700) and season 10 (1900). Each group scores itself: how far off was the guess?</li>
+<li>Ask: &quot;Why did we hide rows 9 and 10?&quot; (So we test on rows the model never saw. If you mark your own homework with the answers in front of you, you always pass. That tells you nothing.)</li>
+<li>Finally, each group guesses <strong>season 11</strong>, the new season: 32 rain days, 3 bags, 15 kg. Keep the guesses for later.</li>
+</ol>
+<h3>The words (10 min)</h3><p>Write on the flip chart, with the table next to it, and point to the columns:</p>
+<blockquote>
+<p><strong>w, x, y → z</strong>
+<strong>Inputs (features)</strong> → <strong>answer (target)</strong></p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+<th>In our table</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Input</strong> or <strong>feature</strong> (w, x, y)</td>
+<td>Something we know <strong>before</strong></td>
+<td>Rain days, fertiliser bags, seed kg</td>
+</tr>
+<tr>
+<td><strong>Answer</strong> or <strong>target</strong> (z)</td>
+<td>What we want to know</td>
+<td>Harvest kg</td>
+</tr>
+<tr>
+<td><strong>Training rows</strong></td>
+<td>Rows the model learns from. The answer is known</td>
+<td>Seasons 1 to 8</td>
+</tr>
+<tr>
+<td><strong>Testing rows</strong></td>
+<td>Rows kept back to check the model. It never learns from them</td>
+<td>Seasons 9 and 10 (the envelope)</td>
+</tr>
+<tr>
+<td><strong>Prediction</strong></td>
+<td>The model&#39;s guess of z for a new row</td>
+<td>Season 11</td>
+</tr>
+<tr>
+<td><strong>Supervised learning</strong></td>
+<td>Learning from examples that <strong>come with the answer</strong></td>
+<td>Every training row has its harvest</td>
+</tr>
+</tbody></table>
+</div><p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Supervised means &#39;with a teacher&#39;. Every example comes with the right answer, like the buyers&#39; book in session 3 had the price paid. The computer learns from the answers, then predicts for a row with no answer.&quot;</p>
+</blockquote>
+<h3>Hands-on 2: predict in LibreOffice Calc (20 min)</h3><ol>
+<li><p>Open <strong>LibreOffice Calc</strong>. Type the table: headings in row 1 (<code>Season</code>, <code>Rain days</code>, <code>Fertiliser bags</code>, <code>Seed kg</code>, <code>Harvest kg</code>), seasons 1 to 10 in rows 2 to 11, and season 11 in row 12 with <strong>no</strong> harvest. Typing it takes about 10 minutes; fast typists help slow ones. (Or open the trainer&#39;s <code>seasons.ods</code> from the USB stick.)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Season</td>
+<td>Rain days</td>
+<td>Fertiliser bags</td>
+<td>Seed kg</td>
+<td>Harvest kg</td>
+<td>Predicted</td>
+</tr>
+<tr>
+<td>2–9</td>
+<td>1 … 8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>9</td>
+<td>27</td>
+<td>4</td>
+<td>19</td>
+<td>2700</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>10</td>
+<td>36</td>
+<td>1</td>
+<td>13</td>
+<td>1900</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>11</td>
+<td>32</td>
+<td>3</td>
+<td>15</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p>In <strong>F10</strong> type:</p>
+<pre><code>=ROUND(TREND($E$2:$E$9,$B$2:$D$9,B10:D10),0)
+</code></pre>
+<p>Read it aloud: &quot;TREND: learn from the <strong>answers</strong> in E2 to E9 and the <strong>inputs</strong> in B2 to D9. Then predict for the inputs in B10 to D10. ROUND to whole kg.&quot; The <code>$</code> signs keep the training rows fixed when we copy (Spreadsheets: absolute references).</p>
+</li>
+<li><p>Drag the fill handle from F10 down to <strong>F12</strong>. You get:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Season</th>
+<th>Real harvest</th>
+<th>Predicted</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9 (test)</td>
+<td>2700</td>
+<td><strong>2649</strong></td>
+</tr>
+<tr>
+<td>10 (test)</td>
+<td>1900</td>
+<td><strong>1909</strong></td>
+</tr>
+<tr>
+<td>11 (new)</td>
+<td>?</td>
+<td><strong>2337</strong></td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p><strong>Test it:</strong> the model never saw seasons 9 and 10. Season 9: 51 kg too low. Season 10: 9 kg too high. Close, not perfect. Now we can trust season 11 a little: <strong>about 2337 kg</strong>. Compare with the paper guesses from Hands-on 1.</p>
+</li>
+<li><p><strong>See the dials</strong> with <code>LINEST</code>. Select the four cells <strong>H2:K2</strong>. Type:</p>
+<pre><code>=ROUND(LINEST(E2:E9,B2:D9),1)
+</code></pre>
+<p>and press <strong>Ctrl + Shift + Enter</strong> (not just Enter), because the answer fills four cells. You get:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>H2</th>
+<th>I2</th>
+<th>J2</th>
+<th>K2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>77.9</td>
+<td>226.9</td>
+<td>45.4</td>
+<td>-963.4</td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p><strong>Read the dials.</strong> Careful: <code>LINEST</code> gives them <strong>backwards</strong>, last input first:</p>
+<ul>
+<li><strong>77.9</strong>: each extra kg of <strong>seed</strong> adds about 78 kg of harvest (dial c)</li>
+<li><strong>226.9</strong>: each extra bag of <strong>fertiliser</strong> adds about 227 kg (dial b)</li>
+<li><strong>45.4</strong>: each extra <strong>rain day</strong> adds about 45 kg (dial a)</li>
+<li><strong>-963.4</strong>: the starting number (dial d)</li>
+</ul>
+<p>So: <strong>harvest ≈ 45.4 × rain days + 226.9 × bags + 77.9 × seed kg − 963.4</strong>. Check season 11 by hand on a phone calculator: 45.4 × 32 + 226.9 × 3 + 77.9 × 15 − 963.4 = 2338.6. Nearly the same as <code>TREND</code> (2337). The small difference is because we rounded the dials to one decimal place.</p>
+</li>
+<li><p>Say: &quot;<code>TREND</code> and <code>LINEST</code> found the four dials for us in one step. Inside, the idea is the same as the bean game: make the total miss as small as possible.&quot;</p>
+</li>
+</ol>
+<p><strong>Warning (say):</strong> &quot;The minus 963 does not mean a field with no rain gives minus 963 kg. A model only works for rows <strong>like its examples</strong>: 22 to 40 rain days, 0 to 5 bags. Ask it about 0 rain days or 50 bags and it will give nonsense, in a confident voice.&quot;</p>
+<h3>Python demo: the loop with four dials (8 min, one laptop)</h3><p>Open <code>predict_harvest.py</code> in Thonny. It is the bean game from session 3 with <strong>four</strong> dials instead of one. Read the comments aloud.</p>
+<pre><code class="language-python"># Invented numbers for practice, not real farm data.
+# Training rows: seasons 1 to 8
+rain = [22, 35, 28, 40, 25, 33, 30, 38]               # w: rainy days
+fert = [1, 3, 2, 4, 0, 5, 2, 3]                       # x: fertiliser bags
+seed = [10, 15, 12, 20, 14, 18, 16, 11]               # y: seed kg
+harvest = [1100, 2400, 1700, 3400, 1250, 3050, 2050, 2300]   # z: harvest kg
+
+# The four dials: harvest is about a*rain + b*fert + c*seed + d
+a = 0
+b = 0
+c = 0
+d = 0
+step = 0.0015     # how far we turn the dials each round
+
+for round_number in range(1, 400001):
+    # 1. Guess every row, and 2. measure how wrong we are
+    push_a = 0
+    push_b = 0
+    push_c = 0
+    push_d = 0
+    total_size = 0
+    for i in range(len(harvest)):
+        guess = a * rain[i] + b * fert[i] + c * seed[i] + d
+        miss = guess - harvest[i]          # minus = too low, plus = too high
+        push_a = push_a + miss * rain[i]   # a big input gets more of the blame
+        push_b = push_b + miss * fert[i]
+        push_c = push_c + miss * seed[i]
+        push_d = push_d + miss
+        total_size = total_size + abs(miss)
+    if round_number in [1, 10, 100, 1000, 10000, 100000, 400000]:
+        print(&quot;Round&quot;, round_number, &quot;average miss:&quot;, round(total_size / len(harvest)), &quot;kg&quot;)
+    # 3. Turn every dial a little, the opposite way to its push
+    a = a - step * push_a / len(harvest)
+    b = b - step * push_b / len(harvest)
+    c = c - step * push_c / len(harvest)
+    d = d - step * push_d / len(harvest)
+
+print(&quot;Learned dials: a =&quot;, round(a, 1), &quot; b =&quot;, round(b, 1), &quot; c =&quot;, round(c, 1), &quot; d =&quot;, round(d, 1))
+
+# Test rows: seasons 9 and 10 were held back. The model never saw them.
+print(&quot;Season 9 predicted:&quot;, round(a * 27 + b * 4 + c * 19 + d), &quot;kg  (really 2700)&quot;)
+print(&quot;Season 10 predicted:&quot;, round(a * 36 + b * 1 + c * 13 + d), &quot;kg  (really 1900)&quot;)
+
+# A new season: 32 rainy days, 3 bags of fertiliser, 15 kg of seed
+print(&quot;New season predicted:&quot;, round(a * 32 + b * 3 + c * 15 + d), &quot;kg&quot;)
+</code></pre>
+<p>Output (Python 3.12; it takes a few seconds, longer on old laptops):</p>
+<pre><code>Round 1 average miss: 2156 kg
+Round 10 average miss: 634 kg
+Round 100 average miss: 276 kg
+Round 1000 average miss: 105 kg
+Round 10000 average miss: 82 kg
+Round 100000 average miss: 38 kg
+Round 400000 average miss: 38 kg
+Learned dials: a = 45.4  b = 226.9  c = 77.9  d = -963.4
+Season 9 predicted: 2649 kg  (really 2700)
+Season 10 predicted: 1909 kg  (really 1900)
+New season predicted: 2337 kg
+</code></pre>
+<p>Point out:</p>
+<ul>
+<li>All four dials start at <strong>0</strong>. Nobody typed 45.4 or 226.9. The program <strong>found</strong> them.</li>
+<li>The average miss falls: 2156, 634, 276, ... 38 kg. Then it stops falling. The data is a bit messy, so 38 kg is the best it can do.</li>
+<li>The dials are <strong>the same</strong> as <code>LINEST</code> in Calc, and the predictions are the same as <code>TREND</code>: 2649, 1909, 2337. Two tools, one idea.</li>
+<li>400,000 rounds sounds like a lot. A computer does them in seconds. Real models do millions.</li>
+<li><strong>For later, not needed now:</strong> programmers often use a free Python library called scikit-learn that does this loop for them in a few lines. The idea inside is the same.</li>
+</ul>
+<h3>How Facebook and other free apps make money (15 min)</h3><p><strong>Ask first:</strong> &quot;Facebook, WhatsApp, TikTok, YouTube and Google search cost you nothing. The companies are very big. Who pays them?&quot; (Let them guess.)</p>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;<strong>Advertisers</strong> pay them. A seed seller, a phone shop, a bank, a big drinks company. They pay the app to show their advert, and often they pay <strong>each time someone clicks</strong> it, or for every so many people who see it.
+So the app wants to show each advert to the people <strong>most likely to click</strong>. How does it know? With the same kind of table we used today.&quot;</p>
+</blockquote>
+<p>Show the table (invented):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Age (w)</th>
+<th>Farming pages liked (x)</th>
+<th>Minutes online per day (y)</th>
+<th>Past clicks on farm adverts</th>
+<th>Clicked the seed advert? (z)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>34</td>
+<td>12</td>
+<td>90</td>
+<td>5</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>B</td>
+<td>52</td>
+<td>0</td>
+<td>20</td>
+<td>0</td>
+<td>No</td>
+</tr>
+<tr>
+<td>C</td>
+<td>27</td>
+<td>8</td>
+<td>150</td>
+<td>3</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>D</td>
+<td>45</td>
+<td>2</td>
+<td>40</td>
+<td>0</td>
+<td>No</td>
+</tr>
+<tr>
+<td>E</td>
+<td>38</td>
+<td>15</td>
+<td>60</td>
+<td>4</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>F</td>
+<td>23</td>
+<td>1</td>
+<td>200</td>
+<td>1</td>
+<td>No</td>
+</tr>
+<tr>
+<td>G</td>
+<td>41</td>
+<td>10</td>
+<td>30</td>
+<td>2</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>H</td>
+<td>60</td>
+<td>3</td>
+<td>10</td>
+<td>0</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>I (new)</strong></td>
+<td>30</td>
+<td>9</td>
+<td>120</td>
+<td>2</td>
+<td><strong>?</strong></td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>Groups guess: will person I click? (Most say <strong>yes</strong>: many farming pages liked, clicked farm adverts before.)</li>
+<li>&quot;How did you guess?&quot; (People who like farming pages and clicked before usually click.) &quot;That is the app&#39;s model. It learned it from millions of rows, not 8.&quot;</li>
+<li>The app shows the seed advert to people like I, not to people like B and H. The seed seller pays when I clicks.</li>
+</ol>
+<p><strong>Write it big and say it twice:</strong></p>
+<blockquote>
+<p><strong>If the app is free, your attention is what is being sold.</strong></p>
+</blockquote>
+<p><strong>Be fair. Both sides are true:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Good for us</th>
+<th>The cost to us</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The app is free to use</td>
+<td>We pay with our <strong>time and attention</strong></td>
+</tr>
+<tr>
+<td>A small seller can reach buyers cheaply, only the people who might buy, not a whole country</td>
+<td>The app collects <strong>data</strong> about us: what we like, click, watch, share, and where we are</td>
+</tr>
+<tr>
+<td>We often see adverts for things we really need</td>
+<td>Adverts are designed to make us want things; the app wants us to stay online longer</td>
+</tr>
+</tbody></table>
+</div><p><strong>Link to bias (AI5):</strong></p>
+<blockquote>
+<p>&quot;What if the training rows had only young town people? Then the model may decide older village farmers never click. A good loan or seed offer would never be shown to them. One-sided examples, one-sided model. You will see this again in session 7.&quot;</p>
+</blockquote>
+<p><strong>Link to privacy (AI9):</strong></p>
+<blockquote>
+<p>&quot;Every like, every click, every video you watch to the end becomes a new <strong>training row</strong> about you. So think before you click. Look at the app&#39;s privacy settings and advert settings. You can see why you were shown an advert in many apps: look for a menu (⋮ or …) next to the advert. We say more in sessions 10 and 12.&quot;</p>
+</blockquote>
+<p>Do <strong>not</strong> give money figures for any company. If learners ask how much Facebook earns: &quot;Big companies publish their results every year. Look at the company&#39;s latest reports. The numbers change.&quot;</p>
+<p><strong>More w, x, y → z all around us (5 min).</strong> Groups name the inputs and the answer:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Inputs (w, x, y...)</th>
+<th>Answer (z)</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Mobile money loan apps</strong></td>
+<td>How often you top up, how much money moves through your account, past loans repaid on time</td>
+<td>&quot;Will this person repay?&quot; → loan or no loan, and how much</td>
+<td>If it says no, ask why. One-sided examples can be unfair</td>
+</tr>
+<tr>
+<td><strong>Weather forecasts</strong></td>
+<td>Air pressure, wind, wetness of the air, temperature, yesterday&#39;s rain</td>
+<td>Rain tomorrow, and how much</td>
+<td>A guess with a chance, e.g. &quot;70% chance of rain&quot;</td>
+</tr>
+<tr>
+<td><strong>Market price prediction</strong></td>
+<td>Last weeks&#39; prices, the season, the rain, how much was planted</td>
+<td>Price next month</td>
+<td>Often wrong. Nobody knows the future</td>
+</tr>
+</tbody></table>
+</div></section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Recap (say, pointing to the loop circle):</strong></p>
+<blockquote>
+<p>&quot;Last time the bean seller found <strong>one</strong> dial: the price per kg. Guess, measure how wrong, turn the dial a little, repeat.
+But a harvest does not depend on one thing. It depends on rain, on fertiliser, on seed, and more. Today the computer learns from a table with <strong>many</strong> things in each row. This is the most common kind of AI in the world. Banks use it. Weather forecasts use it. Facebook uses it to make money. By the end of today you will know how.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>In &quot;rain days, fertiliser bags, seed kg → harvest&quot;, which are the inputs and which is the answer?</summary><div class="answer">Inputs (features): rain days, fertiliser bags, seed kg. Answer (target): harvest</div></details></li><li><details class="qa"><summary>What does &quot;supervised learning&quot; mean?</summary><div class="answer">Learning from examples that come with the right answer, then predicting the answer for a new row</div></details></li><li><details class="qa"><summary>Why did we keep seasons 9 and 10 in an envelope?</summary><div class="answer">They are testing rows. The model must be checked on rows it never learned from, or it marks its own homework</div></details></li><li><details class="qa"><summary><code>TREND</code> predicted 2649 kg for season 9. The real harvest was 2700. Is the model useless?</summary><div class="answer">No. It is 51 kg off: close, not perfect. Real examples are messy</div></details></li><li><details class="qa"><summary><code>LINEST</code> gave 77.9, 226.9, 45.4, -963.4. Which number is for rain days?</summary><div class="answer">45.4. <code>LINEST</code> lists the dials backwards: seed, fertiliser, rain, then the starting number</div></details></li><li><details class="qa"><summary>Can we ask the model about a season with 0 rain days?</summary><div class="answer">No. It only learned from 22 to 40 rain days. Far outside its examples it gives nonsense</div></details></li><li><details class="qa"><summary>How does a free app like Facebook make money?</summary><div class="answer">Advertisers pay to show adverts, often per click or per view. The app predicts who is likely to click from age, likes, time online and past clicks, and shows the advert to them</div></details></li><li><details class="qa"><summary>&quot;If the app is free, ...&quot; finish the sentence.</summary><div class="answer">&quot;...your attention is what is being sold&quot;</div></details></li><li><details class="qa"><summary>Name one good thing and one cost of free apps with adverts.</summary><div class="answer">Good: free to use; small sellers can reach buyers cheaply. Cost: your time, attention and data; adverts push you to buy and to stay online</div></details></li><li><details class="qa"><summary>Name one other w, x, y → z prediction in daily life.</summary><div class="answer">Any one: a mobile money loan app deciding if you will repay; a weather forecast; a market price prediction</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Make your own small table at home (on paper): 5 rows of something you know. For example: hours of sun, cups of water → how fast a seedling grows; or price, day of the week → eggs sold. Mark which columns are the inputs and which is the answer. Bring it.</li>
+<li>Open Facebook, WhatsApp, TikTok or YouTube if you use them. Find one advert. Ask: &quot;Why was this shown to <strong>me</strong>? What do they know about me?&quot; If the app has a &quot;Why am I seeing this ad?&quot; option in the advert menu, read it.</li>
+<li><strong>Collect 10 leaves</strong> from one crop (from session 3&#39;s homework) if you have not yet: 5 healthy, 5 sick. Bring them to session 5. Wash your hands after touching sick plants.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>The <strong>past seasons table</strong> below, printed once per group, or copied onto the flip chart. Put rows 9 and 10 in an <strong>envelope</strong> marked &quot;TEST ROWS: do not open&quot;.</li>
+<li>The <strong>who clicks the advert?</strong> table (Part 5), printed or on the flip chart.</li>
+<li>1 laptop per group with <strong>LibreOffice Calc</strong> (formula syntax already set to <strong>Excel A1</strong>, as in Spreadsheets).</li>
+<li>1 laptop with <strong>Thonny</strong> and <code>predict_harvest.py</code> (code below) on a USB stick. A projector helps.</li>
+<li>Phone calculators, pencils, paper.</li>
+<li>The <strong>loop circle</strong> from session 3, still on the wall.</li>
+<li>Handout: <code>how-ai-works-fundamentals.md</code> (sections 3 and 3b).</li>
+</ul>
+<h3 id="the-past-seasons-table">The past seasons table</h3>
+<blockquote>
+<p><strong>All numbers are invented for practice.</strong> They are not real farm data and not farming advice.</p>
+</blockquote>
+<p>One farmer&#39;s maize field, one row per season:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Season</th>
+<th>Rain days (w)</th>
+<th>Fertiliser bags (x)</th>
+<th>Seed kg (y)</th>
+<th>Harvest kg (z)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>22</td>
+<td>1</td>
+<td>10</td>
+<td>1100</td>
+</tr>
+<tr>
+<td>2</td>
+<td>35</td>
+<td>3</td>
+<td>15</td>
+<td>2400</td>
+</tr>
+<tr>
+<td>3</td>
+<td>28</td>
+<td>2</td>
+<td>12</td>
+<td>1700</td>
+</tr>
+<tr>
+<td>4</td>
+<td>40</td>
+<td>4</td>
+<td>20</td>
+<td>3400</td>
+</tr>
+<tr>
+<td>5</td>
+<td>25</td>
+<td>0</td>
+<td>14</td>
+<td>1250</td>
+</tr>
+<tr>
+<td>6</td>
+<td>33</td>
+<td>5</td>
+<td>18</td>
+<td>3050</td>
+</tr>
+<tr>
+<td>7</td>
+<td>30</td>
+<td>2</td>
+<td>16</td>
+<td>2050</td>
+</tr>
+<tr>
+<td>8</td>
+<td>38</td>
+<td>3</td>
+<td>11</td>
+<td>2300</td>
+</tr>
+<tr>
+<td><em>9 (test, in the envelope)</em></td>
+<td>27</td>
+<td>4</td>
+<td>19</td>
+<td>2700</td>
+</tr>
+<tr>
+<td><em>10 (test, in the envelope)</em></td>
+<td>36</td>
+<td>1</td>
+<td>13</td>
+<td>1900</td>
+</tr>
+<tr>
+<td><strong>11 (new season)</strong></td>
+<td>32</td>
+<td>3</td>
+<td>15</td>
+<td><strong>?</strong></td>
+</tr>
+</tbody></table>
+</div><h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Recap the dial game; &quot;what if the price depended on three things?&quot;</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td><strong>Hands-on 1 (paper):</strong> guess the harvest; explain how you guessed; open the test envelope</td>
+</tr>
+<tr>
+<td>30–40 min</td>
+<td>The words: input, answer, training rows, testing rows, prediction</td>
+</tr>
+<tr>
+<td>40–60 min</td>
+<td><strong>Hands-on 2 (Calc):</strong> <code>TREND</code> predicts; <code>LINEST</code> shows the dials</td>
+</tr>
+<tr>
+<td>60–68 min</td>
+<td>Python demo: the loop from session 3 with four dials</td>
+</tr>
+<tr>
+<td>68–83 min</td>
+<td>How Facebook and other free apps make money; more w, x, y → z examples</td>
+</tr>
+<tr>
+<td>83–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>The paper parts (Hands-on 1, the words, the advert table, the &quot;more examples&quot; table) need no computer. Instead of Calc and Python:</p>
+<ol>
+<li><strong>Be the model by hand.</strong> Give the dials from <code>LINEST</code> on a card: 45.4 per rain day, 226.9 per bag, 77.9 per kg of seed, minus 963.4. Groups predict seasons 9, 10 and 11 with a phone calculator: about 2650, 1911 and 2339 kg (Calc gave 2649, 1909 and 2337; the small difference comes from rounding the dials). Then open the envelope and score seasons 9 and 10.</li>
+<li><strong>Turn one dial by hand.</strong> Fix three dials at the card values and give the fertiliser dial a wrong start: 100. Groups work out season 6 (33 rain days, 5 bags, 18 kg). With 100 the guess is 45.4 × 33 + 100 × 5 + 77.9 × 18 − 963.4 = 2437.0, and the real harvest is 3050: too low, so turn the fertiliser dial up. Try 200 (2937.0), then 226.9 (3071.5). Close. That is one dial of the training loop, done by hand.</li>
+<li>No electricity at all: read the advert table aloud and let learners stand on a YES or NO side of the room for person I.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Say often: &quot;<strong>These numbers are invented.</strong>&quot; Learners may take the dials as farming advice (&quot;each bag adds 227 kg!&quot;). It is a practice table. Real fields differ, and an extension officer gives fertiliser advice.</li>
+<li><code>TREND</code> and <code>LINEST</code> give exactly the numbers above in LibreOffice Calc 24.2 (and in Excel and Google Sheets). Without <code>ROUND</code>, Calc shows more decimals, e.g. 2648.61883752158. If the column is narrow, Calc shows fewer digits or <code>###</code>; widen the column.</li>
+<li>If <code>LINEST</code> shows only one number, the learner pressed Enter instead of <strong>Ctrl + Shift + Enter</strong>. Select the four cells again and redo it. (Or use one cell per dial: <code>=ROUND(INDEX(LINEST($E$2:$E$9,$B$2:$D$9),1,3),1)</code> gives 45.4, the rain dial; change the 3 to 1, 2 or 4 for the others.)</li>
+<li>If your Calc uses <code>;</code> between function parts instead of <code>,</code>, type <code>;</code>. Tools → Options → LibreOffice Calc → Formula sets this.</li>
+<li>Run <code>predict_harvest.py</code> on the class laptop before the session. On an old laptop 400,000 rounds may take half a minute. To make it faster, change <code>400001</code> to <code>100001</code> and <code>400000]</code> to <code>100000]</code>. Then the last lines are: <code>Learned dials: a = 43.4  b = 233.7  c = 76.2  d = -894.5</code>, <code>Season 9 predicted: 2661 kg</code>, <code>Season 10 predicted: 1894 kg</code>, <code>New season predicted: 2340 kg</code>. Not quite finished learning, but close.</li>
+<li>Fast groups, turning too far (session 3 again): change <code>step = 0.0015</code> to <code>step = 0.002</code>. The miss grows instead of shrinking (<code>Round 10 average miss: 76342 kg</code>), the numbers explode, and Python stops with <code>ValueError: cannot convert float NaN to integer</code>. Small turns matter.</li>
+<li>Keep the Facebook part fair and calm. Many learners use these apps for family, church, business and news. The message is &quot;know how it works&quot;, not &quot;delete it&quot;. Do not shame anyone.</li>
+<li>Do not name real people in the advert table, and do not use learners&#39; real profiles as examples.</li>
+<li>Keep the advert table and the past seasons table on the wall. Session 7 (bias) and session 10 (privacy) come back to them.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.4" href="../../ai/step-5/"><span>I can do this. Next: <b>Train your first model</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-3/">Back to How a machine learns</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Buckets: Words and Good Key Names · Storage Buckets</title>
+<meta name="description" content="Storage Buckets: Words and Good Key Names. A help page for Storage Buckets.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../storage-buckets/">Storage Buckets</a></nav><h1>Storage Buckets: Words and Good Key Names</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt).</em></p>
+<p>See also: <a href="../../../storage-buckets/sheet/rustfs-and-rclone-step-by-step/">RustFS and rclone step by step</a> · <a href="../../../storage-buckets/sheet/practice-with-answers/">Practice with answers</a></p>
+<hr>
+<h2 id="1-the-big-idea">1. The big idea</h2>
+<pre><code> REGISTER (database)                 STORE ROOM (bucket)
+ short facts + the LABEL             the heavy FILES
+
+ M004 | 2026-12-22 | maize | farmers/M004/2026-12-22-maize.jpg  ----&gt;  [ sack with that label ]
+</code></pre>
+<ul>
+<li><strong>Photos, videos, PDFs, voice notes</strong> are big and heavy.</li>
+<li>They go in the <strong>bucket</strong> (the store room).</li>
+<li>The <strong>database</strong> (the register) keeps <strong>who, when, what</strong> and the <strong>label</strong> (the key).</li>
+<li>To see the photo: read the key in the register, then fetch it from the bucket.</li>
+</ul>
+<hr>
+<h2 id="2-the-words">2. The words</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Means</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bucket</strong></td>
+<td>A named container for files</td>
+<td>The store room</td>
+</tr>
+<tr>
+<td><strong>Object</strong></td>
+<td>One file in the bucket</td>
+<td>One sack</td>
+</tr>
+<tr>
+<td><strong>Key</strong></td>
+<td>The full name of the object</td>
+<td>The label on the sack</td>
+</tr>
+<tr>
+<td><strong>Prefix</strong></td>
+<td>The start of a key, shown like a folder</td>
+<td>One corner of the store</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>Facts about the file: size, type, date</td>
+<td>The tag on the sack</td>
+</tr>
+<tr>
+<td><strong>Versioning</strong></td>
+<td>Keeps old copies when a file is replaced</td>
+<td>Keep the old sack</td>
+</tr>
+<tr>
+<td><strong>Private</strong></td>
+<td>Only people with the keys can open</td>
+<td>Locked store</td>
+</tr>
+<tr>
+<td><strong>Public</strong></td>
+<td>Anyone with the address can open</td>
+<td>Market stall</td>
+</tr>
+<tr>
+<td><strong>Share link</strong></td>
+<td>Opens one file until it <strong>expires</strong></td>
+<td>A gate pass until 5 o&#39;clock</td>
+</tr>
+<tr>
+<td><strong>Endpoint</strong></td>
+<td>The server&#39;s address, e.g. <code>http://127.0.0.1:9000</code></td>
+<td>The address of the store</td>
+</tr>
+<tr>
+<td><strong>Access key + secret key</strong></td>
+<td>Name and password for programs</td>
+<td>The store keeper&#39;s name and key</td>
+</tr>
+<tr>
+<td><strong>S3</strong></td>
+<td>The common language of storage servers</td>
+<td>The standard sack size</td>
+</tr>
+</tbody></table>
+</div><p><strong>Two doors (ports):</strong> <code>9000</code> = for programs. <code>9001</code> = the console, for people, in the browser.</p>
+<hr>
+<h2 id="3-rules-for-keys">3. Rules for keys</h2>
+<p>Our pattern:</p>
+<pre><code>farmers / M004 / 2026-12-22-maize.jpg
+  area   member    date (YYYY-MM-DD) - crop . type
+</code></pre>
+<ol>
+<li><strong>Small letters:</strong> <code>maize</code>, not <code>Maize</code>.</li>
+<li><strong>No spaces.</strong> Use <code>-</code>: <code>sweet-potato</code>.</li>
+<li><strong>Member number exactly as in the database:</strong> <code>M004</code>.</li>
+<li><strong>Date as year-month-day:</strong> <code>2026-12-22</code>. Then dates sort in order.</li>
+<li><strong>Only</strong> letters, numbers, <code>-</code>, <code>.</code>, <code>/</code>. No <code># ? % &amp; + :</code>.</li>
+<li><strong>Never reuse a key.</strong> Same key = the old file is replaced. Second photo the same day: <code>2026-12-22-maize-2.jpg</code>.</li>
+<li><strong>No names or phone numbers in keys.</strong> Use member numbers or codes.</li>
+</ol>
+<p>More examples:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Receipt</td>
+<td><code>docs/receipts/2026-12-15-fertiliser-delivery.pdf</code></td>
+</tr>
+<tr>
+<td>Meeting minutes</td>
+<td><code>docs/minutes/2026-12-20-members-meeting.pdf</code></td>
+</tr>
+<tr>
+<td>Voice note</td>
+<td><code>voice-notes/M007/2026-12-21-sick-goat.m4a</code></td>
+</tr>
+<tr>
+<td>Water point photo</td>
+<td><code>waterpoints/WP03/2026-12-18-pump.jpg</code></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="4-rules-for-bucket-names">4. Rules for bucket names</h2>
+<ul>
+<li><strong>3 to 63</strong> characters.</li>
+<li><strong>Small letters, numbers and <code>-</code></strong> only.</li>
+<li><strong>No</strong> spaces, <strong>no</strong> capitals, <strong>no</strong> <code>_</code>.</li>
+<li>Start and end with a letter or number.</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Good ✓</th>
+<th>Bad ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>coop-photos</code></td>
+<td><code>Coop Photos</code></td>
+</tr>
+<tr>
+<td><code>coop-docs</code></td>
+<td><code>coop_docs</code></td>
+</tr>
+<tr>
+<td><code>waterpoint-photos</code></td>
+<td><code>wp</code></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="5-practice-write-the-key">5. Practice: write the key</h2>
+<p>Write the key for each. Answers are at the end.</p>
+<ol>
+<li>Member M001, maize photo, 2 January 2027.</li>
+<li>Member M006, tomatoes photo, 9 February 2027.</li>
+<li>Member M006, a second tomatoes photo, the same day.</li>
+<li>Water point WP01, photo of a leaking tap, 30 December 2026.</li>
+<li>Voice note from member M003 about the meeting date, 5 January 2027.</li>
+<li>Fix this bad key: <code>John Beans Photo.JPG</code> (John is M002, photo of 3 January 2027).</li>
+</ol>
+<hr>
+<h2 id="6-practice-private-or-public">6. Practice: private or public?</h2>
+<p>Write <strong>PRIVATE</strong> or <strong>PUBLIC</strong>. Answers are at the end.</p>
+<ol>
+<li>A farmer&#39;s crop photo.</li>
+<li>This week&#39;s market price list (no people in it).</li>
+<li>A scanned receipt with a member&#39;s phone number.</li>
+<li>A voice note from a member.</li>
+<li>The cooperative&#39;s poster for the open day.</li>
+<li>Children&#39;s school photos.</li>
+</ol>
+<hr>
+<h2 id="7-cloud-storage-what-can-cost-money">7. Cloud storage: what can cost money</h2>
+<p>Before you use a cloud store room, read the provider&#39;s <strong>current</strong> price page. Look for:</p>
+<ul>
+<li><input disabled="" type="checkbox"> <strong>Storage:</strong> how much you keep, per month</li>
+<li><input disabled="" type="checkbox"> <strong>Downloads</strong> (&quot;egress&quot;, &quot;data transfer out&quot;)</li>
+<li><input disabled="" type="checkbox"> <strong>Requests:</strong> uploads, lists, downloads</li>
+<li><input disabled="" type="checkbox"> <strong>Minimum storage time</strong></li>
+<li><input disabled="" type="checkbox"> <strong>Old versions</strong> (if versioning is on)</li>
+<li><input disabled="" type="checkbox"> Your own <strong>mobile data</strong> for uploading</li>
+</ul>
+<p><strong>Check current prices. They change.</strong></p>
+<hr>
+<h2 id="8-privacy-rules-for-people39s-photos-and-voices">8. Privacy rules for people&#39;s photos and voices</h2>
+<ol>
+<li><strong>Ask first.</strong></li>
+<li><strong>Private</strong> by default.</li>
+<li><strong>Short share links,</strong> only to the right person.</li>
+<li><strong>No names or phone numbers</strong> in keys.</li>
+<li><strong>Delete on request:</strong> in the bucket, the register and the backups.</li>
+<li>Phone photos can hold the <strong>GPS location</strong>. Turn it off for public photos.</li>
+<li><strong>Few people</strong> hold the keys.</li>
+</ol>
+<hr>
+<h2 id="answers">Answers</h2>
+<p><strong>Section 5:</strong></p>
+<ol>
+<li><code>farmers/M001/2027-01-02-maize.jpg</code></li>
+<li><code>farmers/M006/2027-02-09-tomatoes.jpg</code></li>
+<li><code>farmers/M006/2027-02-09-tomatoes-2.jpg</code></li>
+<li><code>waterpoints/WP01/2026-12-30-leaking-tap.jpg</code></li>
+<li><code>voice-notes/M003/2027-01-05-meeting-date.m4a</code></li>
+<li><code>farmers/M002/2027-01-03-beans.jpg</code> (no name, no spaces, no capitals except the member number, date added)</li>
+</ol>
+<p><strong>Section 6:</strong></p>
+<ol>
+<li>PRIVATE (send a share link when needed)</li>
+<li>PUBLIC is fine</li>
+<li>PRIVATE</li>
+<li>PRIVATE</li>
+<li>PUBLIC is fine</li>
+<li>PRIVATE (and ask the parents first)</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

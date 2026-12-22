@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why databases? · Databases</title>
+<meta name="description" content="Step 1 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Why databases?</h1><p class="where">Step 1 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-current="page" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-01.jpg" width="1280" height="720" src="../../v/4-01-why-databases.mp4" aria-label="Why databases?"></video>
+<figcaption><strong>Why databases?</strong><span>2:31 · <a href="../../v/4-01-why-databases.mp4" download>Download, 2.7 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Say 3 problems that happen when many people share one spreadsheet or book (different spellings, empty or wrong values, many copies, no links). </li>
+<li>Say in one sentence what a database is: &quot;a register book kept by a computer, with a clerk who checks every line, that many people can use at once.&quot; </li>
+<li>Name: <strong>table</strong>, <strong>row</strong> (record), <strong>column</strong> (field). </li>
+<li>Open <code>coop.db</code> in <strong>DB Browser for SQLite</strong>, look at a table in <strong>Browse Data</strong>, and use the <strong>filter box</strong> to find rows. <em>(tool skill for DB4)</em></li>
+<li>See the database <strong>refuse</strong> a bad value. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Two clerks, one register (paper, 10 min)</h3><p>Prepare two paper pages before class. Page 1 (clerk 1, morning):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Village</th>
+<th>Phone</th>
+<th>Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>John Banda</td>
+<td>Hillside</td>
+<td>0700000102</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Mary Achieng</td>
+<td>Hillside</td>
+<td>0700000105</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Grace Mwangi</td>
+<td>Valley</td>
+<td></td>
+<td>300</td>
+</tr>
+</tbody></table>
+</div><p>Page 2 (clerk 2, afternoon):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Village</th>
+<th>Phone</th>
+<th>Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JOHN BANDA</td>
+<td>hillside</td>
+<td>700000102</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Mary</td>
+<td>Hill side</td>
+<td>0700000105</td>
+<td>two hundred</td>
+</tr>
+<tr>
+<td>john banda</td>
+<td>Hillside</td>
+<td>0700000102</td>
+<td>-500</td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>Give each group both pages. Say: &quot;These two clerks share one register. Find every problem.&quot; Give 6 minutes.</li>
+<li>Collect answers on the board. Expected list:<ul>
+<li>Same man in 3 spellings (<code>John Banda</code>, <code>JOHN BANDA</code>, <code>john banda</code>): is it 1 person or 3?</li>
+<li>Village written 3 ways (<code>Hillside</code>, <code>hillside</code>, <code>Hill side</code>)</li>
+<li>Missing phone (Grace)</li>
+<li>Phone lost its first <code>0</code> (<code>700000102</code>)</li>
+<li><code>Mary</code>: which Mary?</li>
+<li><code>two hundred</code> in words: you cannot add it up</li>
+<li><code>-500</code>: a minus payment?</li>
+<li>Did John pay twice? Or was it written twice?</li>
+</ul>
+</li>
+<li>Ask: &quot;Which of these would a careful clerk refuse?&quot; Circle those. &quot;A database is that careful clerk.&quot;</li>
+</ol>
+<h3>Activity B: Open the cooperative database (laptops, 25 min)</h3><p>Driver changes at each ⟳.</p>
+<ol>
+<li>Open <strong>DB Browser for SQLite</strong> (press Super/Windows, type <code>DB Browser</code>, press Enter).</li>
+<li>Click <strong>Open Database</strong> (or press <strong>Ctrl+O</strong>). Go to <strong>Documents → coop</strong>. Click <code>coop.db</code>. Click <strong>Open</strong>.</li>
+<li>You see the <strong>Database Structure</strong> tab. Point at the list: <strong>Tables (2)</strong>: <code>contributions</code> and <code>members</code>. Click the small arrow next to <code>members</code>: you see the 5 columns and their types (TEXT).</li>
+<li>Click the <strong>Browse Data</strong> tab. Next to <strong>Table:</strong>, choose <code>members</code>. The 8 members appear, like the register book.</li>
+</ol>
+<p>⟳</p>
+<ol start="5">
+<li><strong>Count:</strong> look at the bottom of the window: &quot;1 - 8 of 8&quot;. Ask: &quot;How many rows? How many columns?&quot; (8 rows, 5 columns.)</li>
+<li><strong>Sort:</strong> click the column heading <strong>full_name</strong> once. The names go A to Z. Click again: Z to A. (Same as sort in the spreadsheet.)</li>
+<li><strong>Filter:</strong> under each heading there is a small empty box that says <strong>Filter</strong>. Click the box under <strong>village</strong>. Type <code>Valley</code>. Only Grace Mwangi and Joseph Tembo stay.</li>
+<li>Delete the word in the filter box (Backspace) so all rows come back.</li>
+</ol>
+<p>⟳</p>
+<ol start="9">
+<li>Choose table <code>contributions</code>. 15 rows. Notice: no names! Only <code>member_no</code>. Ask: &quot;Who is M004?&quot; Learners switch back to <code>members</code> to find out (Peter Phiri). &quot;In session 7 we will make the database do this for us.&quot;</li>
+<li>Filter <code>member_no</code> with <code>M001</code>. Three payments appear. Add them in your head: 500 + 500 + 500 = 1500.</li>
+<li>Filter <code>method</code> with <code>cash</code>. How many rows? (8.)</li>
+</ol>
+<h3>Activity C: The clerk says no (laptops, 10 min)</h3><p>The starter database already has rules. Let learners break them on purpose.</p>
+<ol>
+<li><strong>Browse Data</strong>, table <code>contributions</code>. Clear all filters.</li>
+<li>Double-click the <code>amount</code> cell of row 1 (it says 500). Type <code>-50</code>. Press <strong>Enter</strong>.</li>
+<li>A message appears: something like <strong>&quot;CHECK constraint failed: amount &gt; 0&quot;</strong>, and the value goes back. Read it together: &quot;The rule says amount must be more than 0. The clerk refused.&quot;</li>
+<li>Double-click the <code>method</code> cell of row 1 (it says <code>cash</code>). Type <code>bank</code>. Press <strong>Enter</strong>. Refused again: the rule only allows <code>cash</code> or <code>mobile money</code>.</li>
+<li>Double-click the <code>member_no</code> cell of row 1 and type <code>M099</code>. Press <strong>Enter</strong>. Refused: <strong>&quot;FOREIGN KEY constraint failed&quot;</strong>. &quot;There is no member M099 in the members book.&quot;</li>
+<li>If any change did go through, click <strong>Revert Changes</strong> (top toolbar) so nothing is saved.</li>
+<li>Ask: &quot;Could you type <code>-50</code> in a spreadsheet cell?&quot; (Yes. Nobody stops you.) &quot;That is the difference.&quot;</li>
+</ol>
+<p>Close DB Browser. If it asks to save changes, click <strong>No</strong> (or <strong>Discard</strong>).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (say this, then start activity A immediately):</strong></p>
+<blockquote>
+<p>&quot;Today we start a new topic: <strong>databases</strong>. You already know a database. Every cooperative has one. It is the <strong>register book</strong>. Let&#39;s see what happens when two clerks write in the same book on the same day.&quot;</p>
+</blockquote>
+<p><strong>After activity A:</strong></p>
+<blockquote>
+<p>&quot;Look at our book. The same man is written <code>John Banda</code> and <code>JOHN BANDA</code>. One line has no phone. One phone number has 9 digits. Mary paid, but which Mary? We had the same problems in our spreadsheet last week. A spreadsheet is a clever book. It adds up for us. But it <strong>does not stop</strong> anyone writing rubbish, and if five people each have a copy, soon there are five different truths.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;A <strong>database</strong> is a register book kept by a computer. It has three special things:</p>
+<ol>
+<li><strong>One shared truth.</strong> There is one book. Everybody reads and writes the same one. No copies on five laptops.</li>
+<li><strong>Rules.</strong> It is like a strict clerk at the desk. &#39;No name? I will not write this line.&#39; &#39;Member M099? We have no such member.&#39; &#39;Minus 50 shillings? No.&#39;</li>
+<li><strong>Links.</strong> The contributions book writes only the member number, <code>M004</code>. The database can join it back to Peter Phiri&#39;s name, village and phone whenever we ask.
+And because a computer keeps it, it can search 100,000 lines faster than you can open the book.&quot;</li>
+</ol>
+</blockquote>
+<p><strong>Words (hold up the register book and the row cards):</strong></p>
+<blockquote>
+<p>&quot;The whole book of members is one <strong>table</strong>. One line, one member, is a <strong>row</strong>. A row is also called a <strong>record</strong>. Each heading, like Name, Village, Phone, is a <strong>column</strong>. A column is also called a <strong>field</strong>. So: the <strong>members table</strong> has 8 <strong>rows</strong> and 5 <strong>columns</strong>.&quot;</p>
+</blockquote>
+<p>Hold up one row card: &quot;One card, one row: one member.&quot; Line up all 8 cards: &quot;All the cards together: the table.&quot;</p>
+<blockquote>
+<p>&quot;In a spreadsheet you can type anything in any cell. In a database, every column has a <strong>type</strong> and <strong>rules</strong>. The phone column is always text. The amount column is always a number. We will make these rules ourselves next session.&quot;</p>
+</blockquote>
+<p><strong>Where this is going (say it briefly, it is the map of the next weeks):</strong></p>
+<blockquote>
+<p>&quot;Book → spreadsheet → database. And later, photos of crops and scanned receipts: they do not go in the book. They go in the <strong>store room</strong>, and the book writes the label number. That is topic 05.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Give two problems when many people share one spreadsheet.&quot;</summary><div class="answer">Any two: names spelled differently; empty or wrong values; many copies with different numbers; no rules; no links between sheets.</div></details></li><li><details class="qa"><summary>&quot;What is a database, in one sentence?&quot;</summary><div class="answer">A register book kept by a computer, with rules (a careful clerk), that many people share.</div></details></li><li><details class="qa"><summary>&quot;In the members table, what is one row?&quot;</summary><div class="answer">One member (one line of the register).</div></details></li><li><details class="qa"><summary>&quot;What is a column?&quot;</summary><div class="answer">One kind of information for every row: name, village, phone...</div></details></li><li><details class="qa"><summary>Practical: &quot;Show me only the Riverside members.&quot;</summary><div class="answer">Filter box under <code>village</code>: <code>Riverside</code> → Amina Okello, Peter Phiri, Esther Njeri.</div></details></li><li><details class="qa"><summary>&quot;Why did the database refuse <code>-50</code>?&quot;</summary><div class="answer">A rule says the amount must be more than 0.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Look at a real book at home or in your cooperative, church, school or shop (sales book, attendance register, water-point log). Write down: what is one <strong>row</strong>? What are the <strong>columns</strong>? Which mistakes do people make in it?</li>
+<li>Write 3 rules a careful clerk should check for that book (example: &quot;amount must be a number&quot;, &quot;every row must have a date&quot;).</li>
+<li>Read handout DB Browser step by step, sections 1-3.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with DB Browser for SQLite and <code>Documents/coop/coop.db</code> copied on (see overview)</li>
+<li>The co-op workbook <code>coop-ledger.ods</code> from the spreadsheet topic (03), if you have it</li>
+<li>A register book or exercise book; the <strong>member row cards</strong> (8 cards)</li>
+<li>Two &quot;messy&quot; paper pages (prepare before class, see activity A)</li>
+<li>Handout: DB Browser step by step, sections 1-3</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Activity A (paper, hands on at once): two clerks, one register. What went wrong?</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk: spreadsheet problems we saw in topic 03 → what a database does</td>
+</tr>
+<tr>
+<td>20-25 min</td>
+<td>Words: table, row, column (with the row cards)</td>
+</tr>
+<tr>
+<td>25-50 min</td>
+<td>Activity B (laptops): open coop.db, Browse Data, filter, sort</td>
+</tr>
+<tr>
+<td>50-60 min</td>
+<td>Activity C: the clerk says no (try to save bad data)</td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>70-75 min</td>
+<td>Homework; preview of session 2</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no laptops or no power)</h3><ul>
+<li>Activity A works on paper as written.</li>
+<li>Activity B: lay out the 8 <strong>member row cards</strong> in a column on a table. &quot;This is the members table.&quot; Sort them by name (A-Z). &quot;Filter Valley&quot;: everyone picks up only the Valley cards. Then the 15 contribution cards: &quot;Who is M004?&quot; Learners must walk to the member cards to find out.</li>
+<li>Activity C: one learner is the <strong>clerk</strong> with a list of rules on a card: &quot;Amount more than 0&quot;, &quot;Method: cash or mobile money only&quot;, &quot;Member number must be on a member card&quot;. Others bring payment slips (some bad: <code>-50</code>, <code>bank</code>, <code>M099</code>). The clerk refuses the bad ones and says why.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Keep the word <strong>&quot;clerk&quot;</strong> for constraints all through the topic. Learners remember it.</li>
+<li>Learners may ask &quot;Why not just be careful in the spreadsheet?&quot; Good question. Answer: &quot;With 1 person and 20 rows, a careful spreadsheet is fine. With 10 people, 5 villages and 3 years of payments, people get tired and make mistakes. The database never gets tired of checking.&quot;</li>
+<li>If Activity C does not refuse <code>M099</code>, foreign keys are switched off: in DB Browser go to <strong>Edit → Preferences → Database</strong> and tick <strong>Foreign keys</strong>, click <strong>OK</strong>, then close and open <code>coop.db</code> again. (It is ticked by default.)</li>
+<li>The <strong>Browse Data</strong> tab is for looking. In the next sessions we mostly type SQL in <strong>Execute SQL</strong>, because SQL can be written down, repeated and shared.</li>
+<li>Do not go deep into &quot;what is SQLite&quot; yet. Say: &quot;SQLite is a small database that lives in one file, <code>coop.db</code>. DB Browser is the window we use to look inside it.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.1" href="../../databases/step-2/"><span>I can do this. Next: <b>Tables and keys</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-13/">Back to Project: the co-op ledger</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

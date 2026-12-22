@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking questions · Databases</title>
+<meta name="description" content="Step 3 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Asking questions</h1><p class="where">Step 3 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-current="page" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-04.jpg" width="1280" height="720" src="../../v/4-04-asking-questions-with-select.mp4" aria-label="Asking questions with SELECT"></video>
+<figcaption><strong>Asking questions with SELECT</strong><span>2:48 · <a href="../../v/4-04-asking-questions-with-select.mp4" download>Download, 3.5 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/4-05.jpg" width="1280" height="720" src="../../v/4-05-finding-text-like-ilike.mp4" aria-label="Finding text: =, LIKE, ILIKE"></video>
+<figcaption><strong>Finding text: =, LIKE, ILIKE</strong><span>2:55 · <a href="../../v/4-05-finding-text-like-ilike.mp4" download>Download, 2.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Show columns from a table with <code>SELECT ... FROM ...</code>. </li>
+<li>Choose rows with <code>WHERE</code>, using <code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>, <code>AND</code>, <code>OR</code>, <code>IN</code>, <code>BETWEEN</code>. </li>
+<li>Sort with <code>ORDER BY</code> (and <code>DESC</code>), and show only the first rows with <code>LIMIT</code>. </li>
+<li>Search names with <code>LIKE</code>, <code>%</code> (any letters) and <code>_</code> (exactly one letter). </li>
+<li>Explain: <code>=</code> checks capitals; SQLite&#39;s <code>LIKE</code> ignores capitals (A-Z only); PostgreSQL&#39;s <code>LIKE</code> checks capitals and its <code>ILIKE</code> ignores them; <code>LOWER()</code> works in all of them. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Questions to the cooperative (laptops, 25 min)</h3><ol>
+<li>Open DB Browser. <strong>Open Database</strong> → <code>Documents/coop/coop.db</code>.</li>
+<li>Click <strong>Execute SQL</strong>.</li>
+<li>Type each query, press <strong>Ctrl+Return</strong>, and look at the result grid under the editor. Before running, the navigator <strong>guesses</strong> the answer from the row cards or the overview table. Then compare.</li>
+<li>To keep earlier queries, you can put each on its own line and run only one: click inside it and press <strong>Shift+F5</strong> (execute current line), or select it with the mouse and press <strong>Ctrl+Return</strong> (runs only the selected text).</li>
+</ol>
+<p>⟳ after every 3 queries.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>SQL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>All members, all columns</td>
+<td><code>SELECT * FROM members;</code></td>
+<td>8 rows</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Names and phones from Riverside</td>
+<td><code>SELECT full_name, phone FROM members WHERE village = &#39;Riverside&#39;;</code></td>
+<td>Amina Okello 0700000101, Peter Phiri 0700000104, Esther Njeri 0700000107</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Payments of 500 or more</td>
+<td><code>SELECT * FROM contributions WHERE amount &gt;= 500;</code></td>
+<td>8 rows (ids 1, 2, 4, 5, 7, 10, 12, 15)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Payments in March 2026</td>
+<td><code>SELECT * FROM contributions WHERE paid_on BETWEEN &#39;2026-03-01&#39; AND &#39;2026-03-31&#39;;</code></td>
+<td>id 7 (M002, 500) and id 8 (M006, 400)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Payments from June 2026</td>
+<td><code>SELECT * FROM contributions WHERE paid_on &gt;= &#39;2026-06-01&#39;;</code></td>
+<td>ids 12, 13, 14, 15</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Hillside members who joined before June 2024</td>
+<td><code>SELECT full_name FROM members WHERE village = &#39;Hillside&#39; AND joined &lt; &#39;2024-06-01&#39;;</code></td>
+<td>John Banda, Mary Achieng</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Members from Valley or Hillside</td>
+<td><code>SELECT full_name FROM members WHERE village IN (&#39;Valley&#39;, &#39;Hillside&#39;);</code></td>
+<td>John Banda, Grace Mwangi, Mary Achieng, Joseph Tembo, Samuel Mensah</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Cash payments by M001</td>
+<td><code>SELECT * FROM contributions WHERE member_no = &#39;M001&#39; AND method = &#39;cash&#39;;</code></td>
+<td>ids 1 and 5</td>
+</tr>
+</tbody></table>
+</div><p><strong>Then ORDER BY and LIMIT:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>SQL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>9</td>
+<td>Members A to Z</td>
+<td><code>SELECT full_name FROM members ORDER BY full_name;</code></td>
+<td>Amina Okello, Esther Njeri, Grace Mwangi, John Banda, Joseph Tembo, Mary Achieng, Peter Phiri, Samuel Mensah</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The 3 newest members</td>
+<td><code>SELECT full_name, joined FROM members ORDER BY joined DESC LIMIT 3;</code></td>
+<td>Samuel Mensah 2024-08-19, Esther Njeri 2024-06-02, Joseph Tembo 2024-05-21</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The biggest payment</td>
+<td><code>SELECT * FROM contributions ORDER BY amount DESC LIMIT 1;</code></td>
+<td>id 12, M004, 1000</td>
+</tr>
+</tbody></table>
+</div><h3>Activity B: Searching names (laptops, 20 min)</h3><ol>
+<li>In <strong>Execute SQL</strong> on <code>coop.db</code>, try:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>SQL</th>
+<th>Result</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>SELECT * FROM members WHERE village = &#39;riverside&#39;;</code></td>
+<td><strong>nothing</strong></td>
+<td><code>=</code> is exact: <code>r</code> is not <code>R</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>SELECT * FROM members WHERE village LIKE &#39;riverside&#39;;</code></td>
+<td>the 3 Riverside members</td>
+<td>SQLite <code>LIKE</code> ignores capitals.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>SELECT full_name FROM members WHERE full_name LIKE &#39;jo%&#39;;</code></td>
+<td>John Banda, Joseph Tembo</td>
+<td>&quot;starts with jo&quot;</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>SELECT full_name FROM members WHERE full_name LIKE &#39;%an%&#39;;</code></td>
+<td>John Banda, Grace Mwangi</td>
+<td>&quot;has <code>an</code> anywhere&quot;</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>SELECT full_name FROM members WHERE full_name LIKE &#39;_a%&#39;;</code></td>
+<td>Mary Achieng, Samuel Mensah</td>
+<td>&quot;one letter, then <code>a</code>, then anything&quot;</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>SELECT member_no FROM members WHERE member_no LIKE &#39;M00_&#39;;</code></td>
+<td>M001 to M008</td>
+<td><code>_</code> is exactly one character</td>
+</tr>
+</tbody></table>
+</div><p>⟳</p>
+<ol start="2">
+<li>Now the messy names. Make a small practice table (it does not matter if you lose it):</li>
+</ol>
+<pre><code class="language-sql">CREATE TABLE visitors (name TEXT);
+INSERT INTO visitors (name) VALUES
+(&#39;John&#39;), (&#39;JOHN&#39;), (&#39;john &#39;), (&#39;Joan&#39;), (&#39;Mary&#39;), (&#39;josephine&#39;), (&#39;Peter&#39;);
+</code></pre>
+<p>Note: <code>&#39;john &#39;</code> has a space before the closing quote: the hidden space.</p>
+<ol start="3">
+<li>Run each line and compare with the table:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>SQL</th>
+<th>Result in SQLite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td><code>SELECT name FROM visitors WHERE name = &#39;John&#39;;</code></td>
+<td><code>John</code></td>
+</tr>
+<tr>
+<td>b</td>
+<td><code>SELECT name FROM visitors WHERE name = &#39;john&#39;;</code></td>
+<td>nothing (only <code>john </code> exists, with a space)</td>
+</tr>
+<tr>
+<td>c</td>
+<td><code>SELECT name FROM visitors WHERE name LIKE &#39;john&#39;;</code></td>
+<td><code>John</code>, <code>JOHN</code> (not <code>john </code>: the space!)</td>
+</tr>
+<tr>
+<td>d</td>
+<td><code>SELECT name FROM visitors WHERE name LIKE &#39;jo%&#39;;</code></td>
+<td><code>John</code>, <code>JOHN</code>, <code>john </code>, <code>Joan</code>, <code>josephine</code></td>
+</tr>
+<tr>
+<td>e</td>
+<td><code>SELECT name FROM visitors WHERE name LIKE &#39;J_hn&#39;;</code></td>
+<td><code>John</code>, <code>JOHN</code></td>
+</tr>
+<tr>
+<td>f</td>
+<td><code>SELECT name FROM visitors WHERE LOWER(TRIM(name)) = &#39;john&#39;;</code></td>
+<td><code>John</code>, <code>JOHN</code>, <code>john </code> (all three!)</td>
+</tr>
+<tr>
+<td>g</td>
+<td><code>SELECT name FROM visitors WHERE name ILIKE &#39;jo%&#39;;</code></td>
+<td><strong>Error</strong>: <code>near &quot;ILIKE&quot;: syntax error</code>. SQLite has no ILIKE.</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li><p>Talk: &quot;Line f is the safe way that works everywhere: cut the spaces with TRIM, make small letters with LOWER, then compare.&quot;</p>
+</li>
+<li><p>Remove the practice table: <code>DROP TABLE visitors;</code> Then <strong>Revert Changes</strong> or <strong>Write Changes</strong>, as the trainer says (it does not matter for coop.db, but keep the cooperative file clean: Revert is better).</p>
+</li>
+</ol>
+<p><strong>The same searches in PostgreSQL (on the board, for comparison only, do not run in SQLite):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Search</th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name = &#39;john&#39;</code></td>
+<td>exact</td>
+<td>exact</td>
+</tr>
+<tr>
+<td><code>name LIKE &#39;jo%&#39;</code></td>
+<td>ignores capitals (A-Z)</td>
+<td><strong>checks</strong> capitals: finds <code>josephine</code>, <code>john </code> only</td>
+</tr>
+<tr>
+<td><code>name ILIKE &#39;jo%&#39;</code></td>
+<td>error</td>
+<td>ignores capitals</td>
+</tr>
+<tr>
+<td><code>LOWER(name) LIKE &#39;jo%&#39;</code></td>
+<td>works</td>
+<td>works</td>
+</tr>
+</tbody></table>
+</div></section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up game: &quot;Secretary, show me...&quot; (cards, start at once).</strong> One learner is the secretary with the 8 member cards. Others ask:</p>
+<ul>
+<li>&quot;Show me everyone from Valley.&quot; (Secretary holds up Grace and Joseph.)</li>
+<li>&quot;Show me only the names and phones of Riverside members.&quot; (Secretary reads out just those two things.)</li>
+<li>&quot;Show me the newest 3 members.&quot; (Secretary sorts by date joined, newest first, takes 3.)</li>
+</ul>
+<blockquote>
+<p>&quot;You just did a <strong>query</strong>. A query is a question to the database. In SQL we write it in a fixed way, so the computer understands exactly. Every question starts with <strong>SELECT</strong>: &#39;show me&#39;.&quot;</p>
+</blockquote>
+<p><strong>SELECT (write on the board, read aloud):</strong></p>
+<pre><code class="language-sql">SELECT full_name, phone
+FROM members
+WHERE village = &#39;Riverside&#39;;
+</code></pre>
+<blockquote>
+<p>&quot;SELECT full_name, phone: show me the name and the phone. FROM members: from the members book. WHERE village = &#39;Riverside&#39;: only the rows where the village is Riverside. WHERE is like the <strong>if</strong> in Python: only the rows where the condition is true come back.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<code>SELECT *</code> means show <strong>all</strong> columns. The star means &#39;everything&#39;.&quot;</p>
+</blockquote>
+<p><strong>Comparisons:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=</code></td>
+<td>equal</td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code> (or <code>!=</code>)</td>
+<td>not equal</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code></td>
+<td>more than, less than</td>
+</tr>
+<tr>
+<td><code>&gt;=</code> <code>&lt;=</code></td>
+<td>more or equal, less or equal</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td>both must be true</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td>at least one must be true</td>
+</tr>
+<tr>
+<td><code>IN (&#39;a&#39;, &#39;b&#39;)</code></td>
+<td>is one of these</td>
+</tr>
+<tr>
+<td><code>BETWEEN x AND y</code></td>
+<td>from x to y (including both)</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Dates written as <code>YYYY-MM-DD</code> can be compared like this too: <code>paid_on &gt;= &#39;2026-06-01&#39;</code> means from the first of June.&quot;</p>
+</blockquote>
+<p><strong>ORDER BY and LIMIT:</strong></p>
+<blockquote>
+<p>&quot;ORDER BY sorts, like clicking a heading. ASC means small to big, A to Z. It is the normal way, so you do not need to write it. DESC means big to small, Z to A, newest first. LIMIT 3 means: only give me the first 3 lines. ORDER BY and LIMIT together answer questions like &#39;the 3 biggest payments&#39;.&quot;</p>
+</blockquote>
+<p><strong>Capitals and searching (the big link to Computer Basics):</strong></p>
+<blockquote>
+<p>&quot;Remember the name cards from Computer Basics? <code>John</code>, <code>JOHN</code>, <code>john </code> with a hidden space. To a person, the same man. To the computer, three different words. Let&#39;s see how SQLite searches them.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<code>=</code> is <strong>exact</strong>. Capitals matter, spaces matter. <code>name = &#39;john&#39;</code> does not find <code>John</code>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<code>LIKE</code> is for searching with patterns. <code>%</code> means <em>any letters, any number of them, even none</em>. <code>_</code> means <em>exactly one letter</em>. So <code>&#39;jo%&#39;</code> means &#39;starts with jo&#39;.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Now, an important truth: <strong><code>LIKE</code> behaves differently in different databases.</strong> In Computer Basics we said <code>LIKE</code> still checks capitals. That is true in <strong>PostgreSQL</strong>, the big database. But in <strong>SQLite</strong>, the one in front of you, <code>LIKE</code> <strong>ignores</strong> capitals, for the English letters A to Z. So here <code>LIKE &#39;jo%&#39;</code> finds <code>John</code> <strong>and</strong> <code>JOHN</code>. PostgreSQL has a special word, <code>ILIKE</code>, to ignore capitals. SQLite does not know <code>ILIKE</code>; it gives an error. The lesson: <strong>never assume. Test with <code>John</code> and <code>john</code>.</strong>&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;There is one way that works in every database: make everything small letters first with <code>LOWER()</code>, then compare: <code>LOWER(name) = &#39;john&#39;</code>. And <code>TRIM()</code> cuts the hidden spaces off the start and end.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Write a query: names of all members from Hillside.&quot;</summary><div class="answer"><code>SELECT full_name FROM members WHERE village = &#39;Hillside&#39;;</code> → John Banda, Mary Achieng, Samuel Mensah</div></details></li><li><details class="qa"><summary>&quot;What does <code>%</code> mean? And <code>_</code>?&quot;</summary><div class="answer"><code>%</code> any letters (any number, even none); <code>_</code> exactly one letter.</div></details></li><li><details class="qa"><summary>&quot;In SQLite, does <code>LIKE &#39;grace%&#39;</code> find <code>Grace Mwangi</code>?&quot;</summary><div class="answer">Yes, SQLite <code>LIKE</code> ignores capitals for A-Z.</div></details></li><li><details class="qa"><summary>&quot;In PostgreSQL, does <code>LIKE &#39;grace%&#39;</code> find <code>Grace Mwangi</code>?&quot;</summary><div class="answer">No. Use <code>ILIKE &#39;grace%&#39;</code> or <code>LOWER(full_name) LIKE &#39;grace%&#39;</code>.</div></details></li><li><details class="qa"><summary>&quot;Show the 2 smallest payments.&quot;</summary><div class="answer"><code>SELECT * FROM contributions ORDER BY amount LIMIT 2;</code> → two payments of 200 (ids 6 and 14, both M005).</div></details></li><li><details class="qa"><summary>&quot;Why does <code>name = &#39;john&#39;</code> not find <code>john </code>?&quot;</summary><div class="answer">The hidden space: <code>&#39;john &#39;</code> is not exactly <code>&#39;john&#39;</code>. Use <code>TRIM()</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 2</strong> (SELECT and WHERE).</li>
+<li>Write 5 questions you would ask your cooperative&#39;s register book (for example &quot;Who joined this year?&quot;). Next to each, try to write the SQL.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <code>Documents/coop/coop.db</code></li>
+<li>Member row cards and contribution row cards</li>
+<li>Name cards from the Computer Basics session on text, numbers and capitals: <code>John</code>, <code>JOHN</code>, <code>john </code> (with a little box for the hidden space), <code>Joan</code>, <code>Mary</code>, <code>josephine</code>, <code>Peter</code></li>
+<li>Handout: SQL cheat sheet, sections 3-4</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (cards, hands on): &quot;Secretary, show me...&quot; game</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk + demo: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code></td>
+</tr>
+<tr>
+<td>20-45 min</td>
+<td>Activity A: questions to the members and contributions tables</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td><code>ORDER BY</code>, <code>LIMIT</code></td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Activity B: searching names: <code>=</code>, <code>LIKE</code>, <code>%</code>, <code>_</code>, capitals</td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>Use the <strong>member row cards</strong> and <strong>name cards</strong>. One learner is the database. Others write a query on paper, word by word, and hand it over. The &quot;database&quot; must follow it <strong>exactly</strong>:<ul>
+<li><code>WHERE village = &#39;riverside&#39;</code> → the database finds nothing, because the cards say <code>Riverside</code>.</li>
+<li><code>LIKE &#39;jo%&#39;</code> &quot;SQLite rules&quot; → capitals don&#39;t count: John, JOHN, john, Joan, josephine.</li>
+<li><code>LIKE &#39;jo%&#39;</code> &quot;PostgreSQL rules&quot; → capitals count: only john (with the space) and josephine.</li>
+<li><code>ORDER BY joined DESC LIMIT 3</code> → sort cards newest first, hand over the top 3.</li>
+</ul>
+</li>
+<li>Hold up the <code>john </code> card and point at the little box: &quot;TRIM cuts this off.&quot;</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Read SQL aloud as a sentence every time: &quot;show me ... from ... only where ... sorted by ...&quot;. It helps slow readers and those learning in a second language.</li>
+<li>The order of the words is fixed: <code>SELECT</code> → <code>FROM</code> → <code>WHERE</code> → <code>ORDER BY</code> → <code>LIMIT</code>. Write this on a card on the wall.</li>
+<li>Mistakes you will see: missing quotes around text (<code>WHERE village = Riverside</code> → <code>no such column: Riverside</code>); quotes around numbers (<code>amount &gt;= &#39;500&#39;</code> behaves strangely in some databases: keep numbers bare).</li>
+<li>Extra facts for strong learners: SQLite&#39;s <code>LIKE</code> ignores capitals only for English letters A-Z. For other letters (for example <code>É</code> and <code>é</code>) it checks them, and SQLite&#39;s <code>LOWER()</code> also only changes A-Z. You can make SQLite&#39;s LIKE check capitals with <code>PRAGMA case_sensitive_like = ON;</code>. MySQL (another database) usually ignores capitals even with <code>=</code>. That is why we say: <strong>test it</strong>.</li>
+<li>The Computer Basics cheat sheet table about <code>LIKE &#39;J_hn&#39;</code> finding only <code>John</code> is about PostgreSQL. In SQLite you just saw it finds <code>JOHN</code> too. Use this as a good discussion, not a contradiction.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.3" href="../../databases/step-4/"><span>I can do this. Next: <b>Counting and totals</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-2/">Back to Tables and keys</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speed and data · How the Internet Works</title>
+<meta name="description" content="Step 7 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>Speed and data</h1><p class="where">Step 7 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-current="page" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-07.jpg" width="1280" height="720" src="../../v/7-07-speed-bandwidth-vs-latency.mp4" aria-label="Speed: bandwidth vs latency"></video>
+<figcaption><strong>Speed: bandwidth vs latency</strong><span>2:39 · <a href="../../v/7-07-speed-bandwidth-vs-latency.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>protocol</strong> as rules everyone agrees on, like greeting rules or the rules of the post.</li>
+<li>Explain <strong>TCP</strong> (every piece counted and checked, missing pieces sent again) and <strong>UDP</strong> (fast, no checking), and give one use of each.</li>
+<li>Explain <strong>HTTP</strong> (the rules for asking for web pages) and <strong>HTTPS</strong> (the same, in a sealed envelope, with a padlock). (IN7)</li>
+<li>Explain <strong>bandwidth</strong> (how much can travel at once: how wide the road is) and <strong>latency</strong> (how long one trip takes: how far). (IN7)</li>
+<li>Know that speed is in <strong>bits</strong> and bundles are in <strong>bytes</strong> (8 bits = 1 byte).</li>
+<li>Find which apps used the most data on their phone, and name ways to save data. (IN7)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity, part 1: TCP vs UDP role-play (20 min)</h3><p><strong>TCP: the registered letter</strong></p>
+<blockquote>
+<p>&quot;TCP means <em>Transmission Control Protocol</em>. It is like sending a registered letter with a receipt: every piece is numbered, the receiver says &#39;got it&#39;, and if a piece is missing, it is sent again. Slow but sure. Used when <strong>every piece matters</strong>: web pages, mobile money, email, files, databases.&quot;</p>
+</blockquote>
+<ol>
+<li>Pair A (sender) and B (receiver) stand apart; 2 learners between them are &quot;the road&quot;.</li>
+<li>A sends a 6-word message in 6 numbered envelopes. For <strong>each</strong> envelope, B must shout &quot;Got number 1!&quot; before A sends the next.</li>
+<li>Trainer &quot;loses&quot; number 4. B notices: &quot;I didn&#39;t get 4!&quot; A sends 4 again.</li>
+<li>Time it with the stopwatch. Result: the whole message, correct, but slow.</li>
+</ol>
+<p><strong>UDP: the market announcement</strong></p>
+<blockquote>
+<p>&quot;UDP means <em>User Datagram Protocol</em>. It is like the man with the loudspeaker at the market announcing the bus: he shouts and keeps going. If you missed a word, he doesn&#39;t go back. Fast, no checking. Used when <strong>speed matters more than every piece</strong>: voice and video calls, live radio and TV online, games. A missing piece in a video call is just a tiny jump; going back would make the call worse. DNS questions (session 5) usually use UDP too, because they are so small.&quot;</p>
+</blockquote>
+<ol>
+<li>A reads a 6-word message aloud fast, once, while 2 learners make market noise.</li>
+<li>B writes what they heard. Some words may be missing. Nobody repeats.</li>
+<li>Time it. Result: fast, maybe incomplete.</li>
+</ol>
+<p>Ask: &quot;For sending money, TCP or UDP?&quot; (TCP: every digit matters.) &quot;For a video call with grandmother?&quot; (UDP: keep it moving.)</p>
+<h3>Part 2: HTTP and HTTPS (10 min)</h3><blockquote>
+<p>&quot;<strong>HTTP</strong> is the protocol for the web: the rules for asking for a page and getting it back. The browser (client) sends a short request like:
+<code>GET /prices.html</code> (&#39;please give me the prices page&#39;).
+The server answers with a number and the page: <code>200 OK</code> and the page. You saw <code>GET</code> and <code>200</code> in the terminal last session with <code>http.server</code>!</p>
+<p>HTTP travels on top of TCP, because a web page needs every piece.</p>
+<p><strong>HTTPS</strong> is HTTP inside a <strong>sealed envelope</strong>. The S means <em>secure</em>. People along the road (the router at a café, anyone on the same Wi-Fi) can see <em>which building</em> you are writing to, but they can&#39;t read <em>what is inside</em> or change it. That&#39;s why you see a <strong>padlock</strong> next to the address. HTTP uses door (port) 80, HTTPS uses door 443 (session 6).&quot;</p>
+</blockquote>
+<p>Show the envelope: write a message on paper, put it in an envelope and <strong>seal</strong> it (HTTPS) vs write on an open postcard (HTTP). Pass both through 3 &quot;routers&quot;: the routers can read the postcard but not the sealed letter.</p>
+<h3>Hands-on activity, part 3: Bandwidth vs latency (20 min)</h3><p><strong>Water demo</strong></p>
+<ol>
+<li>Fill both bottles with the same amount of water. Turn them upside down over the basin at the same time.</li>
+<li>The wide-neck bottle empties faster. &quot;That is <strong>bandwidth</strong>: how much can flow <strong>at once</strong>. A wide pipe, a road with many lanes, a lorry instead of a bicycle.&quot;</li>
+</ol>
+<p><strong>Road story</strong></p>
+<blockquote>
+<p>&quot;Now imagine two ways to send 1,000 bags of maize to town:</p>
+<ul>
+<li><p>A <strong>lorry</strong> that carries 1,000 bags but takes 3 hours: big <strong>bandwidth</strong>, high <strong>latency</strong> (a long trip).</p>
+</li>
+<li><p>A <strong>boda boda</strong> that is in town in 20 minutes but carries 1 bag: low <strong>latency</strong> (a quick trip), small <strong>bandwidth</strong>.</p>
+</li>
+<li><p><strong>Bandwidth</strong> = how much can travel at once (the size of the lorry, the width of the road).</p>
+</li>
+<li><p><strong>Latency</strong> = how long one trip takes (how far, how many stops). You measured it with <code>ping</code> in session 3: the <code>time=...ms</code> number.</p>
+</li>
+</ul>
+<p>Downloading a big film needs <strong>bandwidth</strong>. A video call or a game needs low <strong>latency</strong>: you want your voice to arrive <em>now</em>. Satellite internet that goes very high up into space and back can have high latency, even if it has lots of bandwidth.&quot;</p>
+</blockquote>
+<p><strong>Bits and bytes (keep it to 3 minutes)</strong></p>
+<blockquote>
+<p>&quot;Internet speed is written in <strong>bits</strong>: Mbps, <em>megabits per second</em>. Data bundles are sold in <strong>bytes</strong>: MB, GB. A byte is 8 bits. So a speed of 8 Mbps moves about 1 MB each second. Small <code>b</code> = bits, big <code>B</code> = bytes. That&#39;s all you need.&quot;</p>
+</blockquote>
+<p><strong>Optional, with internet:</strong> on one phone, open a speed test website or app the trainer has chosen (for example the one from your mobile company or a well-known speed test site). It shows <strong>download</strong> and <strong>upload</strong> (bandwidth, in Mbps) and <strong>ping</strong> (latency, in ms). Note: the test itself uses some data. Compare Wi-Fi with mobile data if both are available.</p>
+<h3>Hands-on activity, part 4: Where did my data go? (20 min)</h3><p><strong>Phone data usage (Android)</strong></p>
+<p>Menus differ by brand. Try one of these:</p>
+<ul>
+<li><strong>Settings → Network &amp; internet → Internet → (gear next to your SIM) → App data usage</strong></li>
+<li><strong>Settings → Connections → Data usage → Mobile data usage</strong> (Samsung)</li>
+<li>Or search in Settings for <strong>&quot;data usage&quot;</strong>.</li>
+</ul>
+<p>Learners look at their own phone (privately; no one has to show others) and write down: <strong>the top 3 apps that used the most mobile data this month</strong>.</p>
+<p>Then ask the group (no names): &quot;Which kinds of apps were at the top?&quot; Usually video apps, social media with videos, and app or phone updates. Text messages are usually tiny.</p>
+<p><strong>Data cards sort (groups of 3-4)</strong></p>
+<p>Give each group the 10 data cards. Sort them in a line from <strong>&quot;eats the most data&quot;</strong> to <strong>&quot;eats the least&quot;</strong>. There is no exact answer because it depends on video quality, app and time, but the general order is:</p>
+<ol>
+<li>Downloading a film / watching video for a long time (most)</li>
+<li>Video call 10 minutes</li>
+<li>Phone or app updates (can be very big, and may happen by themselves)</li>
+<li>Listening to music online</li>
+<li>Sending photos</li>
+<li>Opening a news website with many pictures</li>
+<li>WhatsApp voice note</li>
+<li>WhatsApp text message / checking mobile money balance (least)</li>
+</ol>
+<p>Talk: &quot;Video is the biggest eater because it is many photos every second, plus sound.&quot;</p>
+<p><strong>Ways to save data</strong> (write on the board):</p>
+<ul>
+<li>Use Wi-Fi you trust for updates and big downloads. In the Play Store settings, choose app updates over <strong>Wi-Fi only</strong>.</li>
+<li>In WhatsApp: <strong>Settings → Storage and data → Media auto-download</strong>: turn off auto-download of video on mobile data.</li>
+<li>Watch videos at lower quality (e.g. 360p or &quot;data saver&quot;).</li>
+<li>Turn on <strong>Data Saver</strong> in phone settings.</li>
+<li>Set a data <strong>warning or limit</strong> in the phone&#39;s data usage settings.</li>
+<li>Close apps that play videos by themselves.</li>
+</ul>
+<p>Remind: &quot;Prices and bundle sizes change. Check your mobile company&#39;s current offers. Don&#39;t trust a stranger&#39;s message offering &#39;free bundles&#39;; that&#39;s a trick.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;When you meet an elder, what are the rules? ... You greet first, maybe you bow or shake with two hands, you wait for them to answer, then you talk. Everyone in the village knows these rules, so nobody is confused.</p>
+<p>When you post a letter, there are rules too: the address goes in the middle, the stamp top right, your return address on the back.</p>
+<p>Computers from different companies, in different countries, must also understand each other. So they agree on rules. A set of agreed rules is called a <strong>protocol</strong>. You already know one: <strong>IP</strong>, the Internet Protocol, the rules for addresses. Today we meet a few more.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a protocol?</summary><div class="answer"><p>A set of rules that everyone agrees on so that they understand each other.</p>
+</div></details></li><li><details class="qa"><summary>Which is like a registered letter with a receipt: TCP or UDP?</summary><div class="answer"><p>TCP.</p>
+</div></details></li><li><details class="qa"><summary>Why do video calls often use UDP?</summary><div class="answer"><p>Speed matters more than every single piece; resending old pieces would make the call worse.</p>
+</div></details></li><li><details class="qa"><summary>What is the difference between HTTP and HTTPS?</summary><div class="answer"><p>HTTPS is the same rules for web pages, but in a sealed (encrypted) envelope; others on the way can&#39;t read or change what&#39;s inside. You see a padlock.</p>
+</div></details></li><li><details class="qa"><summary>Bandwidth or latency: &quot;how much can travel at once&quot;?</summary><div class="answer"><p>Bandwidth.</p>
+</div></details></li><li><details class="qa"><summary>Which command showed us latency?</summary><div class="answer"><p><code>ping</code> (the <code>time=</code> number).</p>
+</div></details></li><li><details class="qa"><summary>Speed is 16 Mbps. Is that bits or bytes?</summary><div class="answer"><p>Bits (small b). About 2 MB per second.</p>
+</div></details></li><li><details class="qa"><summary>Name the two biggest data eaters on a phone.</summary><div class="answer"><p>Video (watching, video calls) and updates/downloads.</p>
+</div></details></li><li><details class="qa"><summary>Name two ways to save mobile data.</summary><div class="answer"><p>Updates on Wi-Fi only; turn off auto-download in WhatsApp; lower video quality; Data Saver; set a data limit.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Check your phone&#39;s data usage at the end of the week. Did it change after you turned off video auto-download?</li>
+<li>Explain to a family member the lorry and boda boda story: bandwidth and latency.</li>
+<li>Make a list of 3 things you do on your phone that need TCP (every piece) and 2 that could use UDP (fast is better).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Envelopes from session 3; a paper letter.</li>
+<li>2 plastic bottles (one with a narrow neck, one wide), a basin and water. Or 2 straws of different widths and a cup of water.</li>
+<li>Data cards (role-play cards part E): <code>WhatsApp text message</code>, <code>WhatsApp voice note</code>, <code>Photo sent on WhatsApp</code>, <code>Video call 10 minutes</code>, <code>Watching a video 10 minutes</code>, <code>Phone update / app update</code>, <code>Checking mobile money balance</code>, <code>Opening a news website</code>, <code>Listening to music online</code>, <code>Downloading a film</code>.</li>
+<li>Phones (learners&#39; own).</li>
+<li>Optional: video 7.7 <em>Speed: bandwidth vs latency</em> (play it before the water demo).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: greeting rules → protocols</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Role-play: TCP (registered letter) vs UDP (market announcement)</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>HTTP and HTTPS: asking for a page</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>Bandwidth vs latency: water and roads (and video 7.7)</td>
+</tr>
+<tr>
+<td>60-80 min</td>
+<td>Hands-on: phone data usage and the data-cards sort</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><p>All parts already work without computers. Without bottles: use two cups and a narrow vs wide spoon; or have 1 learner carry 1 book at a time quickly (low latency, low bandwidth) vs 4 learners carry 10 books slowly together (high bandwidth, high latency).</p>
+<h3>Trainer tips</h3><ul>
+<li>Don&#39;t give numbers like &quot;a video uses X MB per minute&quot;. They change with apps and quality settings, and learners will quote them as facts. Let their own phone&#39;s data usage screen teach them.</li>
+<li>Data usage is private. Never ask a learner to show their screen. Ask for &quot;kinds of apps&quot;, not names.</li>
+<li>If someone asks &quot;is 4G faster than 3G?&quot;: usually yes, more bandwidth and lower latency, but it depends on the signal and how many people share the mast. Same with Wi-Fi: a slow internet line behind a Wi-Fi router is still slow.</li>
+<li>If a learner who knows more asks: the newest version of HTTP (HTTP/3) runs on a protocol called QUIC, which is built on UDP but adds its own checking and resending. The idea &quot;web pages need every piece&quot; is still true.</li>
+<li>Keep the &quot;sealed envelope vs postcard&quot; props. Session 8 uses them again.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.7" href="../../internet/step-8/"><span>I can do this. Next: <b>Wi-Fi, mobile data and safety</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-6/">Back to Clients, servers and ports</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

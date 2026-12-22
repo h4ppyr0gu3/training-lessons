@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protecting the sheet · Spreadsheets</title>
+<meta name="description" content="Step 12 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Protecting the sheet</h1><p class="where">Step 12 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-current="page" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-13.jpg" width="1280" height="720" src="../../v/3-13-protecting-the-sheet.mp4" aria-label="Protecting the sheet"></video>
+<figcaption><strong>Protecting the sheet</strong><span>2:16 · <a href="../../v/3-13-protecting-the-sheet.mp4" download>Download, 2.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Make a <strong>drop-down list</strong> in a cell (Crop, Paid Yes/No, payment method).</li>
+<li> Set a <strong>number rule</strong>: Kg must be a whole number from 1 to 1000.</li>
+<li> Write a clear <strong>error message</strong> for the person typing.</li>
+<li> Use <strong>conditional formatting</strong> to colour unpaid sales, low stock, and members with no contributions.</li>
+<li> Use a <strong>formula rule</strong> to colour a whole row.</li>
+<li> Explain why spreadsheet rules are weak (they can be skipped), and that databases have strong rules (next topic).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<p><strong>A. Drop-down lists and number rules (25 min)</strong></p>
+<p><strong>A1. Crop drop-down from the price list</strong> (Sales sheet, column B):</p>
+<p><strong>LibreOffice Calc:</strong></p>
+<ol>
+<li>Select <strong>B2:B50</strong> (room for future sales).</li>
+<li>Menu <strong>Data &gt; Validity...</strong></li>
+<li>Tab <strong>Criteria</strong>: Allow: <strong>Cell range</strong>. Source: <code>$Prices.$A$2:$A$6</code>. Tick <strong>Show selection list</strong>.<ul>
+<li>(Or Allow: <strong>List</strong>, and type the entries one per line: <code>Maize</code>, <code>Beans</code>, <code>Tomatoes</code>, <code>Cassava</code>, <code>Groundnuts</code>.)</li>
+</ul>
+</li>
+<li>Tab <strong>Error Alert</strong>: tick <strong>Show error message when invalid values are entered</strong>. Action: <strong>Stop</strong>. Title: <code>Crop</code>. Message: <code>Choose a crop from the list.</code></li>
+<li><strong>OK</strong>.</li>
+<li>Click <strong>B14</strong>: a small arrow appears. Choose <strong>Beans</strong>.</li>
+<li>Try typing <code>mahindi</code> in B15 → Enter. The message appears and the cell is refused.</li>
+</ol>
+<p><strong>Excel:</strong> select B2:B50 → <strong>Data &gt; Data Validation</strong> → Allow: <strong>List</strong>, Source: <code>=Prices!$A$2:$A$6</code> → tab <strong>Error Alert</strong>: Style <strong>Stop</strong>, Title, Message → <strong>OK</strong>.</p>
+<p><strong>Google Sheets:</strong> select B2:B50 → <strong>Data &gt; Data validation</strong> → <strong>Add rule</strong> → Criteria: <strong>Dropdown (from a range)</strong> → <code>Prices!A2:A6</code> → Advanced options: <strong>If the data is invalid: Reject the input</strong> → <strong>Done</strong>.</p>
+<p>⟳</p>
+<p><strong>A2. Paid: Yes / No</strong> (column G):</p>
+<ol>
+<li>Select <strong>G2:G50</strong> → <strong>Data &gt; Validity...</strong> → Allow: <strong>List</strong> → entries: <code>Yes</code> and <code>No</code> (one per line) → Error Alert: Stop, message <code>Type Yes or No.</code> → <strong>OK</strong>.</li>
+</ol>
+<p><strong>A3. Kg: whole number from 1 to 1000</strong> (column C):</p>
+<ol>
+<li>Select <strong>C2:C50</strong> → <strong>Data &gt; Validity...</strong></li>
+<li>Allow: <strong>Whole Numbers</strong>. Data: <strong>valid range</strong>. Minimum <code>1</code>, Maximum <code>1000</code>.<ul>
+<li>Excel: Allow <strong>Whole number</strong>, Data <strong>between</strong>, Minimum 1, Maximum 1000.</li>
+<li>Sheets: Criteria <strong>Is between</strong>, 1 and 1000.</li>
+</ul>
+</li>
+<li>Tab <strong>Input Help</strong> (Excel: <strong>Input Message</strong>): Title <code>Kg</code>, text <code>Whole kg, 1 to 1000.</code> This shows when the cell is clicked.</li>
+<li>Error Alert: Stop, message <code>Kg must be a whole number from 1 to 1000.</code></li>
+<li>Test: type <code>0</code> → refused. Type <code>12.5</code> → refused. Type <code>2000</code> → refused. Type <code>25</code> → accepted.</li>
+</ol>
+<p><strong>A4. Payment method</strong> (coop-ledger, Contributions sheet, column E):</p>
+<ol>
+<li>Select <strong>E2:E100</strong> → <strong>Data &gt; Validity...</strong> → Allow <strong>List</strong> → entries <code>cash</code> and <code>mobile money</code> → Error Alert Stop → <strong>OK</strong>.</li>
+<li>These are exactly the two words the database topic will accept. Same words, same spelling, small letters.</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. Conditional formatting (25 min)</strong></p>
+<p><strong>B1. Unpaid sales in red</strong> (Sales, column G):</p>
+<p><strong>LibreOffice Calc:</strong></p>
+<ol>
+<li>Select <strong>G2:G50</strong>.</li>
+<li>Menu <strong>Format &gt; Conditional &gt; Condition...</strong></li>
+<li>Condition 1: <strong>Cell value is</strong> → <strong>equal to</strong> → <code>&quot;No&quot;</code> (with the quotes).</li>
+<li>Apply Style: choose <strong>Bad</strong> (red), or <strong>New Style...</strong> → tab <strong>Background</strong> → red → OK.</li>
+<li><strong>OK</strong>. G4, G8 and G12 turn red (the three unpaid sales: 1200, 1250, 1750).</li>
+<li>Change G4 to <code>Yes</code>. The red goes away by itself. Change it back to <code>No</code>.</li>
+</ol>
+<p><strong>Excel:</strong> select G2:G50 → <strong>Home &gt; Conditional Formatting &gt; Highlight Cells Rules &gt; Equal To...</strong> → <code>No</code> → &quot;Light Red Fill with Dark Red Text&quot; → <strong>OK</strong>.</p>
+<p><strong>Google Sheets:</strong> select G2:G50 → <strong>Format &gt; Conditional formatting</strong> → Format cells if... <strong>Text is exactly</strong> → <code>No</code> → choose a red fill → <strong>Done</strong>.</p>
+<p>⟳</p>
+<p><strong>B2. Low stock</strong> (a new sheet <code>Store</code>):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Crop</td>
+<td>Kg in store</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Maize</td>
+<td>120</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Beans</td>
+<td>15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tomatoes</td>
+<td>8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cassava</td>
+<td>40</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Groundnuts</td>
+<td>25</td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>Select <strong>B2:B6</strong> → <strong>Format &gt; Conditional &gt; Condition...</strong> → <strong>Cell value is</strong> → <strong>less than</strong> → <code>20</code> → style <strong>Bad</strong> or orange → <strong>OK</strong>.</li>
+<li>Beans (15) and Tomatoes (8) are coloured. Change Beans to 30: the colour goes.<ul>
+<li>Excel: <strong>Highlight Cells Rules &gt; Less Than... &gt; 20</strong>. Sheets: <strong>Less than &gt; 20</strong>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>B3. A whole row in red (formula rule)</strong> (Sales):</p>
+<ol>
+<li>Select <strong>A2:G13</strong>.</li>
+<li><strong>Format &gt; Conditional &gt; Condition...</strong> → change <strong>Cell value is</strong> to <strong>Formula is</strong>.</li>
+<li>Type: <code>$G2=&quot;No&quot;</code> → style <strong>Bad</strong> → <strong>OK</strong>.</li>
+<li>The whole rows 4, 8 and 12 are now red.</li>
+<li>Why the <code>$</code> before G only? So every column looks at column <strong>G</strong>, but each row looks at its <strong>own</strong> row (Session 3: mixed reference).<ul>
+<li>Excel: <strong>Conditional Formatting &gt; New Rule &gt; Use a formula to determine which cells to format</strong> → <code>=$G2=&quot;No&quot;</code> → <strong>Format...</strong> → Fill red.</li>
+<li>Sheets: <strong>Format cells if... Custom formula is</strong> → <code>=$G2=&quot;No&quot;</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>B4. Members with no contributions</strong> (coop-ledger):</p>
+<ol>
+<li>On <strong>Members</strong>, click <strong>H1</strong> (F and G were used in Sessions 10 and 9), type <code>Total paid</code>. In <strong>H2</strong>: <code>=SUMIF(Contributions!$B$2:$B$100,A2,Contributions!$D$2:$D$100)</code> → fill down to H9.</li>
+<li>Results: M001 1500, M002 1500, M003 600, M004 1500, M005 400, M006 400, M007 600, <strong>M008 0</strong>.</li>
+<li>Select <strong>H2:H9</strong> → Conditional: <strong>Cell value is equal to 0</strong> → yellow → <strong>OK</strong>. Samuel Mensah (M008) is highlighted: the treasurer should visit him.</li>
+</ol>
+<p>⟳</p>
+<p><strong>C. Break the rules (10 min): why databases</strong></p>
+<ol>
+<li>On <strong>Sales</strong>, type <code>mahindi</code> in an empty cell far away, for example <strong>L1</strong>. Copy it (<strong>Ctrl+C</strong>).</li>
+<li>Click <strong>B15</strong> (which has the crop drop-down) and paste (<strong>Ctrl+V</strong>).</li>
+<li>It is accepted! <strong>Pasting goes around the rule</strong> (in Calc, Excel and Sheets).</li>
+<li><strong>Data &gt; Validity...</strong> on B15: the rule may even be gone, because the paste brought the other cell&#39;s (empty) rule.</li>
+<li>Calc can show the bad cells: <strong>Tools &gt; Detective &gt; Mark Invalid Data</strong> (circles). Excel: <strong>Data &gt; Data Validation (arrow) &gt; Circle Invalid Data</strong>.</li>
+<li>Anyone can also open Data &gt; Validity and delete the rule.</li>
+</ol>
+<p>Discuss:</p>
+<blockquote>
+<p>&quot;So the spreadsheet rule is a polite sign on the store door: &#39;Please put labels on sacks&#39;. It helps, but people can ignore it. In the next topic, the <strong>database</strong> is a store keeper who checks every sack, every time, from every person. In the database, rules are called <code>NOT NULL</code> (must be filled), <code>UNIQUE</code> (no two the same, like member numbers) and <code>CHECK</code> (for example: amount must be more than 0, method must be &#39;cash&#39; or &#39;mobile money&#39;).&quot;</p>
+</blockquote>
+<p>Delete B15 and L1 when you finish.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Form vs blank page:</strong></p>
+<blockquote>
+<p>&quot;If you give ten people a blank page and say &#39;write the crop&#39;, you get <code>maize</code>, <code>Maize</code>, <code>MAIZE</code>, <code>mahindi</code>, <code>maiz</code>. If you give them a form with three boxes to tick, you get only three answers. A <strong>drop-down list</strong> is the box to tick. It stops many mistakes before they happen.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In a spreadsheet this is called <strong>data validation</strong>: the cell checks what you type. Like the store keeper who refuses a sack with no label.&quot;</p>
+</blockquote>
+<p><strong>Colours:</strong></p>
+<blockquote>
+<p>&quot;<strong>Conditional formatting</strong> means: &#39;colour the cell <strong>if</strong> something is true&#39;. Like the treasurer who marks unpaid debts in red ink. The difference: the computer does it by itself, and removes the red when the debt is paid.&quot;</p>
+</blockquote>
+<p><strong>The weakness (say this at the end):</strong></p>
+<blockquote>
+<p>&quot;These rules are polite requests. Anyone can copy and paste over them, or switch them off. And if three people have three copies of the file, each copy has its own rules, or none. A <strong>database</strong> has strong rules: it refuses bad data every time, from everyone. That is the next topic.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Why use a drop-down list for Crop?&quot;</summary><div class="answer">So everyone writes the same words; it stops spelling mistakes.</div></details></li><li><details class="qa"><summary>&quot;Where is data validation in Calc? In Excel?&quot;</summary><div class="answer">Calc: Data &gt; Validity. Excel: Data &gt; Data Validation.</div></details></li><li><details class="qa"><summary>&quot;What rule for Kg?&quot;</summary><div class="answer">Whole number, between 1 and 1000.</div></details></li><li><details class="qa"><summary>&quot;Which sales turn red with the rule Paid = No?&quot;</summary><div class="answer">Rows 4, 8, 12 (1200 Town Trader, 1250 Rose&#39;s Shop, 1750 Town Trader).</div></details></li><li><details class="qa"><summary>&quot;Why <code>$G2</code> and not <code>G2</code> in the row rule?&quot;</summary><div class="answer">So every column checks column G of its own row.</div></details></li><li><details class="qa"><summary>&quot;Which member has 0 contributions?&quot;</summary><div class="answer">M008 Samuel Mensah.</div></details></li><li><details class="qa"><summary>&quot;Can someone get around a validation rule? How?&quot;</summary><div class="answer">Yes: paste over it, or delete the rule.</div></details></li><li><details class="qa"><summary>&quot;What are three database rules we will meet next?&quot;</summary><div class="answer">NOT NULL, UNIQUE, CHECK.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Design a paper form for your farm or group (for example, a milk delivery form) with tick boxes instead of free writing. Which fields can be tick boxes? Which must be written?</li>
+<li>On the computer: add a drop-down for <strong>Buyer</strong> (Hillside School, Rose&#39;s Shop, Town Trader) and a rule that <strong>Price per kg</strong> must be a number greater than 0.</li>
+<li>Practice exercises handout, <strong>Set K</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (or Excel / Google Sheets).</li>
+<li><code>market-sales.ods</code> (Sales and Prices sheets) and <code>coop-ledger.ods</code> (Members and Contributions).</li>
+<li><strong>Paper:</strong> a printed sales form with tick boxes (Maize / Beans / Tomatoes; Paid: Yes / No), a red and a green pen or highlighter.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>The form with boxes vs the blank page. Hands on starts: first drop-down.</td>
+</tr>
+<tr>
+<td>10-35 min</td>
+<td>Hands on A: drop-downs and number rules, error messages.</td>
+</tr>
+<tr>
+<td>35-60 min</td>
+<td>Hands on B: conditional formatting: simple rules and a formula rule.</td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Hands on C: break the rules: paste and delete. Why databases.</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Form vs blank page:</strong> half the group gets a blank paper &quot;Write the crop you sold&quot;. The other half gets a form with tick boxes. Collect and read aloud: how many different spellings on the blank pages? On the forms? (Only three.)</li>
+<li><strong>Red ink:</strong> give each group the 12 sale cards (or the printed sales table). With a red pen, they mark every &quot;Paid: No&quot; row. Then &quot;Rose&#39;s Shop paid today&quot;: they cross out the red on that row. Ask: &quot;On the computer, who removes the red?&quot; (The computer, by itself.)</li>
+<li><strong>Low stock:</strong> a store sheet on paper; colour any crop under 20 kg orange.</li>
+<li><strong>The weak rule:</strong> the trainer puts a sign &quot;Only Maize, Beans, Tomatoes&quot; on a box, then drops in a card that says &quot;mahindi&quot;. &quot;The sign did not stop me. A database is a person at the box who checks.&quot;</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>In Calc, list entries are typed <strong>one per line</strong> in the Entries box, without quotes. In the Condition box for conditional formatting, text needs quotes: <code>&quot;No&quot;</code>.</li>
+<li>Calc&#39;s sheet reference in Validity uses a dot: <code>$Prices.$A$2:$A$6</code>. Excel and Sheets use <code>!</code>. If Calc refuses, select the range with the mouse (the small button at the end of the box) instead of typing.</li>
+<li>Conditional formatting rules pile up if learners repeat steps. To clean: <strong>Format &gt; Conditional &gt; Manage...</strong> (Excel: <strong>Conditional Formatting &gt; Manage Rules</strong>).</li>
+<li>Colours alone do not help people who cannot see red/green well. Also use a word (<code>LATE</code>, <code>LOW</code>) in a column, as in Session 10&#39;s loan status.</li>
+<li><strong>Separators:</strong> if a formula rule is refused in Calc, try <code>;</code> instead of <code>,</code> (for formulas with more than one part). See <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>.</li>
+<li>The bridge to 04-databases is the main message. End with the store keeper picture: spreadsheet rule = sign on the door; database rule = store keeper who checks every sack.</li>
+<li><strong>Other-sheet addresses in Calc:</strong> this course writes them the Excel and Google Sheets way, <code>Prices!$A$2:$B$6</code>. LibreOffice Calc understands that only when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Formula syntax</strong> is set to <strong>Excel A1</strong> (done on every class laptop at setup, see the overview). With Calc&#39;s own setting (&quot;Calc A1&quot;) the same address is written <code>$Prices.$A$2:$B$6</code>, and typing <code>Prices!</code> gives <code>#NAME?</code>. Either way, the safest habit is to <strong>click</strong> the other sheet while typing the formula and let Calc write the address.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.12" href="../../spreadsheets/step-13/"><span>I can do this. Next: <b>Project: the co-op ledger</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-11/">Back to Live lists and pivot tables</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

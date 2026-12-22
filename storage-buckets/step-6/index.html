@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo in the bucket, key in the database · Storage Buckets</title>
+<meta name="description" content="Step 6 of Storage Buckets. Where photos and files live, and how to keep them safe.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../storage-buckets/">Storage Buckets</a></nav><h1>Photo in the bucket, key in the database</h1><p class="where">Step 6 of 7</p><ol class="squares"><li><a href="../../storage-buckets/step-1/" data-step="5.1" aria-label="Step 1: Where do files live?" title="Where do files live?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-2/" data-step="5.2" aria-label="Step 2: Buckets, objects and keys" title="Buckets, objects and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-3/" data-step="5.3" aria-label="Step 3: Run your own storage" title="Run your own storage"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-4/" data-step="5.4" aria-label="Step 4: Private, public and share links" title="Private, public and share links"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-5/" data-step="5.5" aria-label="Step 5: Copies and backups" title="Copies and backups"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-6/" data-step="5.6" aria-current="page" aria-label="Step 6: Photo in the bucket, key in the database" title="Photo in the bucket, key in the database"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-7/" data-step="5.7" aria-label="Step 7: Project and check" title="Project and check"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/5-03.jpg" width="1280" height="720" src="../../v/5-03-the-database-and-the-bucket-together.mp4" aria-label="The database and the bucket together"></video>
+<figcaption><strong>The database and the bucket together</strong><span>2:41 · <a href="../../v/5-03-the-database-and-the-bucket-together.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Add a <code>photos</code> table to <code>coop.db</code> with a <strong>foreign key</strong> to <code>members</code>. (SB6)</li>
+<li>Upload three photos for one member, and write each key into a row of <code>photos</code>. (SB6)</li>
+<li>Given any row, read the key and <strong>produce the right photo</strong> from the bucket. (SB6)</li>
+<li>Explain why the table keeps only the key, not the photo. (SB1)</li>
+<li>Say what goes wrong if only one of the two steps (upload, insert) happens. (SB6, SB7)</li>
+<li>Stronger learners: run a Python program that does the four steps (check member, make key, upload, insert), then shows the photos with a <code>JOIN</code> and share links. (SB6, SB5)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Driver changes at each ⟳.</p>
+<h3 id="add-the-photos-table-everyone-10-min">Add the <code>photos</code> table (everyone, 10 min)</h3>
+<ol>
+<li>Open <strong>DB Browser for SQLite</strong> → <strong>Open Database</strong> → <code>Documents/coop/coop.db</code>.</li>
+<li>Tab <strong>Execute SQL</strong>. Type and run (▶ or Ctrl + Return):<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS photos (
+    photo_id   INTEGER PRIMARY KEY,
+    member_no  TEXT NOT NULL REFERENCES members(member_no),
+    object_key TEXT NOT NULL UNIQUE,
+    taken_on   TEXT,
+    crop       TEXT,
+    note       TEXT
+);
+</code></pre>
+</li>
+<li>Click <strong>Write Changes</strong> (Ctrl + S).</li>
+</ol>
+<p>Explain each line using the database topic: <code>photo_id</code> = row number; <code>member_no</code> must be a real member (foreign key); <code>object_key</code> = the label, <code>UNIQUE</code> because two rows must never point to the same sack; no photo inside the table, only its key.</p>
+<p><strong>If <code>coop.db</code> is missing</strong> (learner missed the database topic): make it now in DB Browser (<strong>New Database</strong> → <code>Documents/coop/coop.db</code>) and run the starter script from the database handout <a href="../../databases/sheet/db-browser-step-by-step/">DB Browser step by step</a>, section 9. Then create <code>photos</code> as above.</p>
+<p>⟳</p>
+<h3 id="part-1-everyone-three-photos-three-rows-pick-a-row-25-min">Part 1 (everyone). Three photos, three rows, pick a row (25 min)</h3>
+<p>Each pair chooses <strong>one member</strong> (e.g. M004, Peter Phiri). We use M004 below.</p>
+<p><strong>1. Check the member (step 1).</strong> In <strong>Execute SQL</strong>:</p>
+<pre><code class="language-sql">SELECT member_no, full_name FROM members WHERE member_no = &#39;M004&#39;;
+</code></pre>
+<p>One row: <code>M004 | Peter Phiri</code>. No row? Choose a real member.</p>
+<p><strong>2. Write the three keys on paper (step 2)</strong> before you upload, using today&#39;s date and three crops, e.g.:</p>
+<pre><code>farmers/M004/2026-12-22-maize.jpg
+farmers/M004/2026-12-22-beans.jpg
+farmers/M004/2026-12-22-cassava.jpg
+</code></pre>
+<p>If a key is already in the bucket (look in <code>farmers/M004/</code> in the console), add <code>-2</code>.</p>
+<p><strong>3. Upload (step 3).</strong> In the console (<code>http://127.0.0.1:9001</code>): open <code>coop-photos</code> → <strong>Upload File/Folder</strong> → <strong>Current Prefix</strong> <code>farmers/M004/</code> → <strong>Select File</strong> → choose a photo → <strong>Start Upload</strong>. The file name must be the last part of your key, e.g. <code>2026-12-22-maize.jpg</code>. Rename the photo on the laptop first if needed (Computer Basics). Do this for all three photos. Then open <code>farmers</code> → <code>M004</code>, click each photo, and check that its <strong>Object Name</strong> matches your paper exactly.</p>
+<p><strong>4. Write the rows (step 4).</strong> In DB Browser → <strong>Execute SQL</strong>:</p>
+<pre><code class="language-sql">INSERT INTO photos (member_no, object_key, taken_on, crop, note) VALUES
+(&#39;M004&#39;, &#39;farmers/M004/2026-12-22-maize.jpg&#39;,   &#39;2026-12-22&#39;, &#39;maize&#39;,   &#39;leaves yellow&#39;),
+(&#39;M004&#39;, &#39;farmers/M004/2026-12-22-beans.jpg&#39;,   &#39;2026-12-22&#39;, &#39;beans&#39;,   &#39;&#39;),
+(&#39;M004&#39;, &#39;farmers/M004/2026-12-22-cassava.jpg&#39;, &#39;2026-12-22&#39;, &#39;cassava&#39;, &#39;&#39;);
+</code></pre>
+<p>Copy each key <strong>exactly</strong> from the console: one wrong letter and the row points to nothing. Click <strong>Write Changes</strong>. Then look:</p>
+<pre><code class="language-sql">SELECT photo_id, member_no, object_key, crop FROM photos;
+</code></pre>
+<p>On a fresh table this shows rows 1, 2 and 3.</p>
+<p><strong>5. Pick a row (the assessment game).</strong> Partner A turns the laptop away. Partner B picks a number card (1, 2 or 3) and says it. Partner A must <strong>produce that photo</strong>:</p>
+<ol>
+<li>In DB Browser run <code>SELECT object_key FROM photos WHERE photo_id = 2;</code> (with the number B picked).</li>
+<li>Read the key, e.g. <code>farmers/M004/2026-12-22-beans.jpg</code>.</li>
+<li>In the console open <code>coop-photos</code> → <code>farmers</code> → <code>M004</code> → click <code>2026-12-22-beans.jpg</code> → <strong>Download</strong> (or <strong>Generate URL</strong> under <strong>Temporary URL Expiration</strong>) → open it.</li>
+<li>B checks: is it the beans photo? Swap roles. Do three rounds.</li>
+</ol>
+<p>Say: &quot;The row didn&#39;t hold the photo. It held the <strong>label</strong>. The label led us to the sack.&quot;</p>
+<p>⟳</p>
+<h3 id="part-2-stronger-learners-the-same-four-steps-in-python">Part 2 (stronger learners). The same four steps in Python</h3>
+<p>The others do a second round of Part 1 with another member, then make a share link for one row with rclone: <code>rclone link --expire 1h coop:coop-photos/&lt;the key from the row&gt;</code> (Session 5, part D).</p>
+<h3 id="2a-install-boto3-without-internet-5-min">2A. Install boto3 without internet (5 min)</h3>
+<p><strong>Windows (PowerShell, in <code>Documents\storage-kit</code>):</strong></p>
+<pre><code class="language-powershell">py -m pip install --no-index --find-links wheels boto3
+</code></pre>
+<p><strong>Linux (terminal, in <code>~/Documents/storage-kit</code>):</strong> newer Ubuntu refuses to install into the system Python, so make a small private Python first (a &quot;virtual environment&quot;):</p>
+<pre><code class="language-bash">python3 -m venv ~/coop-venv
+~/coop-venv/bin/pip install --no-index --find-links wheels boto3
+</code></pre>
+<p>On Linux, run the programs below with <code>~/coop-venv/bin/python</code> instead of <code>python</code>.</p>
+<p>Test: <code>py -c &quot;import boto3; print(boto3.__version__)&quot;</code> (Linux: <code>~/coop-venv/bin/python -c &quot;...&quot;</code>). It prints a version number.</p>
+<h3 id="2b-close-the-database-first-1-min">2B. Close the database first (1 min)</h3>
+<p>The <code>photos</code> table is already made (above). In DB Browser click <strong>Write Changes</strong>, then <strong>File → Close Database</strong>, so Python can write to it. (SQLite lets only one writer at a time.)</p>
+<h3 id="2c-the-program-save_photopy-read-together-then-run">2C. The program <code>save_photo.py</code> (read together, then run)</h3>
+<p>Copy from <code>storage-kit/python/</code> into <code>Documents/coop/</code>. Here is the full text:</p>
+<pre><code class="language-python"># save_photo.py - Tumaini Farmers Cooperative
+# Puts one crop photo in the bucket, then writes its key in the register (SQLite).
+import os
+import mimetypes
+import sqlite3
+import datetime
+
+import boto3
+from botocore.config import Config
+from botocore.exceptions import ClientError
+
+# ---- settings (change these) ----
+ENDPOINT = &quot;http://127.0.0.1:9000&quot;           # the storage server (S3 API port)
+ACCESS_KEY = &quot;rustfsadmin&quot;                    # classroom only
+SECRET_KEY = &quot;rustfsadmin&quot;                    # classroom only
+BUCKET = &quot;coop-photos&quot;
+DB_FILE = os.path.join(os.path.expanduser(&quot;~&quot;), &quot;Documents&quot;, &quot;coop&quot;, &quot;coop.db&quot;)
+
+
+def make_key(member_no, taken_on, crop, ext=&quot;jpg&quot;):
+    &quot;&quot;&quot;Build the label for the sack: farmers/M004/2026-12-22-maize.jpg&quot;&quot;&quot;
+    member_no = member_no.strip().upper()
+    crop = crop.strip().lower().replace(&quot; &quot;, &quot;-&quot;)
+    ext = ext.strip().lower().lstrip(&quot;.&quot;)
+    return f&quot;farmers/{member_no}/{taken_on}-{crop}.{ext}&quot;
+
+
+def connect_storage():
+    return boto3.client(
+        &quot;s3&quot;,
+        endpoint_url=ENDPOINT,
+        aws_access_key_id=ACCESS_KEY,
+        aws_secret_access_key=SECRET_KEY,
+        region_name=&quot;us-east-1&quot;,
+        config=Config(
+            signature_version=&quot;s3v4&quot;,
+            s3={&quot;addressing_style&quot;: &quot;path&quot;},
+            request_checksum_calculation=&quot;when_required&quot;,
+            response_checksum_validation=&quot;when_required&quot;,
+        ),
+    )
+
+
+def key_exists(s3, key):
+    try:
+        s3.head_object(Bucket=BUCKET, Key=key)
+        return True
+    except ClientError:
+        return False
+
+
+def save_photo(s3, db, photo_path, member_no, crop, note=&quot;&quot;):
+    member_no = member_no.strip().upper()
+    crop = crop.strip().lower()                       # &quot;Maize &quot; -&gt; &quot;maize&quot;
+    taken_on = datetime.date.today().isoformat()      # e.g. 2026-12-22
+
+    # 1. Is this a real member? Ask the register first.
+    row = db.execute(&quot;SELECT full_name FROM members WHERE member_no = ?&quot;,
+                     (member_no,)).fetchone()
+    if row is None:
+        print(&quot;No member&quot;, member_no, &quot;- nothing saved.&quot;)
+        return None
+
+    # 2. Make the label (key). Never pour over an old sack.
+    ext = os.path.splitext(photo_path)[1] or &quot;.jpg&quot;
+    key = make_key(member_no, taken_on, crop, ext)
+    if key_exists(s3, key):
+        print(&quot;Key already used:&quot;, key, &quot;- add a note or a number, e.g. maize-2&quot;)
+        return None
+
+    # 3. Put the sack in the store room (upload the file).
+    content_type = mimetypes.guess_type(photo_path)[0] or &quot;application/octet-stream&quot;
+    s3.upload_file(photo_path, BUCKET, key,
+                   ExtraArgs={&quot;ContentType&quot;: content_type,
+                              &quot;Metadata&quot;: {&quot;member&quot;: member_no, &quot;crop&quot;: crop}})
+
+    # 4. Write the label in the register (insert a row).
+    db.execute(&quot;INSERT INTO photos (member_no, object_key, taken_on, crop, note) &quot;
+               &quot;VALUES (?, ?, ?, ?, ?)&quot;, (member_no, key, taken_on, crop, note))
+    db.commit()
+    print(&quot;Saved for&quot;, row[0], &quot;-&gt;&quot;, key)
+    return key
+
+
+def share_link(s3, key, seconds=3600):
+    &quot;&quot;&quot;A gate pass that expires: anyone with the link can see the photo until it expires.&quot;&quot;&quot;
+    return s3.generate_presigned_url(&quot;get_object&quot;,
+                                     Params={&quot;Bucket&quot;: BUCKET, &quot;Key&quot;: key},
+                                     ExpiresIn=seconds)
+
+
+if __name__ == &quot;__main__&quot;:
+    db = sqlite3.connect(DB_FILE)
+    db.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+    s3 = connect_storage()
+    photo = input(&quot;Photo file (e.g. maize.jpg): &quot;).strip()
+    member = input(&quot;Member number (e.g. M004): &quot;).strip()
+    crop = input(&quot;Crop (e.g. maize): &quot;).strip()
+    note = input(&quot;Note (optional): &quot;).strip()
+    key = save_photo(s3, db, photo, member, crop, note)
+    if key:
+        print(&quot;Share link (1 hour):&quot;)
+        print(share_link(s3, key))
+    db.close()
+</code></pre>
+<p><strong>Read it aloud together (10 min).</strong> Point to:</p>
+<ul>
+<li><strong>Settings at the top:</strong> the store&#39;s address (door 9000), the keys, the bucket name, the database file. A real program reads the keys from a safe place, not from the code. Classroom only!</li>
+<li><strong><code>make_key</code>:</strong> our key rules from Session 2, done by the computer: <code>.strip()</code> removes spaces, <code>.upper()</code> makes <code>m004</code> into <code>M004</code>, <code>.lower()</code> makes <code>Maize</code> into <code>maize</code>. (Same idea as cleaning <code>John</code>/<code>JOHN</code>/<code>john </code> in Computer Basics.)</li>
+<li><strong>The <code>Config</code> lines:</strong> they make boto3 (written for Amazon) talk politely to other S3 servers like RustFS: use the modern signature (<code>s3v4</code>), use the address style <code>http://server/bucket/key</code> (RustFS 1.1.0 expects this style unless it is set up otherwise), and don&#39;t add extra checks some servers don&#39;t understand. Copy them; don&#39;t worry about the details.</li>
+<li><strong>The <code>?</code> in SQL:</strong> Python fills them in safely. Never glue user typing into SQL text yourself.</li>
+<li><strong>The 4 numbered steps:</strong> the same 4 jobs as the role play.</li>
+</ul>
+<p>⟳</p>
+<h3 id="2d-run-it-15-min">2D. Run it (15 min)</h3>
+<ol>
+<li>Make sure RustFS is running and <code>coop-photos</code> exists.</li>
+<li>In PowerShell, in <code>Documents\coop</code>, copy a photo here, then run:<pre><code class="language-powershell">copy ..\storage-kit\photos\2027-01-03-beans.jpg beans.jpg
+py save_photo.py
+</code></pre>
+(Linux: <code>cp ../storage-kit/photos/2027-01-03-beans.jpg beans.jpg</code> then <code>~/coop-venv/bin/python save_photo.py</code>.)</li>
+<li>Answer the four questions: <code>beans.jpg</code>, <code>m002</code>, <code>Beans</code>, and press <strong>Enter</strong> for no note. The screen shows:<pre><code>Photo file (e.g. maize.jpg): beans.jpg
+Member number (e.g. M004): m002
+Crop (e.g. maize): Beans
+Note (optional):
+Saved for John Banda -&gt; farmers/M002/2026-12-22-beans.jpg
+Share link (1 hour):
+http://127.0.0.1:9000/coop-photos/farmers/M002/2026-12-22-beans.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=...
+</code></pre>
+(Your date will be today&#39;s date. The end of the link is different every time.) Notice: <code>m002</code> became <code>M002</code> and <code>Beans</code> became <code>beans</code>, by the program.</li>
+<li><strong>Check the store:</strong> in the console (<code>http://127.0.0.1:9001</code>), open <code>coop-photos</code> → <code>farmers</code> → <code>M002</code>. The photo is there. Click it → <strong>Metadata</strong> tab: you see the tags the program added, <code>member</code> and <code>crop</code>.</li>
+<li><strong>Check the register:</strong> open <code>coop.db</code> in DB Browser → <strong>Browse Data</strong> → table <code>photos</code>. One new row with the same key. Close the database again before the next run.</li>
+<li><strong>Try the checks:</strong><ul>
+<li>Run again with the same answers → <code>Key already used: farmers/M002/2026-12-22-beans.jpg - add a note or a number, e.g. maize-2</code>. Nothing was poured over. (To save a second beans photo today, type the crop as <code>beans-2</code>.)</li>
+<li>Run with member <code>M999</code> → <code>No member M999 - nothing saved.</code></li>
+<li>Run with member <code>M004</code> and crop <code>sweet potato</code> → <code>Saved for Peter Phiri -&gt; farmers/M004/2026-12-22-sweet-potato.jpg</code>.</li>
+<li>If you did Part 1 today with M004 maize, then M004 + maize gives <code>Key already used</code>, because that key is already in the bucket. Good: the program checked first.</li>
+</ul>
+</li>
+<li>Each learner saves one photo for a different member (M001-M008).</li>
+</ol>
+<p>⟳</p>
+<h3 id="2e-the-app-side-show_photospy-10-min">2E. The &quot;app&quot; side: <code>show_photos.py</code> (10 min)</h3>
+<pre><code class="language-python"># show_photos.py - the &quot;app&quot;: look up a member&#39;s photos in the register,
+# then make a short share link for each one from the store room.
+import os
+import sqlite3
+from save_photo import connect_storage, share_link, DB_FILE
+
+member = input(&quot;Member number (e.g. M004): &quot;).strip().upper()
+
+db = sqlite3.connect(DB_FILE)
+rows = db.execute(
+    &quot;SELECT m.full_name, p.taken_on, p.crop, p.object_key &quot;
+    &quot;FROM photos AS p JOIN members AS m ON m.member_no = p.member_no &quot;
+    &quot;WHERE p.member_no = ? ORDER BY p.taken_on&quot;,
+    (member,)).fetchall()
+db.close()
+
+if not rows:
+    print(&quot;No photos for&quot;, member)
+else:
+    s3 = connect_storage()
+    for full_name, taken_on, crop, key in rows:
+        print(full_name, taken_on, crop)
+        print(&quot;   &quot;, share_link(s3, key, 600))   # link works for 10 minutes
+</code></pre>
+<ol>
+<li>Run <code>py show_photos.py</code> (Linux: <code>~/coop-venv/bin/python show_photos.py</code>), answer <code>m004</code>. For each of Peter&#39;s rows it prints a line and a link, e.g.:<pre><code>Member number (e.g. M004): m004
+Peter Phiri 2026-12-22 sweet potato
+    http://127.0.0.1:9000/coop-photos/farmers/M004/2026-12-22-sweet-potato.jpg?X-Amz-Algorithm=...
+</code></pre>
+A member with no rows gives <code>No photos for M008</code>.</li>
+<li>Copy one link into the browser: Peter&#39;s photo opens. These links contain <code>X-Amz-Expires=600</code>: they work for 10 minutes.</li>
+<li>Say what happened: <strong>ask the database</strong> (JOIN members and photos) → <strong>get the key</strong> → <strong>make a gate pass</strong> for the store → the browser fetches the file from the bucket. Draw it on the board with arrows.</li>
+</ol>
+<p>Same question in DB Browser (Execute SQL), to show it&#39;s normal SQL:</p>
+<pre><code class="language-sql">SELECT m.full_name, m.village, p.taken_on, p.crop, p.object_key
+FROM photos AS p
+JOIN members AS m ON m.member_no = p.member_no
+ORDER BY m.member_no, p.taken_on;
+</code></pre>
+<p>⟳</p>
+<h3 id="what-if-it-breaks-halfway-everyone-10-min-discussion">What if it breaks halfway? (everyone, 10 min, discussion)</h3>
+<p>Ask the groups, and write the answers on the board:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>What went wrong</th>
+<th>Result</th>
+<th>Name</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Upload worked, then the laptop died before the insert</td>
+<td>A sack in the store with no line in the register</td>
+<td><strong>orphan object</strong></td>
+<td>A monthly check: list keys with rclone (<code>rclone lsf -R coop:coop-photos</code>) and compare with <code>SELECT object_key FROM photos</code></td>
+</tr>
+<tr>
+<td>Somebody deleted the photo in the console</td>
+<td>A line in the register pointing to an empty spot</td>
+<td><strong>broken link</strong></td>
+<td>Never delete in the console without also updating the register; keep versioning on and backups</td>
+</tr>
+<tr>
+<td>Two people saved the same key</td>
+<td>The second would pour over the first</td>
+<td>(prevented)</td>
+<td><code>key_exists</code> check + <code>UNIQUE</code> in the table</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;The register and the store must agree. Real apps add extra checks, but the idea is the same: <strong>every sack has a line, and every line has a sack</strong>.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><blockquote>
+<p>&quot;Remember the role play in Session 1: the <strong>farmer</strong> brings the photo, the <strong>store keeper</strong> labels the sack and stores it, the <strong>clerk</strong> writes the line in the register, the <strong>app</strong> asks to see the photos. Today you do all the jobs on the laptop: the console is the store keeper, DB Browser is the clerk&#39;s register.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;There are always four steps, in this order:</p>
+<ol>
+<li>Ask the register: is M004 a real member?</li>
+<li>Make the label: <code>farmers/M004/2026-12-22-maize.jpg</code>, and check that label isn&#39;t used yet.</li>
+<li>Put the sack in the store: upload.</li>
+<li>Write the line in the register: insert a row with the key.&quot;</li>
+</ol>
+</blockquote>
+<blockquote>
+<p>&quot;Why check the member first? It&#39;s the same rule as the foreign key: no contribution, and no photo, for a member who doesn&#39;t exist.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;And to <strong>show</strong> a photo, we go backwards: find the row, read the key, open the object with that exact key.&quot;</p>
+</blockquote>
+<p><strong>For the Python group:</strong></p>
+<blockquote>
+<p>&quot;Python can do all four jobs in a few seconds. A real app works like this.&quot;</p>
+</blockquote>
+<p><strong>How phone apps do it (end of session):</strong></p>
+<blockquote>
+<p>&quot;Next you&#39;ll build phone apps in App Inventor. A phone app should <strong>not</strong> carry the store keeper&#39;s keys: anyone could take the phone apart and find them. Instead the phone sends the photo to a small <strong>web service</strong> (a program on a server, like our Python program). The service checks, uploads to the bucket and writes the row. When the app wants to show the photo, the service gives it a <strong>share link</strong> that expires. You&#39;ll learn how web services work in the internet and websites topics.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What does the <code>photos</code> table keep, and what does it NOT keep?&quot;</summary><div class="answer">Member, date, crop, note and the <strong>key</strong>; not the photo itself.</div></details></li><li><details class="qa"><summary>&quot;Why is <code>object_key</code> UNIQUE?&quot;</summary><div class="answer">Two rows must never point to the same object.</div></details></li><li><details class="qa"><summary>&quot;Why does the program check the member first?&quot;</summary><div class="answer">Like a foreign key: no photo for a member who doesn&#39;t exist.</div></details></li><li><details class="qa"><summary>&quot;What is an orphan object?&quot;</summary><div class="answer">A file in the bucket with no row in the database.</div></details></li><li><details class="qa"><summary>&quot;Should a phone app hold the bucket&#39;s secret key?&quot;</summary><div class="answer">No. It asks a web service, which checks and gives back a short share link.</div></details></li><li><details class="qa"><summary>Practical (everyone): &quot;Here is row 2 of <code>photos</code>. Show me that photo.&quot;</summary><div class="answer">Reads <code>object_key</code> from the row, opens exactly that object in the console (or makes a link with rclone), and the right photo appears.</div></details></li><li><details class="qa"><summary>Practical (Python group): &quot;Save a groundnuts photo for M008 and show it with <code>show_photos.py</code>.&quot;</summary><div class="answer">Row with key <code>farmers/M008/&lt;today&gt;-groundnuts.jpg</code>; the link opens the photo.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Change <code>show_photos.py</code> so it also prints the <code>note</code>. (Add <code>p.note</code> to the SELECT and to the <code>for</code> line.)</li>
+<li>Stronger learners: change <code>make_key</code> so voice notes go to <code>voice-notes/&lt;member&gt;/...</code> when the file ends in <code>.m4a</code>. (Hint: <code>if ext == &quot;m4a&quot;:</code>.)</li>
+<li>On paper: draw the flow from phone to bucket to register to app, with arrows and the words key, bucket, row, share link.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with: RustFS running (Session 3), the bucket <code>coop-photos</code>, DB Browser for SQLite, <code>coop.db</code> in <code>Documents/coop/</code> (from the database topic)</li>
+<li>Sample photos in <code>storage-kit/photos/</code></li>
+<li>&quot;Pick a row&quot; cards: small slips with the numbers 1, 2 and 3 (one set per pair)</li>
+<li>For Part 2 only: Python 3, <code>storage-kit/wheels/</code> (boto3 and the packages it needs, downloaded by the trainer on an online computer with <code>pip download boto3 -d wheels</code>, same Python version and system as the class laptops), and <code>storage-kit/python/save_photo.py</code> and <code>show_photos.py</code> (full text below; the trainer types them in once and copies them by USB)</li>
+<li>Paper: box, envelopes, register sheet (fallback)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td><strong>Hands on:</strong> start RustFS; log in to the console. Python group: install boto3 from the USB folder.</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Everyone: add the <code>photos</code> table in DB Browser.</td>
+</tr>
+<tr>
+<td>20-45 min</td>
+<td><strong>Part 1 (everyone):</strong> three photos for one member → bucket; three rows in <code>photos</code>; the &quot;pick a row&quot; game in pairs.</td>
+</tr>
+<tr>
+<td>45-70 min</td>
+<td><strong>Part 2 (stronger learners):</strong> read and run <code>save_photo.py</code> and <code>show_photos.py</code>. The others: a second round of Part 1 with another member, then make a share link from a row with rclone (Session 5).</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Everyone: what if it breaks halfway? Orphans and broken links. How a phone app does this.</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check and homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><p>Do the Session 1 role play again, but <strong>strictly in the 4 steps</strong>, with a learner as &quot;Python&quot; who reads each step from a card:</p>
+<ol>
+<li>Card 1: &quot;Find the member in the register. Not found? Stop.&quot;</li>
+<li>Card 2: &quot;Write the key <code>farmers/&lt;member&gt;/&lt;date&gt;-&lt;crop&gt;.jpg</code>. Already in the box? Stop.&quot;</li>
+<li>Card 3: &quot;Put the envelope in the box.&quot;</li>
+<li>Card 4: &quot;Write a register line with the key.&quot;</li>
+</ol>
+<p>Then play the &quot;app&quot;: ask for M004&#39;s photos → read the keys from the register → the store keeper gives a gate pass for each.
+Break it on purpose: do card 3 and &quot;fall asleep&quot; before card 4. Who finds the orphan envelope?</p>
+<h3>Trainer tips</h3><ul>
+<li><code>pip download boto3 -d wheels</code> gives 7 files (boto3, botocore, jmespath, python-dateutil, s3transfer, tzdata, urllib3 when checked in December 2026). They are all &quot;pure Python&quot; (<code>py3-none-any</code>), so the same folder works on Windows and Linux. If the install still fails, the laptop&#39;s Python is probably too old for the newest boto3: install a current Python 3, or download on a computer with the same Python version.</li>
+<li>&quot;database is locked&quot; = DB Browser still has the file open with unsaved changes. Write Changes or close it.</li>
+<li><code>taken_on</code> uses <strong>today&#39;s</strong> date, not the date the photo was taken. Good enough for class. Real apps read the date from the photo or ask the user.</li>
+<li>The <code>minio</code> Python package also exists; we use <code>boto3</code> because it works with every S3 server and cloud. The code is the same idea in both.</li>
+<li>If uploads fail with an error about checksums or &quot;XAmzContentSHA256Mismatch&quot;, check the <code>Config(...)</code> lines are there exactly.</li>
+<li>Part 1 is the assessment task. Every learner must be able to do it by hand. Python is a bonus.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="5.6" href="../../storage-buckets/step-7/"><span>I can do this. Next: <b>Project and check</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../storage-buckets/step-5/">Back to Copies and backups</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

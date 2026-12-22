@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livestock register, part 1 · Apps</title>
+<meta name="description" content="Step 4 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Livestock register, part 1</h1><p class="where">Step 4 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-current="page" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/6-05.jpg" width="1280" height="720" src="../../v/6-05-records-app.mp4" aria-label="Records app"></video>
+<figcaption><strong>Records app</strong><span>2:39 · <a href="../../v/6-05-records-app.mp4" download>Download, 3.5 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Build a screen from their paper prototype (AP2, AP3).</li>
+<li>Use a <strong>Spinner</strong> (drop-down choice), <strong>TextBox</strong>, <strong>Button</strong> and <strong>ListView</strong> (AP3).</li>
+<li>Use a <strong>variable</strong> that holds a <strong>list</strong> (like the herd book that holds many lines) (AP5).</li>
+<li>Add a record to the list and show the list on the screen (AP5).</li>
+<li>Show a pop-up message with <strong>Notifier</strong> if a box is empty (AP3).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity</h3><h3 id="part-a-designer-1540-min">Part A: Designer (15–40 min)</h3>
+<ol>
+<li><strong>Projects → Start new project.</strong> Name: <code>LivestockRegister</code>.</li>
+<li>Select <strong>Screen1</strong>. In Properties set <strong>Title</strong> to <code>My Herd Book</code>.</li>
+<li>Add these from <strong>Palette → User Interface</strong>, top to bottom, and rename them:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>New name</th>
+<th>Properties to set</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label</td>
+<td><code>LabelTitle</code></td>
+<td>Text: <code>Add an animal</code> · FontSize: 22</td>
+</tr>
+<tr>
+<td>Spinner</td>
+<td><code>SpinnerType</code></td>
+<td>ElementsFromString: <code>Goat,Cow,Sheep,Chicken,Pig</code></td>
+</tr>
+<tr>
+<td>TextBox</td>
+<td><code>TextBoxTag</code></td>
+<td>Hint: <code>Tag number or name</code> · Text: (empty)</td>
+</tr>
+<tr>
+<td>TextBox</td>
+<td><code>TextBoxAge</code></td>
+<td>Hint: <code>Age in years</code> · <strong>NumbersOnly</strong>: ticked</td>
+</tr>
+<tr>
+<td>Button</td>
+<td><code>ButtonAdd</code></td>
+<td>Text: <code>ADD</code> · FontSize: 20 · Width: Fill parent · BackgroundColor: Green</td>
+</tr>
+<tr>
+<td>Label</td>
+<td><code>LabelCount</code></td>
+<td>Text: <code>Animals: 0</code></td>
+</tr>
+<tr>
+<td>ListView</td>
+<td><code>ListViewAnimals</code></td>
+<td>Height: Fill parent</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li>From <strong>Palette → User Interface</strong>, drag a <strong>Notifier</strong> (it goes below the phone as non-visible).</li>
+<li>Connect the phone (<strong>Connect → AI Companion</strong>). Tap the Spinner: you should see the 5 animal types.</li>
+</ol>
+<blockquote>
+<p>&quot;The Spinner is like a closed hand with choices inside. Tap it, it opens, you pick one. Fewer mistakes than typing: nobody will type <em>Goaat</em>.&quot;</p>
+</blockquote>
+<h3 id="part-b-blocks-4070-min">Part B: Blocks (40–70 min)</h3>
+<p><strong>Step 1: Make the tin (the variable).</strong></p>
+<p>From <strong>Built-in → Variables</strong>, drag <strong><code>initialize global name to</code></strong>. Click <code>name</code> and type <code>animals</code>. From <strong>Built-in → Lists</strong>, plug <strong><code>create empty list</code></strong> into it.</p>
+<pre><code>initialize global animals to  create empty list
+</code></pre>
+<p><strong>Step 2: When ADD is pressed.</strong></p>
+<pre><code>when ButtonAdd.Click
+do  if  is empty  TextBoxTag.Text
+    then  call Notifier1.ShowAlert  notice &quot;Please type the tag or name&quot;
+    else  add items to list  list  get global animals
+                             item  join  SpinnerType.Selection
+                                         &quot; | &quot;
+                                         TextBoxTag.Text
+                                         &quot; | age &quot;
+                                         TextBoxAge.Text
+          set ListViewAnimals.Elements to  get global animals
+          set LabelCount.Text to  join &quot;Animals: &quot;  length of list  list get global animals
+          set TextBoxTag.Text to &quot;&quot;
+          set TextBoxAge.Text to &quot;&quot;
+</code></pre>
+<p>Where to find the blocks:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Drawer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>when ButtonAdd.Click</code></td>
+<td>ButtonAdd</td>
+</tr>
+<tr>
+<td><code>if then else</code></td>
+<td>Built-in → Control (click the blue gear to add <code>else</code>)</td>
+</tr>
+<tr>
+<td><code>is empty</code></td>
+<td>Built-in → Text</td>
+</tr>
+<tr>
+<td><code>call Notifier1.ShowAlert</code></td>
+<td>Notifier1</td>
+</tr>
+<tr>
+<td><code>add items to list</code></td>
+<td>Built-in → Lists</td>
+</tr>
+<tr>
+<td><code>get global animals</code></td>
+<td>Built-in → Variables (<code>get</code>, then choose <code>global animals</code>), or hover over the name in the <code>initialize</code> block</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>Built-in → Text. Click its blue gear and drag more <code>string</code> slots in, to get 5 slots</td>
+</tr>
+<tr>
+<td><code>SpinnerType.Selection</code></td>
+<td>SpinnerType</td>
+</tr>
+<tr>
+<td><code>set ListViewAnimals.Elements to</code></td>
+<td>ListViewAnimals</td>
+</tr>
+<tr>
+<td><code>length of list</code></td>
+<td>Built-in → Lists</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;</code> (empty text)</td>
+<td>Built-in → Text</td>
+</tr>
+</tbody></table>
+</div><p><strong>Step 3: Test on the phone.</strong></p>
+<ol>
+<li>Press ADD with an empty tag. You should see the alert.</li>
+<li>Choose Goat, type <code>12</code>, age <code>2</code>, press ADD. The list shows <code>Goat | 12 | age 2</code>. The count says <code>Animals: 1</code>.</li>
+<li>Add 3 more animals.</li>
+</ol>
+<h3 id="part-c-the-surprise-7080-min">Part C: The surprise (70–80 min)</h3>
+<p>On the laptop, click <strong>Connect → Reset Connection</strong>, then connect the phone again. (This restarts the app, like closing and opening it.)</p>
+<blockquote>
+<p>&quot;Where are our goats? Gone! The tin was only in the phone&#39;s short memory, like writing on your hand with water. When the app closes, it dries. Next session we learn to write in <strong>ink</strong>: we will save the herd book so it stays. That is called <strong>TinyDB</strong>.&quot;</p>
+</blockquote>
+<p>Export: <strong>Projects → Export selected project (.aia) to my computer.</strong></p>
+<h3>Crop price variant</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Livestock app</th>
+<th>Crop price app</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SpinnerType</code>: <code>Goat,Cow,Sheep,Chicken,Pig</code></td>
+<td><code>SpinnerCrop</code>: <code>Maize,Beans,Tomatoes,Onions,Cassava</code> (use local crops)</td>
+</tr>
+<tr>
+<td><code>TextBoxTag</code> (tag or name)</td>
+<td><code>TextBoxMarket</code> (market name)</td>
+</tr>
+<tr>
+<td><code>TextBoxAge</code> (NumbersOnly)</td>
+<td><code>TextBoxPrice</code> (NumbersOnly), price per unit (kg, bag, basket)</td>
+</tr>
+<tr>
+<td>global <code>animals</code></td>
+<td>global <code>prices</code></td>
+</tr>
+<tr>
+<td>item: `Goat</td>
+<td>12</td>
+</tr>
+</tbody></table>
+</div></section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong></p>
+<blockquote>
+<p>&quot;Who keeps goats, cows or chickens? How do you remember which goat is which? Some farmers have a <strong>herd book</strong>: one line for each animal. <em>Goat, tag 12, brown, 2 years.</em> Each line is one <strong>record</strong>. All the lines together are a <strong>list</strong>.&quot;</p>
+</blockquote>
+<p>Draw a page of the herd book on the board:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Tag / name</th>
+<th>Age (years)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Goat</td>
+<td>12</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Cow</td>
+<td>Bella</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Goat</td>
+<td>13</td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Today we build this herd book inside the phone. The page with many lines is called a <strong>list</strong>. The name we give to the page is a <strong>variable</strong>. A variable is like a labelled tin: the label says <em>animals</em>, and inside are all the lines.&quot;</p>
+</blockquote>
+<p><strong>Quick repeat (10–15 min).</strong> Ask: <em>&quot;Designer is the…?&quot;</em> (shop front) <em>&quot;Blocks is the…?&quot;</em> (shopkeeper) <em>&quot;Every app is made of when… do…&quot;</em></p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a list?</summary><div class="answer">Many items kept together, like the lines in a herd book.</div></details></li><li><details class="qa"><summary>What is a variable?</summary><div class="answer">A named place (a labelled tin) that keeps a value or a list.</div></details></li><li><details class="qa"><summary>Why use a Spinner for the animal type instead of a TextBox?</summary><div class="answer">Users choose instead of typing: faster, no spelling mistakes, works for people who read little.</div></details></li><li><details class="qa"><summary>Why did the animals disappear when the app restarted?</summary><div class="answer">The list was only in memory. It was not saved.</div></details></li><li><details class="qa"><summary>Practical: add &quot;Donkey&quot; to the Spinner choices and test it.</summary><div class="answer">Learner edits ElementsFromString to <code>Goat,Cow,Sheep,Chicken,Pig,Donkey</code>.</div></details></li></ol><p>Tick <strong>A4</strong> (AP3, first half of AP5) for learners who added an animal and saw it in the list.</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>Write your real animals (or your family&#39;s) as a herd book on paper: type, tag/name, age.</li>
+<li>Think: what else should the register keep? (vaccination date? colour? male/female?) Add one more box to your paper prototype.</li>
+<li>Crop groups: ask the price of 3 crops at the market this week and write them down.</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, phones with Companion, internet, same Wi-Fi</li>
+<li>Group&#39;s paper prototype from Session 2</li>
+<li>Handout: <code>../handouts/app-inventor-quick-guide.md</code></li>
+<li>Trainer: finished <code>LivestockRegister_part1.aia</code> as backup / starter</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: the herd book</td>
+</tr>
+<tr>
+<td>10–15 min</td>
+<td>Quick repeat: Designer vs Blocks, when…do…</td>
+</tr>
+<tr>
+<td>15–40 min</td>
+<td>Designer: build the register screen</td>
+</tr>
+<tr>
+<td>40–70 min</td>
+<td>Blocks: add an animal to the list</td>
+</tr>
+<tr>
+<td>70–80 min</td>
+<td>The surprise: close the app, the animals are gone!</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding, export .aia, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><ul>
+<li><strong>Herd book game.</strong> One learner is the <strong>list variable</strong> and holds a blank paper titled <em>animals</em>. Others are &quot;users&quot; who call out an animal: <em>&quot;Goat, tag 12, age 2.&quot;</em> The <strong>ADD button</strong> learner checks: is the tag empty? If yes, says &quot;Please type the tag&quot; (the Notifier). If not, tells the list learner to write one line. The <strong>LabelCount</strong> learner counts the lines and says the total.</li>
+<li>Then the trainer &quot;closes the app&quot;: takes the paper away. <em>&quot;Gone!&quot;</em> Discuss how to keep it (put it in a safe drawer = TinyDB).</li>
+<li>Write the blocks on coloured cards and put them in order.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The long <code>join</code> block is where most groups struggle. Build it once on the projector, slowly, while everyone watches. Then let them build.</li>
+<li>If <code>get global animals</code> will not appear, check the variable block is named exactly <code>animals</code> and is <strong>outside</strong> any event block.</li>
+<li>If the list shows nothing, check <code>set ListViewAnimals.Elements to</code> is inside the <code>else</code>.</li>
+<li>A ListView with Height <em>Fill parent</em> scrolls by itself when the list is long.</li>
+<li>Fast groups: add a <strong>Spinner</strong> for Male/Female, or show the newest animal first (see Lists → <code>insert list item</code> at index 1 instead of <code>add items to list</code>).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.4" href="../../apps/step-5/"><span>I can do this. Next: <b>Livestock register: keep the data</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-3/">Back to Your first app</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

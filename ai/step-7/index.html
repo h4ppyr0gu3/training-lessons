@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good and bad examples · AI and Algorithms</title>
+<meta name="description" content="Step 7 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Good and bad examples</h1><p class="where">Step 7 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-current="page" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-05.jpg" width="1280" height="720" src="../../v/10-05-good-examples-bad-examples.mp4" aria-label="Good examples, bad examples"></video>
+<figcaption><strong>Good examples, bad examples</strong><span>2:39 · <a href="../../v/10-05-good-examples-bad-examples.mp4" download>Download, 3.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain &quot;garbage in, garbage out&quot; with a farm example.</li>
+<li>Show a model that fails because of <strong>one-sided data</strong> (only sunshine, only one background, only one kind of leaf).</li>
+<li>Fix the model by adding <strong>varied</strong> examples, and measure that it got better.</li>
+<li>Explain <strong>bias</strong> in simple words and give one example where it is unfair to people.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: Break it (25 min)</h3><ol>
+<li>Start a new Image Project. Classes: <strong>Healthy</strong>, <strong>Sick</strong>.</li>
+<li>Upload only the <strong>sunshine-only</strong> photo set (bright light, plain background).</li>
+<li>Train. Test with the sunshine test photos. Score: it should do well. Say: &quot;Looks perfect!&quot;</li>
+<li>Now test with:<ul>
+<li>a real leaf held <strong>in shade</strong> or under a dark cloth, lit only by a phone torch</li>
+<li>a leaf held <strong>in a hand</strong> (skin in the background)</li>
+<li>a leaf lying <strong>on soil</strong></li>
+<li>a <strong>healthy old yellow leaf</strong></li>
+</ul>
+</li>
+<li>Checker writes the score for &quot;sun tests&quot; and &quot;new place tests&quot; separately.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Right</th>
+<th>Tested</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sun tests</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shade / hand / soil tests</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Ask: &quot;Where did it fail? Why?&quot; Expected: &quot;It only saw bright leaves on white paper. Dark looks strange to it.&quot; Some models learn <strong>the background</strong> instead of the leaf, e.g. &quot;white paper = healthy&quot;.</p>
+<blockquote>
+<p><strong>Say:</strong> &quot;This is like a farmer who only knows one field. Put him in a new field with different soil and he cannot tell good plants from bad. A model only knows the world we showed it.&quot;</p>
+</blockquote>
+<h3>Hands-on 2: Fix it (25 min)</h3><ol>
+<li>In the <strong>same</strong> project, add photos to <strong>both</strong> classes from the <strong>mixed</strong> set: shade, evening, in a hand, on soil, different leaf ages. Or use the webcam: hold real leaves in shade and in light, on different backgrounds.</li>
+<li>Keep the two classes about the same size.</li>
+<li>Check for <strong>wrong labels</strong>: open each class and look. Is there a sick leaf in Healthy? Remove it: point at the photo with the mouse and click the bin icon that appears. (Big classes: click <strong>See all samples</strong> first.)</li>
+<li>Train again.</li>
+<li>Run the <strong>same</strong> tests as before. Fill in the score again.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Before fix</th>
+<th>After fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sun tests</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Shade / hand / soil tests</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p>Ask: &quot;Did it get better? Is it perfect now?&quot; (Usually better, not perfect.) Say:</p>
+<blockquote>
+<p>&quot;We never finish. When the model is used in a new place, we test again and add examples again. Like a farmer who learns something every season.&quot;</p>
+</blockquote>
+<p><strong>Assessment task 2 (tick per learner):</strong> the group&#39;s model gets most of the shade / hand / soil tests right <strong>after</strong> the fix (for example at least 4 out of 6), and each learner can say <strong>what</strong> they added and <strong>why</strong> it helped. Also link back to session 3: &quot;Training again with better examples moves the dials to a better place.&quot;</p>
+<h3>Bias: when it is unfair to people (15 min)</h3><p>Say:</p>
+<blockquote>
+<p>&quot;<strong>Bias</strong> means the model learned a one-sided lesson. With leaves, bias means bad guesses. With <strong>people</strong>, bias can be <strong>unfair</strong>.&quot;</p>
+</blockquote>
+<p>Tell these short stories and ask &quot;What went wrong? Who is hurt?&quot;</p>
+<ol>
+<li><strong>The loan app.</strong> A phone app decides who gets a small loan. It learned from past borrowers, who were mostly men in town. A woman farmer in the village is refused, even though she always pays her debts. <em>(The examples did not include people like her.)</em></li>
+<li><strong>The voice assistant.</strong> A voice-typing app was trained mostly on city accents in a big language. It cannot understand an older farmer&#39;s accent or local language. <em>(Missing examples of some people.)</em></li>
+<li><strong>The crop app from far away.</strong> A disease app was trained on photos from another country. Our local varieties and local diseases are not in it. It guesses wrong. <em>(Data from a different place.)</em></li>
+</ol>
+<p>Key message:</p>
+<blockquote>
+<p>&quot;AI is not fair or unfair by itself. It copies the examples. If some people or places are missing, it can be wrong about them, and nobody notices unless we check. So we ask: <strong>Who made it? What examples? Was someone like me in the examples?</strong>&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening story (say):</strong></p>
+<blockquote>
+<p>&quot;A young herder works only in the dry season. All his cows are thin and brown from dust. Then the rains come. The cows get fat and shiny and their coats look darker. He says: &#39;These are not my cows!&#39; Was he stupid? (No.) He only ever saw his cows <strong>one way</strong>. His examples were <strong>one-sided</strong>.
+Computers are the same. If we only show it leaves in bright sunshine, then at evening or in shade, it gets confused. We say: <strong>rubbish in, rubbish out.</strong> Bad examples in, bad guesses out.&quot;</p>
+</blockquote>
+<p>Write on the flip chart:</p>
+<blockquote>
+<p><strong>Good examples = many + different + correct + fair</strong></p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Good data is...</th>
+<th>Farm meaning</th>
+<th>Problem if not</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Many</strong></td>
+<td>Many seasons, not one</td>
+<td>Guesses badly</td>
+</tr>
+<tr>
+<td><strong>Different</strong> (varied)</td>
+<td>Sun and shade, morning and evening, young and old leaves, many fields</td>
+<td>Fails on anything new</td>
+</tr>
+<tr>
+<td><strong>Correct</strong> (labelled right)</td>
+<td>A sick leaf is not put in the Healthy basket</td>
+<td>Learns the wrong lesson</td>
+</tr>
+<tr>
+<td><strong>Fair</strong> (balanced)</td>
+<td>Same number in each basket; all kinds of farms and people</td>
+<td>Favours one answer or one group</td>
+</tr>
+</tbody></table>
+</div></div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does &quot;rubbish in, rubbish out&quot; mean?</summary><div class="answer">Bad examples give bad guesses</div></details></li><li><details class="qa"><summary>Our model works in the sun but fails in shade. Why?</summary><div class="answer">It only saw sunny photos. It never learned what a leaf in shade looks like</div></details></li><li><details class="qa"><summary>How do we fix it?</summary><div class="answer">Add many photos in shade, evening and other places to <strong>both</strong> classes, then train and test again</div></details></li><li><details class="qa"><summary>What is bias, in simple words?</summary><div class="answer">The model learned a one-sided lesson because the examples were one-sided</div></details></li><li><details class="qa"><summary>A sick leaf was put in the Healthy folder by mistake. What happens?</summary><div class="answer">The model learns a wrong lesson. Check the labels and remove or move it</div></details></li><li><details class="qa"><summary>Why can bias be unfair to people?</summary><div class="answer">If some people are missing from the examples, the AI can make wrong decisions about them (loans, voice, jobs)</div></details></li><li><details class="qa"><summary>What three questions do we ask about any AI?</summary><div class="answer">Who made it? What examples did it learn from? Were people or places like ours in the examples?</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Look at your phone&#39;s keyboard suggestions or voice typing. Does it understand your local language? Your accent? Write or say one example.</li>
+<li>Think of a time a person judged you or someone else <strong>only from one-sided examples</strong> (&quot;people from that village always...&quot;). How is that like bias in AI? Be ready to share (optional; personal stories are not required).</li>
+<li>Groups: finish your leaf model with varied data. Be ready to show the &quot;before&quot; and &quot;after&quot; scores.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Teachable Machine open</li>
+<li>Group project files from Session 6 (<code>.tm</code> file or photo folders) or the trainer&#39;s backup folder</li>
+<li>The &quot;sunshine-only&quot; and &quot;mixed&quot; photo sets (see Trainer tips) on USB sticks</li>
+<li>Real leaves, a torch, a dark cloth or box (to make &quot;night&quot; or shade)</li>
+<li>The tricky cards from Session 2</li>
+<li>Flip chart, markers</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Story: the herder who only saw cows in the dry season</td>
+</tr>
+<tr>
+<td>10–35 min</td>
+<td><strong>Hands-on 1:</strong> Break it: the sunshine-only model</td>
+</tr>
+<tr>
+<td>35–60 min</td>
+<td><strong>Hands-on 2:</strong> Fix it: add varied data, test again</td>
+</tr>
+<tr>
+<td>60–75 min</td>
+<td>Bias: when one-sided data is unfair to people</td>
+</tr>
+<tr>
+<td>75–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p><strong>&quot;Sunshine only&quot; card game:</strong></p>
+<ol>
+<li>Give each group 10 cards showing leaves drawn <strong>brightly</strong> (or real leaves on white paper in the sun). They sort and make their 3 rules (e.g. &quot;bright green = healthy&quot;).</li>
+<li>Then give 6 <strong>&quot;night&quot; cards</strong>: the same leaves drawn with grey/dark shading, on soil, in a hand.</li>
+<li>Groups sort with their old rules only. Many will go wrong (&quot;dark = sick&quot;).</li>
+<li>Now groups look at the night cards and <strong>improve their rules</strong> (&quot;Look at the spots, not the colour&quot;). Sort again. Count the improvement.</li>
+<li>Tell the three bias stories above out loud.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li><strong>Prepare two photo sets</strong> before the course:<ul>
+<li><strong>Sunshine-only:</strong> 30+ healthy and 30+ sick leaves of one crop, all in bright sun on white paper.</li>
+<li><strong>Mixed:</strong> 30+ of each in shade, in a hand, on soil, evening light, young and old leaves.</li>
+</ul>
+</li>
+<li>The &quot;break it&quot; result is not guaranteed every time. If the sunshine-only model still does well in shade, make the test harder (very dark, busy background) or put all healthy leaves on white paper and all sick leaves on soil: the model will learn &quot;background&quot;, and the lesson is even clearer.</li>
+<li>Keep the bias stories as stories, not as facts about any real company.</li>
+<li>If learners share painful personal stories about unfair treatment, thank them and move on gently. Do not push.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.7" href="../../ai/step-8/"><span>I can do this. Next: <b>How chatbots write</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-6/">Back to Leaf health project</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Cheat Sheet · Spreadsheets</title>
+<meta name="description" content="Formula Cheat Sheet. A help page for Spreadsheets.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../spreadsheets/">Spreadsheets</a></nav><h1>Formula Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Keep it next to the laptop.</em></p>
+<p>See also: <a href="../../../spreadsheets/sheet/spreadsheet-basics-step-by-step/">Spreadsheet basics step by step</a> · <a href="../../../spreadsheets/sheet/practice-exercises-with-answers/">Practice exercises</a></p>
+<hr>
+<h2 id="how-to-read-this-sheet">How to read this sheet</h2>
+<ul>
+<li>Every formula starts with <strong><code>=</code></strong>.</li>
+<li><strong>Words</strong> go in <code>&quot;double quotes&quot;</code>. <strong>Numbers</strong> do not.</li>
+<li><code>B2:B13</code> means &quot;from B2 down to B13&quot;.</li>
+<li><code>$B$1</code> means &quot;always B1, even when copied&quot;.</li>
+<li><code>Prices!A2</code> means &quot;cell A2 on the sheet called Prices&quot;.</li>
+<li>If your computer shows <code>;</code> instead of <code>,</code> in formulas, type <code>;</code> where this sheet has <code>,</code>.</li>
+</ul>
+<p><strong>The examples use our class files:</strong></p>
+<ul>
+<li><strong>Sales</strong> sheet: A Date, B Crop, C Kg, D Price per kg, E Total, F Buyer, G Paid. Rows 2-13. Total of all sales = 21500.</li>
+<li><strong>Members</strong> sheet: A member_no, B full_name, C village, D phone, E joined. Rows 2-9 (M001-M008).</li>
+<li><strong>Contributions</strong> sheet: A contribution_id, B member_no, C paid_on, D amount, E method. Rows 2-16.</li>
+<li><strong>Prices</strong> sheet: Maize 45, Beans 130, Tomatoes 55, Cassava 30, Groundnuts 150 (A2:B6).</li>
+</ul>
+<p>All numbers are practice numbers for this course.</p>
+<hr>
+<h2 id="1-maths">1. Maths</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+ - * /</code></td>
+<td>add, take away, times, divide</td>
+<td><code>=50*40</code></td>
+<td>2000</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>do this part first</td>
+<td><code>=(50+30)*40</code></td>
+<td>3200</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>percent</td>
+<td><code>=5000*2%</code></td>
+<td>100</td>
+</tr>
+<tr>
+<td><code>SUM</code></td>
+<td>add a range</td>
+<td><code>=SUM(E2:E13)</code></td>
+<td>21500</td>
+</tr>
+<tr>
+<td><code>AVERAGE</code></td>
+<td>the equal share (total ÷ how many)</td>
+<td><code>=AVERAGE(E2:E13)</code></td>
+<td>1791.67</td>
+</tr>
+<tr>
+<td><code>MIN</code></td>
+<td>smallest</td>
+<td><code>=MIN(E2:E13)</code></td>
+<td>900</td>
+</tr>
+<tr>
+<td><code>MAX</code></td>
+<td>biggest</td>
+<td><code>=MAX(E2:E13)</code></td>
+<td>3250</td>
+</tr>
+<tr>
+<td><code>COUNT</code></td>
+<td>how many <strong>numbers</strong></td>
+<td><code>=COUNT(E2:E13)</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>COUNTA</code></td>
+<td>how many cells are <strong>not empty</strong></td>
+<td><code>=COUNTA(B2:B13)</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>ROUND</code></td>
+<td>round to some places</td>
+<td><code>=ROUND(1234.567,2)</code></td>
+<td>1234.57</td>
+</tr>
+<tr>
+<td></td>
+<td>0 places = whole number</td>
+<td><code>=ROUND(1234.567,0)</code></td>
+<td>1235</td>
+</tr>
+<tr>
+<td><code>ROUNDUP</code></td>
+<td>always round up</td>
+<td><code>=ROUNDUP(5600/6,0)</code></td>
+<td>934</td>
+</tr>
+<tr>
+<td><code>ROUNDDOWN</code></td>
+<td>always round down</td>
+<td><code>=ROUNDDOWN(5600/6,0)</code></td>
+<td>933</td>
+</tr>
+<tr>
+<td><code>QUOTIENT</code></td>
+<td>how many whole times</td>
+<td><code>=QUOTIENT(345,50)</code></td>
+<td>6 (full 50 kg sacks)</td>
+</tr>
+<tr>
+<td><code>MOD</code></td>
+<td>what is left over</td>
+<td><code>=MOD(345,50)</code></td>
+<td>45 (kg left)</td>
+</tr>
+<tr>
+<td><code>SUBTOTAL</code></td>
+<td>sum of <strong>visible</strong> rows only (after a filter)</td>
+<td><code>=SUBTOTAL(9,E2:E13)</code> with only Maize showing</td>
+<td>9450</td>
+</tr>
+</tbody></table>
+</div><p><strong>Signs for comparing:</strong> <code>=</code> equal · <code>&lt;&gt;</code> not equal · <code>&gt;</code> more than · <code>&lt;</code> less than · <code>&gt;=</code> more than or equal · <code>&lt;=</code> less than or equal.</p>
+<p><strong><code>$</code> pins:</strong> <code>$B$1</code> = pin both · <code>$A2</code> = pin the column only · <code>B$1</code> = pin the row only. Press <strong>Shift+F4</strong> (Calc) or <strong>F4</strong> (Excel, Sheets) to cycle.</p>
+<hr>
+<h2 id="2-logic-decisions">2. Logic (decisions)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>IF</code></td>
+<td>if yes … if no …</td>
+<td><code>=IF(E2&gt;=2000,&quot;Big sale&quot;,&quot;Small sale&quot;)</code> (E2 = 2000)</td>
+<td>Big sale</td>
+</tr>
+<tr>
+<td>nested <code>IF</code></td>
+<td>three groups</td>
+<td><code>=IF(E2&gt;=2500,&quot;Large&quot;,IF(E2&gt;=1500,&quot;Medium&quot;,&quot;Small&quot;))</code></td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><code>IFS</code></td>
+<td>many tests in a list, first true wins</td>
+<td><code>=IFS(E13&gt;=2500,&quot;Large&quot;,E13&gt;=1500,&quot;Medium&quot;,TRUE(),&quot;Small&quot;)</code> (E13 = 3250)</td>
+<td>Large</td>
+</tr>
+<tr>
+<td><code>AND</code></td>
+<td><strong>all</strong> tests must be true</td>
+<td><code>=IF(AND(B2=&quot;Maize&quot;,G2=&quot;Yes&quot;),&quot;OK&quot;,&quot;Check&quot;)</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td><code>OR</code></td>
+<td><strong>one</strong> true test is enough</td>
+<td><code>=IF(OR(G4=&quot;No&quot;,C4&lt;20),&quot;Follow up&quot;,&quot;Fine&quot;)</code></td>
+<td>Follow up</td>
+</tr>
+<tr>
+<td><code>NOT</code></td>
+<td>turns true into false</td>
+<td><code>=NOT(G2=&quot;No&quot;)</code></td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td><code>IFERROR</code></td>
+<td>if there is an error, show this instead</td>
+<td><code>=IFERROR(10/0,&quot;No kg&quot;)</code></td>
+<td>No kg</td>
+</tr>
+</tbody></table>
+</div><p>IFS needs LibreOffice 5.2+, Excel 2019+ / Microsoft 365, or Google Sheets.</p>
+<hr>
+<h2 id="3-conditional-totals-count-and-add-some-rows">3. Conditional totals (count and add <strong>some</strong> rows)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>COUNTIF(where, what)</code></td>
+<td>count rows that match</td>
+<td><code>=COUNTIF(B2:B13,&quot;Maize&quot;)</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td></td>
+<td>with a sign</td>
+<td><code>=COUNTIF(E2:E13,&quot;&gt;1500&quot;)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>SUMIF(where, what, add)</code></td>
+<td>add the rows that match</td>
+<td><code>=SUMIF(B2:B13,&quot;Maize&quot;,E2:E13)</code></td>
+<td>9450</td>
+</tr>
+<tr>
+<td></td>
+<td>money still owed</td>
+<td><code>=SUMIF(G2:G13,&quot;No&quot;,E2:E13)</code></td>
+<td>4200</td>
+</tr>
+<tr>
+<td><code>SUMIFS(add, where1, what1, where2, what2)</code></td>
+<td>add with <strong>many</strong> conditions. <strong>Add column first!</strong></td>
+<td><code>=SUMIFS(E2:E13,B2:B13,&quot;Maize&quot;,G2:G13,&quot;Yes&quot;)</code></td>
+<td>6500</td>
+</tr>
+<tr>
+<td><code>COUNTIFS(where1, what1, where2, what2)</code></td>
+<td>count with many conditions</td>
+<td><code>=COUNTIFS(F2:F13,&quot;Rose&#39;s Shop&quot;,G2:G13,&quot;Yes&quot;)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>AVERAGEIFS(average, where, what)</code></td>
+<td>average of the rows that match</td>
+<td><code>=AVERAGEIFS(D2:D13,B2:B13,&quot;Maize&quot;)</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td>dates between</td>
+<td>two conditions on one column</td>
+<td><code>=SUMIFS(E2:E13,A2:A13,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A2:A13,&quot;&lt;&quot;&amp;DATE(2026,3,1))</code></td>
+<td>6950</td>
+</tr>
+<tr>
+<td>other sheet</td>
+<td>per member</td>
+<td><code>=SUMIF(Contributions!B2:B16,&quot;M001&quot;,Contributions!D2:D16)</code></td>
+<td>1500</td>
+</tr>
+<tr>
+<td>wildcard <code>*</code></td>
+<td>&quot;starts with J&quot;</td>
+<td><code>=COUNTIF(Members!B2:B9,&quot;J*&quot;)</code></td>
+<td>2</td>
+</tr>
+</tbody></table>
+</div><p>These ignore capitals (<code>&quot;maize&quot;</code> finds <code>Maize</code>) but <strong>not</strong> extra spaces.</p>
+<hr>
+<h2 id="4-lookups-find-it-in-another-list">4. Lookups (find it in another list)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VLOOKUP(find, table, column, FALSE)</code></td>
+<td>find in the <strong>first</strong> column of a table, bring back from another column</td>
+<td><code>=VLOOKUP(&quot;Beans&quot;,Prices!$A$2:$B$6,2,FALSE)</code></td>
+<td>130</td>
+</tr>
+<tr>
+<td></td>
+<td>name from member number</td>
+<td><code>=VLOOKUP(&quot;M004&quot;,Members!$A$2:$E$9,2,FALSE)</code></td>
+<td>Peter Phiri</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>trap:</strong> without <code>FALSE</code> (or with <code>TRUE</code>) on an unsorted list</td>
+<td><code>=VLOOKUP(&quot;Cassava&quot;,Prices!$A$2:$B$6,2,TRUE)</code></td>
+<td>130 in Calc (wrong! Cassava is 30)</td>
+</tr>
+<tr>
+<td><code>VLOOKUP(…, TRUE)</code></td>
+<td>the one good use: a table of <strong>steps</strong> sorted small to big (fees)</td>
+<td><code>=VLOOKUP(7500,Fees!$A$2:$B$5,2,TRUE)</code></td>
+<td>50 (practice fee table)</td>
+</tr>
+<tr>
+<td><code>MATCH(find, list, 0)</code></td>
+<td>the <strong>position</strong> in a list</td>
+<td><code>=MATCH(&quot;Esther Njeri&quot;,Members!$B$2:$B$9,0)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>INDEX(list, position)</code></td>
+<td>what is at that position</td>
+<td><code>=INDEX(Members!$A$2:$A$9,7)</code></td>
+<td>M007</td>
+</tr>
+<tr>
+<td><code>INDEX</code> + <code>MATCH</code></td>
+<td>look up in any direction (also to the left)</td>
+<td><code>=INDEX(Prices!$B$2:$B$6,MATCH(&quot;Tomatoes&quot;,Prices!$A$2:$A$6,0))</code></td>
+<td>55</td>
+</tr>
+<tr>
+<td><code>XLOOKUP(find, look in, bring back)</code></td>
+<td>modern lookup, exact by default</td>
+<td><code>=XLOOKUP(&quot;Esther Njeri&quot;,Members!$B$2:$B$9,Members!$A$2:$A$9)</code></td>
+<td>M007</td>
+</tr>
+<tr>
+<td></td>
+<td>with &quot;not found&quot; message</td>
+<td><code>=XLOOKUP(&quot;Rice&quot;,Prices!$A$2:$A$6,Prices!$B$2:$B$6,&quot;Not in list&quot;)</code></td>
+<td>Not in list</td>
+</tr>
+<tr>
+<td><code>IFERROR</code> + <code>VLOOKUP</code></td>
+<td>friendly message</td>
+<td><code>=IFERROR(VLOOKUP(&quot;Rice&quot;,Prices!$A$2:$B$6,2,FALSE),&quot;Not in list&quot;)</code></td>
+<td>Not in list</td>
+</tr>
+</tbody></table>
+</div><p>XLOOKUP needs <strong>LibreOffice Calc 24.8+</strong>, <strong>Excel 2021 / Microsoft 365</strong>, or <strong>Google Sheets</strong>. Check your version: <strong>Help &gt; About</strong>.</p>
+<hr>
+<h2 id="5-text-cleaning-names-and-numbers">5. Text (cleaning names and numbers)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TRIM</code></td>
+<td>remove extra spaces (front, back, double)</td>
+<td><code>=TRIM(&quot;  john   banda &quot;)</code></td>
+<td><code>john banda</code></td>
+</tr>
+<tr>
+<td><code>PROPER</code></td>
+<td>First Letter Big</td>
+<td><code>=PROPER(&quot;JOHN BANDA&quot;)</code></td>
+<td>John Banda</td>
+</tr>
+<tr>
+<td><code>PROPER(TRIM(…))</code></td>
+<td>the cleaning pair</td>
+<td><code>=PROPER(TRIM(&quot;  john   banda &quot;))</code></td>
+<td>John Banda</td>
+</tr>
+<tr>
+<td><code>UPPER</code></td>
+<td>ALL BIG</td>
+<td><code>=UPPER(&quot;John Banda&quot;)</code></td>
+<td>JOHN BANDA</td>
+</tr>
+<tr>
+<td><code>LOWER</code></td>
+<td>all small</td>
+<td><code>=LOWER(&quot;JOHN BANDA&quot;)</code></td>
+<td>john banda</td>
+</tr>
+<tr>
+<td><code>LEN</code></td>
+<td>how many characters (spaces count)</td>
+<td><code>=LEN(&quot;0700000105&quot;)</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td></td>
+<td>a phone that lost its 0</td>
+<td><code>=LEN(&quot;700000105&quot;)</code></td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>LEFT</code></td>
+<td>first letters</td>
+<td><code>=LEFT(&quot;0700000105&quot;,4)</code></td>
+<td>0700</td>
+</tr>
+<tr>
+<td><code>RIGHT</code></td>
+<td>last letters</td>
+<td><code>=RIGHT(&quot;0700000105&quot;,3)</code></td>
+<td>105</td>
+</tr>
+<tr>
+<td><code>MID(text, start, how many)</code></td>
+<td>letters from the middle</td>
+<td><code>=MID(&quot;M004&quot;,2,3)</code></td>
+<td>004</td>
+</tr>
+<tr>
+<td><code>&amp;</code></td>
+<td>join text</td>
+<td><code>=&quot;M&quot;&amp;TEXT(5,&quot;000&quot;)</code></td>
+<td>M005</td>
+</tr>
+<tr>
+<td><code>CONCAT</code></td>
+<td>join text</td>
+<td><code>=CONCAT(&quot;M&quot;,&quot;004&quot;)</code></td>
+<td>M004</td>
+</tr>
+<tr>
+<td><code>TEXTJOIN(between, skip empty, range)</code></td>
+<td>join a list with a separator</td>
+<td><code>=TEXTJOIN(&quot;, &quot;,TRUE,Members!B2:B4)</code></td>
+<td>Amina Okello, John Banda, Grace Mwangi</td>
+</tr>
+<tr>
+<td><code>EXACT</code></td>
+<td>same, <strong>capitals counted</strong></td>
+<td><code>=EXACT(&quot;John&quot;,&quot;JOHN&quot;)</code></td>
+<td>FALSE</td>
+</tr>
+</tbody></table>
+</div><p><strong>Capitals:</strong> <code>=&quot;John&quot;=&quot;JOHN&quot;</code> is TRUE in Excel and Google Sheets, but FALSE in a LibreOffice <code>.ods</code> file (setting: Tools &gt; Options &gt; LibreOffice Calc &gt; Calculate &gt; Case sensitive). COUNTIF, SUMIF and VLOOKUP ignore capitals everywhere. Databases are different again (topic 04). <strong>Clean first.</strong></p>
+<p>CONCAT and TEXTJOIN need LibreOffice 5.2+, Excel 2019+ / Microsoft 365, or Google Sheets.</p>
+<hr>
+<h2 id="6-dates">6. Dates</h2>
+<p>Type dates as <strong>year-month-day</strong>: <code>2026-12-22</code>. Inside, a date is a number of days, so you can add and subtract days. Examples use &quot;today&quot; = <strong>2026-12-22</strong> (a Tuesday) typed in a cell.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TODAY()</code></td>
+<td>today&#39;s date (changes every day)</td>
+<td><code>=TODAY()</code></td>
+<td>today</td>
+</tr>
+<tr>
+<td><code>DATE(y, m, d)</code></td>
+<td>make a date</td>
+<td><code>=DATE(2026,2,1)</code></td>
+<td>2026-02-01</td>
+</tr>
+<tr>
+<td>date − date</td>
+<td>days between</td>
+<td><code>=DATE(2027,1,12)-DATE(2026,12,22)</code></td>
+<td>21</td>
+</tr>
+<tr>
+<td>date + days</td>
+<td>a later date</td>
+<td><code>=DATE(2026,12,22)+21</code></td>
+<td>2027-01-12 (next vaccination)</td>
+</tr>
+<tr>
+<td><code>DATEDIF(start, end, &quot;d&quot;/&quot;m&quot;/&quot;y&quot;)</code></td>
+<td>days, whole months or whole years between</td>
+<td><code>=DATEDIF(DATE(2024,3,10),DATE(2026,12,22),&quot;m&quot;)</code></td>
+<td>33</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td>same with <code>&quot;y&quot;</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>EDATE(start, months)</code></td>
+<td>same day, some months later</td>
+<td><code>=EDATE(DATE(2026,10,1),6)</code></td>
+<td>2027-04-01 (loan due)</td>
+</tr>
+<tr>
+<td></td>
+<td>month end handled</td>
+<td><code>=EDATE(DATE(2026,8,31),6)</code></td>
+<td>2027-02-28</td>
+</tr>
+<tr>
+<td><code>EOMONTH(date, 0)</code></td>
+<td>last day of the month</td>
+<td><code>=EOMONTH(DATE(2026,12,22),0)</code></td>
+<td>2026-12-31</td>
+</tr>
+<tr>
+<td><code>WEEKDAY(date)</code></td>
+<td>day number, 1 = Sunday</td>
+<td><code>=WEEKDAY(DATE(2026,12,22))</code></td>
+<td>3 (Tuesday)</td>
+</tr>
+<tr>
+<td><code>WEEKDAY(date, 2)</code></td>
+<td>day number, 1 = Monday</td>
+<td><code>=WEEKDAY(DATE(2026,12,22),2)</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>TEXT(date, &quot;yyyy-mm&quot;)</code></td>
+<td>write the month</td>
+<td><code>=TEXT(DATE(2026,1,5),&quot;yyyy-mm&quot;)</code></td>
+<td>2026-01</td>
+</tr>
+<tr>
+<td><code>TEXT(date, &quot;dddd&quot;)</code></td>
+<td>write the day name</td>
+<td><code>=TEXT(DATE(2026,12,22),&quot;dddd&quot;)</code></td>
+<td>Tuesday</td>
+</tr>
+</tbody></table>
+</div><p>If a date answer shows as a strange number (46378) or a day count shows as a date: <strong>Format &gt; Cells</strong> and choose <strong>Date</strong> or <strong>Number</strong>.</p>
+<p><strong>Loan (simple practice model, flat interest):</strong> 5000 at 2% a month for 6 months → interest <code>=5000*2%*6</code> = 600 → total 5600 → monthly <code>=ROUNDUP(5600/6,0)</code> = 934. Real lenders may calculate differently: read the real loan terms.</p>
+<hr>
+<h2 id="7-dynamic-arrays-one-formula-many-answers">7. Dynamic arrays (one formula, many answers)</h2>
+<p>These &quot;spill&quot; their answers into the cells below and to the right. Keep those cells <strong>empty</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>UNIQUE</code></td>
+<td>each item once</td>
+<td><code>=UNIQUE(B2:B13)</code></td>
+<td>Maize, Beans, Tomatoes</td>
+</tr>
+<tr>
+<td><code>SORT</code></td>
+<td>sorted list</td>
+<td><code>=SORT(UNIQUE(B2:B13))</code></td>
+<td>Beans, Maize, Tomatoes</td>
+</tr>
+<tr>
+<td><code>FILTER(table, test)</code></td>
+<td>only the rows that pass</td>
+<td><code>=FILTER(A2:G13,G2:G13=&quot;No&quot;)</code></td>
+<td>3 rows: 19 Jan maize 1200, 16 Feb tomatoes 1250, 16 Mar maize 1750</td>
+</tr>
+<tr>
+<td><code>SORT(…, column, -1)</code></td>
+<td>biggest first</td>
+<td><code>=SORT(FILTER(A2:G13,G2:G13=&quot;No&quot;),5,-1)</code></td>
+<td>the same rows: 1750, 1250, 1200</td>
+</tr>
+</tbody></table>
+</div><p>Needs <strong>LibreOffice Calc 24.8+</strong>, <strong>Excel 2021 / Microsoft 365</strong>, or <strong>Google Sheets</strong>. Older programs: use AutoFilter and pivot tables instead.</p>
+<hr>
+<h2 id="8-errors-what-they-mean-how-to-fix">8. Errors: what they mean, how to fix</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>It means</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#DIV/0!</code></td>
+<td>divided by 0 or by an empty cell</td>
+<td>check the cell you divide by; or <code>IFERROR</code></td>
+</tr>
+<tr>
+<td><code>#N/A</code></td>
+<td>the thing you looked for is not in the list</td>
+<td>check spelling and spaces; add it to the list; <code>FALSE</code> in VLOOKUP; <code>IFERROR</code></td>
+</tr>
+<tr>
+<td><code>#VALUE!</code></td>
+<td>maths with text (a word, or a number stored as text)</td>
+<td>make sure the cells hold numbers (they sit on the right)</td>
+</tr>
+<tr>
+<td><code>#NAME?</code></td>
+<td>unknown name: function spelled wrong, or a word without quotes</td>
+<td><code>SUMM</code> → <code>SUM</code>; <code>Maize</code> → <code>&quot;Maize&quot;</code>; in Calc, other-sheet addresses need Excel A1 syntax</td>
+</tr>
+<tr>
+<td><code>#REF!</code></td>
+<td>the cell the formula used was deleted</td>
+<td>Ctrl+Z, or write the formula again</td>
+</tr>
+<tr>
+<td><code>#SPILL!</code></td>
+<td>(Excel) the cells where answers should spill are not empty</td>
+<td>clear those cells</td>
+</tr>
+<tr>
+<td><code>###</code></td>
+<td>not an error: the column is too narrow</td>
+<td>widen the column</td>
+</tr>
+<tr>
+<td><code>Err:508</code></td>
+<td>(Calc) brackets do not match</td>
+<td>count the brackets</td>
+</tr>
+<tr>
+<td><code>Err:502</code></td>
+<td>(Calc) a value is not allowed</td>
+<td>read the status bar at the bottom</td>
+</tr>
+</tbody></table>
+</div><p><strong>Most common mistakes:</strong> no <code>=</code> at the start · <code>x</code> instead of <code>*</code> · missing quotes · missing <code>FALSE</code> in VLOOKUP · SUMIFS with the money column last.</p>
+<hr>
+<h2 id="9-other-tabs-and-links">9. Other tabs and links</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>What it does</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Tab!Cell</code></td>
+<td>a cell on another tab</td>
+<td><code>=Prices!B2</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>Tab!Range</code></td>
+<td>a range on another tab</td>
+<td><code>=SUM(Sales!E2:E13)</code></td>
+<td>21500</td>
+</tr>
+<tr>
+<td></td>
+<td>in a sum</td>
+<td><code>=100*Prices!B2</code></td>
+<td>4500</td>
+</tr>
+<tr>
+<td></td>
+<td>in a function</td>
+<td><code>=COUNTA(Prices!A2:A6)</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>&#39;Tab name&#39;!Cell</code></td>
+<td>a tab name with a space needs single quotes</td>
+<td><code>=&#39;Price List&#39;!B2</code></td>
+<td>(the cell&#39;s value)</td>
+</tr>
+<tr>
+<td><code>HYPERLINK(where, text)</code></td>
+<td>a link; <code>#</code> means &quot;in this file&quot;</td>
+<td><code>=HYPERLINK(&quot;#Prices.A1&quot;,&quot;Prices&quot;)</code></td>
+<td>the word Prices, as a link</td>
+</tr>
+<tr>
+<td></td>
+<td>a web page</td>
+<td><code>=HYPERLINK(&quot;https://www.libreoffice.org&quot;,&quot;LibreOffice website&quot;)</code></td>
+<td>the words, as a link</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Calc&#39;s own setting</strong> (Calc A1) writes <code>Prices!B2</code> as <code>$Prices.B2</code>. Our class laptops use <strong>Excel A1</strong>, so type <code>Prices!B2</code>. Clicking the cells works with both settings.</li>
+<li>Rename a tab: formulas follow. Delete a tab: <code>#REF!</code>.</li>
+<li><strong>Ctrl+K</strong> makes a link with a window: to a tab (<strong>Document</strong>) or a web page (<strong>Internet</strong>).</li>
+<li>In Calc, <strong>Ctrl+click</strong> follows a link. Excel: <code>=HYPERLINK(&quot;#Prices!A1&quot;,&quot;Prices&quot;)</code>, plain click.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

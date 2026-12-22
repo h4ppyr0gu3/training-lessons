@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ports · Docker</title>
+<meta name="description" content="Step 4 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Ports</h1><p class="where">Step 4 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-current="page" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-04.jpg" width="1280" height="720" src="../../v/9-04-ports.mp4" aria-label="Ports"></video>
+<figcaption><strong>Ports</strong><span>2:47 · <a href="../../v/9-04-ports.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain why a container&#39;s door is closed to the outside until we publish a port. </li>
+<li>Use <code>-p 8080:80</code> and say which number is the laptop and which is the container. </li>
+<li>Open nginx in the browser at <code>http://localhost:8080</code>. </li>
+<li>Serve their own <code>farm-site/</code> folder from topic 08 with nginx, using <code>-v</code>. </li>
+<li>Open the site from a phone on the same Wi-Fi, using the laptop&#39;s IP address. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap every step.</p>
+<p><strong>Step 1: A box with no open gate (minute 5)</strong></p>
+<pre><code>docker run -d --name closedshop nginx:alpine
+docker ps
+</code></pre>
+<p>PORTS shows <code>80/tcp</code> but no arrow: the door is inside only. Open a browser and go to <code>http://localhost:80</code> and <code>http://localhost:8080</code>. Neither shows the nginx page. (If port 80 shows something else, another program on the laptop uses it.)</p>
+<p>Remove it:</p>
+<pre><code>docker rm -f closedshop
+</code></pre>
+<p><strong>Step 2: Open the gate (minute 25)</strong></p>
+<pre><code>docker run -d --name farmweb -p 8080:80 nginx:alpine
+docker ps
+</code></pre>
+<p>PORTS now shows something like <code>0.0.0.0:8080-&gt;80/tcp</code>. Read the arrow aloud: &quot;laptop 8080 goes to container 80&quot;.</p>
+<p>Open the browser at:</p>
+<pre><code>http://localhost:8080
+</code></pre>
+<p>You see <strong>&quot;Welcome to nginx!&quot;</strong>. Refresh 3 times, then:</p>
+<pre><code>docker logs farmweb
+</code></pre>
+<p>At the bottom you see a line for each visit, like:</p>
+<pre><code>172.17.0.1 - - [22/Dec/2026:10:15:02 +0000] &quot;GET / HTTP/1.1&quot; 200 896 &quot;-&quot; &quot;Mozilla/5.0 ...&quot; &quot;-&quot;
+</code></pre>
+<p>Point out <code>GET</code> and <code>200</code> from topic 08: the browser asked for a page and got &quot;OK&quot;. (The number after <code>200</code> is the size of the page in bytes; it can differ between nginx versions.)</p>
+<p><strong>Step 3: Two shops, two counters</strong></p>
+<pre><code>docker run -d --name farmweb2 -p 8081:80 nginx:alpine
+</code></pre>
+<p>Open <code>http://localhost:8081</code>. Also works. Now try to use the same counter twice:</p>
+<pre><code>docker run -d --name farmweb3 -p 8080:80 nginx:alpine
+</code></pre>
+<p>You get an error like <code>port is already allocated</code> or <code>address already in use</code>: one counter cannot lead to two doors. Clean up:</p>
+<pre><code>docker rm -f farmweb farmweb2 farmweb3
+</code></pre>
+<p><strong>Step 4: Serve your own farm site (minute 40)</strong></p>
+<ol>
+<li><p>In the terminal, go to the folder that <strong>contains</strong> <code>farm-site</code> (for example your Documents folder):</p>
+<pre><code>cd Documents
+ls
+</code></pre>
+<p>(Windows PowerShell also accepts <code>ls</code>.) You must see <code>farm-site</code> in the list.</p>
+</li>
+<li><p>Start nginx with your folder.</p>
+<p><strong>Mac / Linux:</strong></p>
+<pre><code>docker run -d --name farmweb -p 8080:80 -v &quot;$(pwd)/farm-site&quot;:/usr/share/nginx/html:ro nginx:alpine
+</code></pre>
+<p><strong>Windows PowerShell:</strong></p>
+<pre><code>docker run -d --name farmweb -p 8080:80 -v &quot;${PWD}\farm-site:/usr/share/nginx/html:ro&quot; nginx:alpine
+</code></pre>
+<p><code>$(pwd)</code> and <code>${PWD}</code> both mean &quot;the folder I am in now&quot;, so Docker gets the full path.</p>
+</li>
+<li><p>Open <code>http://localhost:8080</code>. You see <strong>your Tumaini Farmers Co-op page</strong>, with its picture, list, price table, colours and the calculator button.</p>
+</li>
+<li><p>Change something: open <code>farm-site/index.html</code> in your editor, change a price in the table, save. Refresh the browser. The change shows at once, because the box reads straight from your folder.</p>
+</li>
+<li><p>Check inside:</p>
+<pre><code>docker exec farmweb ls /usr/share/nginx/html
+</code></pre>
+<p>You see your files, one per line, seen from inside the box:</p>
+<pre><code>images
+index.html
+script.js
+style.css
+</code></pre>
+</li>
+</ol>
+<p>If you see &quot;Welcome to nginx!&quot; instead of your page, the folder path was wrong. Run <code>docker rm -f farmweb</code>, check with <code>ls</code> that you see <code>farm-site</code>, and try again.</p>
+<p><strong>Step 5: Open it on a phone (minute 60)</strong></p>
+<ol>
+<li>Laptop and phone must be on the <strong>same Wi-Fi</strong>.</li>
+<li>Find the laptop&#39;s IP address (topic 07):<ul>
+<li>Windows: <code>ipconfig</code>, look for <strong>IPv4 Address</strong> under the Wi-Fi adapter, e.g. <code>192.168.1.23</code>.</li>
+<li>Mac: <code>ipconfig getifaddr en0</code></li>
+<li>Linux: <code>ip addr</code>, look for <code>inet 192.168...</code> under the Wi-Fi device (often <code>wlan0</code> or <code>wlp...</code>).</li>
+</ul>
+</li>
+<li>On the phone&#39;s browser type (with <strong>your</strong> laptop&#39;s number):<pre><code>http://192.168.1.23:8080
+</code></pre>
+</li>
+<li>The farm page opens on the phone. Check: does it look good on a small screen? (Topic 08: mobile-friendly.)</li>
+<li>Run <code>docker logs farmweb</code> on the laptop: the phone&#39;s visit appears, with the phone&#39;s IP address at the start of the line and &quot;Android&quot; in the browser part.</li>
+</ol>
+<p>If the phone cannot open it: check both are on the same Wi-Fi; on Windows, the firewall may block it: when Windows asks whether to allow Docker Desktop on <strong>private</strong> networks, choose allow for private networks only. Do not allow on public networks.</p>
+<p><strong>Step 6: Clean up</strong></p>
+<pre><code>docker rm -f farmweb
+</code></pre>
+<h3>Role-play: the compound gate (paper fallback)</h3><p>Set up: three learners are <strong>containers</strong> (flats), each holding a paper door &quot;80&quot;. A learner is the <strong>Gate</strong> of the compound (the laptop) holding a big paper with counters 8080, 8081, 8082. Other learners are <strong>Visitors</strong> (browsers, phones).</p>
+<ol>
+<li>No <code>-p</code>: a Visitor comes to the Gate and asks for counter 8080. The Gate says &quot;Nothing here&quot;, because nothing is connected.</li>
+<li>Trainer says <code>docker run -d --name farmweb -p 8080:80 nginx:alpine</code>. Tie a string from counter 8080 at the gate to the first flat&#39;s door 80.</li>
+<li>A Visitor asks at 8080; the Gate follows the string and passes the request; the flat hands back a paper &quot;page&quot;.</li>
+<li>Trainer says <code>-p 8081:80</code> for flat 2: another string from 8081.</li>
+<li>Trainer says <code>-p 8080:80</code> for flat 3. The Gate says: &quot;8080 is already taken!&quot; (the error from Step 3).</li>
+<li>A phone Visitor stands far away and says &quot;localhost:8080&quot;. The trainer asks: &quot;Whose gate is that?&quot; (The phone&#39;s own! It must ask for the laptop&#39;s address: 192.168.1.23:8080.)</li>
+<li>Volume: give flat 1 a folder of the group&#39;s paper farm page. &quot;nginx shows whatever is in this folder.&quot;</li>
+</ol>
+<p>Groups without a working laptop write the command, then draw the gate, string and doors for <code>-p 8080:80</code> and <code>-p 8081:80</code>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Recap ports (minute 0):</strong></p>
+<blockquote>
+<p>&quot;In topic 07 we said a computer is like a big building, and <strong>ports</strong> are numbered doors or counters. Door 80 is for web pages, 443 for secure web pages, 5432 for PostgreSQL, 9000 for the storage server (RustFS in topic 05).</p>
+<p>Now: a container is like a <strong>flat inside a fenced compound</strong>. Inside, nginx sits at its own door 80. But the compound has a fence and a front gate. Visitors from outside cannot reach door 80 unless we <strong>open a counter at the front gate and connect it</strong> to the door inside.&quot;</p>
+</blockquote>
+<p><strong>Port mapping:</strong></p>
+<blockquote>
+<p>&quot;We write <code>-p 8080:80</code>. Read it as: <strong>&#39;outside 8080 goes to inside 80&#39;</strong>. The <strong>left</strong> number is the laptop&#39;s gate counter, the one the visitor uses. The <strong>right</strong> number is the door inside the container.</p>
+<p>Remember: <strong>laptop first, container second.</strong> Left is outside, right is inside.</p>
+<p>Why 8080 and not 80? We can choose almost any free number on the left. Many people use 8080 for testing. And we can run 3 websites on one laptop: 8080, 8081 and 8082 all going to door 80 inside three different boxes, like three counters at the gate leading to three different flats.&quot;</p>
+</blockquote>
+<p><strong>Volumes for the website (minute 40):</strong></p>
+<blockquote>
+<p>&quot;nginx shows its own &#39;Welcome&#39; page. We want <strong>our</strong> farm page. We do not need to copy our files into the box. We <strong>lend</strong> our folder to the box, like lending a shelf: <code>-v</code> connects a folder on the laptop to a folder inside the box. nginx looks in <code>/usr/share/nginx/html</code>, so we connect our <code>farm-site</code> folder there. <code>:ro</code> means <strong>read only</strong>: the box can read our files but cannot change them.&quot;</p>
+</blockquote>
+<p><strong>Phones (minute 60):</strong></p>
+<blockquote>
+<p>&quot;<code>localhost</code> means &#39;this same laptop&#39;. A phone is a different computer, so on the phone <code>localhost</code> means the phone itself. The phone must use the laptop&#39;s <strong>address</strong> on the Wi-Fi, its private IP address like <code>192.168.1.23</code>, which we found in topic 07 with <code>ipconfig</code> or <code>ip addr</code>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>In <code>-p 8080:80</code>, which number is the laptop&#39;s and which is the container&#39;s?</summary><div class="answer"><p>8080 is the laptop (outside); 80 is the container (inside). Laptop first, container second.</p>
+</div></details></li><li><details class="qa"><summary>Without <code>-p</code>, can the browser reach nginx in the container?</summary><div class="answer"><p>no. The door is inside the compound only.</p>
+</div></details></li><li><details class="qa"><summary>Which address do you type on the same laptop?</summary><div class="answer"><p><code>http://localhost:8080</code>.</p>
+</div></details></li><li><details class="qa"><summary>Which address on a phone?</summary><div class="answer"><p><code>http://&lt;laptop IP&gt;:8080</code>, e.g. <code>http://192.168.1.23:8080</code>.</p>
+</div></details></li><li><details class="qa"><summary>Can two containers both use <code>-p 8080:...</code> on the same laptop?</summary><div class="answer"><p>no. Use 8080 and 8081.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>-v &quot;$(pwd)/farm-site&quot;:/usr/share/nginx/html:ro</code> do?</summary><div class="answer"><p>lends our farm-site folder to the box, at the place where nginx looks for web pages; read only.</p>
+</div></details></li><li><details class="qa"><summary>You changed index.html and refreshed. Why did the change show without restarting the container?</summary><div class="answer"><p>the box reads directly from our folder; nothing was copied.</p>
+</div></details></li><li><details class="qa"><summary>5432 is PostgreSQL and 9000 is the RustFS storage server (topic 05). Write a <code>-p</code> that opens RustFS&#39;s door 9000 on the laptop&#39;s counter 9000.</summary><div class="answer"><p><code>-p 9000:9000</code>.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper, write the command to serve <code>farm-site</code> on counter <strong>8090</strong>. (Answer: same command with <code>-p 8090:80</code>, open <code>http://localhost:8090</code>.)</li>
+<li>Draw the gate-and-door picture for <code>-p 5050:5000</code> (we will use it for the Flask app).</li>
+<li>If you have a laptop: serve your site, and show it on a family member&#39;s phone on the same Wi-Fi.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker and the <code>nginx:alpine</code> image.</li>
+<li>Each group&#39;s <code>farm-site/</code> folder from topic 08 (index.html, style.css, script.js, images/maize.jpg). Trainer has a spare copy on USB.</li>
+<li>A Wi-Fi router (internet not needed). All laptops and phones join it.</li>
+<li>Learners&#39; Android phones.</li>
+<li>Role-play props: a big paper &quot;front gate&quot; with numbered counters (8080, 8081, 8082...) and small paper &quot;doors&quot; with 80 written on them, string to connect them.</li>
+<li>Video 9.4 &quot;Ports&quot;, see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+<li>Revise ports from topic 07: <a href="../../internet/step-6/">session 6: Clients, Servers and Ports</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Recap ports from topic 07; start nginx without <code>-p</code> and fail to visit it</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Role-play: the compound gate and the inside doors</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td><code>-p 8080:80</code>, open in the browser, read the logs</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>Serve your own farm site with <code>-v</code></td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Open it on a phone over Wi-Fi</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check for understanding, homework, clean up</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Write <code>-p OUTSIDE:INSIDE</code> large on the flip chart and leave it up for the rest of the topic.</li>
+<li>The Windows path with <code>${PWD}</code> must be inside double quotes, because folder names may have spaces. On Mac/Linux, <code>&quot;$(pwd)/farm-site&quot;</code> also needs quotes for the same reason.</li>
+<li>If Docker Desktop on Windows complains about sharing a drive or folder, keep project folders inside the user&#39;s own folder (e.g. <code>C:\Users\&lt;name&gt;\Documents</code>).</li>
+<li>Phone access fails most often because the laptop is on a different network (for example the laptop on a cable, the phone on mobile data). Ask everyone to switch mobile data off during this step.</li>
+<li>Only open the private-network firewall permission. Never make a test site reachable from the internet; this is for the classroom Wi-Fi only.</li>
+<li>At the end, everyone runs <code>docker ps</code> and removes their containers.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.4" href="../../docker/step-5/"><span>I can do this. Next: <b>Volumes: keeping data</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-3/">Back to Images and containers</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

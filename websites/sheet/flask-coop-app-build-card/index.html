@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flask Co-op App Build Card · How Websites Work</title>
+<meta name="description" content="Flask Co-op App Build Card. A help page for How Websites Work.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../websites/">How Websites Work</a></nav><h1>Flask Co-op App Build Card</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>A tiny <strong>back end</strong> for the Tumaini Farmers Co-op. People fill an order form; the server code saves each order as a row in an SQLite database; a second page lists all orders. Use with session 8.</p>
+<h2 id="1-the-folder">1. The folder</h2>
+<pre><code>coop-app/
+  app.py             the server code (the shopkeeper)
+  requirements.txt   the list of Python packages this app needs
+  orders.db          the database (the order book). Python makes it by itself the first time
+</code></pre>
+<p>Make the folder <code>coop-app</code> in <strong>Documents</strong> (next to <code>farm-site</code>, not inside it).</p>
+<h2 id="2-requirementstxt">2. requirements.txt</h2>
+<p>One line only:</p>
+<pre><code>flask
+</code></pre>
+<h2 id="3-apppy">3. app.py</h2>
+<p>Type it carefully, or copy it from the trainer&#39;s USB stick. Small letters and capitals matter. Spaces at the start of lines matter (like all Python).</p>
+<pre><code class="language-python"># Tumaini Farmers Co-op: a tiny back end with Flask
+import sqlite3
+from flask import Flask, request, render_template_string
+
+app = Flask(__name__)
+DB_FILE = &quot;orders.db&quot;
+
+
+def get_db():
+    conn = sqlite3.connect(DB_FILE)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def make_table():
+    conn = get_db()
+    conn.execute(
+        &quot;CREATE TABLE IF NOT EXISTS orders (&quot;
+        &quot;id INTEGER PRIMARY KEY AUTOINCREMENT, &quot;
+        &quot;name TEXT, phone TEXT, product TEXT, kg REAL)&quot;
+    )
+    conn.commit()
+    conn.close()
+
+
+HOME_PAGE = &quot;&quot;&quot;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Tumaini Co-op Orders&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+  &lt;h2&gt;Order form&lt;/h2&gt;
+  &lt;form action=&quot;/order&quot; method=&quot;post&quot;&gt;
+    &lt;p&gt;&lt;label&gt;Your name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Phone &lt;input name=&quot;phone&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Product
+      &lt;select name=&quot;product&quot;&gt;
+        &lt;option&gt;Maize&lt;/option&gt;
+        &lt;option&gt;Beans&lt;/option&gt;
+        &lt;option&gt;Tomatoes&lt;/option&gt;
+      &lt;/select&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Kg &lt;input name=&quot;kg&quot; type=&quot;number&quot; min=&quot;1&quot; value=&quot;1&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;button type=&quot;submit&quot;&gt;Send order&lt;/button&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  &lt;p&gt;&lt;a href=&quot;/orders&quot;&gt;See all orders&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;&quot;&quot;
+
+THANKS_PAGE = &quot;&quot;&quot;
+&lt;h1&gt;Thank you, {{ name }}!&lt;/h1&gt;
+&lt;p&gt;We saved your order: {{ kg }} kg of {{ product }}.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/&quot;&gt;Back to the form&lt;/a&gt; | &lt;a href=&quot;/orders&quot;&gt;See all orders&lt;/a&gt;&lt;/p&gt;
+&quot;&quot;&quot;
+
+ORDERS_PAGE = &quot;&quot;&quot;
+&lt;h1&gt;All orders&lt;/h1&gt;
+&lt;table border=&quot;1&quot; cellpadding=&quot;6&quot;&gt;
+  &lt;tr&gt;&lt;th&gt;No.&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Phone&lt;/th&gt;&lt;th&gt;Product&lt;/th&gt;&lt;th&gt;Kg&lt;/th&gt;&lt;/tr&gt;
+  {% for o in orders %}
+  &lt;tr&gt;&lt;td&gt;{{ o.id }}&lt;/td&gt;&lt;td&gt;{{ o.name }}&lt;/td&gt;&lt;td&gt;{{ o.phone }}&lt;/td&gt;
+      &lt;td&gt;{{ o.product }}&lt;/td&gt;&lt;td&gt;{{ o.kg }}&lt;/td&gt;&lt;/tr&gt;
+  {% endfor %}
+&lt;/table&gt;
+&lt;p&gt;&lt;a href=&quot;/&quot;&gt;Back to the form&lt;/a&gt;&lt;/p&gt;
+&quot;&quot;&quot;
+
+
+@app.route(&quot;/&quot;)
+def home():
+    return HOME_PAGE
+
+
+@app.route(&quot;/order&quot;, methods=[&quot;POST&quot;])
+def order():
+    name = request.form[&quot;name&quot;]
+    phone = request.form[&quot;phone&quot;]
+    product = request.form[&quot;product&quot;]
+    kg = float(request.form[&quot;kg&quot;])
+    conn = get_db()
+    conn.execute(
+        &quot;INSERT INTO orders (name, phone, product, kg) VALUES (?, ?, ?, ?)&quot;,
+        (name, phone, product, kg),
+    )
+    conn.commit()
+    conn.close()
+    return render_template_string(THANKS_PAGE, name=name, kg=kg, product=product)
+
+
+@app.route(&quot;/orders&quot;)
+def orders():
+    conn = get_db()
+    rows = conn.execute(&quot;SELECT * FROM orders ORDER BY id&quot;).fetchall()
+    conn.close()
+    return render_template_string(ORDERS_PAGE, orders=rows)
+
+
+make_table()
+
+if __name__ == &quot;__main__&quot;:
+    app.run(debug=True)
+</code></pre>
+<h2 id="4-install-flask-once-per-laptop">4. Install Flask (once per laptop)</h2>
+<p>Pick <strong>one</strong> way.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Thonny</strong> (easiest)</td>
+<td>Tools → <strong>Manage packages...</strong> → type <code>flask</code> → <strong>Search</strong> → <strong>Install</strong>. Then use Tools → <strong>Open system shell...</strong> for the commands in part 5</td>
+</tr>
+<tr>
+<td><strong>Windows terminal</strong></td>
+<td><code>py -m pip install -r requirements.txt</code> (inside <code>coop-app</code>)</td>
+</tr>
+<tr>
+<td><strong>Linux / Mac terminal</strong></td>
+<td>Inside <code>coop-app</code>: <code>python3 -m venv venv</code> then <code>source venv/bin/activate</code> then <code>pip install -r requirements.txt</code>. Next time you only need <code>source venv/bin/activate</code>. (On Ubuntu, if <code>venv</code> is missing: <code>sudo apt install python3-venv</code>)</td>
+</tr>
+<tr>
+<td><strong>No internet in class</strong></td>
+<td>On a computer <strong>with</strong> internet, of the <strong>same kind</strong> (Windows/Linux/Mac) and <strong>same Python version</strong>: <code>pip download flask -d wheels</code>. Copy the <code>wheels</code> folder by USB into <code>coop-app</code>. Then: <code>pip install --no-index --find-links wheels flask</code> (Windows: <code>py -m pip install --no-index --find-links wheels flask</code>)</td>
+</tr>
+</tbody></table>
+</div><p>Check it worked: <code>python -c &quot;import flask&quot;</code> (Windows: <code>py -c &quot;import flask&quot;</code>). No message = good.</p>
+<h2 id="5-run-it">5. Run it</h2>
+<p>In a terminal <strong>inside</strong> <code>coop-app</code>:</p>
+<pre><code>python app.py
+</code></pre>
+<p>(Windows: <code>py app.py</code>. Linux/Mac: <code>python3 app.py</code>, with the venv switched on.)</p>
+<p>You see:</p>
+<pre><code> * Serving Flask app &#39;app&#39;
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+</code></pre>
+<p>Open the browser at <strong><a href="http://127.0.0.1:5000">http://127.0.0.1:5000</a></strong> (or <code>http://localhost:5000</code>).</p>
+<p>Stop the server: click the terminal, press <strong>Ctrl+C</strong>.</p>
+<h2 id="6-the-pages-routes">6. The pages (routes)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Address</th>
+<th>Method</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/</code></td>
+<td>GET</td>
+<td>Shows the order form</td>
+</tr>
+<tr>
+<td><code>/order</code></td>
+<td>POST</td>
+<td>Saves the form into <code>orders.db</code>, shows &quot;Thank you&quot;</td>
+</tr>
+<tr>
+<td><code>/order</code></td>
+<td>GET</td>
+<td>Not allowed: <strong>405</strong> (orders must come from the form)</td>
+</tr>
+<tr>
+<td><code>/orders</code></td>
+<td>GET</td>
+<td>Reads all rows from the database and shows a table</td>
+</tr>
+<tr>
+<td><code>/anything-else</code></td>
+<td>GET</td>
+<td><strong>404</strong> Not Found</td>
+</tr>
+</tbody></table>
+</div><h2 id="7-check-the-database">7. Check the database</h2>
+<p>The orders are in <code>orders.db</code>. Open it like in topic 04:</p>
+<ul>
+<li><strong>DB Browser for SQLite</strong>: File → Open Database → <code>orders.db</code> → <strong>Browse Data</strong> → table <code>orders</code>.</li>
+<li>Or with the <code>sqlite3</code> tool: <code>sqlite3 orders.db</code> then <code>SELECT * FROM orders;</code> then <code>.quit</code></li>
+</ul>
+<h2 id="8-problems-and-fixes">8. Problems and fixes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ModuleNotFoundError: No module named &#39;flask&#39;</code></td>
+<td>Flask is not installed for this Python. Install again (part 4). On Linux/Mac, switch on the venv first</td>
+</tr>
+<tr>
+<td><code>Address already in use</code> / <code>Port 5000 is in use</code></td>
+<td>Another program uses door 5000 (on a Mac, often AirPlay Receiver). Change the last line to <code>app.run(debug=True, port=5001)</code> and open <code>http://127.0.0.1:5001</code></td>
+</tr>
+<tr>
+<td>Red error page in the browser after pressing <strong>Send order</strong></td>
+<td>That is a <strong>500</strong> error. Read the last line of the error page and the terminal, and the line number in <code>app.py</code></td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>A line has the wrong spaces at the start. Line up the code like the card</td>
+</tr>
+<tr>
+<td>Phone cannot open the app</td>
+<td><code>app.run()</code> listens only on this laptop. For a phone test use: <code>flask --app app run --host 0.0.0.0</code> then open <code>http://&lt;laptop IP&gt;:5000</code> on the phone. Stop it with Ctrl+C after</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Safety:</strong> <code>debug=True</code> is only for learning on your own laptop. The debug error page lets the person looking at it run code on the server. Never use debug mode on a real public website.</p>
+</blockquote>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

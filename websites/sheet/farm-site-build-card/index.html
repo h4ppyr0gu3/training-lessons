@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Site Build Card · How Websites Work</title>
+<meta name="description" content="Farm Site Build Card. A help page for How Websites Work.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../websites/">How Websites Work</a></nav><h1>Farm Site Build Card</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>The web page of the <strong>Tumaini Farmers Co-op</strong>, built in sessions 2 to 6. Use it to check your work or to rescue a broken file. All prices are <strong>examples only</strong>: use your local prices.</p>
+<h2 id="1-the-folder">1. The folder</h2>
+<pre><code>Documents/
+  farm-site/
+    index.html      the walls and rooms (HTML)
+    style.css       the paint and decoration (CSS)
+    script.js       the electricity (JavaScript)
+    eggs.html       a second page (session 3)
+    cursors.html    a practice page of cursor shapes (session 6)
+    images/
+      maize.jpg     a small photo of maize or any crop
+</code></pre>
+<p>Rules: small letters, no spaces in file names, <code>index.html</code> is always the front page.</p>
+<p>The rhythm: <strong>Save (Ctrl+S) → switch (Alt+Tab) → refresh (F5).</strong></p>
+<h2 id="2-checkpoints">2. Checkpoints</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>After session</th>
+<th>You should have</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td><code>index.html</code> with a title, <code>&lt;h1&gt;</code>, and <code>&lt;h2&gt;</code> + <code>&lt;p&gt;</code> for &quot;About us&quot; and &quot;Contact&quot;</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Picture, list, link(s), price table (code in part 3 below)</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>style.css</code> linked; <code>header</code>, <code>main</code>, <code>footer</code>; viewport line; table inside <code>&lt;div class=&quot;table-box&quot;&gt;</code>; the CSS in part 5 <strong>without</strong> the rules from <code>label</code> to <code>#answer</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>The calculator and <code>script.js</code>: the files in parts 4, 5 and 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Jump links, phone and email links, a tick box, a grey &quot;coming soon&quot; button, and a style for every state: the finished files in part 7</td>
+</tr>
+</tbody></table>
+</div><h2 id="3-indexhtml-after-session-3">3. index.html after session 3</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Tumaini Farmers Co-op&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+  &lt;p&gt;Fresh food from our village farms.&lt;/p&gt;
+
+  &lt;h2&gt;About us&lt;/h2&gt;
+  &lt;p&gt;We are 30 farmers who sell together at the market. We grow maize, beans and vegetables.&lt;/p&gt;
+  &lt;img src=&quot;images/maize.jpg&quot; alt=&quot;Green maize plants growing in a field&quot; width=&quot;400&quot;&gt;
+
+  &lt;h2&gt;What we sell&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Maize&lt;/li&gt;
+    &lt;li&gt;Beans&lt;/li&gt;
+    &lt;li&gt;Tomatoes&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;h2&gt;Prices&lt;/h2&gt;
+  &lt;p&gt;Example prices only. Use your local prices.&lt;/p&gt;
+  &lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Product&lt;/th&gt;
+      &lt;th&gt;Price per kg&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Maize&lt;/td&gt;
+      &lt;td&gt;50&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Beans&lt;/td&gt;
+      &lt;td&gt;120&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Tomatoes&lt;/td&gt;
+      &lt;td&gt;80&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+
+  &lt;h2&gt;Contact&lt;/h2&gt;
+  &lt;p&gt;Visit us at the Tuesday market, near the matatu stage.&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;https://www.fao.org&quot;&gt;Learn more about farming (FAO website)&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="4-indexhtml-after-session-5">4. index.html after session 5</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Tumaini Farmers Co-op&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+    &lt;p&gt;Fresh food from our village farms.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;h2&gt;About us&lt;/h2&gt;
+    &lt;p&gt;We are 30 farmers who sell together at the market. We grow maize, beans and vegetables.&lt;/p&gt;
+    &lt;img src=&quot;images/maize.jpg&quot; alt=&quot;Green maize plants growing in a field&quot; width=&quot;400&quot;&gt;
+
+    &lt;h2&gt;What we sell&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Maize&lt;/li&gt;
+      &lt;li&gt;Beans&lt;/li&gt;
+      &lt;li&gt;Tomatoes&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Prices&lt;/h2&gt;
+    &lt;p class=&quot;note&quot;&gt;Example prices only. Use your local prices.&lt;/p&gt;
+    &lt;div class=&quot;table-box&quot;&gt;
+      &lt;table&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Product&lt;/th&gt;
+          &lt;th&gt;Price per kg&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Maize&lt;/td&gt;
+          &lt;td&gt;50&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Beans&lt;/td&gt;
+          &lt;td&gt;120&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Tomatoes&lt;/td&gt;
+          &lt;td&gt;80&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+
+    &lt;h2&gt;Price calculator&lt;/h2&gt;
+    &lt;label for=&quot;product&quot;&gt;Product&lt;/label&gt;
+    &lt;select id=&quot;product&quot;&gt;
+      &lt;option value=&quot;50&quot;&gt;Maize&lt;/option&gt;
+      &lt;option value=&quot;120&quot;&gt;Beans&lt;/option&gt;
+      &lt;option value=&quot;80&quot;&gt;Tomatoes&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label for=&quot;kg&quot;&gt;How many kg?&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;kg&quot; min=&quot;0&quot; value=&quot;1&quot;&gt;
+    &lt;button id=&quot;calc-button&quot;&gt;Calculate&lt;/button&gt;
+    &lt;p id=&quot;answer&quot;&gt;Total: 0&lt;/p&gt;
+
+    &lt;h2&gt;Contact&lt;/h2&gt;
+    &lt;p&gt;Visit us at the Tuesday market, near the matatu stage.&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;https://www.fao.org&quot;&gt;Learn more about farming (FAO website)&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Tumaini Farmers Co-op&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="5-stylecss-after-session-5">5. style.css after session 5</h2>
+<pre><code class="language-css">/* Tumaini Farmers Co-op: paint and decoration */
+
+body {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #222222;
+  background-color: #fdf8ec;
+  margin: 0;
+}
+
+header {
+  background-color: #2e7d32;
+  color: white;
+  padding: 16px;
+  text-align: center;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h2 {
+  color: #2e7d32;
+  border-bottom: 2px solid #f9a825;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.note {
+  font-style: italic;
+  color: #555555;
+}
+
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #999999;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #f9a825;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+select, input, button {
+  font-size: 18px;
+  padding: 10px;
+  margin-top: 4px;
+}
+
+button {
+  display: block;
+  margin-top: 16px;
+  background-color: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1b5e20;
+}
+
+#answer {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+a {
+  color: #1565c0;
+}
+
+footer {
+  background-color: #333333;
+  color: white;
+  text-align: center;
+  padding: 8px;
+}
+</code></pre>
+<h2 id="6-scriptjs-after-session-5">6. script.js after session 5</h2>
+<pre><code class="language-javascript">// Tumaini Farmers Co-op: the electricity
+
+let button = document.getElementById(&quot;calc-button&quot;);
+
+button.addEventListener(&quot;click&quot;, function () {
+  let price = Number(document.getElementById(&quot;product&quot;).value);
+  let kg = Number(document.getElementById(&quot;kg&quot;).value);
+  let total = price * kg;
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Total: &quot; + total;
+  console.log(&quot;Price &quot; + price + &quot; x &quot; + kg + &quot; kg = &quot; + total);
+});
+</code></pre>
+<h2 id="7-the-finished-site-after-session-6">7. The finished site (after session 6)</h2>
+<h3 id="indexhtml">index.html</h3>
+<p>New in session 6: <code>&lt;nav&gt;</code> with jump links, <code>id</code> on three headings, the tick box, the grey button, phone and email links, a new-tab link, and &quot;Back to top&quot;.</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Tumaini Farmers Co-op&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Tumaini Farmers Co-op&lt;/h1&gt;
+    &lt;p&gt;Fresh food from our village farms.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;nav&gt;
+    &lt;a href=&quot;#prices&quot;&gt;Prices&lt;/a&gt;
+    &lt;a href=&quot;#calculator&quot;&gt;Calculator&lt;/a&gt;
+    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;
+    &lt;h2&gt;About us&lt;/h2&gt;
+    &lt;p&gt;We are 30 farmers who sell together at the market. We grow maize, beans and vegetables.&lt;/p&gt;
+    &lt;img src=&quot;images/maize.jpg&quot; alt=&quot;Green maize plants growing in a field&quot; width=&quot;400&quot;&gt;
+
+    &lt;h2&gt;What we sell&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Maize&lt;/li&gt;
+      &lt;li&gt;Beans&lt;/li&gt;
+      &lt;li&gt;Tomatoes&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2 id=&quot;prices&quot;&gt;Prices&lt;/h2&gt;
+    &lt;p class=&quot;note&quot;&gt;Example prices only. Use your local prices.&lt;/p&gt;
+    &lt;div class=&quot;table-box&quot;&gt;
+      &lt;table&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Product&lt;/th&gt;
+          &lt;th&gt;Price per kg&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Maize&lt;/td&gt;
+          &lt;td&gt;50&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Beans&lt;/td&gt;
+          &lt;td&gt;120&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+          &lt;td&gt;Tomatoes&lt;/td&gt;
+          &lt;td&gt;80&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+
+    &lt;h2 id=&quot;calculator&quot;&gt;Price calculator&lt;/h2&gt;
+    &lt;label for=&quot;product&quot;&gt;Product&lt;/label&gt;
+    &lt;select id=&quot;product&quot;&gt;
+      &lt;option value=&quot;50&quot;&gt;Maize&lt;/option&gt;
+      &lt;option value=&quot;120&quot;&gt;Beans&lt;/option&gt;
+      &lt;option value=&quot;80&quot;&gt;Tomatoes&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;label for=&quot;kg&quot;&gt;How many kg?&lt;/label&gt;
+    &lt;input type=&quot;number&quot; id=&quot;kg&quot; min=&quot;0&quot; value=&quot;1&quot;&gt;
+    &lt;p class=&quot;tick-row&quot;&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;delivery&quot; class=&quot;tick&quot;&gt;
+      &lt;label for=&quot;delivery&quot;&gt;Deliver to my village (+100)&lt;/label&gt;
+    &lt;/p&gt;
+    &lt;button id=&quot;calc-button&quot;&gt;Calculate&lt;/button&gt;
+    &lt;p id=&quot;answer&quot;&gt;Total: 0&lt;/p&gt;
+    &lt;button id=&quot;order-button&quot; disabled&gt;Order online (coming soon)&lt;/button&gt;
+
+    &lt;h2 id=&quot;contact&quot;&gt;Contact&lt;/h2&gt;
+    &lt;p&gt;Visit us at the Tuesday market, near the matatu stage.&lt;/p&gt;
+    &lt;p&gt;Call us: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;Email us: &lt;a href=&quot;mailto:orders@tumaini.example&quot;&gt;orders@tumaini.example&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a href=&quot;https://www.fao.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Learn more about farming (FAO website, opens in a new tab)&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Tumaini Farmers Co-op · &lt;a href=&quot;#top&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+
+  &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 id="stylecss">style.css</h3>
+<p>Keep everything in part 5, and add this at the <strong>end</strong>. The order matters: <code>:disabled</code> must come after <code>button:hover</code> and <code>button:active</code>.</p>
+<pre><code class="language-css">/* ===== Session 6: links, states and cursors ===== */
+
+/* The menu of jump links */
+nav {
+  background-color: #e8f5e9;
+  text-align: center;
+  padding: 8px;
+}
+
+nav a {
+  display: inline-block;
+  margin: 4px 8px;
+  padding: 8px 12px;
+}
+
+/* Links: visited, hover, active (keep this order) */
+a:visited {
+  color: #6a1b9a;
+}
+
+a:hover {
+  background-color: #fff3c4;
+}
+
+a:active {
+  color: #b71c1c;
+}
+
+footer a,
+footer a:visited {
+  color: white;
+}
+
+footer a:hover {
+  color: #222222;
+}
+
+/* Focus: the ring that shows where the keyboard is */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 3px;
+}
+
+footer a:focus-visible {
+  outline-color: white;
+}
+
+/* The drop-down list can be clicked, so promise it with the hand */
+select {
+  cursor: pointer;
+}
+
+/* Button being pressed: it moves down a little */
+button:active {
+  background-color: #0b3d0f;
+  transform: translateY(2px);
+}
+
+/* A button that cannot be used yet: grey, no hand, no movement */
+button:disabled {
+  background-color: #cccccc;
+  color: #555555;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* The tick box and its words */
+.tick-row label {
+  display: inline;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.tick {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  accent-color: #2e7d32;
+  cursor: pointer;
+}
+
+.tick:checked + label {
+  color: #2e7d32;
+  text-decoration: underline;
+}
+</code></pre>
+<h3 id="scriptjs">script.js</h3>
+<pre><code class="language-javascript">// Tumaini Farmers Co-op: the electricity
+
+let button = document.getElementById(&quot;calc-button&quot;);
+
+button.addEventListener(&quot;click&quot;, function () {
+  let price = Number(document.getElementById(&quot;product&quot;).value);
+  let kg = Number(document.getElementById(&quot;kg&quot;).value);
+  let total = price * kg;
+  console.log(&quot;Price &quot; + price + &quot; x &quot; + kg + &quot; kg = &quot; + total);
+  if (document.getElementById(&quot;delivery&quot;).checked) {
+    total = total + 100;
+    console.log(&quot;Delivery + 100 = &quot; + total);
+  }
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Total: &quot; + total;
+});
+</code></pre>
+<h3 id="eggshtml">eggs.html</h3>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Eggs - Tumaini Farmers Co-op&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Our eggs&lt;/h1&gt;
+  &lt;p&gt;Fresh eggs from village hens, every morning.&lt;/p&gt;
+  &lt;p&gt;&lt;a href=&quot;index.html&quot;&gt;Back to the home page&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2 id="8-test-it">8. Test it</h2>
+<ol>
+<li>Double-click <code>index.html</code>. The page opens with no internet.</li>
+<li>Choose <strong>Beans</strong>, type <code>3</code>, click <strong>Calculate</strong>. You should see <code>Total: 360</code>. Tick <strong>Deliver to my village</strong> and click again: <code>Total: 460</code>.</li>
+<li>Put the mouse away. Press <strong>Tab</strong> through the page: a dark blue ring shows where you are, the grey button is skipped, <strong>Enter</strong> follows links and presses buttons, <strong>Space</strong> ticks the box.</li>
+<li>Make the browser narrow, or press F12 then Ctrl+Shift+M: the picture and table fit a phone.</li>
+<li>Serve it (session 7): open a terminal in <code>farm-site</code> and type <code>python -m http.server 8000</code> (Windows: <code>py -m http.server 8000</code>). Open <code>http://localhost:8000</code>.</li>
+</ol>
+<h2 id="9-make-it-your-own">9. Make it your own</h2>
+<ul>
+<li>Change the name, the words, the products and the prices. Keep the <code>option value</code> prices the <strong>same</strong> as the table prices.</li>
+<li>Change the colours in <code>style.css</code> (the codes starting with <code>#</code>).</li>
+<li>Change <code>lang=&quot;en&quot;</code> if you write in another language.</li>
+<li>Replace <code>maize.jpg</code> with your own small photo, and write new alt text.</li>
+<li>Put your co-op&#39;s real phone number and email in the <code>tel:</code> and <code>mailto:</code> links, only if the co-op agrees they can be public. Keep the country code in <code>tel:</code>.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asking good questions · AI and Algorithms</title>
+<meta name="description" content="Step 9 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Asking good questions</h1><p class="where">Step 9 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-current="page" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-08.jpg" width="1280" height="720" src="../../v/10-08-asking-a-chatbot-well.mp4" aria-label="Asking a chatbot well"></video>
+<figcaption><strong>Asking a chatbot well</strong><span>2:30 · <a href="../../v/10-08-asking-a-chatbot-well.mp4" download>Download, 3.1 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain what a chatbot is with a simple picture: &quot;a very fast talker who has read a huge pile of text, but has never farmed.&quot;</li>
+<li>Turn a <strong>bad question</strong> into a <strong>good question</strong> using the 4 parts: <strong>Who I am · What I need · How simple · How long</strong>.</li>
+<li>Ask a chatbot to <strong>explain simply</strong>, <strong>translate</strong>, and <strong>draft</strong> a short notice or message, then <strong>improve</strong> it by asking again.</li>
+<li>Remember the two golden rules: <strong>Check important facts.</strong> <strong>Never type private things.</strong> (Details in Session 10.)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Demo: Bad question vs good question (15 min)</h3><p>Type on the projector (or read out what you typed and the answer).</p>
+<p><strong>Bad question:</strong></p>
+<blockquote>
+<p><code>tomato</code></p>
+</blockquote>
+<p>Show the long, general answer. Ask: &quot;Is this useful to you?&quot; (No: too long, not about our problem.)</p>
+<p><strong>Good question, built with the 4 parts:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Who I am</strong></td>
+<td>&quot;I am a small farmer. I do not know science words.&quot;</td>
+</tr>
+<tr>
+<td><strong>What I need</strong></td>
+<td>&quot;My tomato leaves have yellow edges and brown spots. What are 3 possible reasons?&quot;</td>
+</tr>
+<tr>
+<td><strong>How simple</strong></td>
+<td>&quot;Explain in simple English, like for a 12-year-old.&quot;</td>
+</tr>
+<tr>
+<td><strong>How long</strong></td>
+<td>&quot;Use 5 short sentences or less.&quot;</td>
+</tr>
+</tbody></table>
+</div><p>Typed as one message:</p>
+<blockquote>
+<p><code>I am a small farmer and I do not know science words. My tomato leaves have yellow edges and brown spots. What are 3 possible reasons? Explain in simple English like for a 12-year-old. Use 5 short sentences or less.</code></p>
+</blockquote>
+<p>Compare the two answers side by side. Say:</p>
+<blockquote>
+<p>&quot;Same chatbot. Better question, better answer. Like asking the extension officer: if you say &#39;tomato?&#39; she cannot help. If you show the leaf and explain, she can.&quot;</p>
+</blockquote>
+<p>Then add: &quot;Now, would you buy a chemical just because the chatbot said so? (No!) You take this to the extension officer or agro-dealer and <strong>check</strong>.&quot;</p>
+<h3>Hands-on activity: 3 tasks (30 min)</h3><p>Each group does all three. Roles: <strong>Typer</strong>, <strong>Reader</strong> (reads the answer out loud, in the local language if needed), <strong>Checker</strong> (asks &quot;Is this right? How do we know?&quot;). Swap for each task.</p>
+<p><strong>Task 1: Explain simply (10 min)</strong>
+Pick one card:</p>
+<ul>
+<li>&quot;What is soil pH? Why does it matter for my beans?&quot;</li>
+<li>&quot;What does &#39;expiry date&#39; mean on seed packets?&quot;</li>
+<li>&quot;What is the difference between a virus and a fungus on plants?&quot;</li>
+<li>&quot;What is a spreadsheet and how could I use one to track egg sales?&quot;</li>
+</ul>
+<p>Add the 4 parts. Ask. Then ask: <strong>&quot;Explain it again with an example from a farm.&quot;</strong></p>
+<p><strong>Task 2: Translate (10 min)</strong></p>
+<ul>
+<li>Type a short sentence in English and ask: &quot;Translate this into [local language]. Then translate your answer back into English.&quot;</li>
+<li>The group checks: is the translation correct? Is it natural? Local language speakers are the experts here.</li>
+<li>Say: &quot;Chatbots are often weaker in local languages. <strong>You</strong> are the judge.&quot;</li>
+</ul>
+<p><strong>Task 3: Draft a notice or message (10 min)</strong>
+Pick one:</p>
+<ul>
+<li>A notice for the farmers&#39; co-operative: &quot;Meeting on Saturday at 10 am at the school about the broken borehole pump. Bring 1 idea each.&quot;</li>
+<li>A polite message to an agro-dealer asking if they have bean seed in stock and the price.</li>
+<li>A short report to the co-op chairperson: &quot;3 of our 20 goats are coughing since Monday. The vet is coming on Thursday.&quot;</li>
+</ul>
+<p>Prompt example:</p>
+<blockquote>
+<p><code>Write a short, polite notice for a farmers&#39; co-operative notice board. The meeting is on Saturday at 10 am at the primary school. The topic is the broken borehole pump. Ask everyone to bring 1 idea. Use simple English and less than 60 words.</code></p>
+</blockquote>
+<p><strong>Rule for drafts:</strong> the chatbot writes the <strong>first draft</strong>. <strong>You</strong> check names, dates, times, numbers and tone, and change what is wrong. You are responsible for what you send.</p>
+<h3>Improve by asking again (15 min)</h3><p>Show that a chatbot conversation is like talking, not like a search box. After the draft, type follow-ups:</p>
+<ul>
+<li>&quot;Make it shorter.&quot;</li>
+<li>&quot;Make it friendlier.&quot;</li>
+<li>&quot;Use simpler words.&quot;</li>
+<li>&quot;Put it in a list.&quot;</li>
+<li>&quot;Translate it into [local language].&quot;</li>
+<li>&quot;You said Saturday 10 am. Change it to Sunday 2 pm.&quot;</li>
+</ul>
+<p>Each group improves its draft at least 3 times and reads the final version out loud.</p>
+<h3>Golden rules preview (10 min)</h3><p>Write and say:</p>
+<ol>
+<li><strong>AI guesses. You check.</strong> Facts about medicine, animals&#39; health, chemicals, money and the law must be checked with a real expert.</li>
+<li><strong>Never type private things.</strong> Passwords, PINs, ID numbers, bank or mobile money details, other people&#39;s phone numbers and addresses, health details, secrets from work.</li>
+<li><strong>You are responsible</strong> for anything you send or do with its answer.</li>
+</ol>
+<p>&quot;Next session we will practise catching its mistakes and deciding what is safe to type.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>What is a chatbot? (say):</strong></p>
+<blockquote>
+<p>&quot;Imagine a man at the market who has read every newspaper, every book and every notice board in the world. He talks very fast and always sounds sure. Ask him anything and he answers at once.
+But: he has never planted maize. He does not know your village. He sometimes mixes things up and still sounds sure. And everything you tell him, he may write down.
+That is a <strong>chatbot</strong>. It learned from a huge amount of writing. It guesses the next word-piece, one at a time, like your phone keyboard, but much bigger. You played this in session 8 with the probability cards. It is very useful. You must still check it.&quot;</p>
+</blockquote>
+<p><strong>Link to sessions 2 and 8:</strong> &quot;Remember: many examples → pattern → guess. The chatbot&#39;s examples are text. Its guess is the next word, then the next, then the next. A clear question gives it better words to start from, so the next words are more likely to be the ones you need.&quot;</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a chatbot, in simple words?</summary><div class="answer">A computer program that learned from a huge amount of text and answers by guessing the next word-piece, again and again</div></details></li><li><details class="qa"><summary>What are the 4 parts of a good question?</summary><div class="answer">Who I am, What I need, How simple, How long</div></details></li><li><details class="qa"><summary>Rewrite this: &quot;fertiliser&quot;</summary><div class="answer">e.g. &quot;I am a small maize farmer. When is the best time to add fertiliser to maize? Explain simply in 4 sentences.&quot;</div></details></li><li><details class="qa"><summary>The chatbot&#39;s draft notice says the meeting is on Friday, but it is Saturday. Whose fault if you send it?</summary><div class="answer">Yours. Always check names, dates, times and numbers before sending</div></details></li><li><details class="qa"><summary>The chatbot says a certain chemical cures your cow. What do you do?</summary><div class="answer">Do not use it on that advice alone. Ask a vet or animal health worker</div></details></li><li><details class="qa"><summary>Name 3 good jobs for a chatbot.</summary><div class="answer">Any three: explain simply, translate, first draft of a message or notice, make text shorter or simpler, give ideas, make a list</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>If you have a chatbot on your phone: ask it to explain <strong>one thing you wanted to understand</strong> for a long time, using the 4 parts. Bring the question you used.</li>
+<li>No phone chatbot? Write a good question on paper for something on your farm. Bring it.</li>
+<li>Practise: ask a chatbot (or a friend) to translate one sentence into your language. Was it right?</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Internet connection (even slow is fine: chatbots send little data)</li>
+<li>Either: 1 laptop per group with a free chatbot open, <strong>or</strong> the trainer&#39;s laptop on a projector, <strong>or</strong> learners&#39; own phones with a chatbot they already have (e.g. Meta AI in WhatsApp, Gemini, ChatGPT, Copilot; check what works in your country)</li>
+<li>Question cards (written by the trainer, see below)</li>
+<li>Handout: <code>chatbots-good-questions-and-safety.md</code></li>
+<li>Flip chart with the 4 parts drawn as 4 boxes</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>What is a chatbot? The market talker</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Demo: bad question vs good question</td>
+</tr>
+<tr>
+<td>25–55 min</td>
+<td><strong>Hands-on:</strong> 3 tasks: explain, translate, draft</td>
+</tr>
+<tr>
+<td>55–70 min</td>
+<td>Improve by asking again (&quot;follow-up&quot;)</td>
+</tr>
+<tr>
+<td>70–80 min</td>
+<td>Golden rules preview</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p><strong>&quot;Ask the Market Talker&quot; role play:</strong></p>
+<ol>
+<li>The trainer (or a confident learner) plays the chatbot. Rule: answer <strong>exactly</strong> what was asked, and nothing more.</li>
+<li>A learner asks a bad question: &quot;Goats?&quot; The &quot;chatbot&quot; gives a vague, long answer about goats in general.</li>
+<li>The group rewrites the question on paper using the 4 boxes (Who, What, How simple, How long). Ask again. The answer gets better.</li>
+<li>Translation: groups translate a co-op notice into the local language themselves, then discuss: &quot;Would a computer get this right? Which words are hard?&quot;</li>
+<li>Drafting: groups write a co-op notice on paper with the 4 parts, then &quot;follow up&quot;: &quot;Make it shorter&quot;, &quot;Make it friendlier&quot;.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li><strong>Accounts:</strong> many chatbots need an account and have minimum ages. Do not force learners to sign up. The projector demo plus groups taking turns on one trainer account works well.</li>
+<li><strong>Test your questions before class.</strong> Answers change from day to day and between chatbots. Have a backup screenshot of a good and bad answer in case the internet fails.</li>
+<li>Chatbots may not know about very recent events or your local area. Show this: ask &quot;What is the price of maize at [local market] today?&quot; and discuss why it cannot know (or why it might invent an answer).</li>
+<li>Mixed literacy: the <strong>Reader</strong> role is key. Voice typing (the microphone button) helps learners who type slowly. Many chatbots can also read answers aloud.</li>
+<li>Keep real names and real phone numbers out of all practice prompts. Use made-up ones. This is a habit for Session 10.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.9" href="../../ai/step-10/"><span>I can do this. Next: <b>Limits and privacy</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-8/">Back to How chatbots write</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The exponential trap · Speed and Big O</title>
+<meta name="description" content="Step 8 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>The exponential trap</h1><p class="where">Step 8 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-current="page" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-10.jpg" width="1280" height="720" src="../../v/11-10-the-exponential-trap.mp4" aria-label="The exponential trap"></video>
+<figcaption><strong>The exponential trap</strong><span>3:15 · <a href="../../v/11-10-the-exponential-trap.mp4" download>Download, 3.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Recognise <strong>recursion</strong>: a function that calls itself with a smaller job, and needs a <strong>stopping rule</strong> (AV9).</li>
+<li>Draw the call tree of naive Fibonacci for <code>fib(5)</code> and see the same work done again and again (AV9).</li>
+<li>Say why naive Fibonacci is about O(2ⁿ): each step up roughly doubles the calls (AV9, AV2).</li>
+<li>Fix it with <strong>memoisation</strong> (remembering answers) using <code>functools.lru_cache</code> (AV9).</li>
+<li>Choose the clearest correct version: sometimes a plain loop (AV10).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: <code>recursion_basics.py</code> (10 min)</h3><pre><code class="language-python"># recursion_basics.py
+# A function that calls itself, with a smaller job each time.
+
+def count_down(n):
+    if n == 0:              # the stopping rule (base case)
+        print(&quot;Go to market!&quot;)
+        return
+    print(n)
+    count_down(n - 1)       # the same job, one smaller
+
+def people_in_front(queue):
+    if len(queue) == 0:     # nobody in front of me
+        return 0
+    return 1 + people_in_front(queue[1:])   # 1 + &quot;ask the next person&quot;
+
+def fib_loop(n):            # Fibonacci with a plain loop: O(n), no tree
+    a, b = 0, 1
+    for step in range(n):
+        a, b = b, a + b     # swap trick from session 5: both change at once
+    return a
+
+count_down(3)
+print(people_in_front([&quot;Amina&quot;, &quot;Joseph&quot;, &quot;Grace&quot;, &quot;Peter&quot;]))
+for i in range(10):
+    print(fib_loop(i), end=&quot; &quot;)
+print()
+print(fib_loop(100))
+</code></pre>
+<p>Output:</p>
+<pre><code>3
+2
+1
+Go to market!
+4
+0 1 1 2 3 5 8 13 21 34 
+354224848179261915075
+</code></pre>
+<p>Point out:</p>
+<ul>
+<li><code>count_down</code> calls <code>count_down</code> with <code>n - 1</code>. The <code>if n == 0</code> part is the stopping rule.</li>
+<li><code>people_in_front</code> is our queue game. <code>queue[1:]</code> means &quot;the queue without the first person&quot;.</li>
+<li><code>fib_loop</code> gives the <strong>Fibonacci numbers</strong>: each number is the sum of the two before it (0, 1, 1, 2, 3, 5, 8...). It uses a plain loop. We come back to it at the end.</li>
+</ul>
+<p>⟳ <strong>Break it on purpose:</strong> delete the two lines <code>if n == 0:</code> ... <code>return</code> in <code>count_down</code> and run. Python stops with <code>RecursionError: maximum recursion depth exceeded</code>. &quot;Python stops after about 1,000 calls inside calls, to protect the computer. Always have a stopping rule.&quot; Put the lines back.</p>
+<h3>Hands-on activity B: <code>fib.py</code> (25 min)</h3><pre><code class="language-python"># fib.py
+# Naive Fibonacci: the same small sums are worked out again and again.
+import time
+from functools import lru_cache
+
+calls = 0
+
+def fib(n):
+    global calls
+    calls = calls + 1
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+@lru_cache(maxsize=None)        # remember every answer we have worked out
+def fib_memo(n):
+    if n &lt; 2:
+        return n
+    return fib_memo(n - 1) + fib_memo(n - 2)
+
+for n in [10, 20, 25, 30, 32]:
+    calls = 0
+    start = time.perf_counter()
+    answer = fib(n)
+    seconds = time.perf_counter() - start
+    print(&quot;fib(&quot; + str(n) + &quot;) =&quot;, answer, &quot;|&quot;, calls, &quot;calls |&quot;,
+          round(seconds, 3), &quot;s&quot;)
+
+start = time.perf_counter()
+answer = fib_memo(30)
+seconds = time.perf_counter() - start
+print(&quot;fib_memo(30) =&quot;, answer, &quot;|&quot;, round(seconds * 1000, 3), &quot;ms&quot;)
+print(&quot;fib_memo(100) =&quot;, fib_memo(100))
+print(fib_memo.cache_info())
+</code></pre>
+<ol>
+<li>New Python: <code>global calls</code> lets the function change the <code>calls</code> counter that lives outside it. <code>@lru_cache(maxsize=None)</code> is a <strong>decorator</strong>: a line above a function that gives it an extra power, here a notebook with no size limit. ⟳</li>
+<li><strong>Predict</strong> the calls for <code>fib(10)</code> (hint: it&#39;s 177) and then for <code>fib(20)</code>.</li>
+<li>Run. Output on our test laptop:</li>
+</ol>
+<pre><code>fib(10) = 55 | 177 calls | 0.0 s
+fib(20) = 6765 | 21891 calls | 0.002 s
+fib(25) = 75025 | 242785 calls | 0.019 s
+fib(30) = 832040 | 2692537 calls | 0.18 s
+fib(32) = 2178309 | 7049155 calls | 0.386 s
+fib_memo(30) = 832040 | 0.022 ms
+fib_memo(100) = 354224848179261915075
+CacheInfo(hits=99, misses=101, maxsize=None, currsize=101)
+</code></pre>
+<ol start="4">
+<li>Read it together:<ul>
+<li><code>fib(30)</code> makes <strong>2.7 million</strong> calls to get one number. <code>fib(32)</code> makes 7 million: just 2 more in n, about 2.6 times the calls. Every +1 in n multiplies the work by about 1.6.</li>
+<li><code>fib_memo(30)</code>: the same answer in a tiny fraction of a millisecond.</li>
+<li><code>fib_memo(100)</code> answers at once. Naive <code>fib(100)</code> would need more calls than any computer could make in our lifetime.</li>
+<li><code>CacheInfo</code>: <code>misses=101</code> means 101 answers were worked out (fib(0) to fib(100)); <code>hits=99</code> means 99 times the notebook was used instead.</li>
+</ul>
+</li>
+<li>⟳ Change <code>[10, 20, 25, 30, 32]</code> to add <code>35</code>. <strong>Predict</strong> first (about 4 times <code>fib(32)</code>: 35 is 3 more, and 1.6 × 1.6 × 1.6 ≈ 4). Only run it if <code>fib(32)</code> took under 2 seconds on your laptop.</li>
+</ol>
+<p><strong>Which version should we use? (AV10)</strong></p>
+<blockquote>
+<p>&quot;Three correct ways: naive recursion (short but exponential), memoised recursion (fast, one extra line), and <code>fib_loop</code> (fast, no tree, no notebook, and it can&#39;t hit the RecursionError limit). For Fibonacci, the plain loop is the clearest fast answer. Memoisation is the tool to remember for problems where the loop is hard to see, for example &#39;how many ways can I pack these sacks onto the lorry?&#39;.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3>Trainer script</h3><p><strong>The queue game (act it out with 5 learners in a line):</strong></p>
+<blockquote>
+<p>&quot;You are at the back of a queue at the borehole. You want to know how many people are in front of you, but you can only see the person just in front. So you ask: &#39;How many people are in front of <strong>you</strong>?&#39; She doesn&#39;t know either, so she asks the person in front of her. And so on.</p>
+<p>The person at the front sees nobody: she says &#39;<strong>zero</strong>&#39;. That is the <strong>stopping rule</strong>. Then each person answers back: &#39;zero plus one&#39;, &#39;one plus one&#39;... and the answer comes back down the queue to you: 4.</p>
+<p>Each person does the <strong>same small job</strong>: ask the one in front, add one. A function that calls itself with a smaller job like this is called <strong>recursion</strong>. Without the stopping rule, the asking would go on forever.&quot;</p>
+</blockquote>
+<p>Do it: the back learner asks, each passes the question forward, the front one says &quot;zero&quot;, and the numbers come back.</p>
+<h3>Trainer script: the Fibonacci trap, on paper (20 min)</h3><p>Write the naive recursive Fibonacci on the board:</p>
+<pre><code class="language-python">def fib(n):
+    if n &lt; 2:
+        return n
+    return fib(n - 1) + fib(n - 2)
+</code></pre>
+<blockquote>
+<p>&quot;This is a very short and correct way to write Fibonacci: &#39;the answer is the sum of the two before&#39;. It looks beautiful. Let us see what it does for <code>fib(5)</code>.&quot;</p>
+</blockquote>
+<p>Draw the <strong>call tree</strong> together. Each call is one sticky note. <code>fib(5)</code> calls <code>fib(4)</code> and <code>fib(3)</code>. <code>fib(4)</code> calls <code>fib(3)</code> and <code>fib(2)</code>. And so on, down to <code>fib(1)</code> and <code>fib(0)</code>.</p>
+<pre><code>                      fib(5)
+               /                 \
+          fib(4)                  fib(3)
+         /      \                /      \
+     fib(3)     fib(2)        fib(2)    fib(1)
+     /    \     /    \        /    \
+  fib(2) fib(1) fib(1) fib(0) fib(1) fib(0)
+  /    \
+fib(1) fib(0)
+</code></pre>
+<p>Count the sticky notes: <strong>15 calls</strong> for <code>fib(5)</code>.</p>
+<p>Colour the repeats:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>How many times it was worked out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>fib(4)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>fib(3)</code></td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td><code>fib(2)</code></td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td><code>fib(1)</code></td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td><code>fib(0)</code></td>
+<td><strong>3</strong></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;<code>fib(3)</code> is worked out twice, <code>fib(2)</code> three times. The same sums again and again, like a clerk who adds up the same receipts every time somebody asks, because he never writes the answer down. Each step up in n almost doubles the tree. That is the exponential growth from the bean board in Basic Maths, the rocket in our growth race: about O(2ⁿ).&quot;</p>
+</blockquote>
+<p><strong>Memoisation:</strong></p>
+<blockquote>
+<p>&quot;The fix: <strong>write the answer down</strong>. The first time we work out <code>fib(3)</code>, we write it in a notebook. Next time someone asks for <code>fib(3)</code>, we read the notebook: one look. This notebook is called a <strong>memo</strong>, and the trick is called <strong>memoisation</strong>. In Python, one line does it: <code>@lru_cache</code> above the function. It keeps the notebook for us, as a dictionary inside: one look, like in session 6.&quot;</p>
+</blockquote>
+<p>Cross out every repeated sticky note on the tree. What is left is one straight line: <code>fib(5)</code>, <code>fib(4)</code>, <code>fib(3)</code>, <code>fib(2)</code>, <code>fib(1)</code>, <code>fib(0)</code>. That is O(n).</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is recursion?</summary><div class="answer">A function that calls itself with a smaller job.</div></details></li><li><details class="qa"><summary>What happens without a stopping rule?</summary><div class="answer">It never stops; Python ends it with <code>RecursionError</code>.</div></details></li><li><details class="qa"><summary>How many calls does naive <code>fib(5)</code> make?</summary><div class="answer">15</div></details></li><li><details class="qa"><summary>Why is naive Fibonacci slow?</summary><div class="answer">It works out the same small answers again and again; the calls grow exponentially (about O(2ⁿ)).</div></details></li><li><details class="qa"><summary>What is memoisation?</summary><div class="answer">Remembering (writing down) answers already worked out, so each is computed only once.</div></details></li><li><details class="qa"><summary>Which Python line adds memoisation?</summary><div class="answer"><code>@lru_cache(maxsize=None)</code> above the function (after <code>from functools import lru_cache</code>).</div></details></li><li><details class="qa"><summary>What does the memo cost?</summary><div class="answer">Memory: it keeps every answer. (Time vs memory again.)</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ol>
+<li>Draw the call tree for naive <code>fib(4)</code> and count the calls. (Answer: 9 calls.)</li>
+<li>Write the first 15 Fibonacci numbers by hand, each the sum of the two before. (0 1 1 2 3 5 8 13 21 34 55 89 144 233 377.)</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>A big sheet of paper or the board for the call tree; sticky notes or small paper squares.</li>
+<li>A line of 5 chairs for the queue game.</li>
+<li>Laptops with <code>recursion_basics.py</code> and <code>fib.py</code>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-15 min</td>
+<td>The queue game: recursion without a computer</td>
+</tr>
+<tr>
+<td>15-25 min</td>
+<td><code>recursion_basics.py</code></td>
+</tr>
+<tr>
+<td>25-45 min</td>
+<td>Fibonacci and the call tree on paper (video 11.10)</td>
+</tr>
+<tr>
+<td>45-70 min</td>
+<td><code>fib.py</code>: watch the calls explode, then the memo</td>
+</tr>
+<tr>
+<td>70-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>The queue game and the <code>fib(5)</code> call tree with sticky notes.</li>
+<li>Draw <code>fib(6)</code>&#39;s tree in groups (it has <strong>25</strong> calls). Compare with <code>fib(5)</code> (15). Then draw the memo version: only 7 numbers are worked out, in a straight line (<code>fib(6)</code> down to <code>fib(0)</code>); every other branch is just one quick look in the notebook.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Recursion confuses many people at first. Don&#39;t worry if not everyone can write it. The outcome is to <strong>recognise</strong> it and the exponential trap, and to know the fix.</li>
+<li>The queue game is the best explanation. Return to it whenever someone is lost.</li>
+<li><code>lru_cache</code> works only when the same input always gives the same answer, and when inputs can go in a set (numbers, text). It&#39;s not for functions that read the clock or ask the user.</li>
+<li>For the record: the exact growth of naive Fibonacci is about 1.6ⁿ, not 2ⁿ. We still call it exponential, and &quot;about O(2ⁿ)&quot; is fine at this level: it&#39;s the same mountain shape.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.8" href="../../advanced-programming/step-9/"><span>I can do this. Next: <b>Measure first: final project</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-7/">Back to Database indexes</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

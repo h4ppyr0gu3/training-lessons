@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreadsheet Practice Exercises (Answers at the End) · Spreadsheets</title>
+<meta name="description" content="Spreadsheet Practice Exercises (Answers at the End). A help page for Spreadsheets.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../spreadsheets/">Spreadsheets</a></nav><h1>Spreadsheet Practice Exercises (Answers at the End)</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Do one set after each session. Check your answers only when you finish the set.</em></p>
+<p>See also: <a href="../../../spreadsheets/sheet/spreadsheet-basics-step-by-step/">Spreadsheet basics step by step</a> · <a href="../../../spreadsheets/sheet/formula-cheat-sheet/">Formula cheat sheet</a></p>
+<p><strong>Our Sales sheet</strong> (in <code>market-sales.ods</code>; practice numbers):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A Date</th>
+<th>B Crop</th>
+<th>C Kg</th>
+<th>D Price per kg</th>
+<th>E Total</th>
+<th>F Buyer</th>
+<th>G Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>2026-01-05</td>
+<td>Maize</td>
+<td>50</td>
+<td>40</td>
+<td>2000</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-01-12</td>
+<td>Beans</td>
+<td>20</td>
+<td>120</td>
+<td>2400</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2026-01-19</td>
+<td>Maize</td>
+<td>30</td>
+<td>40</td>
+<td>1200</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2026-01-26</td>
+<td>Tomatoes</td>
+<td>15</td>
+<td>60</td>
+<td>900</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2026-02-02</td>
+<td>Maize</td>
+<td>40</td>
+<td>45</td>
+<td>1800</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2026-02-09</td>
+<td>Beans</td>
+<td>10</td>
+<td>120</td>
+<td>1200</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-02-16</td>
+<td>Tomatoes</td>
+<td>25</td>
+<td>50</td>
+<td>1250</td>
+<td>Rose&#39;s Shop</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2026-02-23</td>
+<td>Maize</td>
+<td>60</td>
+<td>45</td>
+<td>2700</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2026-03-02</td>
+<td>Beans</td>
+<td>15</td>
+<td>130</td>
+<td>1950</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2026-03-09</td>
+<td>Tomatoes</td>
+<td>20</td>
+<td>55</td>
+<td>1100</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2026-03-16</td>
+<td>Maize</td>
+<td>35</td>
+<td>50</td>
+<td>1750</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2026-03-23</td>
+<td>Beans</td>
+<td>25</td>
+<td>130</td>
+<td>3250</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div><p><strong>Our co-op file</strong> (<code>coop-ledger.ods</code>): <strong>Members</strong> M001-M008 (A member_no, B full_name, C village, D phone, E joined) and <strong>Contributions</strong> (15 payments, A contribution_id, B member_no, C paid_on, D amount, E method). See Session 7.</p>
+<hr>
+<h2 id="set-a-cells-and-first-formulas-sessions-1-2">Set A: Cells and first formulas (Sessions 1-2)</h2>
+<ol>
+<li>What is in cell <strong>B5</strong>?</li>
+<li>What is the address of the first <strong>Town Trader</strong>?</li>
+<li>Text (T) or number (N)? a) price per kg b) phone number c) member number M004 d) kilos e) national ID number</li>
+<li>How do you type the phone number 0700000107 so the 0 stays?</li>
+<li>Write the formula for <strong>E7</strong>. What is the answer?</li>
+<li><code>=(20+15)*120</code> = ?</li>
+<li>3 bags of 90 kg each. Write the formula and the answer.</li>
+<li>2700 money for 60 kg. Price per kg? Formula and answer.</li>
+<li><code>=50+30*40</code> = ?</li>
+<li>A learner typed <code>=C2xD2</code>. What is wrong?</li>
+</ol>
+<hr>
+<h2 id="set-b-functions-and--session-3">Set B: Functions and <code>$</code> (Session 3)</h2>
+<ol>
+<li>You copy <code>=C2*D2</code> from E2 down to E9. What formula is in E9?</li>
+<li>Total kilos sold: formula and answer.</li>
+<li>Average kilos per sale?</li>
+<li>Biggest load and smallest load (kg)?</li>
+<li><code>=COUNT(F2:F13)</code> gives 0. Why? Which function gives 12?</li>
+<li>Price is in <strong>B1</strong> (45). Kilos are in <strong>A10</strong> (25). Write the money formula so it still works when copied down. Answer?</li>
+<li><code>=$A12*B$11</code> is copied from B12 to C14. What does C14 say?</li>
+<li><code>=ROUND(1791.6667,0)</code> = ? <code>=ROUND(62.3188,1)</code> = ?</li>
+</ol>
+<hr>
+<h2 id="set-c-sort-filter-charts-session-4">Set C: Sort, filter, charts (Session 4)</h2>
+<ol>
+<li>Sort by Total, biggest first. What are the top three totals?</li>
+<li>Sort by Kg, smallest first. Which sale is on top?</li>
+<li>Filter Buyer = Town Trader. How many sales? What does <code>=SUBTOTAL(9,E2:E13)</code> show?</li>
+<li>Filter Paid = No. What does SUBTOTAL show?</li>
+<li>Which chart? a) milk litres every day for a month b) share of money from each buyer c) number of members in three villages</li>
+<li>Which menu keeps row 1 on screen when you scroll?</li>
+</ol>
+<hr>
+<h2 id="set-d-sheet-tabs-and-links-session-5">Set D: Sheet tabs and links (Session 5)</h2>
+<p>Tabs in <code>market-sales.ods</code>: <strong>Contents, Sales, Prices, Summary, Practice</strong>. Prices: Maize 45, Beans 130, Tomatoes 55, Cassava 30, Groundnuts 150 (A2:B6).</p>
+<ol>
+<li>Which keys take you to the next tab? To the tab before?</li>
+<li>How do you give the Prices tab an orange colour?</li>
+<li><code>=SUM(Sales!E2:E13)</code> = ?</li>
+<li><code>=Prices!B3*Sales!C3</code> = ? (Sales C3 is 20 kg.)</li>
+<li><code>=COUNTA(Prices!A2:A6)</code> = ?</li>
+<li><code>=100*Prices!B6</code> = ?</li>
+<li>Write <code>Prices!B4</code> the way Calc writes it with its own setting (Calc A1).</li>
+<li>You rename the tab Prices to <code>PriceList</code>. What does <code>=Prices!B2</code> become? Does it still work?</li>
+<li>You delete the Prices tab. What does <code>=Prices!B2</code> show?</li>
+<li>Write a <code>HYPERLINK</code> formula that jumps to the Summary tab and shows the word <code>Summary</code>.</li>
+<li>How do you follow a link in Calc?</li>
+<li>Give one reason to keep one table per tab.</li>
+</ol>
+<hr>
+<h2 id="set-e-logic-and-errors-session-6">Set E: Logic and errors (Session 6)</h2>
+<ol>
+<li><code>=IF(C3&gt;=20,&quot;Full&quot;,&quot;Part&quot;)</code> = ?</li>
+<li><code>=IF(G8=&quot;Yes&quot;,&quot;Paid&quot;,&quot;OWES&quot;)</code> = ?</li>
+<li>Fix this formula: <code>=IF(B2=Beans,1,0)</code></li>
+<li><code>=IF(E10&gt;=2500,&quot;Large&quot;,IF(E10&gt;=1500,&quot;Medium&quot;,&quot;Small&quot;))</code> = ?</li>
+<li><code>=IF(AND(B7=&quot;Beans&quot;,C7&gt;=20),&quot;Big beans&quot;,&quot;Other&quot;)</code> = ?</li>
+<li><code>=IF(OR(F5=&quot;Rose&#39;s Shop&quot;,F5=&quot;Town Trader&quot;),&quot;Shop&quot;,&quot;School&quot;)</code> = ?</li>
+<li>Which error? a) <code>=E2/0</code> b) <code>=SUMM(E2:E13)</code> c) you deleted a column the formula used d) the column is too narrow for the number</li>
+<li>C14 is empty. <code>=IFERROR(E2/C14,&quot;No kg&quot;)</code> = ?</li>
+</ol>
+<hr>
+<h2 id="set-f-conditional-totals-session-7">Set F: Conditional totals (Session 7)</h2>
+<ol>
+<li>How many tomato sales? Formula and answer.</li>
+<li>How many kg of beans were sold? Formula and answer.</li>
+<li>How much money from Hillside School?</li>
+<li>How many sales were under 1500?</li>
+<li>Money <strong>received</strong> (paid = Yes) from Town Trader?</li>
+<li>Money from March 2026 only?</li>
+<li>Co-op: a) total paid by M002 b) how many payments from M003 c) how many cash payments</li>
+<li>Average price per kg for beans?</li>
+</ol>
+<hr>
+<h2 id="set-g-lookups-session-8">Set G: Lookups (Session 8)</h2>
+<p>Prices sheet: Maize 45, Beans 130, Tomatoes 55, Cassava 30, Groundnuts 150 (A2:B6). Fees sheet (practice numbers, not a real provider&#39;s fees): from 0 → 10, from 1001 → 25, from 5001 → 50, from 20001 → 100 (A2:B5).</p>
+<ol>
+<li>Price of groundnuts with VLOOKUP?</li>
+<li>An order of 12 kg groundnuts. Total money?</li>
+<li>Village of member M006?</li>
+<li>Phone of member M003?</li>
+<li>Member number of Mary Achieng (her name is in column B, the number in column A)?</li>
+<li>Practice fee for sending a) 3000 b) 20000 c) 20001</li>
+<li>Why must most VLOOKUPs end with <code>FALSE</code>?</li>
+<li><code>=IFERROR(VLOOKUP(&quot;Rice&quot;,Prices!$A$2:$B$6,2,FALSE),&quot;Not in list&quot;)</code> = ?</li>
+</ol>
+<hr>
+<h2 id="set-h-cleaning-text-session-9">Set H: Cleaning text (Session 9)</h2>
+<ol>
+<li><code>=PROPER(TRIM(&quot;  mary   ACHIENG &quot;))</code> = ?</li>
+<li><code>=LEN(&quot; John&quot;)</code> = ?</li>
+<li><code>=UPPER(LEFT(&quot;Hillside&quot;,3))</code> = ?</li>
+<li><code>=RIGHT(&quot;0700000108&quot;,3)</code> = ?</li>
+<li><code>=MID(&quot;2026-12-22&quot;,6,2)</code> = ?</li>
+<li><code>=&quot;M&quot;&amp;TEXT(9,&quot;000&quot;)</code> = ?</li>
+<li>Member M004 is Peter Phiri. <code>=A5&amp;&quot; - &quot;&amp;B5</code> on the Members sheet = ?</li>
+<li>A phone shows <code>700000105</code> (9 digits). Write a formula that puts the 0 back only when it is missing.</li>
+<li><code>=EXACT(&quot;Maize&quot;,&quot;maize&quot;)</code> = ?</li>
+</ol>
+<hr>
+<h2 id="set-i-dates-and-money-session-10">Set I: Dates and money (Session 10)</h2>
+<p>Today (in cell B1) = <strong>2026-12-22</strong>.</p>
+<ol>
+<li>Days from today to 2027-01-31?</li>
+<li>Goats vaccinated today. Next dose after 28 days. Which date?</li>
+<li><code>=EDATE(B1,3)</code> = ?</li>
+<li><code>=EOMONTH(DATE(2027,2,10),0)</code> = ?</li>
+<li><code>=WEEKDAY(DATE(2026,12,25))</code> = ? Which day is it?</li>
+<li>M008 joined 2024-08-19. Whole months in the co-op until today?</li>
+<li>Loan: 4000 at 3% a month, flat, for 4 months. Interest? Total? Monthly payment (rounded up)?</li>
+<li>Loan: 3000 at 2% a month, flat, for 5 months. Interest? Total? Monthly payment?</li>
+<li>Beans money is 8800 of 21500. What percent?</li>
+<li>100 eggs, boxes of 12. Full boxes? Eggs left over?</li>
+</ol>
+<hr>
+<h2 id="set-j-pivot-tables-and-dynamic-arrays-session-11">Set J: Pivot tables and dynamic arrays (Session 11)</h2>
+<ol>
+<li>In the pivot (Month × Crop, sum of Total): a) February Beans b) March total c) January Maize</li>
+<li>Grand total of the pivot?</li>
+<li><code>=SORT(UNIQUE(F2:F13))</code> = ?</li>
+<li><code>=FILTER(E2:E13,E2:E13&gt;2500)</code> = ?</li>
+<li><code>=FILTER(A2:G13,B2:B13=&quot;Beans&quot;)</code>: how many rows? Their totals?</li>
+<li>Pivot by Buyer (sum of Total): Hillside School? Rose&#39;s Shop? Town Trader?</li>
+<li>You change a price. The pivot still shows the old total. What do you do?</li>
+</ol>
+<hr>
+<h2 id="set-k-rules-and-colours-session-12">Set K: Rules and colours (Session 12)</h2>
+<ol>
+<li>Which kind of rule for the Paid column?</li>
+<li>Kg rule: whole number from 1 to 1000. Which of these are refused? <code>0</code>, <code>25</code>, <code>1500</code>, <code>12.5</code></li>
+<li>Contributions: a colour rule &quot;amount less than 300&quot;. Which payments get coloured?</li>
+<li>Can a person still put a wrong crop name in a cell with a drop-down list? How?</li>
+<li>Per-member totals: which member has 0 and gets the yellow colour?</li>
+</ol>
+<hr>
+<h2 id="set-l-capstone-session-13">Set L: Capstone (Session 13)</h2>
+<ol>
+<li>Total of all contributions? After adding a new payment of 300 from M008?</li>
+<li>Average contribution (before the new payment)?</li>
+<li>How many members live in Riverside? In Valley?</li>
+<li>Total paid by Riverside members (M001, M004, M007)?</li>
+<li>What is the first line of <code>members.csv</code>?</li>
+<li>A CSV keeps: a) formulas? b) colours? c) all sheets?</li>
+<li>Give three reasons why the co-op should move from a spreadsheet to a database.</li>
+<li>On the Sales tab, B2 holds <code>  amina okello</code>. What does <code>=PROPER(TRIM(B2))</code> give? Which member number does INDEX + MATCH find for it?</li>
+<li>Total November sales money? Which crop brought the most money?</li>
+<li>A sale of 2026-11-16 is not paid. Pay-by is 30 days later. &quot;Today&quot; is 2026-12-22. Is it LATE or Owed? And a sale of 2026-11-23?</li>
+<li>Why do we not put links on the Members and Contributions tabs?</li>
+</ol>
+<hr>
+<hr>
+<h1 id="answers">ANSWERS</h1>
+<h2 id="set-a">Set A</h2>
+<ol>
+<li><code>Tomatoes</code></li>
+<li><code>F4</code></li>
+<li>a) N b) T c) T d) N e) T</li>
+<li><code>&#39;0700000107</code> (or format the column as Text first)</li>
+<li><code>=C7*D7</code> → 1200</li>
+<li>4200</li>
+<li><code>=3*90</code> → 270</li>
+<li><code>=2700/60</code> → 45</li>
+<li>1250 (times first: 30×40 = 1200, then + 50)</li>
+<li>Times is <code>*</code>, not <code>x</code>: <code>=C2*D2</code>. (<code>x</code> gives <code>#NAME?</code> or an error.)</li>
+</ol>
+<h2 id="set-b">Set B</h2>
+<ol>
+<li><code>=C9*D9</code></li>
+<li><code>=SUM(C2:C13)</code> → 345</li>
+<li><code>=AVERAGE(C2:C13)</code> → 28.75</li>
+<li><code>=MAX(C2:C13)</code> → 60; <code>=MIN(C2:C13)</code> → 10</li>
+<li>Column F has words (buyer names); COUNT counts only numbers. <code>=COUNTA(F2:F13)</code> → 12</li>
+<li><code>=A10*$B$1</code> → 1125</li>
+<li><code>=$A14*C$11</code></li>
+<li>1792; 62.3</li>
+</ol>
+<h2 id="set-c">Set C</h2>
+<ol>
+<li>3250, 2700, 2400</li>
+<li>2026-02-09, Beans, 10 kg, Town Trader (1200)</li>
+<li>4 sales; 6850</li>
+<li>4200</li>
+<li>a) line b) pie c) column</li>
+<li><strong>View &gt; Freeze Cells &gt; Freeze First Row</strong></li>
+</ol>
+<h2 id="set-d">Set D</h2>
+<ol>
+<li><strong>Ctrl+Page Down</strong> (next); <strong>Ctrl+Page Up</strong> (back). On some laptops with <strong>Fn</strong>.</li>
+<li>Right-click the Prices tab → <strong>Tab Color...</strong> → orange → <strong>OK</strong>.</li>
+<li>21500</li>
+<li>2600 (130 × 20)</li>
+<li>5</li>
+<li>15000 (100 × 150)</li>
+<li><code>$Prices.B4</code> (also <code>Prices.B4</code>)</li>
+<li><code>=PriceList!B2</code>. Yes, it still works: Calc changes the formula for you.</li>
+<li><code>#REF!</code> (the page it pointed at is gone). Ctrl+Z at once brings the tab back.</li>
+<li><code>=HYPERLINK(&quot;#Summary.A1&quot;,&quot;Summary&quot;)</code> (Excel: <code>&quot;#Summary!A1&quot;</code>). Or use Ctrl+K.</li>
+<li>Hold <strong>Ctrl</strong> and click the link.</li>
+<li>Any one: each table stays whole; sort, filter and pivot do not mix two tables; everyone knows where to find things; a price is written once, in one place.</li>
+</ol>
+<h2 id="set-e">Set E</h2>
+<ol>
+<li><code>Full</code> (20 is &quot;20 or more&quot;)</li>
+<li><code>OWES</code></li>
+<li><code>=IF(B2=&quot;Beans&quot;,1,0)</code> (words need quotes)</li>
+<li><code>Medium</code> (1950)</li>
+<li><code>Other</code> (C7 is 10 kg)</li>
+<li><code>Shop</code></li>
+<li>a) <code>#DIV/0!</code> b) <code>#NAME?</code> c) <code>#REF!</code> d) <code>###</code></li>
+<li><code>No kg</code></li>
+</ol>
+<h2 id="set-f">Set F</h2>
+<ol>
+<li><code>=COUNTIF(B2:B13,&quot;Tomatoes&quot;)</code> → 3</li>
+<li><code>=SUMIF(B2:B13,&quot;Beans&quot;,C2:C13)</code> → 70</li>
+<li><code>=SUMIF(F2:F13,&quot;Hillside School&quot;,E2:E13)</code> → 5750</li>
+<li><code>=COUNTIF(E2:E13,&quot;&lt;1500&quot;)</code> → 5</li>
+<li><code>=SUMIFS(E2:E13,F2:F13,&quot;Town Trader&quot;,G2:G13,&quot;Yes&quot;)</code> → 3900</li>
+<li><code>=SUMIFS(E2:E13,A2:A13,&quot;&gt;=&quot;&amp;DATE(2026,3,1),A2:A13,&quot;&lt;&quot;&amp;DATE(2026,4,1))</code> → 8050</li>
+<li>a) 1500 b) 2 c) 8</li>
+<li><code>=AVERAGEIFS(D2:D13,B2:B13,&quot;Beans&quot;)</code> → 125</li>
+</ol>
+<h2 id="set-g">Set G</h2>
+<ol>
+<li><code>=VLOOKUP(&quot;Groundnuts&quot;,Prices!$A$2:$B$6,2,FALSE)</code> → 150</li>
+<li>12 × 150 = 1800</li>
+<li><code>=VLOOKUP(&quot;M006&quot;,Members!$A$2:$E$9,3,FALSE)</code> → Valley</li>
+<li><code>=VLOOKUP(&quot;M003&quot;,Members!$A$2:$E$9,4,FALSE)</code> → 0700000103</li>
+<li><code>=INDEX(Members!$A$2:$A$9,MATCH(&quot;Mary Achieng&quot;,Members!$B$2:$B$9,0))</code> → M005 (or XLOOKUP)</li>
+<li>a) 25 b) 50 c) 100</li>
+<li>Without <code>FALSE</code>, VLOOKUP may give a <strong>wrong</strong> answer with no error when the list is not sorted (Cassava gave 130 instead of 30).</li>
+<li><code>Not in list</code></li>
+</ol>
+<h2 id="set-h">Set H</h2>
+<ol>
+<li><code>Mary Achieng</code></li>
+<li>5 (the space counts)</li>
+<li><code>HIL</code></li>
+<li><code>108</code></li>
+<li><code>12</code></li>
+<li><code>M009</code></li>
+<li><code>M004 - Peter Phiri</code></li>
+<li><code>=IF(LEN(D2)=9,&quot;0&quot;&amp;D2,D2)</code> (D2 holds the phone)</li>
+<li>FALSE</li>
+</ol>
+<h2 id="set-i">Set I</h2>
+<ol>
+<li><code>=DATE(2027,1,31)-B1</code> → 40</li>
+<li><code>=B1+28</code> → 2027-01-19</li>
+<li>2027-03-22</li>
+<li>2027-02-28</li>
+<li>6 → Friday (1 = Sunday)</li>
+<li><code>=DATEDIF(DATE(2024,8,19),B1,&quot;m&quot;)</code> → 28</li>
+<li>Interest <code>=4000*3%*4</code> = 480; total 4480; monthly <code>=ROUNDUP(4480/4,0)</code> = 1120</li>
+<li>Interest 300; total 3300; monthly 660</li>
+<li><code>=8800/21500</code> → 0.4093 → <strong>40.9%</strong> (format as percent)</li>
+<li><code>=QUOTIENT(100,12)</code> → 8 boxes; <code>=MOD(100,12)</code> → 4 eggs</li>
+</ol>
+<h2 id="set-j">Set J</h2>
+<ol>
+<li>a) 1200 b) 8050 c) 3200</li>
+<li>21500</li>
+<li>Hillside School, Rose&#39;s Shop, Town Trader</li>
+<li>2700 and 3250</li>
+<li>4 rows: 2400, 1200, 1950, 3250</li>
+<li>Hillside School 5750; Rose&#39;s Shop 8900; Town Trader 6850 (together 21500)</li>
+<li>Refresh: right-click the pivot → <strong>Refresh</strong> (Excel: PivotTable Analyze &gt; Refresh). Google Sheets updates by itself.</li>
+</ol>
+<h2 id="set-k">Set K</h2>
+<ol>
+<li>A <strong>List</strong> rule (drop-down) with <code>Yes</code> and <code>No</code>.</li>
+<li>Refused: <code>0</code>, <code>1500</code>, <code>12.5</code>. Accepted: <code>25</code>.</li>
+<li>The two payments of 200 (both from M005, rows 7 and 15).</li>
+<li>Yes: by <strong>pasting</strong> a value into the cell (paste goes around the rule), or by removing the rule. A database rule cannot be skipped like this.</li>
+<li>M008, Samuel Mensah.</li>
+</ol>
+<h2 id="set-l">Set L</h2>
+<ol>
+<li>6500; then 6800.</li>
+<li>433.33 (<code>=AVERAGE(Contributions!D2:D16)</code>)</li>
+<li>Riverside 3 (<code>=COUNTIF(Members!C2:C9,&quot;Riverside&quot;)</code>); Valley 2</li>
+<li>1500 + 1500 + 600 = 3600</li>
+<li><code>member_no,full_name,village,phone,joined</code></li>
+<li>a) no (only the answers) b) no c) no (only the sheet you are on)</li>
+<li>Any three: many people keep different copies (which one is right?); names typed in different ways (John / JOHN / john); no rules that cannot be broken (paste goes around validation); no real links between sheets (delete a member and the payments stay without an owner); hard for many people to use at the same time; gets slow and messy when very big.</li>
+<li><code>Amina Okello</code>; <code>M001</code>.</li>
+<li>35825; Maize (13500).</li>
+<li>2026-11-16 → pay by 2026-12-16, passed → <strong>LATE</strong>. 2026-11-23 → pay by 2026-12-23, not yet → <strong>Owed</strong>.</li>
+<li>They become CSV files for the database; every filled cell would become part of the CSV.</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

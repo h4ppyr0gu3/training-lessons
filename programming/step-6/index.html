@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The terminal · Programming</title>
+<meta name="description" content="Step 6 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>The terminal</h1><p class="where">Step 6 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-current="page" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-08.jpg" width="1280" height="720" src="../../v/2-08-meet-the-terminal.mp4" aria-label="Meet the terminal"></video>
+<figcaption><strong>Meet the terminal</strong><span>2:54 · <a href="../../v/2-08-meet-the-terminal.mp4" download>Download, 3.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say what the terminal is: &quot;talking to the computer by typing commands&quot;.</li>
+<li>Open the terminal on Windows (Windows Terminal / PowerShell) or Linux (Ctrl+Alt+T), and read the <strong>prompt</strong>.</li>
+<li>See where they are (<code>pwd</code>), list what is there (<code>ls</code> / <code>dir</code>), make a folder (<code>mkdir programs</code>), go into it (<code>cd programs</code>) and come back out (<code>cd ..</code>).</li>
+<li>Check that Python is there (<code>python --version</code>), and run a program by typing <code>python market.py</code>.</li>
+<li>Stop a running program (Ctrl+C), reuse the last command (↑), complete a name (Tab), clear the screen (<code>clear</code> / <code>cls</code>).</li>
+<li>Read an error in the terminal: the last line first.</li>
+<li>Stay safe: never paste a command from a stranger; we do not use delete commands in class.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: <strong>Driver</strong> (types), <strong>Navigator</strong> (reads the command from the cheat sheet, spelling it out), <strong>Checker</strong> (watches the screen and reads the computer&#39;s answer aloud). Swap after each step.</p>
+<p>Tell learners: &quot;Type the command exactly, then press <strong>Enter</strong>. Small letters. A space where you see a space.&quot;</p>
+<h3 id="step-1-open-the-terminal">Step 1: Open the terminal</h3>
+<p><strong>Windows 10 / 11:</strong></p>
+<ol>
+<li>Press the <strong>Windows key</strong>. Type <code>terminal</code>. Press <strong>Enter</strong>. (This opens <strong>Windows Terminal</strong>, which runs <strong>PowerShell</strong>.)</li>
+<li>If Windows Terminal is not there (older Windows 10), press the Windows key, type <code>powershell</code>, press Enter.</li>
+</ol>
+<p><strong>Linux (Ubuntu, Mint and most others):</strong> press <strong>Ctrl+Alt+T</strong> together.</p>
+<p><strong>Mac:</strong> press <strong>Cmd+Space</strong>, type <code>terminal</code>, press Enter.</p>
+<p>The prompt looks something like this (your user name and laptop name are different):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>The prompt</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows, PowerShell</td>
+<td><code>PS C:\Users\Amina&gt;</code></td>
+<td><code>PS</code> = PowerShell. You are in the folder <code>C:\Users\Amina</code> (your home folder)</td>
+</tr>
+<tr>
+<td>Windows, Command Prompt</td>
+<td><code>C:\Users\Amina&gt;</code></td>
+<td>Same folder, older terminal</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>amina@laptop3:~$</code></td>
+<td>User <code>amina</code> on <code>laptop3</code>. <code>~</code> means your home folder</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>Say: &quot;Point to the prompt. Read it aloud. Which folder are you in?&quot;</p>
+</blockquote>
+<p><strong>Command Prompt (the older black window, <code>cmd</code>):</strong> most of today works there too, with two differences: it does <strong>not</strong> know <code>pwd</code> or <code>ls</code>. Use <code>cd</code> with nothing after it to see where you are, and <code>dir</code> to list. We use PowerShell in class.</p>
+<h3 id="step-2-where-am-i-pwd">Step 2: Where am I? <code>pwd</code></h3>
+<p>Type <code>pwd</code> and press Enter. <code>pwd</code> means <strong>print working directory</strong>: &quot;tell me which folder I am in&quot;. (<em>Directory</em> is another word for folder.)</p>
+<p>Linux:</p>
+<pre><code>amina@laptop3:~$ pwd
+/home/amina
+</code></pre>
+<p>PowerShell (it also accepts <code>pwd</code>):</p>
+<pre><code>PS C:\Users\Amina&gt; pwd
+
+Path
+----
+C:\Users\Amina
+</code></pre>
+<h3 id="step-3-what-is-here-ls-or-dir">Step 3: What is here? <code>ls</code> or <code>dir</code></h3>
+<p>Type <code>ls</code> and press Enter. <code>ls</code> means <strong>list</strong>: &quot;show me what is in this folder&quot;. On Windows, <code>dir</code> does the same, and PowerShell also accepts <code>ls</code>.</p>
+<p>Linux, something like:</p>
+<pre><code>amina@laptop3:~$ ls
+Desktop  Documents  Downloads  Music  Pictures  Public  Videos
+</code></pre>
+<p>PowerShell shows a table with dates and a <code>Mode</code> column. Look at the <strong>Name</strong> column on the right: <code>Desktop</code>, <code>Documents</code>, <code>Downloads</code>...</p>
+<blockquote>
+<p>Say: &quot;These are the same folders you see in the file manager. Same room, same boxes. We are just looking with words instead of pictures.&quot;</p>
+</blockquote>
+<h3 id="step-4-make-a-folder-mkdir-programs">Step 4: Make a folder: <code>mkdir programs</code></h3>
+<pre><code>mkdir programs
+</code></pre>
+<p><code>mkdir</code> means <strong>make directory</strong>: make a new folder. Linux prints nothing (no news is good news). PowerShell prints a small table about the new folder.</p>
+<p>Now type <code>ls</code> (or <code>dir</code>) again. You see <code>programs</code> in the list.</p>
+<p>Open the file manager and look in your home folder: the <code>programs</code> folder is there too. Same box, two ways to see it.</p>
+<p>If you see <code>File exists</code> or <code>already exists</code>: someone already made <code>programs</code> on this laptop. That is fine. Carry on.</p>
+<h3 id="step-5-go-into-the-folder-cd-programs-and-out-again-cd">Step 5: Go into the folder: <code>cd programs</code>, and out again: <code>cd ..</code></h3>
+<pre><code>cd programs
+</code></pre>
+<p><code>cd</code> means <strong>change directory</strong>: walk into another folder. Look at the prompt. It changed:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Before</th>
+<th>After <code>cd programs</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PowerShell</td>
+<td><code>PS C:\Users\Amina&gt;</code></td>
+<td><code>PS C:\Users\Amina\programs&gt;</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>amina@laptop3:~$</code></td>
+<td><code>amina@laptop3:~/programs$</code></td>
+</tr>
+</tbody></table>
+</div><p>Type <code>ls</code>. Nothing is listed: the box is empty for now.</p>
+<p>Now come back out:</p>
+<pre><code>cd ..
+</code></pre>
+<p>Two dots <code>..</code> mean <strong>the folder above</strong>, the bigger box. The prompt is back to your home folder. Type <code>pwd</code> to check.</p>
+<p>Practise three times: <code>cd programs</code>, <code>pwd</code>, <code>cd ..</code>, <code>pwd</code>. Then finish <strong>inside</strong> <code>programs</code> (<code>cd programs</code>).</p>
+<h3 id="step-6-is-python-there-python---version">Step 6: Is Python there? <code>python --version</code></h3>
+<pre><code>python --version
+</code></pre>
+<p>You see something like:</p>
+<pre><code>Python 3.12.3
+</code></pre>
+<p>(Your number may differ. Any <code>Python 3.</code> is fine.)</p>
+<p>If it does not work:</p>
+<ul>
+<li><strong>Windows:</strong> try <code>py --version</code>. If that works, type <code>py</code> instead of <code>python</code> today. If neither works, see the Trainer tips (Thonny&#39;s <strong>Tools &gt; Open system shell...</strong>).</li>
+<li><strong>Linux:</strong> type <code>python3 --version</code>. On Linux we type <code>python3</code> instead of <code>python</code>.</li>
+</ul>
+<h3 id="step-7-make-marketpy-in-thonny-and-save-it-into-programs">Step 7: Make <code>market.py</code> in Thonny and save it into <code>programs</code></h3>
+<ol>
+<li>Open Thonny.</li>
+<li>Copy these 3 lines <strong>exactly</strong> from the market card:<pre><code class="language-python">kg = float(input(&quot;How many kg? &quot;))
+price = float(input(&quot;Price per kg? &quot;))
+print(&quot;Total:&quot;, kg * price)
+</code></pre>
+<blockquote>
+<p>Say: &quot;This is the market calculator you built in Scratch. Next session we read every word of it. Today we only run it.&quot;</p>
+</blockquote>
+</li>
+<li><strong>File &gt; Save as</strong>. Go to your home folder (the folder with your user name), open <code>programs</code>, and name the file <code>market.py</code>. Click <strong>Save</strong>.<ul>
+<li>Windows tip: in the <strong>File name</strong> box you can type <code>%USERPROFILE%\programs\market.py</code> and press Enter.</li>
+</ul>
+</li>
+<li>Back in the terminal, type <code>ls</code> (or <code>dir</code>). You see <code>market.py</code>. Thonny and the terminal look at the same box.</li>
+</ol>
+<h3 id="step-8-run-it-from-the-terminal-python-marketpy">Step 8: Run it from the terminal: <code>python market.py</code></h3>
+<p>Make sure the prompt shows you are in <code>programs</code>. Then type:</p>
+<pre><code>python market.py
+</code></pre>
+<p>(Linux: <code>python3 market.py</code>. Windows, if <code>python</code> did not work: <code>py market.py</code>.)</p>
+<p>The program asks its questions <strong>in the terminal</strong>. Type <code>2.5</code>, Enter, <code>120</code>, Enter:</p>
+<pre><code>How many kg? 2.5
+Price per kg? 120
+Total: 300.0
+</code></pre>
+<p>When the program ends, the prompt comes back: the computer is ready for the next command.</p>
+<blockquote>
+<p>Say: &quot;You ran a program without clicking anything. Same program as the Run button in Thonny; we just started it by typing.&quot;</p>
+</blockquote>
+<h3 id="step-9-helpers-that-save-typing">Step 9: Helpers that save typing</h3>
+<ol>
+<li><strong>↑ (the up arrow key):</strong> press it. The last command comes back. Press Enter to run <code>python market.py</code> again, with new numbers. Press ↑ two or three times to go further back.</li>
+<li><strong>Tab:</strong> type <code>python mar</code> and press <strong>Tab</strong>. The computer finishes the name for you: <code>python market.py</code> (PowerShell writes <code>python .\market.py</code>; <code>.\</code> means &quot;here, in this folder&quot;). Tab also works for folders: <code>cd pro</code> + Tab. Tab saves typing <strong>and</strong> spelling mistakes.</li>
+<li><strong>Clear the screen:</strong> <code>clear</code> (Linux, Mac and PowerShell) or <code>cls</code> (PowerShell and Command Prompt). The screen is clean; your files are not changed.</li>
+</ol>
+<h3 id="step-10-stop-a-running-program-ctrlc">Step 10: Stop a running program: Ctrl+C</h3>
+<p>In Thonny, make a new file and save it as <code>mangoes.py</code> in <code>programs</code>:</p>
+<pre><code class="language-python">count = 0
+while True:
+    count = count + 1
+    print(&quot;Mango&quot;, count)
+</code></pre>
+<p><code>while True:</code> is Python&#39;s <strong>forever</strong>, like the Scratch block. In the terminal type <code>python mangoes.py</code> (use Tab!). The numbers run and run.</p>
+<p>Now press <strong>Ctrl+C</strong> (hold Ctrl, press C). The program stops. You see something like this (your numbers and folder are different):</p>
+<pre><code>Mango 5120
+Mango 5121
+^CTraceback (most recent call last):
+  File &quot;/home/amina/programs/mangoes.py&quot;, line 4, in &lt;module&gt;
+    print(&quot;Mango&quot;, count)
+KeyboardInterrupt
+</code></pre>
+<p>The last line, <code>KeyboardInterrupt</code>, means: &quot;you stopped me from the keyboard&quot;. That is not a mistake. Ctrl+C also stops a program that is waiting for an answer.</p>
+<blockquote>
+<p>Say: &quot;Ctrl+C in the terminal is the red STOP sign in Scratch.&quot;</p>
+</blockquote>
+<p>(In the terminal, Ctrl+C means <strong>stop</strong>, not copy.)</p>
+<h3 id="step-11-read-an-error-in-the-terminal">Step 11: Read an error in the terminal</h3>
+<p><strong>Error 1: a word instead of a number.</strong> Run <code>python market.py</code> and type <code>two</code>:</p>
+<pre><code>How many kg? two
+Traceback (most recent call last):
+  File &quot;/home/amina/programs/market.py&quot;, line 1, in &lt;module&gt;
+    kg = float(input(&quot;How many kg? &quot;))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: &#39;two&#39;
+</code></pre>
+<p>Read it <strong>from the bottom</strong>: the last line says what went wrong (<code>ValueError</code>: it could not turn <code>&#39;two&#39;</code> into a number). The line above says <strong>where</strong>: <code>market.py</code>, line 1. Same as in Thonny; the terminal just shows the full folder path. We learn to stop this crash in session 10.</p>
+<p><strong>Error 2: the wrong folder.</strong> Type <code>cd ..</code> (go out of <code>programs</code>), then <code>python market.py</code>:</p>
+<pre><code>python: can&#39;t open file &#39;/home/amina/market.py&#39;: [Errno 2] No such file or directory
+</code></pre>
+<p>(Windows shows the same message with <code>C:\\Users\\Amina\\market.py</code>.) The computer looked for <code>market.py</code> in the home folder, not in <code>programs</code>. Fix: <code>cd programs</code>, then ↑ ↑ to get the command back, Enter.</p>
+<p><strong>Error 3: a spelling mistake in the command.</strong> Type <code>pyhton market.py</code>. The terminal says it does not know that word: <code>command not found</code> (Linux) or <code>is not recognized as the name of a cmdlet</code> (PowerShell). Fix the spelling. Capitals matter on Linux: <code>Python</code> is not <code>python</code>.</p>
+<blockquote>
+<p>Say: &quot;Three errors, three helpers. When the terminal complains, ask: Is the spelling right? Am I in the right folder (look at the prompt, or <code>pwd</code>)? Is the file there (<code>ls</code>)?&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: two ways to send money</strong> (hold up a phone):</p>
+<blockquote>
+<p>&quot;How do you check your mobile money balance? Some of you tap an <strong>app</strong>: you look, you find the button, you tap. Others <strong>dial a code</strong>: star, a number, hash, and the phone answers. Both ways do the same job.</p>
+<p>A computer is the same. Until now we used the mouse: we looked, we found the picture, we clicked. That is the app way. Today we learn the code way. It is called the <strong>terminal</strong>. The terminal is <strong>talking to the computer by typing commands</strong>. You type a command, press Enter, and the computer answers in words.</p>
+<p>Why learn it? Because it is fast, it works on old and slow computers, and later, when we build websites and run servers in Docker, there is no mouse at all. Programmers use the terminal every day.&quot;</p>
+</blockquote>
+<p><strong>The prompt:</strong></p>
+<blockquote>
+<p>&quot;When the terminal opens, you see a short line of writing and a blinking cursor. This is the <strong>prompt</strong>. The prompt is the computer saying: &#39;I am ready. Type a command.&#39; Like the phone waiting after you dial the star. The prompt also tells you <strong>where you are</strong>: which folder you are in.&quot;</p>
+</blockquote>
+<p><strong>Safety (say this every time you teach the terminal):</strong></p>
+<blockquote>
+<p>&quot;The terminal is powerful. A typed command does exactly what it says, with no &#39;Are you sure?&#39;. So, two rules.</p>
+<p><strong>One: never paste a command from a stranger.</strong> If someone on WhatsApp or Facebook says &#39;type this to get free data&#39;, it is a trick, like a stranger sending you a code to dial that sends your money away. Only type commands from this class, or from someone you trust, and only when you know what they do.</p>
+<p><strong>Two: be careful with delete commands.</strong> In the terminal, a deleted file does <strong>not</strong> go to the Recycle Bin. It is gone. The delete commands are <code>rm</code> and <code>del</code>. <strong>We don&#39;t use these in class.</strong> If you want to remove a file, use the file manager, where you can get it back from the bin.&quot;</p>
+</blockquote>
+<p><strong>Folders as boxes</strong> (point to the flip chart):</p>
+<blockquote>
+<p>&quot;Your files live in folders, and folders can be inside folders, like a small box inside a bigger box inside a room. Your <strong>home folder</strong> is your own room. Today we make a new box in your room called <code>programs</code>, to keep all our Python programs together.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What is the terminal?</li>
+</ol>
+</summary><div class="answer">A way of talking to the computer by typing commands, instead of clicking. Like dialling a code instead of tapping an app.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What does the prompt tell you?</li>
+</ol>
+</summary><div class="answer">That the computer is ready for a command, and which folder you are in.</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>Which command shows the folder you are in? And which one lists what is in it?</li>
+</ol>
+</summary><div class="answer"><code>pwd</code> (Command Prompt: <code>cd</code> with nothing after it). <code>ls</code>, or <code>dir</code> on Windows.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>You are in <code>programs</code>. How do you go back to your home folder?</li>
+</ol>
+</summary><div class="answer"><code>cd ..</code></div></details></li><li><details class="qa"><summary><ol start="5">
+<li>You typed <code>python market.py</code> and got <code>No such file or directory</code>. Name two things to check.</li>
+</ol>
+</summary><div class="answer">Am I in the right folder (prompt or <code>pwd</code>, then <code>cd programs</code>)? Is the file there and spelt right (<code>ls</code>)?</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>A program never stops printing. What do you press?</li>
+</ol>
+</summary><div class="answer">Ctrl+C.</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>Which key brings back the last command? Which key finishes a long name for you?</li>
+</ol>
+</summary><div class="answer">↑ (up arrow). Tab.</div></details></li><li><details class="qa"><summary><ol start="8">
+<li>A message on WhatsApp says: &quot;Paste this command in your terminal for free data.&quot; What do you do?</li>
+</ol>
+</summary><div class="answer">Do not paste it. Never run commands from strangers. Tell the trainer or a trusted person.</div></details></li><li><details class="qa"><summary><ol start="9">
+<li>Why don&#39;t we use <code>rm</code> or <code>del</code> in class?</li>
+</ol>
+</summary><div class="answer">They delete files for ever; there is no Recycle Bin in the terminal.</div></details></li><li><details class="qa"><summary><ol start="10">
+<li><strong>Practical, no mouse</strong> (&quot;How we check&quot; item 2): see below.</li>
+</ol>
+</summary><div class="answer">Learner finishes all steps with the keyboard only.</div></details></li></ol><p><strong>The no-mouse practical</strong> (one learner at a time; the trainer holds the mouse or puts it behind the laptop):</p>
+<p>Before: the trainer saves <code>check.py</code> into the <code>programs</code> folder of the laptop:</p>
+<pre><code class="language-python">print(&quot;Well done! You ran a program from the terminal.&quot;)
+name = input(&quot;What is your name? &quot;)
+print(&quot;Congratulations,&quot;, name)
+</code></pre>
+<p>Say: &quot;Without the mouse: open the terminal. Make a folder with your name. Go into it and show me where you are. Come back out. Go into <code>programs</code> and run <code>check.py</code>.&quot;</p>
+<p>The learner types (Linux shown; on Windows they open Windows Terminal with the Windows key, <code>terminal</code>, Enter):</p>
+<pre><code>mkdir amina
+cd amina
+pwd
+cd ..
+cd programs
+python check.py
+</code></pre>
+<p>The program shows:</p>
+<pre><code>Well done! You ran a program from the terminal.
+What is your name? Amina
+Congratulations, Amina
+</code></pre>
+<p>For this check, use laptops where <code>python</code> (or <code>py</code>, or <code>python3</code> on Linux) works in a normal terminal window (fix 2 in the Trainer tips), so no mouse is needed to open Thonny&#39;s system shell.</p>
+<p><strong>Pass:</strong> the terminal opened without the mouse; the folder was made and entered; <code>pwd</code> showed it; <code>python check.py</code> ran. Tab and ↑ are allowed and good. Typing mistakes are fine if the learner reads the error and fixes them.</p>
+</section>
+<section><h2>Practise at home</h2><ul>
+<li>With a laptop: open the terminal and make a folder for something in your life (<code>mkdir eggs</code>). Go in, check with <code>pwd</code>, come out. Use Tab and ↑.</li>
+<li>No laptop: draw your home folder as boxes inside boxes. Write the <code>cd</code> commands to walk from home into <code>programs</code> and back.</li>
+<li>Teach one person at home the &quot;tap an app or dial a code&quot; comparison, and the rule: never paste commands from strangers.</li>
+<li>Keep your Terminal Cheat Sheet. We use the terminal in every Python session from now on.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, each with Thonny, and Python reachable from the terminal (test it before class, see Trainer tips).</li>
+<li>Printed <a href="../../programming/sheet/terminal-cheat-sheet/">Terminal Cheat Sheet</a>, one per learner.</li>
+<li>The &quot;market card&quot;: the 3 lines of <code>market.py</code> (below) written large on the flip chart or on paper, one per group.</li>
+<li>A mobile phone (any kind) for the warm-up.</li>
+<li>Flip chart: a drawing of the folders as boxes inside boxes (home → Documents, Pictures, programs → market.py).</li>
+<li>For the unplugged fallback: 3-5 boxes, chairs or chalk circles, labels written large (<code>home</code>, <code>Documents</code>, <code>Pictures</code>, <code>programs</code>), paper slips for files, and a sign on a string that says <strong>&quot;I am in: ____&quot;</strong>.</li>
+<li>For the check: <code>check.py</code> (below) saved into the <code>programs</code> folder of each laptop <strong>after</strong> the class has made the folder, or by the trainer at the end of the session.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: the phone, tapping an app vs dialling a code</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Open the terminal; the prompt; safety rule</td>
+</tr>
+<tr>
+<td>20-40 min</td>
+<td>Moving around: <code>pwd</code>, <code>ls</code> / <code>dir</code>, <code>mkdir programs</code>, <code>cd programs</code>, <code>cd ..</code></td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>Python from the terminal: <code>python --version</code>; make <code>market.py</code> in Thonny; <code>python market.py</code></td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Helpers: ↑, Tab, <code>clear</code> / <code>cls</code>, Ctrl+C; reading an error</td>
+</tr>
+<tr>
+<td>70-85 min</td>
+<td>Check for understanding, with the no-mouse practical</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework, pack up</td>
+</tr>
+</tbody></table>
+</div><p><strong>Two sessions of 60 minutes:</strong> session A = warm-up to <code>cd ..</code>, plus the folder walk (unplugged) as practice. Session B = Python from the terminal, helpers, errors, check for understanding.</p>
+<h3>Unplugged fallback: the folder walk</h3><p>Use this when there is no power, or as extra practice in session A.</p>
+<ol>
+<li>Set up &quot;folders&quot;: boxes, chairs in circles, or chalk circles on the floor, each with a big label. The room itself is <code>home</code>. Inside it: <code>Documents</code>, <code>Pictures</code>, <code>programs</code>. Inside <code>programs</code>: a paper slip <code>market.py</code>. Inside <code>Pictures</code>: a slip <code>goat.jpg</code>.</li>
+<li>One learner is <strong>the prompt</strong>. They wear the sign <strong>&quot;I am in: home&quot;</strong> and stand in the <code>home</code> area.</li>
+<li>The others take turns giving commands. The prompt does <strong>exactly</strong> what the command says, nothing else:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Command called out</th>
+<th>What the prompt does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pwd</code></td>
+<td>Reads their sign aloud: &quot;I am in home.&quot;</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>Reads aloud the labels they can see <strong>in the folder they are standing in</strong>: &quot;Documents, Pictures, programs.&quot;</td>
+</tr>
+<tr>
+<td><code>cd programs</code></td>
+<td>Steps into the <code>programs</code> circle and changes the sign to &quot;I am in: home/programs&quot;.</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>&quot;market.py.&quot;</td>
+</tr>
+<tr>
+<td><code>cd ..</code></td>
+<td>Steps back out into <code>home</code>; changes the sign back.</td>
+</tr>
+<tr>
+<td><code>mkdir mangoes</code></td>
+<td>Draws a new circle (or puts down a new box) labelled <code>mangoes</code>.</td>
+</tr>
+<tr>
+<td><code>cd Pictures</code> while standing in <code>programs</code></td>
+<td>Says in a robot voice: &quot;ERROR. No such folder.&quot; (<code>Pictures</code> is not inside <code>programs</code>.)</td>
+</tr>
+<tr>
+<td><code>cd pictures</code> (small p)</td>
+<td>&quot;ERROR. No such folder.&quot; (Capitals matter, like on Linux.)</td>
+</tr>
+<tr>
+<td><code>python market.py</code> while in <code>programs</code></td>
+<td>Picks up the slip and hands it to a learner who is &quot;Python&quot;; Python asks &quot;How many kg?&quot; and &quot;Price per kg?&quot; and says the total.</td>
+</tr>
+<tr>
+<td><code>python market.py</code> while in <code>home</code></td>
+<td>&quot;ERROR. Can&#39;t open file market.py. No such file.&quot;</td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li>Swap the prompt every 5 commands. Then ask: &quot;Why does the prompt always say where it is?&quot; (So you know which folder your next command works in.)</li>
+</ol>
+<p>Safety moment: the trainer calls out &quot;<code>rm market.py</code>&quot;. The prompt asks: &quot;Is this a delete command? We don&#39;t use it in class.&quot; Everyone agrees: do not do it.</p>
+<h3>Trainer tips</h3><ul>
+<li><strong>Test before class on every laptop:</strong> open the terminal, type <code>python --version</code> (Linux: <code>python3 --version</code>).<ul>
+<li><strong>Windows, Python only from the Thonny installer:</strong> Thonny brings its own Python, but the terminal may not find it. You may see <code>Python was not found</code> or Windows may open the Microsoft Store. Two fixes:<ol>
+<li>Easiest: in Thonny, <strong>Tools &gt; Open system shell...</strong>. This opens a terminal where <code>python</code> is Thonny&#39;s Python. Learners use this terminal window in class.</li>
+<li>Or install Python from python.org (download once, copy by USB) and tick <strong>&quot;Add python.exe to PATH&quot;</strong> on the first screen. Then <code>python</code> and <code>py</code> both work.</li>
+</ol>
+</li>
+<li><strong>Linux:</strong> <code>python</code> may not exist; <code>python3</code> always does. Teach <code>python3</code> on Linux laptops and write it on the board.</li>
+</ul>
+</li>
+<li><strong>Typing in the wrong window:</strong> learners sometimes type <code>python market.py</code> into Thonny&#39;s Shell (<code>&gt;&gt;&gt;</code>). That gives a <code>SyntaxError</code>. The terminal is the separate window with the prompt (<code>PS C:\...&gt;</code> or <code>...$</code>), not Thonny.</li>
+<li>The prompt is the learner&#39;s map. After every <code>cd</code>, ask: &quot;What does the prompt say now?&quot;</li>
+<li>Spaces matter: <code>cd..</code> works in Windows but not on Linux. Always teach <code>cd ..</code> with a space.</li>
+<li>If a learner gets lost in folders: <code>cd ~</code> takes you home on Linux and in PowerShell. Then <code>cd programs</code>.</li>
+<li>If OneDrive is on (Windows), the file manager may show a different &quot;Documents&quot; from the terminal&#39;s. Our <code>programs</code> folder is in the <strong>home folder</strong> (<code>C:\Users\&lt;name&gt;</code>), not in Documents, so this does not matter for class.</li>
+<li>Learners will want to try commands they find online. Repeat the safety rule. No <code>rm</code>, <code>del</code>, <code>format</code> or anything copied from the internet in class.</li>
+<li>Some learners love the terminal and some fear it. Both are fine. In the Python sessions, learners may press <strong>Run (F5)</strong> in Thonny, but ask them to run each finished program <strong>once</strong> from the terminal too.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.6" href="../../programming/step-7/"><span>I can do this. Next: <b>First steps in Python</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-5/">Back to Build a game and a calculator</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totals with conditions · Spreadsheets</title>
+<meta name="description" content="Step 7 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Totals with conditions</h1><p class="where">Step 7 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-current="page" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-07.jpg" width="1280" height="720" src="../../v/3-07-totals-with-conditions.mp4" aria-label="Totals with conditions"></video>
+<figcaption><strong>Totals with conditions</strong><span>2:32 · <a href="../../v/3-07-totals-with-conditions.mp4" download>Download, 3.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Count rows that match one condition with <code>COUNTIF</code> (&quot;how many maize sales?&quot;).</li>
+<li> Add money for rows that match one condition with <code>SUMIF</code> (&quot;how much from maize?&quot;).</li>
+<li> Use several conditions with <code>COUNTIFS</code>, <code>SUMIFS</code> and <code>AVERAGEIFS</code> (&quot;maize <strong>and</strong> paid&quot;, &quot;February only&quot;).</li>
+<li> Use conditions with signs (<code>&quot;&gt;1500&quot;</code>) and with a cell (<code>D17</code>).</li>
+<li> Use a range on <strong>another tab</strong> inside these functions (<code>Contributions!D2:D16</code>), as learned in Session 5.</li>
+<li> Start the co-op project: build <code>coop-ledger.ods</code> with a <strong>Members</strong> tab and a <strong>Contributions</strong> tab (one table per tab, coloured tabs), and answer the treasurer&#39;s questions.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>⟳ = change the person at the keyboard.</p>
+<p><strong>A. COUNTIF and SUMIF on Sales (20 min).</strong> Open <code>market-sales.ods</code>, sheet <strong>Sales</strong>.</p>
+<ol>
+<li>Click <strong>D21</strong>, type <code>Maize sales</code>; in <strong>E21</strong> type <code>=COUNTIF(B2:B13,&quot;Maize&quot;)</code> → <strong>5</strong>.</li>
+<li>Now make the crop table from Session 4 fill itself. Click <strong>E17</strong> (Maize, where you typed 9450). Type:
+<code>=SUMIF($B$2:$B$13,D17,$E$2:$E$13)</code> → <strong>9450</strong>.<ul>
+<li><code>D17</code> holds the word <code>Maize</code>, so the formula looks for whatever is in D17.</li>
+<li>The <code>$</code> pins the columns so we can copy it.</li>
+</ul>
+</li>
+<li>Fill E17 down to <strong>E19</strong>. Beans <strong>8800</strong>, Tomatoes <strong>3250</strong>. The chart from Session 4 still works, now with formulas behind it.</li>
+<li>Test it: change C13 from 25 to 35. E18 (Beans) becomes <strong>10100</strong>. Put C13 back to 25.</li>
+<li>Conditions with signs (type in <strong>D23:E26</strong>, label in D, formula in E):</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Label (D)</th>
+<th>Formula (E)</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Unpaid sales</code></td>
+<td><code>=COUNTIF(G2:G13,&quot;No&quot;)</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>Money owed</code></td>
+<td><code>=SUMIF(G2:G13,&quot;No&quot;,E2:E13)</code></td>
+<td>4200</td>
+</tr>
+<tr>
+<td><code>Sales over 1500</code></td>
+<td><code>=COUNTIF(E2:E13,&quot;&gt;1500&quot;)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>Maize kg</code></td>
+<td><code>=SUMIF(B2:B13,&quot;Maize&quot;,C2:C13)</code></td>
+<td>215</td>
+</tr>
+</tbody></table>
+</div><p>   The sign goes <strong>inside the quotes</strong>: <code>&quot;&gt;1500&quot;</code>. Other signs: <code>&quot;&gt;=1500&quot;</code>, <code>&quot;&lt;1000&quot;</code>, <code>&quot;&lt;&gt;Maize&quot;</code> (everything except maize).</p>
+<p>⟳</p>
+<p><strong>B. Several conditions (15 min).</strong> Continue on Sales, from <strong>D28</strong> down.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Label (D)</th>
+<th>Formula (E)</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Maize received</code></td>
+<td><code>=SUMIFS(E2:E13,B2:B13,&quot;Maize&quot;,G2:G13,&quot;Yes&quot;)</code></td>
+<td>6500</td>
+</tr>
+<tr>
+<td><code>Rose paid sales</code></td>
+<td><code>=COUNTIFS(F2:F13,&quot;Rose&#39;s Shop&quot;,G2:G13,&quot;Yes&quot;)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>Big maize loads</code></td>
+<td><code>=COUNTIFS(B2:B13,&quot;Maize&quot;,C2:C13,&quot;&gt;=40&quot;)</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>Town Trader maize kg</code></td>
+<td><code>=SUMIFS(C2:C13,F2:F13,&quot;Town Trader&quot;,B2:B13,&quot;Maize&quot;)</code></td>
+<td>125</td>
+</tr>
+<tr>
+<td><code>Average maize price</code></td>
+<td><code>=AVERAGEIFS(D2:D13,B2:B13,&quot;Maize&quot;)</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td><code>Average beans kg</code></td>
+<td><code>=AVERAGEIFS(C2:C13,B2:B13,&quot;Beans&quot;)</code></td>
+<td>17.5</td>
+</tr>
+<tr>
+<td><code>February money</code></td>
+<td><code>=SUMIFS(E2:E13,A2:A13,&quot;&gt;=&quot;&amp;DATE(2026,2,1),A2:A13,&quot;&lt;&quot;&amp;DATE(2026,3,1))</code></td>
+<td>6950</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>February money</strong> uses two conditions on the <strong>same</strong> column: &quot;on or after 1 Feb&quot; <strong>and</strong> &quot;before 1 March&quot;. The <code>&amp;</code> joins the sign to the date. <code>DATE(2026,2,1)</code> is 1 February 2026 (year, month, day).</li>
+<li><code>AVERAGEIFS(D2:D13,B2:B13,&quot;Rice&quot;)</code> would give <code>#DIV/0!</code>: there are no rice rows, so it divides by 0.</li>
+<li><strong>Ctrl+S.</strong></li>
+</ul>
+<p>⟳</p>
+<p><strong>C. Start the co-op ledger (20 min)</strong></p>
+<ol>
+<li><strong>File &gt; New &gt; Spreadsheet</strong>. Save it at once: <strong>File &gt; Save As...</strong> → Documents → <code>spreadsheets</code> → name <code>coop-ledger</code> (.ods) → <strong>Save</strong>.</li>
+<li>Rename <strong>Sheet1</strong> to <code>Members</code> (double-click the tab). Colour the tab (right-click → <strong>Tab Color...</strong>), as in Session 5.</li>
+<li><strong>Before typing phone numbers:</strong> click the letter <strong>D</strong>, right-click → <strong>Format Cells... &gt; Numbers &gt; Text</strong> → OK. Do the same for column <strong>A</strong> (member numbers are text too).</li>
+<li>Type the Members table (A1:E9) exactly as above. Dates as <code>2024-01-15</code>.</li>
+<li>Add a tab: right-click the Members tab → <strong>Insert Sheet...</strong> → <strong>After current sheet</strong>, Name <code>Contributions</code> → OK. Give it another colour.</li>
+<li>Format column <strong>B</strong> (member_no) as Text. Type the Contributions table (A1:E16). Split the work: one reads the slips, one types, one checks.</li>
+<li>Check: Members has 8 people, Contributions has 15 payments.</li>
+<li><strong>Ctrl+S.</strong></li>
+</ol>
+<p>Groups that are slow: copy the ready <code>coop-ledger.ods</code> from the trainer USB into Documents/spreadsheets.</p>
+<p>⟳</p>
+<p><strong>D. The treasurer&#39;s questions (17 min).</strong> Add a tab <code>Questions</code> after Contributions (one table per tab: the questions do not go on the Contributions tab). Type the question in column A, the formula in column B. To point at the other sheet, you can <strong>type</strong> <code>Contributions!D2:D16</code>, or type <code>=SUM(</code> then <strong>click</strong> the Contributions tab and drag over D2:D16, then press Enter: Calc writes the address for you.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>A (question)</th>
+<th>B (formula)</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>All money paid</td>
+<td><code>=SUM(Contributions!D2:D16)</code></td>
+<td>6500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Paid by M001</td>
+<td><code>=SUMIF(Contributions!B2:B16,&quot;M001&quot;,Contributions!D2:D16)</code></td>
+<td>1500</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Number of M001 payments</td>
+<td><code>=COUNTIF(Contributions!B2:B16,&quot;M001&quot;)</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mobile money total</td>
+<td><code>=SUMIF(Contributions!E2:E16,&quot;mobile money&quot;,Contributions!D2:D16)</code></td>
+<td>3700</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Cash total</td>
+<td><code>=SUMIF(Contributions!E2:E16,&quot;cash&quot;,Contributions!D2:D16)</code></td>
+<td>2800</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Number of mobile money payments</td>
+<td><code>=COUNTIF(Contributions!E2:E16,&quot;mobile money&quot;)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Paid January to June 2026</td>
+<td><code>=SUMIFS(Contributions!D2:D16,Contributions!C2:C16,&quot;&gt;=&quot;&amp;DATE(2026,1,1),Contributions!C2:C16,&quot;&lt;=&quot;&amp;DATE(2026,6,30))</code></td>
+<td>5500</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M001 by mobile money</td>
+<td><code>=SUMIFS(Contributions!D2:D16,Contributions!B2:B16,&quot;M001&quot;,Contributions!E2:E16,&quot;mobile money&quot;)</code></td>
+<td>500</td>
+</tr>
+</tbody></table>
+</div><p><strong>Per-member table (stronger groups):</strong> in <strong>A11</strong> type <code>member_no</code>, <strong>B11</strong> <code>Total paid</code>. Type <code>M001</code> … <code>M008</code> in A12:A19 (format A as Text first). In <strong>B12</strong>: <code>=SUMIF(Contributions!$B$2:$B$16,A12,Contributions!$D$2:$D$16)</code>, fill down to B19.
+Answers: M001 1500, M002 1500, M003 600, M004 1500, M005 400, M006 400, M007 600, <strong>M008 0</strong>. Check: they add up to 6500.</p>
+<blockquote>
+<p>&quot;M008, Samuel, has paid nothing this year. The spreadsheet found it in one second. In the paper book, the treasurer must read every page.&quot;</p>
+</blockquote>
+<p><strong>Excel differences:</strong> all these functions are the same. Other-sheet addresses look the same (<code>Contributions!D2</code>). <strong>Google Sheets:</strong> the same; if a sheet name has a space, it needs quotes: <code>&#39;Sales 2026&#39;!E2</code>. <strong>LibreOffice Calc with its own setting (Calc A1):</strong> the address is written <code>$Contributions.D2</code>. That is why we set <strong>Excel A1</strong> syntax on every class laptop.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>COUNTIF / SUMIF (the baskets):</strong></p>
+<blockquote>
+<p>&quot;Remember the crop table in Session 4? We used a filter, read the number, and typed it by hand. If a new sale comes, the typed number is wrong. Today the spreadsheet does it itself.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Imagine three baskets: Maize, Beans, Tomatoes. You take each sale slip and drop it in the right basket. Then you <strong>count</strong> the slips in the Maize basket: that is <code>COUNTIF</code>. Or you <strong>add the money</strong> on the slips in the Maize basket: that is <code>SUMIF</code>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<code>=SUMIF(B2:B13,&quot;Maize&quot;,E2:E13)</code> says: look down the <strong>Crop</strong> column; where it says Maize, add the money from the <strong>Total</strong> column. Three parts: <strong>where to look</strong>, <strong>what to look for</strong>, <strong>what to add</strong>.&quot;</p>
+</blockquote>
+<p><strong>SUMIFS (many conditions):</strong></p>
+<blockquote>
+<p>&quot;Now the chairperson asks: &#39;How much maize money did we actually <strong>receive</strong>?&#39; Two conditions: crop is Maize <strong>and</strong> paid is Yes. Like two sieves, one after the other. <code>SUMIFS</code> with an S takes as many conditions as you want.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Careful: in <code>SUMIFS</code>, the column to <strong>add comes first</strong>. In <code>SUMIF</code> it comes last. Say it: &#39;SUMIFS: money first&#39;.&quot;</p>
+</blockquote>
+<p><strong>Other tabs (recap of Session 5):</strong></p>
+<blockquote>
+<p>&quot;Remember the tabbed book from Session 5: one table per tab. The co-op ledger gets two tabs: Members and Contributions. To point at a cell on another tab, write the tab name, <code>!</code>, then the cell: <code>Contributions!D2</code>. &#39;Contributions page, cell D2&#39;. Today we put whole ranges from another tab inside SUMIF and COUNTIF.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What are the three parts of SUMIF?&quot;</summary><div class="answer">Where to look, what to look for, what to add.</div></details></li><li><details class="qa"><summary>&quot;How many beans sales? Formula and answer.&quot;</summary><div class="answer"><code>=COUNTIF(B2:B13,&quot;Beans&quot;)</code> → 4</div></details></li><li><details class="qa"><summary>&quot;Where does the &#39;add&#39; column go in SUMIFS?&quot;</summary><div class="answer">First.</div></details></li><li><details class="qa"><summary>&quot;Money from Tomatoes that was paid?&quot;</summary><div class="answer"><code>=SUMIFS(E2:E13,B2:B13,&quot;Tomatoes&quot;,G2:G13,&quot;Yes&quot;)</code> → 2000 (900 + 1100)</div></details></li><li><details class="qa"><summary>&quot;How do you write &#39;more than 1500&#39; as a condition?&quot;</summary><div class="answer"><code>&quot;&gt;1500&quot;</code> (sign inside quotes)</div></details></li><li><details class="qa"><summary>&quot;What does <code>Contributions!D2</code> mean?&quot;</summary><div class="answer">Cell D2 on the sheet called Contributions.</div></details></li><li><details class="qa"><summary>&quot;Total paid by M004?&quot;</summary><div class="answer">1500</div></details></li><li><details class="qa"><summary>&quot;Why type phone numbers into a column formatted as Text?&quot;</summary><div class="answer">So the first 0 stays.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>On paper, write 3 questions a co-op chairperson might ask about money (for example &quot;how much did Valley village members pay?&quot;). Next to each, write whether it needs COUNTIF, SUMIF or SUMIFS.</li>
+<li>Practice exercises handout, <strong>Set F</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc; <code>market-sales.ods</code> (Sales sheet with the crop table in D16:E19 from Session 4). Trainer copy on USB.</li>
+<li>Trainer USB: <code>coop-ledger.ods</code> with the Members and Contributions sheets already typed (for slow groups).</li>
+<li><strong>Paper:</strong> the 12 sale strips; 15 contribution slips (one per payment, see the table below); three baskets or boxes labelled Maize, Beans, Tomatoes.</li>
+<li>Handout: formula cheat sheet section 3.</li>
+<li>Class laptop setup done (see the overview): <strong>Formula syntax: Excel A1</strong>, so <code>Contributions!D2</code> works in Calc.</li>
+</ul>
+<p><strong>The co-op data (Tumaini Farmers Cooperative, practice data).</strong> Members sheet:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A member_no</th>
+<th>B full_name</th>
+<th>C village</th>
+<th>D phone</th>
+<th>E joined</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>M001</td>
+<td>Amina Okello</td>
+<td>Riverside</td>
+<td>0700000101</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M002</td>
+<td>John Banda</td>
+<td>Hillside</td>
+<td>0700000102</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M003</td>
+<td>Grace Mwangi</td>
+<td>Valley</td>
+<td>0700000103</td>
+<td>2024-02-03</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M004</td>
+<td>Peter Phiri</td>
+<td>Riverside</td>
+<td>0700000104</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>6</td>
+<td>M005</td>
+<td>Mary Achieng</td>
+<td>Hillside</td>
+<td>0700000105</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>M006</td>
+<td>Joseph Tembo</td>
+<td>Valley</td>
+<td>0700000106</td>
+<td>2024-05-21</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M007</td>
+<td>Esther Njeri</td>
+<td>Riverside</td>
+<td>0700000107</td>
+<td>2024-06-02</td>
+</tr>
+<tr>
+<td>9</td>
+<td>M008</td>
+<td>Samuel Mensah</td>
+<td>Hillside</td>
+<td>0700000108</td>
+<td>2024-08-19</td>
+</tr>
+</tbody></table>
+</div><p>Contributions sheet:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A contribution_id</th>
+<th>B member_no</th>
+<th>C paid_on</th>
+<th>D amount</th>
+<th>E method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>1</td>
+<td>M001</td>
+<td>2026-01-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>M002</td>
+<td>2026-01-12</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>M003</td>
+<td>2026-01-15</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>M004</td>
+<td>2026-02-05</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>6</td>
+<td>5</td>
+<td>M001</td>
+<td>2026-02-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>7</td>
+<td>6</td>
+<td>M005</td>
+<td>2026-02-20</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>8</td>
+<td>7</td>
+<td>M002</td>
+<td>2026-03-08</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8</td>
+<td>M006</td>
+<td>2026-03-15</td>
+<td>400</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9</td>
+<td>M007</td>
+<td>2026-04-02</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>11</td>
+<td>10</td>
+<td>M001</td>
+<td>2026-04-11</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>12</td>
+<td>11</td>
+<td>M003</td>
+<td>2026-05-06</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>13</td>
+<td>12</td>
+<td>M004</td>
+<td>2026-06-18</td>
+<td>1000</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>14</td>
+<td>13</td>
+<td>M007</td>
+<td>2026-07-01</td>
+<td>300</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>15</td>
+<td>14</td>
+<td>M005</td>
+<td>2026-08-09</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>16</td>
+<td>15</td>
+<td>M002</td>
+<td>2026-09-14</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+</tbody></table>
+</div><p>The column names are written in small letters with <code>_</code> on purpose: they are the same names the database topic (04) uses. Keep them exactly.</p>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Paper: sort sale strips into crop baskets. Count and add each basket.</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Hands on: COUNTIF and SUMIF on the Sales sheet; the crop table fills itself.</td>
+</tr>
+<tr>
+<td>30-45 min</td>
+<td>Several conditions: SUMIFS, COUNTIFS, AVERAGEIFS. Dates between two days.</td>
+</tr>
+<tr>
+<td>45-65 min</td>
+<td>Co-op project: make <code>coop-ledger.ods</code> (Members, Contributions).</td>
+</tr>
+<tr>
+<td>65-82 min</td>
+<td>The treasurer&#39;s questions, with formulas that look at another sheet.</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ol>
+<li><strong>Baskets:</strong> groups drop the 12 sale strips into Maize / Beans / Tomatoes baskets. COUNTIF = count the strips: 5, 4, 3. SUMIF = add the money: 9450, 8800, 3250.</li>
+<li><strong>Two sieves (SUMIFS):</strong> from the Maize basket, take out only the <strong>Yes</strong> strips. Add: 2000 + 1800 + 2700 = 6500.</li>
+<li><strong>February:</strong> pick strips dated 2026-02-01 to 2026-02-28. Add: 1800 + 1200 + 1250 + 2700 = 6950.</li>
+<li><strong>Treasurer:</strong> groups get the 15 contribution slips. Sort into piles by member number. Add each pile. Who has no pile? M008.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>The commonest mistake: in SUMIFS, putting the money column last (the SUMIF habit). The answer is then 0 or an error. Point at &quot;money first&quot;.</li>
+<li>Ranges must be the <strong>same size</strong>: <code>B2:B13</code> with <code>E2:E13</code>. Mixing <code>B2:B13</code> with <code>E2:E12</code> gives a wrong answer or an error.</li>
+<li>COUNTIF and SUMIF ignore capitals (<code>&quot;maize&quot;</code> finds <code>Maize</code>) but <strong>not extra spaces</strong>: <code>&quot;Maize &quot;</code> with a space is a different word. Session 9 cleans this.</li>
+<li><code>&quot;Rose&#39;s Shop&quot;</code>: the apostrophe inside double quotes is fine.</li>
+<li>Wildcards: <code>&quot;J*&quot;</code> means &quot;starts with J&quot;. <code>=COUNTIF(Members!B2:B9,&quot;J*&quot;)</code> → 2 (John Banda, Joseph Tembo). In Calc this works when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Calculate &gt; Enable wildcards in formulas</strong> is on (it is on by default in new files).</li>
+<li>The <strong>Questions</strong> sheet is a first version of the <strong>Report</strong> sheet in the capstone (Session 13).</li>
+<li>Separators: some Calc language settings need <code>;</code>. See the overview, &quot;Class laptop setup&quot;.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.7" href="../../spreadsheets/step-8/"><span>I can do this. Next: <b>Lookups</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-6/">Back to IF, and error messages</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

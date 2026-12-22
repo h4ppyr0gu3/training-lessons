@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livestock register: keep the data · Apps</title>
+<meta name="description" content="Step 5 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Livestock register: keep the data</h1><p class="where">Step 5 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-current="page" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain the difference between <strong>memory</strong> (lost when the app closes) and <strong>storage</strong> (kept) (AP1, AP5).</li>
+<li>Save a list with <strong><code>TinyDB1.StoreValue</code></strong> (AP5).</li>
+<li>Load the list when the app opens with <strong><code>Screen1.Initialize</code></strong> and <strong><code>TinyDB1.GetValue</code></strong> (AP5).</li>
+<li>Make a <strong>procedure</strong> (a named set of steps used many times) (AP3).</li>
+<li>Delete one record after asking &quot;Are you sure?&quot; (AP5).</li>
+<li>Explain how TinyDB differs from the shared database and the storage bucket of the last two topics (AP5).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity</h3><h3 id="part-a-add-tinydb-1535-min">Part A: Add TinyDB (15–35 min)</h3>
+<ol>
+<li>Open the <code>LivestockRegister</code> project (<strong>Projects → My projects</strong>). If it is missing, import the trainer&#39;s <code>.aia</code>.</li>
+<li><strong>Designer:</strong> from <strong>Palette → Storage</strong>, drag a <strong>TinyDB</strong> onto the screen. It goes below the phone as <code>TinyDB1</code>.</li>
+<li><strong>Blocks:</strong> find your <code>when ButtonAdd.Click</code> block. Inside <code>else</code>, after <code>add items to list</code>, add:</li>
+</ol>
+<pre><code>call TinyDB1.StoreValue
+     tag           &quot;animals&quot;
+     valueToStore  get global animals
+</code></pre>
+<blockquote>
+<p>&quot;Spelling matters! The tag <code>animals</code> must be the same every time. <code>Animals</code> with a capital A is a <strong>different box</strong>. Remember from Computer Basics: capitals matter to computers.&quot;</p>
+</blockquote>
+<h3 id="part-b-make-a-procedure-3542-min">Part B: Make a procedure (35–42 min)</h3>
+<p>We will need &quot;show the list and the count&quot; in many places. Instead of building it 3 times, we make it once and give it a name.</p>
+<blockquote>
+<p>&quot;A procedure is like a song everyone knows. You don&#39;t teach all the words each time; you just say <em>sing the welcome song</em>.&quot;</p>
+</blockquote>
+<p>From <strong>Built-in → Procedures</strong>, drag <strong><code>to procedure do</code></strong>. Rename it <code>refreshList</code>. Move the two blocks from ButtonAdd into it:</p>
+<pre><code>to refreshList
+do  set ListViewAnimals.Elements to  get global animals
+    set LabelCount.Text to  join &quot;Animals: &quot;  length of list  list get global animals
+</code></pre>
+<p>In <code>ButtonAdd.Click</code>, put <strong><code>call refreshList</code></strong> (from Procedures) where those blocks were.</p>
+<h3 id="part-c-load-when-the-app-opens-4250-min">Part C: Load when the app opens (42–50 min)</h3>
+<p>Click <strong>Screen1</strong> in the Blocks list. Drag <strong><code>when Screen1.Initialize do</code></strong>. <em>Initialize</em> means &quot;when the app starts&quot;.</p>
+<pre><code>when Screen1.Initialize
+do  set global animals to  call TinyDB1.GetValue
+                                tag                 &quot;animals&quot;
+                                valueIfTagNotThere  create empty list
+    call refreshList
+</code></pre>
+<p>(<code>set global animals to</code> is in <strong>Built-in → Variables</strong>.)</p>
+<p>The full <code>ButtonAdd.Click</code> now reads:</p>
+<pre><code>when ButtonAdd.Click
+do  if  is empty  TextBoxTag.Text
+    then  call Notifier1.ShowAlert notice &quot;Please type the tag or name&quot;
+    else  add items to list  list get global animals
+                             item join SpinnerType.Selection &quot; | &quot; TextBoxTag.Text &quot; | age &quot; TextBoxAge.Text
+          call TinyDB1.StoreValue  tag &quot;animals&quot;  valueToStore get global animals
+          call refreshList
+          set TextBoxTag.Text to &quot;&quot;
+          set TextBoxAge.Text to &quot;&quot;
+</code></pre>
+<h3 id="part-d-test-5060-min">Part D: Test (50–60 min)</h3>
+<ol>
+<li>Add 3 animals.</li>
+<li><strong>Connect → Reset Connection</strong>, then connect again (the app restarts).</li>
+<li>The 3 animals are <strong>still there</strong>. Clap!</li>
+</ol>
+<blockquote>
+<p>&quot;Now it is written in ink.&quot;</p>
+</blockquote>
+<h3 id="part-e-delete-an-animal-safely-6075-min">Part E: Delete an animal, safely (60–75 min)</h3>
+<p>Tapping an item in a ListView fires <code>AfterPicking</code>. We ask first, because deleting by mistake is bad.</p>
+<pre><code>when ListViewAnimals.AfterPicking
+do  call Notifier1.ShowChooseDialog
+         message      join &quot;Delete this animal? &quot;  ListViewAnimals.Selection
+         title        &quot;Delete&quot;
+         button1Text  &quot;Yes&quot;
+         button2Text  &quot;No&quot;
+         cancelable   false
+
+when Notifier1.AfterChoosing  choice
+do  if  compare texts  get choice  =  &quot;Yes&quot;
+    then  remove list item  list   get global animals
+                            index  ListViewAnimals.SelectionIndex
+          call TinyDB1.StoreValue  tag &quot;animals&quot;  valueToStore get global animals
+          call refreshList
+</code></pre>
+<p>(<code>compare texts</code> is in <strong>Text</strong>. <code>get choice</code>: hover over the word <code>choice</code> on the event block.)</p>
+<p>Test: tap an animal, press <strong>No</strong> (nothing happens), tap again, press <strong>Yes</strong> (it is gone, and stays gone after restart).</p>
+<h3 id="part-f-where-does-the-data-live-7582-min">Part F: Where does the data live? (75–82 min)</h3>
+<p>Draw three pictures on the board, side by side: a small notebook in a pocket, the co-op&#39;s big register book on the office table, and the store room with numbered sacks.</p>
+<blockquote>
+<p>&quot;<strong>TinyDB</strong> is the notebook in <strong>your</strong> pocket. Only you can read it. If you lose the phone, you lose the notebook. If your neighbour has the same app, her notebook is different from yours.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In the <strong>Databases</strong> topic we built the co-op&#39;s <strong>register book</strong>: one shared book, with rules, that many clerks use at the same time. A big app does not keep the records in each phone. Each phone <strong>asks</strong> the shared database: <em>give me the animals of member 42</em>, or <em>save this new animal</em>. Then every phone sees the same records.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In the <strong>Storage Buckets</strong> topic we put photos in the <strong>store room</strong>: the bucket. The register book only keeps the label of the sack, the <strong>key</strong>, like <code>farms/0042/goat-12.jpg</code>. A big herd-book app would do the same: the photo of the goat goes in the bucket, and its key goes in the database row.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>TinyDB (today)</th>
+<th>Shared database (Databases topic)</th>
+<th>Storage bucket (Storage Buckets topic)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Like</td>
+<td>Notebook in your pocket</td>
+<td>The co-op register book</td>
+<td>The store room with labelled sacks</td>
+</tr>
+<tr>
+<td>Keeps</td>
+<td>Small values with a tag, e.g. the <code>animals</code> list</td>
+<td>Rows in tables, with rules (<code>NOT NULL</code>, <code>CHECK</code>)</td>
+<td>Big files: photos, videos, documents</td>
+</tr>
+<tr>
+<td>Who sees it</td>
+<td>Only this app on this phone</td>
+<td>Every phone and computer allowed in</td>
+<td>Anyone with the key and permission (or a share link)</td>
+</tr>
+<tr>
+<td>Needs internet or a network</td>
+<td>No</td>
+<td>Yes, to reach the shared server</td>
+<td>Yes, to reach the bucket</td>
+</tr>
+<tr>
+<td>Lost if the phone is lost?</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;So TinyDB is perfect for <strong>one farmer&#39;s</strong> herd book. For the whole <strong>co-op</strong>, with many phones, we would use the shared database and the bucket. Same idea, bigger box.&quot;</p>
+</blockquote>
+<p>The full link (an app talking to a shared database and a bucket over the network) is beyond App Inventor in this course. Topics 8 (Websites) and 9 (Docker) show a website, database and bucket working together.</p>
+<h3>Crop price variant</h3><p>Same steps. Use tag <code>&quot;prices&quot;</code> and global <code>prices</code>. Fast groups: add a <strong>Clear all</strong> button that asks &quot;Are you sure?&quot; and then calls <code>TinyDB1.ClearAll</code> and sets <code>global prices</code> to <code>create empty list</code>. Warn: <strong>ClearAll</strong> deletes everything in that TinyDB. Use a second Notifier (<code>Notifier2</code>) for the &quot;Clear all?&quot; question, so its <code>AfterChoosing</code> does not mix with the delete question.</p>
+<h3>Important facts about TinyDB (tell learners simply)</h3><ul>
+<li>The data stays <strong>only on that phone</strong>, inside that app. Another phone does not see it.</li>
+<li>If you <strong>uninstall</strong> the app, the data is gone.</li>
+<li>Data saved while testing in the <strong>Companion</strong> is separate from the installed app (Session 7). Don&#39;t be surprised if the installed app starts empty.</li>
+<li>TinyDB is not secret. Anyone who can open the phone can open the app. <strong>Lock your phone.</strong></li>
+</ul>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong> Write <code>Goat 12</code> on your hand with a wet finger. Wait. It dries.</p>
+<blockquote>
+<p>&quot;That is <strong>memory</strong>. Fast, but it disappears. Last time our goats disappeared like this.&quot;</p>
+</blockquote>
+<p>Now write <code>Goat 12</code> on a paper slip, put it in the tin, and close the lid.</p>
+<blockquote>
+<p>&quot;This is <strong>storage</strong>. The paper stays in the box until you take it out. Even tomorrow. In App Inventor the box is called <strong>TinyDB</strong>. <em>DB</em> means <em>database</em>: a place that keeps information.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Every box needs a <strong>label</strong>, so you know which box to open. We call the label a <strong>tag</strong>. Our tag will be <code>animals</code>.&quot;</p>
+</blockquote>
+<p>Then show the two actions:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Real life</th>
+<th>App Inventor block</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Put the paper in the box labelled <em>animals</em></td>
+<td><code>call TinyDB1.StoreValue tag &quot;animals&quot; valueToStore …</code></td>
+</tr>
+<tr>
+<td>Open the box labelled <em>animals</em> and take out the paper. If the box is empty, take a clean sheet</td>
+<td><code>call TinyDB1.GetValue tag &quot;animals&quot; valueIfTagNotThere create empty list</code></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;When do we put in the box? <strong>Every time we add an animal.</strong> When do we take out of the box? <strong>Every time the app opens.</strong>&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the difference between memory and storage?</summary><div class="answer">Memory is lost when the app closes; storage (TinyDB) keeps data.</div></details></li><li><details class="qa"><summary>When do we call <code>StoreValue</code>?</summary><div class="answer">Every time the list changes (add or delete).</div></details></li><li><details class="qa"><summary>When do we call <code>GetValue</code>?</summary><div class="answer">When the app opens: in <code>Screen1.Initialize</code>.</div></details></li><li><details class="qa"><summary>I saved with tag <code>&quot;Animals&quot;</code> and loaded with tag <code>&quot;animals&quot;</code>. What happens?</summary><div class="answer">Nothing loads: they are different tags (capitals matter).</div></details></li><li><details class="qa"><summary>Two farmers have the herd-book app on their own phones. Can farmer A see farmer B&#39;s goats? Why?</summary><div class="answer">No. TinyDB keeps data only on that phone, in that app. To share, the app would need a shared database.</div></details></li><li><details class="qa"><summary>In a big app, where would the photo of goat 12 go, and what would the database keep?</summary><div class="answer">The photo goes in a storage bucket; the database row keeps its key (its label).</div></details></li><li><details class="qa"><summary>Practical: restart the app and show your saved animals.</summary><div class="answer">Animals appear after restart.</div></details></li></ol><p>Tick <strong>A5</strong> (AP5) when the learner shows saved records after a restart <strong>and</strong> answers question 5 or 6 in their own words.</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>On paper, write the blocks for: <em>&quot;When the app opens, show a message: Welcome back! You have X animals.&quot;</em> (Hint: <code>Notifier1.ShowAlert</code> and <code>length of list</code>, inside <code>Screen1.Initialize</code>, after <code>call refreshList</code>.)</li>
+<li>Enter your real herd (or 5 crop prices) on the app if your group can lend you the phone.</li>
+<li>Think: the water-point log needs the same pieces (list, save, load). Which ones?</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops, phones with Companion, internet, same Wi-Fi</li>
+<li>Each group&#39;s <code>LivestockRegister</code> project from Session 4 (or trainer&#39;s <code>LivestockRegister_part1.aia</code> to import)</li>
+<li>A small box or tin with a lid, and a few paper slips (for the warm-up)</li>
+<li>Handout: <code>../handouts/app-inventor-quick-guide.md</code> (TinyDB section)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: the water on your hand and the locked box</td>
+</tr>
+<tr>
+<td>10–15 min</td>
+<td>Repeat: what went wrong last time?</td>
+</tr>
+<tr>
+<td>15–35 min</td>
+<td>Add TinyDB: save when ADD is pressed</td>
+</tr>
+<tr>
+<td>35–42 min</td>
+<td>Make a procedure: <code>refreshList</code></td>
+</tr>
+<tr>
+<td>42–50 min</td>
+<td>Load when the app opens (Screen1.Initialize)</td>
+</tr>
+<tr>
+<td>50–60 min</td>
+<td>Test: restart and see the animals come back</td>
+</tr>
+<tr>
+<td>60–75 min</td>
+<td>Delete one animal with &quot;Are you sure?&quot;</td>
+</tr>
+<tr>
+<td>75–82 min</td>
+<td>Where does the data live? TinyDB, shared database, bucket</td>
+</tr>
+<tr>
+<td>82–90 min</td>
+<td>Check for understanding, export, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><ul>
+<li><strong>The box game.</strong> Use a real tin labelled <code>animals</code>. One learner is <strong>ADD</strong>: each time an animal is added, they write it on a slip and put it in the tin (StoreValue). Then the trainer says &quot;The app closes!&quot; and wipes the board (memory). &quot;The app opens!&quot; (Screen1.Initialize): a learner opens the tin and copies the slips back onto the board (GetValue). If the tin is empty, they start with a clean board (valueIfTagNotThere).</li>
+<li>Try a <strong>wrong label</strong>: put the slips in a tin labelled <code>Animals</code>, then look in <code>animals</code>. Nothing! Lesson: tags must match exactly.</li>
+<li><strong>Three boxes.</strong> Put the tin (TinyDB) in one learner&#39;s pocket. Put a big book (the shared database) on the trainer&#39;s table and a box of photos (the bucket) beside it. Ask: <em>&quot;A second learner wants to see your goats. Which one can she open?&quot;</em> Only the book on the table.</li>
+<li><strong>Delete game:</strong> a learner points at one line. The &quot;Notifier&quot; asks &quot;Delete Goat 12? Yes or No?&quot; Only on &quot;Yes&quot; is the slip removed from the tin.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The commonest bug: <code>StoreValue</code> placed <strong>outside</strong> the <code>else</code>, or the tag typed differently in two places. Ask groups to read both tags aloud.</li>
+<li>Second commonest: <code>Screen1.Initialize</code> missing, so data is saved but never shown.</li>
+<li>If a group&#39;s old test data is messy, they can add a temporary button with <code>TinyDB1.ClearAll</code>, press it once, then delete the button.</li>
+<li>Video 6.5 (<em>Records app</em>) shows the whole herd book growing: text boxes, Save, TinyDB, a list that grows. Learners can rewatch it at home before Session 6.</li>
+<li>Don&#39;t rush the procedure idea. Repeat: <em>&quot;Same steps many times? Make a procedure.&quot;</em> It is the same as a Scratch &quot;My Block&quot;.</li>
+<li>Export <code>.aia</code> at the end. Next session starts a new app; this one is for Sessions 7–8.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.5" href="../../apps/step-6/"><span>I can do this. Next: <b>Water-point log</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-4/">Back to Livestock register, part 1</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting steps · Speed and Big O</title>
+<meta name="description" content="Step 1 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Counting steps</h1><p class="where">Step 1 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-current="page" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-01.jpg" width="1280" height="720" src="../../v/11-01-why-speed-changes-with-size.mp4" aria-label="Why speed changes with size"></video>
+<figcaption><strong>Why speed changes with size</strong><span>2:53 · <a href="../../v/11-01-why-speed-changes-with-size.mp4" download>Download, 3.0 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/11-02.jpg" width="1280" height="720" src="../../v/11-02-counting-steps.mp4" aria-label="Counting steps"></video>
+<figcaption><strong>Counting steps</strong><span>2:41 · <a href="../../v/11-02-counting-steps.mp4" download>Download, 2.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Say that the cost of a method is <strong>how the work grows when the data grows</strong>, not just &quot;fast&quot; or &quot;slow&quot; (AV1).</li>
+<li>Count the steps in a simple loop, and say what happens to the steps when the data doubles (AV1).</li>
+<li>Run <code>count_steps.py</code> from Thonny and from the terminal, and read its table (AV1).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: three jobs at the co-op desk (unplugged, 20 min)</h3><p>Groups of 3: a <strong>Clerk</strong> (does the job), a <strong>Counter</strong> (drops one bean per step), a <strong>Writer</strong> (writes the bean count on paper).</p>
+<p>Each group does all three jobs with <strong>10 slips</strong>, then again with <strong>20 slips</strong>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>What the Clerk does</th>
+<th>One step is...</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Take the top slip</td>
+<td>Pick up the top slip of the pile</td>
+<td>Picking it up</td>
+</tr>
+<tr>
+<td>2. Read every slip once</td>
+<td>Read each slip aloud, one by one (&quot;Is this member from Riverside?&quot;)</td>
+<td>Reading one slip</td>
+</tr>
+<tr>
+<td>3. Compare every slip with every other slip</td>
+<td>Hold slip 1, compare with every slip. Then slip 2 with every slip. And so on</td>
+<td>One comparison</td>
+</tr>
+</tbody></table>
+</div><p>Job 3 with 20 slips is long. Let them start, then say: &quot;Stop! Let us count instead of doing it. 20 slips, each compared with 20: 20 × 20 = 400 beans.&quot;</p>
+<p>Write the results on the board. Nobody does 40 or 80 slips by hand: the trainer fills those rows by following the pattern, and the laptops check them in activity B.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Slips (n)</th>
+<th>Job 1: top slip</th>
+<th>Job 2: every slip once</th>
+<th>Job 3: every pair</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>1</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>20</td>
+<td>1</td>
+<td>20</td>
+<td>400</td>
+</tr>
+<tr>
+<td>40</td>
+<td>1</td>
+<td>40</td>
+<td>1,600</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1</td>
+<td>80</td>
+<td>6,400</td>
+</tr>
+</tbody></table>
+</div><p>Ask: &quot;When the slips doubled from 10 to 20, what happened to each job?&quot;</p>
+<ul>
+<li>Job 1: <strong>stayed the same</strong> (1 → 1).</li>
+<li>Job 2: <strong>doubled</strong> (10 → 20).</li>
+<li>Job 3: <strong>four times</strong> (100 → 400). Because 2 × 2 = 4.</li>
+</ul>
+<blockquote>
+<p>&quot;Look at our Growth Race chart on the wall. Job 2 grows like the <strong>n</strong> column: that runner is <strong>walking</strong>. Job 3 grows like the <strong>n²</strong> column: that runner is <strong>running</strong>. And job 1 does not move at all. You already knew this from Basic Maths!&quot;</p>
+</blockquote>
+<h3>Revise the growth table from Topic 0 (10 min)</h3><p>Hold up the Growth Table handout from Basic Maths. Point at each row of the flip chart and ask the group to say the answers aloud:</p>
+<ul>
+<li>&quot;n goes from 16 to 32. What happens to n²?&quot; (256 → 1,024: four times bigger.)</li>
+<li>&quot;And log₂ n?&quot; (4 → 5: just one more.)</li>
+<li>&quot;1,000 cards, halve them until one is left. How many halvings?&quot; (About 10. We did it with real cards.)</li>
+<li>&quot;Which runner is the rocket?&quot; (2ⁿ, the bean board that ran out of beans.)</li>
+</ul>
+<blockquote>
+<p>&quot;Keep these four runners in your head. In this topic, every program we meet is one of these runners. Our job is to make slow runners into fast ones.&quot;</p>
+</blockquote>
+<h3>Hands-on activity B: run <code>count_steps.py</code> (laptops, 25 min)</h3><p>Roles: <strong>Driver</strong> types, <strong>Navigator</strong> reads the code aloud, <strong>Checker</strong> predicts the answer before it runs. Swap at every ⟳.</p>
+<ol>
+<li>Open Thonny. <strong>File → Open</strong> → Documents → <code>speed-lab</code> → <code>count_steps.py</code>.</li>
+<li>Read the code together. Navigator reads each <code>def</code> aloud.</li>
+</ol>
+<pre><code class="language-python"># count_steps.py
+# Count the steps three different jobs take as the list grows.
+
+def total_sacks(sacks):
+    steps = 0
+    total = 0
+    for s in sacks:          # look at every sack once
+        total = total + s
+        steps = steps + 1
+    return steps
+
+def compare_every_pair(sacks):
+    steps = 0
+    for a in sacks:          # every sack...
+        for b in sacks:      # ...against every sack
+            steps = steps + 1
+    return steps
+
+def top_sack(sacks):
+    steps = 1                # just take sacks[0]
+    return steps
+
+for n in [10, 20, 40, 80]:
+    sacks = list(range(n))
+    print(&quot;n =&quot;, n,
+          &quot;| top sack:&quot;, top_sack(sacks),
+          &quot;| total:&quot;, total_sacks(sacks),
+          &quot;| every pair:&quot;, compare_every_pair(sacks))
+</code></pre>
+<ol start="3">
+<li><strong>Before running</strong>, the Checker writes on paper what the line for <code>n = 20</code> will show. ⟳</li>
+<li>Press <strong>Run</strong> (green ▶ or F5). The output (the same on every laptop, because steps are not seconds):</li>
+</ol>
+<pre><code>n = 10 | top sack: 1 | total: 10 | every pair: 100
+n = 20 | top sack: 1 | total: 20 | every pair: 400
+n = 40 | top sack: 1 | total: 40 | every pair: 1600
+n = 80 | top sack: 1 | total: 80 | every pair: 6400
+</code></pre>
+<ol start="5">
+<li>Compare with the beans table on the board. Same numbers! ⟳</li>
+<li><strong>Now from the terminal</strong>, as in Programming session 6. Open the terminal and type, pressing Enter after each line (Linux: <code>python3</code> instead of <code>python</code>):</li>
+</ol>
+<pre><code>cd Documents
+cd speed-lab
+python count_steps.py
+</code></pre>
+<p>The same four lines appear. &quot;Thonny&#39;s green button and the terminal do the same job. Real programmers often time programs from the terminal, so we practise it now.&quot; Press ↑ to bring the command back and Enter to run it again. ⟳
+7. Change the list in the last loop to <code>[100, 200, 400, 800]</code>. Predict the answers first. Then save (Ctrl+S) and run again (Thonny, or ↑ and Enter in the terminal). (Answer: every pair gives 10,000 / 40,000 / 160,000 / 640,000.)
+8. <strong>Challenge:</strong> add a fourth job, <code>compare_with_later</code>, where the inside loop only compares with the sacks <em>after</em> <code>a</code> (no pair twice):</p>
+<pre><code class="language-python">def compare_with_later(sacks):
+    steps = 0
+    for i in range(len(sacks)):
+        for j in range(i + 1, len(sacks)):
+            steps = steps + 1
+    return steps
+</code></pre>
+<p>For n = 10 it gives 45, for n = 20 it gives 190. &quot;About half of n². Still four times more when n doubles (45 → 190 is about 4). Half of a mountain is still a mountain.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3>Trainer script</h3><p><strong>Hook (show video 11.1, or say this):</strong></p>
+<blockquote>
+<p>&quot;Last year our co-op had 40 members. The treasurer kept them in a book. To find a member who signed up twice, she read the book on a Sunday afternoon. Easy.</p>
+<p>Now the co-op joined a union of co-ops. There are <strong>50,000</strong> member records. Can she still read them all on a Sunday? No. Even a computer can get stuck if we give it a bad method.</p>
+<p>In this topic you learn why some programs stay fast when the data grows and others get painfully slow. And you learn how to fix the slow ones. You already know the maths: doubling and halving from Basic Maths.&quot;</p>
+</blockquote>
+<p><strong>The main idea (say it three times in the session: now, in the middle, at the end):</strong></p>
+<blockquote>
+<p>&quot;We don&#39;t ask &#39;how many seconds?&#39;. Seconds change from laptop to laptop. We ask: <strong>when the data doubles, what happens to the work?</strong> Does it stay the same? Double? Become four times bigger? That is the cost of a method.&quot;</p>
+</blockquote>
+<p><strong>Steps:</strong></p>
+<blockquote>
+<p>&quot;A step is one small piece of work: look at one slip, compare two numbers, add one number. For each step, put one bean in the cup. At the end we count the beans. The beans are the cost.&quot;</p>
+</blockquote>
+<h3>Trainer script: counting steps in code (10 min)</h3><p>Write on the board and step through it slowly, pointing with a stick. Drop a bean for every <code>steps = steps + 1</code>.</p>
+<pre><code class="language-python">def total_sacks(sacks):
+    steps = 0
+    total = 0
+    for s in sacks:          # look at every sack once
+        total = total + s
+        steps = steps + 1
+    return steps
+</code></pre>
+<blockquote>
+<p>&quot;The loop body runs once for every sack. 10 sacks: 10 steps. 1,000 sacks: 1,000 steps. The steps grow <strong>like n</strong>, the number of sacks.&quot;</p>
+</blockquote>
+<pre><code class="language-python">    for a in sacks:          # every sack...
+        for b in sacks:      # ...against every sack
+            steps = steps + 1
+</code></pre>
+<blockquote>
+<p>&quot;A loop inside a loop. For <strong>each</strong> of the 10 sacks, the inside loop runs 10 times. 10 × 10 = 100. With 1,000 sacks: 1,000 × 1,000 = one million steps. Grows <strong>like n²</strong>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;A method takes 100 steps for 10 records and 200 steps for 20 records. What happens with 40?&quot;</summary><div class="answer">400 steps. It doubles when the data doubles (grows like n).</div></details></li><li><details class="qa"><summary>&quot;A method takes 100 steps for 10 records and 400 steps for 20 records. What about 40?&quot;</summary><div class="answer">1,600. It goes four times bigger when the data doubles (grows like n²).</div></details></li><li><details class="qa"><summary>&quot;Why don&#39;t we measure cost in seconds only?&quot;</summary><div class="answer">Seconds change from laptop to laptop and from minute to minute. How the work <strong>grows</strong> stays the same.</div></details></li><li><details class="qa"><summary>&quot;How many steps does &#39;take the top sack&#39; take with 1,000,000 sacks?&quot;</summary><div class="answer"><ol>
+<li>It doesn&#39;t depend on the number of sacks.</li>
+</ol>
+</div></details></li><li><details class="qa"><summary>Show: <code>for x in items:</code> / <code>    for y in items:</code> / <code>        steps = steps + 1</code>. &quot;n = 5. How many steps?&quot;</summary><div class="answer">25 (5 × 5).</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ol>
+<li>Write down 3 jobs from your own farm or market life: one that takes the <strong>same</strong> time however big it is (e.g. opening the gate), one that <strong>doubles</strong> when the size doubles (e.g. milking each cow), and one that gets <strong>much worse</strong> (e.g. introducing every guest at a wedding to every other guest).</li>
+<li>Copy the beans table into your book and add the row n = 160.</li>
+</ol>
+<p>(Answers for 2: 1 / 160 / 25,600.)</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Beans or bottle tops: a cup per group.</li>
+<li>40 paper slips per group, each with a member number (M001 ... M040) and a phone number. A quick way: write numbers 1-40 on slips; it does not matter which.</li>
+<li>Flip chart sheet titled <strong>&quot;The Growth Race&quot;</strong>: copy the answer table from the Topic 0 Growth Table handout (n = 1, 2, 4, 8, 16, 32 with n², 2ⁿ, log₂ n), and draw the four runners from Basic Maths session 6 beside it: a <strong>tortoise</strong> (log n), a person <strong>walking</strong> (n), a person <strong>running</strong> (n²) and a <strong>rocket</strong> (2ⁿ). Keep it on the wall for the whole topic.</li>
+<li>Laptops with the <code>speed-lab</code> folder; <code>count_steps.py</code> ready.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Welcome, hook: &quot;10 records or 1,000,000 records?&quot; (video 11.1)</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Unplugged game: three jobs at the co-op desk, with beans as steps</td>
+</tr>
+<tr>
+<td>30-40 min</td>
+<td>Revise the growth table and the four runners from Topic 0</td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>Counting steps in code on the board (video 11.2)</td>
+</tr>
+<tr>
+<td>50-75 min</td>
+<td>Laptops: run and change <code>count_steps.py</code></td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework, preview of session 2</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback (no power)</h3><ul>
+<li>Do activity A with slips and beans for the whole time, adding n = 40 for job 2.</li>
+<li>Write the code of <code>count_steps.py</code> on the board. Learners &quot;run&quot; it in their heads for n = 3 and n = 6, putting a bean down for every <code>steps = steps + 1</code>. They should get 3 and 9 (n = 3), 6 and 36 (n = 6).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do not say &quot;Big O&quot; yet. Today is only <strong>steps</strong> and <strong>growth</strong>. The name comes in session 2.</li>
+<li>Praise the prediction, not just the right answer. &quot;You said 400 before we ran it. That is thinking like a programmer.&quot;</li>
+<li>Some learners will ask &quot;But my laptop is fast!&quot; Answer: &quot;A fast lorry on a bad road is still slow. A better road (method) helps every lorry.&quot;</li>
+<li>If someone gets lost in the nested loop, act it out: 5 learners stand in a line. The first learner walks along the line and touches every hand, her own too (5 touches). Then the second learner does the same, and so on. Count the touches: 5 × 5 = 25. (Real handshakes with nobody twice and nobody shaking their own hand are 10, the <code>compare_with_later</code> count. Still the same mountain shape.)</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.1" href="../../advanced-programming/step-2/"><span>I can do this. Next: <b>Big O in plain words</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-12/">Back to AI in our world</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

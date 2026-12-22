@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drones: Simulators to Try · Drones</title>
+<meta name="description" content="Drones: Simulators to Try. A help page for Drones.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../drones/">Drones</a></nav><h1>Drones: Simulators to Try</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>A crash in a simulator costs nothing. Learn there first, then fly a real drone with your trainer.</p>
+<p>Facts checked on the publishers&#39; pages in December 2026. Prices, sizes and rules change: check again before you install.</p>
+<h2 id="1-which-simulator">1. Which simulator?</h2>
+<p><strong>Start with fpv0.</strong> If it does not run well, try Static Horizon.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>What it teaches</th>
+<th>Runs on</th>
+<th>Cost</th>
+<th>Needs internet?</th>
+<th>How to start</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>fpv0</strong> (fpv0.com)</td>
+<td>Stick control, hover, turns, gates. Angle and Acro modes</td>
+<td>Browser on a phone or PC. At least 4 GB memory</td>
+<td>Free, no account</td>
+<td>To open it the first time. Install it from the browser (about 1.4 MB), then it works offline</td>
+<td>Open <strong>fpv0.com</strong>. Choose <strong>ANGLE</strong> at the top</td>
+</tr>
+<tr>
+<td><strong>Static Horizon</strong> FPV Simulator (statichorizonfpv.com/simulator)</td>
+<td>Stick control on a weak laptop. Angle and Acro modes</td>
+<td>Windows, Linux, macOS. 4 GB memory, no separate graphics card</td>
+<td>Free for personal use. A paid training centre should ask the author first (noncommercial licence)</td>
+<td>To download (about 40–70 MB). Test offline before class</td>
+<td>Download it for your system, start it, choose <strong>Angle</strong></td>
+</tr>
+<tr>
+<td><strong>FPV.SkyDive</strong> (Steam)</td>
+<td>Realistic FPV flying</td>
+<td>Windows, macOS, Linux. 8 GB memory and a graphics card (GTX 650 class or better)</td>
+<td>Free</td>
+<td>To install with Steam. Test offline before class</td>
+<td>Install Steam, search for the name, install</td>
+</tr>
+<tr>
+<td><strong>Liftoff</strong> and <strong>Uncrashed</strong> (Steam)</td>
+<td>Realistic FPV flying and racing</td>
+<td>A stronger PC. Check the Steam page</td>
+<td>Paid: about US$15 and US$13 when checked</td>
+<td>To buy and install. Test offline before class</td>
+<td>Buy only if your PC meets the requirements</td>
+</tr>
+<tr>
+<td><strong>djitellopy-sim</strong> (Python library)</td>
+<td>Your own Tello code, without a drone</td>
+<td>A computer with Python 3.10 or newer</td>
+<td>Free</td>
+<td>To install</td>
+<td>See section 2</td>
+</tr>
+<tr>
+<td><strong>ArduPilot SITL</strong> in <strong>Mission Planner</strong></td>
+<td>Planning a mission with waypoints, on real flight code</td>
+<td>Windows, stronger PC</td>
+<td>Free</td>
+<td>To install. It also downloads files when you start a vehicle, so run it once before class</td>
+<td>See section 3</td>
+</tr>
+</tbody></table>
+</div><h3 id="keys-in-fpv0">Keys in fpv0</h3>
+<p>The two sticks on the screen use Mode 2: left stick = throttle and yaw, right stick = pitch and roll.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>W / S</strong></td>
+<td>Throttle up / down</td>
+</tr>
+<tr>
+<td><strong>A / D</strong></td>
+<td>Yaw left / right</td>
+</tr>
+<tr>
+<td><strong>↑ / ↓</strong></td>
+<td>Pitch</td>
+</tr>
+<tr>
+<td><strong>← / →</strong></td>
+<td>Roll</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Back to the start</td>
+</tr>
+<tr>
+<td><strong>Esc</strong></td>
+<td>Menu</td>
+</tr>
+</tbody></table>
+</div><p>A key is only on or off. A stick can move a little. So a <strong>USB controller</strong>, or a <strong>radio in joystick mode</strong>, is better than keys.</p>
+<h2 id="2-test-your-tello-code-without-a-drone">2. Test your Tello code without a drone</h2>
+<ol>
+<li><p>Install, with internet:</p>
+<pre><code class="language-bash">python -m pip install djitellopy-sim
+</code></pre>
+</li>
+<li><p>Change <strong>one line</strong> of your program:</p>
+<pre><code class="language-python"># Real drone:   from djitellopy import Tello
+from djitellopySim import Tello
+
+drone = Tello()
+drone.connect()
+drone.takeoff()
+drone.move_forward(100)
+drone.rotate_clockwise(90)
+drone.land()
+</code></pre>
+</li>
+<li><p>Run the file. The drone flies in a window on your screen. The window closes after <code>land()</code>.</p>
+</li>
+<li><p>Before a real flight, change the line back, and do the full pre-flight checklist.</p>
+</li>
+</ol>
+<p>This is a small project by another author, not by the drone&#39;s maker. Try your program with it before class. A program that works in the simulator can still fail in a real room: a real drone drifts, and its battery runs down.</p>
+<h2 id="3-fly-a-mission-in-mission-planner">3. Fly a mission in Mission Planner</h2>
+<p><strong>SITL</strong> means <em>software in the loop</em>: the real flight code runs on your computer and controls a pretend drone.</p>
+<ol>
+<li>Open Mission Planner. Click the <strong>Simulation</strong> tab.</li>
+<li>Choose the frame under <strong>Model</strong> first. If you skip this, you can get a plane.</li>
+<li>Click the <strong>multirotor</strong>. Choose the <strong>Stable</strong> version if it asks.</li>
+<li>Plan waypoints on the map. Send the plan to the pretend drone, and watch it fly.</li>
+</ol>
+<h2 id="4-practice-plan">4. Practice plan</h2>
+<p>Use <strong>Angle mode</strong> (self-levelling) for steps 1 to 5. Do each step <strong>3 times without a crash</strong> before the next one.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Do this</th>
+<th>Clean when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Take off and hover for 30 seconds</td>
+<td>The drone stays over the start</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fly a square</td>
+<td>You stop at each corner</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fly a figure of eight</td>
+<td>Both halves are about the same size</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Land on a mark</td>
+<td>The drone touches down on the mark, slowly</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Nose-in: hover with the drone facing you</td>
+<td>You correct the right way. Left and right look reversed</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Only now: <strong>Acro mode</strong></td>
+<td>You can hover for 10 seconds</td>
+</tr>
+</tbody></table>
+</div><p>In Acro, the drone does <strong>not</strong> go level when you centre the stick.</p>
+<h2 id="5-practice-log">5. Practice log</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Simulator</th>
+<th>Mode</th>
+<th>Step</th>
+<th>Minutes</th>
+<th>Crashes</th>
+<th>Clean runs (3 needed)</th>
+<th>What to fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><em>example</em> 14/03</td>
+<td>fpv0</td>
+<td>Angle</td>
+<td>1</td>
+<td>10</td>
+<td>2</td>
+<td>✓ ✓ ☐</td>
+<td>Smaller throttle moves</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>☐ ☐ ☐</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Simulator skill is not permission to fly outside.</strong> Check your own civil aviation authority&#39;s rules, and fly a real drone only with your trainer.</p>
+</blockquote>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

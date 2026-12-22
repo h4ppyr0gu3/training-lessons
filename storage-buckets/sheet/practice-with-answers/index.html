@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Buckets: Practice Sheet · Storage Buckets</title>
+<meta name="description" content="Storage Buckets: Practice Sheet. A help page for Storage Buckets.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../storage-buckets/">Storage Buckets</a></nav><h1>Storage Buckets: Practice Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Try every question first. The answers are at the end.</em></p>
+<hr>
+<h2 id="a-match-the-word-to-the-farm-picture">A. Match the word to the farm picture</h2>
+<p>Draw a line.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th></th>
+<th>Farm picture</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Bucket</td>
+<td></td>
+<td>a. The label on the sack</td>
+</tr>
+<tr>
+<td>2. Object</td>
+<td></td>
+<td>b. The register book</td>
+</tr>
+<tr>
+<td>3. Key</td>
+<td></td>
+<td>c. A gate pass until 5 o&#39;clock</td>
+</tr>
+<tr>
+<td>4. Database</td>
+<td></td>
+<td>d. The store room</td>
+</tr>
+<tr>
+<td>5. Share link</td>
+<td></td>
+<td>e. One sack</td>
+</tr>
+<tr>
+<td>6. Metadata</td>
+<td></td>
+<td>f. Keep the old sack, don&#39;t pour over it</td>
+</tr>
+<tr>
+<td>7. Versioning</td>
+<td></td>
+<td>g. The tag on the sack: weight, date, type</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="b-true-or-false">B. True or false?</h2>
+<ol>
+<li>We put the photo itself inside the <code>photos</code> table.</li>
+<li>The <code>photos</code> table keeps the key of the photo.</li>
+<li><code>Maize.jpg</code> and <code>maize.jpg</code> are the same object.</li>
+<li><code>farmers/M004/</code> is a real folder inside the bucket.</li>
+<li>Uploading a new file with an old key replaces the old file (if versioning is off).</li>
+<li>Anyone who has a share link can open the file until it expires.</li>
+<li>A new bucket is public by default.</li>
+<li><code>rclone sync</code> is the safest way to make a backup.</li>
+<li>The console uses port 9001 and programs use port 9000.</li>
+<li>When the RustFS window is closed, the photos are deleted.</li>
+</ol>
+<hr>
+<h2 id="c-write-the-key">C. Write the key</h2>
+<p>Pattern: <code>farmers/&lt;member&gt;/&lt;YYYY-MM-DD&gt;-&lt;crop&gt;.jpg</code></p>
+<ol>
+<li>M005, cassava, 14 March 2027.</li>
+<li>M008, groundnuts, 1 April 2027.</li>
+<li>M008, a second groundnuts photo, the same day.</li>
+<li>Water point WP02, photo of the new pump, 22 December 2026 (area <code>waterpoints</code>).</li>
+<li>Minutes of the committee meeting on 10 January 2027 (area <code>docs/minutes</code>, a PDF).</li>
+</ol>
+<hr>
+<h2 id="d-find-the-mistakes">D. Find the mistakes</h2>
+<p>What is wrong? Write the good version.</p>
+<ol>
+<li>Bucket name: <code>Tumaini_Photos</code></li>
+<li>Key: <code>farmers/M004/Maize Photo.jpg</code> (taken 22 December 2026)</li>
+<li>Key: <code>farmers/M004/22-12-2026-maize.jpg</code></li>
+<li>Key: <code>farmers/peter-phiri-0991234567/2026-12-22-maize.jpg</code></li>
+<li>Key: <code>farmers/M004/photo.jpg</code></li>
+</ol>
+<hr>
+<h2 id="e-read-the-register-find-the-sack">E. Read the register, find the sack</h2>
+<p>The <code>photos</code> table:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>photo_id</th>
+<th>member_no</th>
+<th>object_key</th>
+<th>taken_on</th>
+<th>crop</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>M004</td>
+<td>farmers/M004/2026-12-22-maize.jpg</td>
+<td>2026-12-22</td>
+<td>maize</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M002</td>
+<td>farmers/M002/2027-01-03-beans.jpg</td>
+<td>2027-01-03</td>
+<td>beans</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M004</td>
+<td>farmers/M004/2027-01-10-tomatoes.jpg</td>
+<td>2027-01-10</td>
+<td>tomatoes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M007</td>
+<td>farmers/M007/2027-01-12-cassava.jpg</td>
+<td>2027-01-12</td>
+<td>cassava</td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>How many photos does M004 have?</li>
+<li>What is the key of John&#39;s (M002) bean photo?</li>
+<li>Which prefix would you list to see all of Peter&#39;s (M004) photos?</li>
+<li>Write the SQL to list all keys of M004, oldest first.</li>
+<li>Somebody deleted <code>farmers/M007/2027-01-12-cassava.jpg</code> from the bucket, but row 4 is still in the table. What is this problem called, and what happens when the app tries to show it?</li>
+</ol>
+<hr>
+<h2 id="f-rclone-commands">F. rclone commands</h2>
+<p>Write the command.</p>
+<ol>
+<li>Show all my buckets (remote name <code>coop</code>).</li>
+<li>Upload <code>beans.jpg</code> to the key <code>farmers/M002/2027-01-03-beans.jpg</code> in <code>coop-photos</code>.</li>
+<li>Make a share link for that photo that works for 2 hours.</li>
+<li>Copy the whole bucket <code>coop-photos</code> to <code>E:\backup\coop-photos</code>.</li>
+<li>Check that the backup is the same as the bucket.</li>
+</ol>
+<hr>
+<h2 id="g-think">G. Think</h2>
+<ol>
+<li>Give two reasons why we keep photos in a bucket and not inside the database.</li>
+<li>A member asks you to delete all her photos. Where must you delete?</li>
+<li>Name three things a cloud storage company may charge for. Where do you find the price?</li>
+<li>Why should a phone app <strong>not</strong> contain the bucket&#39;s secret key?</li>
+</ol>
+<hr>
+<hr>
+<h2 id="answers">Answers</h2>
+<p><strong>A.</strong> 1-d, 2-e, 3-a, 4-b, 5-c, 6-g, 7-f.</p>
+<p><strong>B.</strong></p>
+<ol>
+<li>False. Only the key and the facts go in the table.</li>
+<li>True.</li>
+<li>False. Capitals matter.</li>
+<li>False. It&#39;s a prefix (the start of keys). The console shows it like a folder.</li>
+<li>True.</li>
+<li>True.</li>
+<li>False. Private is the default.</li>
+<li>False. <code>rclone copy</code> is safer; <code>sync</code> can delete files in the backup.</li>
+<li>True.</li>
+<li>False. The server stops, but the files stay on the disk.</li>
+</ol>
+<p><strong>C.</strong></p>
+<ol>
+<li><code>farmers/M005/2027-03-14-cassava.jpg</code></li>
+<li><code>farmers/M008/2027-04-01-groundnuts.jpg</code></li>
+<li><code>farmers/M008/2027-04-01-groundnuts-2.jpg</code></li>
+<li><code>waterpoints/WP02/2026-12-22-new-pump.jpg</code></li>
+<li><code>docs/minutes/2027-01-10-committee-meeting.pdf</code></li>
+</ol>
+<p><strong>D.</strong></p>
+<ol>
+<li>Capitals and <code>_</code> are not allowed → <code>tumaini-photos</code></li>
+<li>Capitals and a space; no date → <code>farmers/M004/2026-12-22-maize.jpg</code></li>
+<li>Date must be year-month-day → <code>farmers/M004/2026-12-22-maize.jpg</code></li>
+<li>Name and phone number in the key (privacy!) → <code>farmers/M004/2026-12-22-maize.jpg</code></li>
+<li>No date or crop; the next photo would replace it → <code>farmers/M004/2026-12-22-maize.jpg</code></li>
+</ol>
+<p><strong>E.</strong></p>
+<ol>
+<li>Two (rows 1 and 3).</li>
+<li><code>farmers/M002/2027-01-03-beans.jpg</code></li>
+<li><code>farmers/M004/</code></li>
+<li><pre><code class="language-sql">SELECT object_key FROM photos WHERE member_no = &#39;M004&#39; ORDER BY taken_on;
+</code></pre>
+</li>
+<li>A <strong>broken link</strong>: the register points to a sack that isn&#39;t there. The app can&#39;t show the photo (the server says the key does not exist). Get it back from versions or the backup, or fix the register.</li>
+</ol>
+<p><strong>F.</strong></p>
+<ol>
+<li><code>rclone lsd coop:</code></li>
+<li><code>rclone copyto beans.jpg coop:coop-photos/farmers/M002/2027-01-03-beans.jpg</code></li>
+<li><code>rclone link --expire 2h coop:coop-photos/farmers/M002/2027-01-03-beans.jpg</code></li>
+<li><code>rclone copy coop:coop-photos E:\backup\coop-photos</code></li>
+<li><code>rclone check coop:coop-photos E:\backup\coop-photos</code></li>
+</ol>
+<p><strong>G.</strong></p>
+<ol>
+<li>Any two: the database would get very big and slow; backups of the database would take too long; one accident would lose names and photos together; buckets serve files to apps and browsers easily.</li>
+<li>In the bucket, in the register (the table rows), and in the backups.</li>
+<li>Storage per month, downloads (egress), requests (also minimum storage time, old versions). On the provider&#39;s own <strong>current</strong> price page.</li>
+<li>Anyone could take the key out of the app and open every file. The app should ask a web service, which gives back a short share link.</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

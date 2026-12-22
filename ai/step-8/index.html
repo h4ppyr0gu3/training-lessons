@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How chatbots write · AI and Algorithms</title>
+<meta name="description" content="Step 8 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>How chatbots write</h1><p class="where">Step 8 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-current="page" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-07.jpg" width="1280" height="720" src="../../v/10-07-how-a-chatbot-writes.mp4" aria-label="How a chatbot writes"></video>
+<figcaption><strong>How a chatbot writes</strong><span>2:57 · <a href="../../v/10-07-how-a-chatbot-writes.mp4" download>Download, 3.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain how a chatbot <strong>generates</strong> text: it looks at the words so far, gives every possible next word-piece a <strong>chance</strong> (a probability), picks one, adds it, and does it again, one piece at a time.</li>
+<li>Play the &quot;next word&quot; game with probability cups and build sentences the same way.</li>
+<li>Explain why this makes a chatbot <strong>sound sure but sometimes be wrong</strong>: it picks words that are <strong>likely</strong>, not words it has <strong>checked</strong>.</li>
+<li>Say that image generators also learn from huge numbers of examples (pictures with words), and can get details wrong.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity: the &quot;next word&quot; game (20 min)</h3><p>Each group has 4 cups. Each cup has 10 slips. <strong>The number of slips is the chance</strong>: 4 slips out of 10 = 40%.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cup</th>
+<th>Words so far</th>
+<th>Slips inside (out of 10)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>&quot;The maize is ...&quot;</td>
+<td>ready ×4, dry ×2, green ×2, tall ×1, expensive ×1</td>
+</tr>
+<tr>
+<td>B</td>
+<td>&quot;... ready ...&quot;</td>
+<td>for ×5, to ×3, now ×2</td>
+</tr>
+<tr>
+<td>C</td>
+<td>&quot;... for / to / now ...&quot;</td>
+<td>harvest ×4, sell ×3, eat ×2, the ×1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>&quot;... harvest / sell / eat / the ...&quot;</td>
+<td>today ×4, tomorrow ×3, market ×2, goats ×1</td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>The <strong>Picker</strong> shakes cup A and pulls one slip without looking. The <strong>Writer</strong> writes the word. Put the slip back.</li>
+<li>Go to the next cup. Pull a slip. Add the word. Continue to cup D.</li>
+<li>Read the sentence aloud. Examples: &quot;The maize is ready for harvest today.&quot; &quot;The maize is ready to sell tomorrow.&quot; &quot;The maize is green now eat goats.&quot;</li>
+<li>Play 3 times. Groups compare sentences across the room.</li>
+</ol>
+<p><strong>Ask and draw out:</strong></p>
+<ul>
+<li>&quot;Did every group get the same sentence?&quot; (No. The picks are partly chance. That is why a chatbot can give a <strong>different answer</strong> to the same question.)</li>
+<li>&quot;Which words came most often?&quot; (The ones with more slips: ready, for, harvest, today.)</li>
+<li>&quot;Was any sentence nonsense?&quot; (&quot;...the goats&quot; or &quot;eat goats&quot;.) &quot;Did the cups know it was nonsense?&quot; (No. The cups only know chances. They do not understand maize.)</li>
+<li>&quot;Did the sentence <strong>sound</strong> sure?&quot; (Yes. Every sentence sounds like a normal sentence, even the wrong ones.)</li>
+</ul>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;That is all a chatbot does: words so far, chances, pick, add, repeat. Real chatbots are much better at it than our cups, because they look at <strong>all</strong> the words so far, not only the last one, and they learned from far more text. But the idea is the same.&quot;</p>
+</blockquote>
+<h3>Sure but wrong: the co-op meeting game (15 min)</h3><p>Make one more cup:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cup</th>
+<th>Words so far</th>
+<th>Slips inside</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>E</td>
+<td>&quot;Our co-op meeting is on ...&quot;</td>
+<td>Saturday ×4, Monday ×3, Friday ×2, Sunday ×1</td>
+</tr>
+</tbody></table>
+</div><ol>
+<li>Ask a learner: &quot;When is <strong>our</strong> co-op meeting really?&quot; (Say it is on <strong>Thursday</strong>, or use the real local day.)</li>
+<li>The Picker pulls a slip from cup E. &quot;Our co-op meeting is on <strong>Saturday</strong>.&quot; Read it in a strong, confident voice.</li>
+<li>Ask: &quot;Is it true?&quot; (No.) &quot;Is there a &#39;Thursday&#39; slip in the cup?&quot; (No!) &quot;Did it <strong>sound</strong> true?&quot; (Yes.)</li>
+</ol>
+<p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;The cups have never seen <strong>our</strong> co-op&#39;s notice board. So they pick a word that is <strong>common</strong> in many co-ops, and say it smoothly. A chatbot does the same with things it never read, or read wrongly: a small village, a local price, a medicine dose, a date. It does not check. It does not say &#39;I don&#39;t know&#39; unless it was trained to. So it can be <strong>sure and wrong</strong> in the same voice.
+That is why we have the rule: <strong>AI guesses. You check.</strong>&quot;</p>
+</blockquote>
+<p>Make the link to programming:</p>
+<blockquote>
+<p>&quot;In Python, a wrong line gives a red error. A chatbot has no red error for a wrong fact. The wrong sentence looks exactly like a right one. <strong>You</strong> are the error message.&quot;</p>
+</blockquote>
+<h3>Pictures too: image generators (10 min)</h3><p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Some AI makes <strong>pictures</strong> from words. You type &#39;a goat on a bicycle&#39; and it makes a new picture. How? Again: <strong>many examples</strong>. It learned from huge numbers of pictures that had words with them: &#39;goat&#39;, &#39;bicycle&#39;, &#39;market&#39;. With training, it learned what goats look like, what bicycles look like.
+To make a new picture, it starts from a mess of random dots, like a TV with no signal, and cleans it up a little at a time, many times, until it looks like the words. A bit like the string moving closer to the points, round after round.&quot;</p>
+</blockquote>
+<p>If you have them, show the 2 AI-made pictures. Ask: &quot;What is wrong?&quot; (Six fingers, writing that is not real letters, a shadow going the wrong way.)</p>
+<blockquote>
+<p>&quot;It learned what things <strong>usually</strong> look like, not how they <strong>really</strong> work. So hands, writing and small details are often wrong. Remember this for session 12: fake photos and videos are made this way.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Phone keyboard game (10 min). Say:</strong></p>
+<blockquote>
+<p>&quot;Take out your phone. Open messages, but do not send anything. Type the word <strong>&#39;I&#39;</strong>. Look above the keyboard: the phone suggests 3 words. Tap the <strong>middle</strong> one. Again. Again. Ten times.&quot;</p>
+</blockquote>
+<p>Learners read out their sentences. They are often strange but sound like real messages.</p>
+<blockquote>
+<p>&quot;Your phone just <strong>wrote</strong>. It does not know what you want to say. It learned from many, many messages which word <strong>usually comes next</strong>. A chatbot is the same idea, but much, much bigger. It learned from a huge amount of writing: books, websites, news, conversations.&quot;</p>
+</blockquote>
+<p><strong>How it works (10 min). Say, drawing on the flip chart:</strong></p>
+<blockquote>
+<p>&quot;A chatbot reads the words so far. For example: <strong>&#39;The maize is&#39;</strong>. Then it asks: what word usually comes next? It gives every word a <strong>chance</strong>.&quot;</p>
+</blockquote>
+<p>Draw the bars:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Next word</th>
+<th>Chance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ready</td>
+<td>41%</td>
+</tr>
+<tr>
+<td>dry</td>
+<td>22%</td>
+</tr>
+<tr>
+<td>green</td>
+<td>15%</td>
+</tr>
+<tr>
+<td>tall</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>expensive</td>
+<td>10%</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;&#39;Ready&#39; has the biggest chance, 41 out of 100. But the chatbot does not always take the biggest. It picks one, a bit like pulling a paper from a cup where &#39;ready&#39; has more papers than the others. Then it adds that word: &#39;The maize is <strong>ready</strong>&#39;. And it starts again: what comes after &#39;The maize is ready&#39;? One word at a time, very fast, until the answer is finished.&quot;</p>
+</blockquote>
+<p>Write on the flip chart, and leave it on the wall:</p>
+<blockquote>
+<p><strong>Words so far → chances for the next word → pick one → add it → repeat</strong></p>
+</blockquote>
+<p><strong>Word-pieces (say):</strong></p>
+<blockquote>
+<p>&quot;To be exact, it works with <strong>pieces</strong> of words. A long word like &#39;unripe&#39; may be two pieces: &#39;un&#39; + &#39;ripe&#39;. That helps it handle new words. For us, &#39;next word&#39; is close enough.&quot;</p>
+</blockquote>
+<p><strong>Where do the chances come from? (say, pointing to the loop on the wall from session 3):</strong></p>
+<blockquote>
+<p>&quot;From training. The computer read huge amounts of text. Again and again it <strong>guessed</strong> the next word, <strong>checked</strong> the real next word, and <strong>turned its dials</strong> a little. Billions of dials. The same loop you played with the string. After that, its dials give good chances for the next word.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>How does a chatbot write an answer?</summary><div class="answer">One word-piece at a time. It gives every possible next word a chance, picks one, adds it, and repeats</div></details></li><li><details class="qa"><summary>Where do the chances come from?</summary><div class="answer">From training on a huge amount of text: guess the next word, check, turn the dials, repeat</div></details></li><li><details class="qa"><summary>Why can you get a different answer to the same question?</summary><div class="answer">The next word is picked partly by chance, so a different word can be picked, and the rest follows from it</div></details></li><li><details class="qa"><summary>Why can a chatbot be sure but wrong?</summary><div class="answer">It picks <strong>likely</strong> words, not <strong>checked</strong> facts. A wrong sentence sounds just as smooth as a right one</div></details></li><li><details class="qa"><summary>The chatbot tells you your co-op meeting is on Saturday. What do you do?</summary><div class="answer">Check with the co-op notice board or the chairperson. The chatbot cannot know</div></details></li><li><details class="qa"><summary>How do picture-making AIs learn?</summary><div class="answer">From huge numbers of pictures with words. They make new pictures that look like the examples, and often get hands, writing and small details wrong</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Play the phone keyboard game with a family member. Explain: &quot;The phone is guessing the next word. A chatbot does the same, but bigger.&quot;</li>
+<li>Make your own probability cup at home for &quot;Today the weather is ...&quot;. Which words would you put in, and how many slips each?</li>
+<li>Look at one photo shared on WhatsApp this week. Could it be AI-made? Look at the hands, writing and shadows.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li><strong>Probability cups:</strong> 4 cups (or tins, or envelopes) per group, each with <strong>10 paper slips</strong>. Write the words and counts on the outside of each cup too, as a bar chart (see the tables below).</li>
+<li><strong>Probability bar cards</strong> drawn on the flip chart: one bar per word, as long as its chance (41%, 22%, ...).</li>
+<li>Learners&#39; phones (any phone with a keyboard that suggests words; no internet needed).</li>
+<li>Optional: 2 printed AI-made pictures with a mistake in them (six fingers, wrong writing). Prepare before class.</li>
+<li>Handout: <code>how-ai-works-fundamentals.md</code> (section 4).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Phone keyboard game: let the phone write a sentence</td>
+</tr>
+<tr>
+<td>10–20 min</td>
+<td>How it works: chances for the next word</td>
+</tr>
+<tr>
+<td>20–40 min</td>
+<td><strong>Hands-on:</strong> the &quot;next word&quot; game with probability cups</td>
+</tr>
+<tr>
+<td>40–55 min</td>
+<td>Sure but wrong: the co-op meeting game</td>
+</tr>
+<tr>
+<td>55–65 min</td>
+<td>Pictures too: how image generators learn</td>
+</tr>
+<tr>
+<td>65–75 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>The whole session is unplugged except the phone keyboard game. Without phones: the trainer says &quot;I ...&quot; and learners call out the next word that &quot;usually comes next&quot;, one at a time, round the circle. Without paper slips: use beans of different colours in cups, with a colour key on the outside (red bean = &quot;ready&quot;, black bean = &quot;dry&quot;...).</p>
+<h3>Trainer tips</h3><ul>
+<li>The percentages in the tables are <strong>made up</strong> for the game. Say so. Real chatbots have chances for tens of thousands of word-pieces at every step.</li>
+<li>Keep it concrete. Do not explain &quot;neural networks&quot; or &quot;transformers&quot;. &quot;Words so far → chances → pick → add → repeat&quot; is the whole message.</li>
+<li>Some learners will say &quot;So it is lying.&quot; Answer: &quot;It is not lying, because it does not know what is true. It is guessing likely words. That is why <strong>we</strong> check.&quot;</li>
+<li>Some chatbots can search the internet or say &quot;I am not sure&quot;. That helps, but they can still be wrong. The rule stays: check important answers.</li>
+<li>Keep the cups. Session 10 (chatbot limits) and session 11 (AI writes code) both refer back to this game.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.8" href="../../ai/step-9/"><span>I can do this. Next: <b>Asking good questions</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-7/">Back to Good and bad examples</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

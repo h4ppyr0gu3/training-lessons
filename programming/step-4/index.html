@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps in Scratch · Programming</title>
+<meta name="description" content="Step 4 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>First steps in Scratch</h1><p class="where">Step 4 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-current="page" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-05.jpg" width="1280" height="720" src="../../v/2-05-scratch-tour.mp4" aria-label="Scratch tour"></video>
+<figcaption><strong>Scratch tour</strong><span>2:17 · <a href="../../v/2-05-scratch-tour.mp4" download>Download, 3.0 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Open Scratch and name the main parts: stage, sprite, block area, code area, green flag, stop sign.</li>
+<li>Snap blocks together to make a sprite move and talk when the green flag is clicked.</li>
+<li>Use a <strong>repeat</strong> block (a loop) and see how it changes the program.</li>
+<li>Save the project to a folder and open it again.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles in each group: <strong>Driver</strong> (mouse), <strong>Navigator</strong> (reads the steps), <strong>Checker</strong>. Swap every 10 minutes.</p>
+<p><strong>Step 1: Open Scratch</strong></p>
+<ol>
+<li>Click the Start menu (or press the Super/Windows key), type <code>scratch</code>, press Enter.</li>
+<li>Wait for the cat to appear. If a language menu is shown, you can pick your language with the globe icon at the top left. (Scratch has many languages; check if yours is there.)</li>
+</ol>
+<p><strong>Step 2: Make the cat move</strong></p>
+<ol>
+<li>Click <strong>Events</strong> (yellow). Drag <strong>when green flag clicked</strong> into the code area.</li>
+<li>Click <strong>Motion</strong> (blue). Drag <strong>move (10) steps</strong> and snap it <strong>under</strong> the yellow block. You will feel it click into place.</li>
+<li>Click the green flag. The cat moves a little.</li>
+<li>Change <code>10</code> to <code>100</code>. Click the green flag again. The cat moves more.</li>
+</ol>
+<p><strong>Step 3: Make the cat talk</strong></p>
+<ol>
+<li>Click <strong>Looks</strong> (purple). Drag <strong>say (Hello!) for (2) seconds</strong> under the move block.</li>
+<li>Click on the word <code>Hello!</code> and type a greeting in your own language, for example the local word for &quot;good morning&quot;.</li>
+<li>Click the green flag.</li>
+</ol>
+<p><strong>Step 4: Add a loop</strong></p>
+<ol>
+<li>First change the order: drag the purple <strong>say</strong> block up and drop it straight under <strong>when green flag clicked</strong>. Now the cat talks first, then moves.</li>
+<li>Click <strong>Control</strong> (orange). Drag <strong>repeat (10)</strong> and drop it under the say block. It opens its mouth around the move block. (If the move block is not inside the repeat&#39;s mouth, drag it in.)</li>
+<li>Change <code>move (100) steps</code> back to <code>move (10) steps</code>.</li>
+<li>Click the green flag. The cat talks, then walks 10 small steps.</li>
+<li>Add <strong>Motion &gt; if on edge, bounce</strong> inside the repeat, under the move block.</li>
+<li>Change the repeat to <code>50</code>. The cat walks and turns back at the edge.</li>
+</ol>
+<p>Your program now looks like this:</p>
+<pre><code>when green flag clicked
+say [Good morning!] for (2) seconds
+repeat (50)
+    move (10) steps
+    if on edge, bounce
+end
+</code></pre>
+<p><strong>Step 5: Free play (choose any)</strong></p>
+<ul>
+<li>Change the cat: click the cat-face button at the bottom right (Choose a Sprite). Pick an animal, or click the paint brush to draw your own goat.</li>
+<li>Add a sound: <strong>Sound &gt; start sound (Meow)</strong>.</li>
+<li>Add <strong>Motion &gt; turn (15) degrees</strong> inside the loop. What happens?</li>
+<li>Change the backdrop: bottom right, Choose a Backdrop. Pick an outdoor scene.</li>
+</ul>
+<p><strong>Step 6: Save and reopen</strong></p>
+<ol>
+<li>Click <strong>File &gt; Save to your computer</strong>.</li>
+<li>Open the <code>Scratch-Projects</code> folder. Name the file with your group name, for example <code>group-mango-walk</code>. Click Save. The file ends in <code>.sb3</code>.</li>
+<li>Close Scratch. Open it again. <strong>File &gt; Load from your computer</strong>. Find your file. Your program is back.</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Last time we made programs with cards on the floor. Today the computer will be our robot. We will use a program called <strong>Scratch</strong>. It was made for children, but it is good for everybody who is starting. Instead of typing, you snap blocks together like pieces of a puzzle, or like bricks for a wall. The shape shows which blocks fit.&quot;</p>
+</blockquote>
+<p><strong>Scratch tour (point to each part):</strong></p>
+<blockquote>
+<p>&quot;On the right is the <strong>stage</strong>. This is the field where things happen.
+On the stage is a cat. Any character on the stage is called a <strong>sprite</strong>. Later you can change it to a goat, a cow or a person.
+On the left are the <strong>blocks</strong>, sorted by colour, like a market where tomatoes are in one place and onions in another. Blue for Motion. Purple for Looks. Pink for Sound. Yellow for Events. Orange for Control.
+In the middle is the <strong>code area</strong>. This is where we build our program, like laying out the cards on the floor.
+Above the stage: the <strong>green flag</strong> means START. The <strong>red sign</strong> means STOP.&quot;</p>
+</blockquote>
+<p><strong>Loop link:</strong></p>
+<blockquote>
+<p>&quot;Remember REPEAT 4 TIMES FORWARD? In Scratch there is an orange block called <strong>repeat</strong>. It wraps around other blocks like your arms around a bundle of firewood. Everything inside is done again and again.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>What is a sprite?</li>
+</ol>
+</summary><div class="answer">A character or object on the Scratch stage, like the cat.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What does the green flag do?</li>
+</ol>
+</summary><div class="answer">Starts the program (runs the blocks under &quot;when green flag clicked&quot;).</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>A cat must walk 10 steps, 20 times. Which blocks do you use?</li>
+</ol>
+</summary><div class="answer"><code>repeat (20)</code> with <code>move (10) steps</code> inside.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>Practical: make the sprite say your name, then walk to the edge and bounce back.</li>
+</ol>
+</summary><div class="answer">Learner builds it and clicks the flag.</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>Practical: save your project, close Scratch, open the project again.</li>
+</ol>
+</summary><div class="answer">Learner finds the <code>.sb3</code> file and loads it.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>If you have access to a laptop: build a program where the sprite walks, turns and says 3 different things.</li>
+<li>No laptop: draw your program as coloured blocks on paper. Bring it next time and we will build it.</li>
+<li>Think of a short story for next time: a goat that must get home, a hen looking for grain, a trader going to market.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with the <strong>Scratch 3 desktop app</strong> installed.<ul>
+<li>Official free app for Windows, macOS, ChromeOS and Android tablets. Download it <strong>once</strong> where there is internet (scratch.mit.edu/download), then copy the installer to each laptop with a USB stick.</li>
+<li><strong>Linux:</strong> there is no official Scratch app. Use the online editor at scratch.mit.edu (needs internet), or a community build such as TurboWarp desktop. Test it before class.</li>
+</ul>
+</li>
+<li>Flip chart with a drawing of the Scratch screen (stage, blocks, code area).</li>
+<li>Paper &quot;block&quot; cards (from the unplugged fallback below), in case of power problems.</li>
+<li>A folder on each laptop called <code>Scratch-Projects</code> (make it before class).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: loops, decisions, tins (quick quiz from session 3)</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Tour of Scratch on one laptop, groups watch; then open it on their laptop</td>
+</tr>
+<tr>
+<td>20-45 min</td>
+<td>Hands-on: make the cat walk and talk; add a repeat</td>
+</tr>
+<tr>
+<td>45-60 min</td>
+<td>Free play: change numbers, change the sprite, add a sound</td>
+</tr>
+<tr>
+<td>60-70 min</td>
+<td>Save the project, close Scratch, open it again</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Homework, pack up</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>Make paper blocks: cut cards in the Scratch colours (or write the colour name on white paper):</p>
+<ul>
+<li>Yellow: <code>WHEN FLAG CLICKED</code></li>
+<li>Blue: <code>MOVE 10 STEPS</code>, <code>TURN 15 DEGREES</code>, <code>IF ON EDGE, BOUNCE</code></li>
+<li>Purple: <code>SAY ___ FOR 2 SECONDS</code></li>
+<li>Orange: <code>REPEAT ___</code>, <code>END</code></li>
+</ul>
+<p>Groups build a program on the table. One learner is the &quot;sprite&quot; and acts it out on the floor grid while another reads the cards. Ask: &quot;What happens if <code>SAY</code> is inside the repeat?&quot; (The sprite talks every time round the loop.)</p>
+<h3>Trainer tips</h3><ul>
+<li>Install and test Scratch on <strong>every</strong> laptop before the session. Check the language list.</li>
+<li>The most common problem: blocks not snapped together. They look close but do not click. Show how a block &quot;jumps&quot; into place. Loose blocks do nothing.</li>
+<li>To delete a block, drag it back to the block area on the left.</li>
+<li>Learners will want to play with costumes and sounds. Allow 10-15 minutes of free play; it builds confidence.</li>
+<li>If the program &quot;does nothing&quot;, check: is there a <strong>when green flag clicked</strong> at the top?</li>
+<li>Watch out for one learner holding the mouse the whole time. Clap to swap roles.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.4" href="../../programming/step-5/"><span>I can do this. Next: <b>Build a game and a calculator</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-3/">Back to Loops and decisions</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

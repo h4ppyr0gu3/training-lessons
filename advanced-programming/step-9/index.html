@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure first: final project · Speed and Big O</title>
+<meta name="description" content="Step 9 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Measure first: final project</h1><p class="where">Step 9 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-current="page" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-11.jpg" width="1280" height="720" src="../../v/11-11-measure-first.mp4" aria-label="Measure first"></video>
+<figcaption><strong>Measure first</strong><span>3:49 · <a href="../../v/11-11-measure-first.mp4" download>Download, 4.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li><strong>Measure, don&#39;t guess:</strong> time each part of a program with <code>time.perf_counter()</code> and find the slow part (AV7).</li>
+<li>Follow the rule <strong>&quot;correct, then clear, then fast&quot;</strong>, and decide when &quot;fast enough&quot; is enough (AV10).</li>
+<li>Time a slow duplicate-finder on growing data, state its Big O, rewrite it with a set, time it again and explain the difference with the growth race (AV6, AV7, AV2, AV3, AV1).</li>
+<li>Run the timing scripts from the <strong>terminal</strong>: <code>cd</code> into <code>speed-lab</code>, <code>python name.py</code>, ↑ to run again, Ctrl+C to stop a run that takes too long (practice of PR11).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: measure first (20 min)</h3><ol>
+<li>Open <code>speed-lab/measure_parts.py</code>. It makes a small report from 20,000 records in four parts.</li>
+</ol>
+<pre><code class="language-python"># measure_parts.py
+# A report with four parts. Which part is slow? Measure each one; don&#39;t guess.
+import csv
+import time
+
+t0 = time.perf_counter()
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:          # part 1: read
+    records = list(csv.DictReader(f))[:20_000]
+t1 = time.perf_counter()
+
+for r in records:                                         # part 2: tidy names
+    r[&quot;full_name&quot;] = r[&quot;full_name&quot;].strip().title()
+t2 = time.perf_counter()
+
+per_village = {}                                          # part 3: count
+for r in records:
+    per_village[r[&quot;village&quot;]] = per_village.get(r[&quot;village&quot;], 0) + 1
+t3 = time.perf_counter()
+
+seen = []                                                 # part 4: duplicates
+dups = []
+for r in records:
+    if r[&quot;phone&quot;] in seen:
+        dups.append(r[&quot;member_no&quot;])
+    else:
+        seen.append(r[&quot;phone&quot;])
+t4 = time.perf_counter()
+
+print(&quot;1 read file      :&quot;, round(t1 - t0, 3), &quot;s&quot;)
+print(&quot;2 tidy names     :&quot;, round(t2 - t1, 3), &quot;s&quot;)
+print(&quot;3 count villages :&quot;, round(t3 - t2, 3), &quot;s&quot;)
+print(&quot;4 find duplicates:&quot;, round(t4 - t3, 3), &quot;s&quot;)
+print(per_village)
+print(&quot;Duplicates:&quot;, len(dups))
+</code></pre>
+<ol start="2">
+<li>Before running, each pair <strong>guesses</strong> which part is slowest and writes it down. (Many guess &quot;reading the file&quot;, because files feel slow.) ⟳</li>
+<li>Run. Output on our test laptop:</li>
+</ol>
+<pre><code>1 read file      : 0.091 s
+2 tidy names     : 0.005 s
+3 count villages : 0.004 s
+4 find duplicates: 1.73 s
+{&#39;Lakeside&#39;: 2530, &#39;Lower Farm&#39;: 2482, &#39;Valley&#39;: 2424, &#39;Hillside&#39;: 2523, &#39;Borehole Corner&#39;: 2537, &#39;Upper Farm&#39;: 2489, &#39;Riverside&#39;: 2467, &#39;Market Town&#39;: 2548}
+Duplicates: 75
+</code></pre>
+<ol start="4">
+<li>Read it together: part 4 takes more time than all the other parts <strong>together</strong> many times over. &quot;If we spent a day making part 2 faster, the report would be just as slow. <strong>Fix only the part you measured as slow.</strong>&quot;</li>
+<li>Ask: &quot;Who guessed right?&quot; Praise the guesses either way: &quot;That&#39;s why we measure.&quot;</li>
+</ol>
+<h3>Hands-on activity B: the capstone (50 min, in pairs, each learner keeps their own record sheet)</h3><p><strong>The story:</strong></p>
+<blockquote>
+<p>&quot;The union of co-ops has 50,000 member records. Some people signed up twice. The old script finds them, but the clerk says it is &#39;very slow, sometimes I go for tea&#39;. Your job: measure it, explain it, fix it, prove it.&quot;</p>
+</blockquote>
+<ol>
+<li>Open <code>speed-lab/find_duplicates_slow.py</code>. Read it together. <strong>Do not run it with 50,000 yet.</strong></li>
+</ol>
+<pre><code class="language-python"># find_duplicates_slow.py
+# Finds members who signed up twice (same phone number). It is correct, but slow.
+import csv
+import time
+
+SIZE = 50_000   # try 5_000, then 10_000, then 20_000 first
+
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:
+    records = list(csv.DictReader(f))[:SIZE]
+
+start = time.perf_counter()
+
+seen_phones = []          # a LIST of phones we have already met
+duplicates = []
+for record in records:
+    if record[&quot;phone&quot;] in seen_phones:      # &lt;- looks small, but it is a loop!
+        duplicates.append(record[&quot;member_no&quot;])
+    else:
+        seen_phones.append(record[&quot;phone&quot;])
+
+seconds = time.perf_counter() - start
+print(&quot;Records checked:&quot;, len(records))
+print(&quot;Duplicates found:&quot;, len(duplicates))
+print(&quot;First 5:&quot;, duplicates[:5])
+print(&quot;Time:&quot;, round(seconds, 3), &quot;seconds&quot;)
+</code></pre>
+<ol start="2">
+<li><strong>Correct?</strong> In Thonny, change <code>SIZE = 50_000</code> to <code>SIZE = 5_000</code> and save (Ctrl+S). Run it <strong>from the terminal</strong>, as in Programming session 6 (Linux: <code>python3</code> instead of <code>python</code>):</li>
+</ol>
+<pre><code>cd Documents
+cd speed-lab
+python find_duplicates_slow.py
+</code></pre>
+<p>Write the time and the number of duplicates on the record sheet. (If the terminal says <code>No such file or directory</code>, you are in the wrong folder: check the prompt or type <code>pwd</code>, then <code>cd</code> into <code>speed-lab</code>.)
+3. Change to <code>10_000</code> in Thonny, save, then in the terminal press <strong>↑</strong> and Enter to run the same command again. Record. Then <code>20_000</code>, save, ↑, Enter, record. &quot;Edit in Thonny, run in the terminal: that&#39;s how programmers time code.&quot; (Thonny&#39;s green ▶ also works if the terminal gives trouble; the times are the same.)</p>
+<p>Record sheet (copy onto paper):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>SIZE</th>
+<th>Slow: time (s)</th>
+<th>Slow: duplicates</th>
+<th>Fast: time (s)</th>
+<th>Fast: duplicates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5,000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10,000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20,000</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>50,000</td>
+<td>(predict: ______)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><ol start="4">
+<li><strong>Look at the pattern.</strong> When SIZE doubled from 10,000 to 20,000, how many times longer did it take? (About 4.)</li>
+<li><strong>State the Big O, and why.</strong> Write one sentence. Expected: &quot;O(n²), because <code>record[&quot;phone&quot;] in seen_phones</code> searches a <strong>list</strong> (a hidden loop) inside the <code>for</code> loop.&quot;</li>
+<li><strong>Predict 50,000.</strong> 50,000 is 2.5 times 20,000, so the time is about 2.5 × 2.5 = 6.25 times the 20,000 time. Write the prediction.</li>
+<li>Run with <code>SIZE = 50_000</code>. (On slow laptops this may take several minutes: start it, then work on step 8 on paper, or skip this run if the trainer says so. If you must stop it, press <strong>Ctrl+C</strong> in the terminal: you will see <code>KeyboardInterrupt</code>, which just means &quot;you stopped me&quot;.)</li>
+<li><strong>Rewrite it with a set.</strong> Save a copy as <code>find_duplicates_fast.py</code> (File → Save as). Change <strong>only</strong> what&#39;s needed. Hint: the cheat sheet, &quot;list → set&quot;. (Answer key below; don&#39;t show learners until they have tried.)</li>
+<li><strong>Is it still correct?</strong> Run the fast version from the terminal (<code>python find_duplicates_fast.py</code>: type <code>python find_duplicates_f</code> and press Tab to finish the name) with 5,000, 10,000, 20,000 and 50,000. The <strong>duplicates</strong> column must be the same as the slow version, and the first 5 member numbers must be the same.</li>
+<li><strong>Time it again.</strong> Fill in the fast columns.</li>
+<li><strong>Explain the difference</strong> (each learner, out loud to the trainer, in any language). Use the Growth Race chart from Topic 0: which runner is the slow version (n², running), and which is the fast one (n, walking)?</li>
+</ol>
+<p><strong>Results on our test laptop:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>SIZE</th>
+<th>Slow: time</th>
+<th>Slow: duplicates</th>
+<th>Fast: time</th>
+<th>Fast: duplicates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5,000</td>
+<td>0.174 s</td>
+<td>4</td>
+<td>0.001 s</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>0.852 s</td>
+<td>17</td>
+<td>0.002 s</td>
+<td>17</td>
+</tr>
+<tr>
+<td>20,000</td>
+<td>3.55 s</td>
+<td>75</td>
+<td>0.004 s</td>
+<td>75</td>
+</tr>
+<tr>
+<td>50,000</td>
+<td>30.2 s</td>
+<td>400</td>
+<td>0.007-0.017 s</td>
+<td>400</td>
+</tr>
+</tbody></table>
+</div><p>First 5 duplicates at 50,000 (both versions, every laptop): <code>[&#39;M05664&#39;, &#39;M49831&#39;, &#39;M00623&#39;, &#39;M49786&#39;, &#39;M49978&#39;]</code>.</p>
+<p>(Why are there only 4 duplicates in the first 5,000 records? Both sign-ups of a person must be inside the slice to be found. Larger slices catch more pairs. At 50,000 we find all 400.)</p>
+<p>On older laptops expect the slow column to be 2 to 5 times bigger: 50,000 can take 1 to 3 minutes. That&#39;s the lesson working.</p>
+<h3 id="answer-key-trainer-only">Answer key (trainer only)</h3>
+<p>Only three small changes:</p>
+<pre><code class="language-python"># find_duplicates_fast.py
+# The same job, with a SET instead of a list. One word changes the speed.
+import csv
+import time
+
+SIZE = 50_000
+
+with open(&quot;coop_records.csv&quot;, newline=&quot;&quot;) as f:
+    records = list(csv.DictReader(f))[:SIZE]
+
+start = time.perf_counter()
+
+seen_phones = set()       # a SET of phones we have already met
+duplicates = []
+for record in records:
+    if record[&quot;phone&quot;] in seen_phones:      # a set answers in one look
+        duplicates.append(record[&quot;member_no&quot;])
+    else:
+        seen_phones.add(record[&quot;phone&quot;])
+
+seconds = time.perf_counter() - start
+print(&quot;Records checked:&quot;, len(records))
+print(&quot;Duplicates found:&quot;, len(duplicates))
+print(&quot;First 5:&quot;, duplicates[:5])
+print(&quot;Time:&quot;, round(seconds, 3), &quot;seconds&quot;)
+</code></pre>
+<ol>
+<li><code>seen_phones = []</code> → <code>seen_phones = set()</code></li>
+<li><code>seen_phones.append(...)</code> → <code>seen_phones.add(...)</code></li>
+<li>(Comments updated.) The <code>in</code> line is the same text, but now it is one look in a set instead of a walk along a list.</li>
+</ol>
+<p><strong>A good explanation sounds like this</strong> (pass if the learner says the bold parts in their own words):</p>
+<blockquote>
+<p>&quot;The slow one checks each new phone against a <strong>list</strong>, and <code>in</code> on a list <strong>walks the whole list</strong>. That&#39;s <strong>a loop inside a loop: O(n²)</strong>. When the records <strong>doubled</strong>, the time went <strong>about four times</strong> up, like the n² column on the growth race. The set version <strong>goes straight to the right bin</strong>, one look, so the whole job is <strong>O(n)</strong>: double the records, double the time, and it&#39;s still under a tenth of a second. It gives <strong>the same 400 duplicates</strong>, so it&#39;s still correct. It uses a bit <strong>more memory</strong> for the set.&quot;</p>
+</blockquote>
+<h3 id="extensions-for-fast-pairs">Extensions for fast pairs</h3>
+<ul>
+<li>Use <code>dict_demo.py</code> (session 6) ideas to print <strong>which two member numbers</strong> belong to each duplicated phone.</li>
+<li>Use <code>timeit</code> to time only the duplicate loop, 10 times, for both versions.</li>
+<li>Duplicates by <strong>name and village</strong> instead of phone: use <code>(record[&quot;full_name&quot;], record[&quot;village&quot;])</code> as the thing to put in the set (a tuple can go in a set). Ask: &quot;Why does this find many <strong>more</strong> &#39;duplicates&#39;?&quot; (Different people can share a common name in the same village. Correctness question: which key really means &#39;same person&#39;? Phone is better.)</li>
+</ul>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Correct, then clear, then fast (write the three words big on the board):</strong></p>
+<blockquote>
+<p>&quot;Three rules, in this order.</p>
+<p><strong>Correct.</strong> A fast wrong answer is worthless. A treasurer who adds quickly but wrongly loses the co-op&#39;s trust. Get the right answer first, even slowly.</p>
+<p><strong>Clear.</strong> Write it so another person (or you, in six months) can read it. Good names, short functions.</p>
+<p><strong>Fast.</strong> Only then, and only <strong>if it is too slow for the real job</strong>, make it faster. And only the <strong>slow part</strong>. You find the slow part by <strong>measuring</strong>, not by guessing. Programmers are famously bad at guessing which part is slow.</p>
+<p>And &#39;fast enough&#39; is a real answer. If the co-op has 300 members and the report takes 0.01 seconds, don&#39;t touch it. Go and help a farmer instead.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What are the three rules, in order?</summary><div class="answer">Correct, then clear, then fast.</div></details></li><li><details class="qa"><summary>Which part of <code>measure_parts.py</code> should you fix, and how do you know?</summary><div class="answer">Part 4 (duplicates). We measured it: it takes almost all the time.</div></details></li><li><details class="qa"><summary>Big O of the slow duplicate finder? Why?</summary><div class="answer">O(n²): <code>in</code> on a list (hidden loop) inside the <code>for</code> loop.</div></details></li><li><details class="qa"><summary>Big O of the fast one? Why?</summary><div class="answer">O(n): one loop; <code>in</code> and <code>add</code> on a set are one look each.</div></details></li><li><details class="qa"><summary>How do you know the fast one is still correct?</summary><div class="answer">It finds the same number of duplicates (400) and the same member numbers.</div></details></li><li><details class="qa"><summary>The co-op has 300 members. Is the slow script OK?</summary><div class="answer">Yes: it takes less than a thousandth of a second. Fast enough; no need to change it (but the set version is just as clear, so it&#39;s fine to use it too).</div></details></li><li><details class="qa"><summary>What did we trade for the speed?</summary><div class="answer">A little more memory for the set.</div></details></li></ol><p>Tick on the overview&#39;s tick sheet: Capstone ✓, and AV6, AV7, AV10 for learners who completed and explained it.</p>
+</section>
+<section><h2>Practise at home</h2><p>&quot;Find the Slow Part&quot; sheet, questions 9 and 10.</p>
+<p>Final reflection (talk with a partner or write 3 lines): &quot;Which slow pattern will I look for first in my own code, and how will I check it?&quot;</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <code>measure_parts.py</code>, <code>find_duplicates_slow.py</code> and <code>coop_records.csv</code> (made by <code>make_records.py</code> in session 6; if it&#39;s missing, run <code>make_records.py</code> first).</li>
+<li>The Growth Race flip chart from session 1.</li>
+<li>A printed capstone record sheet per learner (table in activity B).</li>
+<li>Tick sheet from the <a href="../../advanced-programming/#7-assessment-practical-no-written-exam">overview</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Hook: &quot;correct, then clear, then fast&quot; (video 11.11)</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Measure first: <code>measure_parts.py</code></td>
+</tr>
+<tr>
+<td>30-80 min</td>
+<td><strong>Capstone</strong> in pairs: time, state Big O, rewrite, time again</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Each learner explains the difference (assessment)</td>
+</tr>
+<tr>
+<td>(90-120 min)</td>
+<td>Extra time for slow laptops, retries, and celebration</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>If there is no power, run the capstone on paper with the numbers from our test laptop table:</p>
+<ol>
+<li>Learners read the slow script (printed) and circle the hidden loop.</li>
+<li>They calculate the ratios: 0.852 ÷ 0.174, 3.55 ÷ 0.852 (both about 4 to 5) and say &quot;n²&quot;.</li>
+<li>They predict 50,000 from 20,000 (3.55 × 6.25 ≈ 22 s; real: 30 s, close enough to show the shape).</li>
+<li>They write the 2-line fix on paper and give the explanation out loud.</li>
+</ol>
+<p>Run it on laptops when the power is back.</p>
+<h3>Trainer tips</h3><ul>
+<li>The explanation in step 11 is the real assessment. Let learners explain in their own language; listen for &quot;list walks / loop inside a loop / four times / set one look / same answer&quot;.</li>
+<li>If a learner&#39;s fast version finds a different number of duplicates, that is a great teaching moment: &quot;Fast but wrong? Not finished. Correct first.&quot; Usually <code>seen_phones.add(...)</code> was moved <strong>above</strong> the <code>if</code> (then every phone is &quot;already seen&quot; and all 50,000 records are reported), or the <code>if</code> line was changed by mistake.</li>
+<li>Celebrate! Show the two times side by side on the board: <strong>30 seconds → 0.01 seconds</strong> on our test laptop, by changing two words. That&#39;s the whole topic in one picture.</li>
+<li>Close the topic by revisiting the growth race chart from Topic 0 one last time: &quot;You learned this with beans and cards: the tortoise, walking, running and the rocket. Now you use it to make real programs fast.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.9" href="../../drones/step-1/"><span>I can do this. Next: <b>Safety and the law</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-8/">Back to The exponential trap</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

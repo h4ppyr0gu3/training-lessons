@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images and containers · Docker</title>
+<meta name="description" content="Step 3 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Images and containers</h1><p class="where">Step 3 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-current="page" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>List images (<code>docker images</code>) and containers (<code>docker ps</code>, <code>docker ps -a</code>). </li>
+<li>Start a container in the background with a name (<code>docker run -d --name ...</code>). </li>
+<li>Read a container&#39;s messages (<code>docker logs</code>). </li>
+<li>Go inside a running container and look around (<code>docker exec -it ... sh</code>), then leave with <code>exit</code>. </li>
+<li>Stop, remove and clean up (<code>docker stop</code>, <code>docker rm</code>, <code>docker rmi</code>). </li>
+<li>Explain the life of a container: created → running → stopped → removed, and that one image makes many containers. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap at every step.</p>
+<p><strong>Step 1: The two lists (minute 5)</strong></p>
+<pre><code>docker images
+</code></pre>
+<p>You see the images on the shelf, e.g. <code>hello-world</code> (and <code>alpine</code>, <code>nginx</code> if you loaded them).</p>
+<pre><code>docker ps
+</code></pre>
+<p>You see only the column titles: no box is running.</p>
+<pre><code>CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+</code></pre>
+<pre><code>docker ps -a
+</code></pre>
+<p>You see the stopped hello-world boxes from last session, STATUS <code>Exited (0) ...</code>.</p>
+<p><strong>Step 2: Clean up stopped boxes</strong></p>
+<p>Copy the NAME of one stopped hello-world container (e.g. <code>brave_euler</code>) and remove it:</p>
+<pre><code>docker rm brave_euler
+</code></pre>
+<p>Docker prints the name back. That means &quot;done&quot;. Run <code>docker ps -a</code> again: one fewer box. Remove the others the same way. (Tip: you can type just the first 3-4 characters of the CONTAINER ID instead of the name.)</p>
+<p><strong>Step 3: Go inside a tiny Linux box (minute 20)</strong></p>
+<p>If you do not have alpine yet: <code>docker pull alpine:3</code>.</p>
+<pre><code>docker run -it --name seedbox alpine:3 sh
+</code></pre>
+<ul>
+<li><code>-it</code> = &quot;I want to type inside it&quot; (interactive, with a terminal).</li>
+<li><code>sh</code> = start the shell, the place to type commands.</li>
+</ul>
+<p>The prompt changes to something like <code>/ #</code>. You are <strong>inside</strong> the box. Try:</p>
+<pre><code>cat /etc/os-release
+</code></pre>
+<p>You see <code>NAME=&quot;Alpine Linux&quot;</code>. Your laptop may be Windows, but inside the box it is Alpine Linux.</p>
+<pre><code>ls
+echo &quot;Tumaini co-op&quot; &gt; note.txt
+cat note.txt
+exit
+</code></pre>
+<p><code>exit</code> leaves the box. Because <code>sh</code> was its main job and it finished, the box <strong>stops</strong>. Check:</p>
+<pre><code>docker ps -a
+</code></pre>
+<p><code>seedbox</code> shows <code>Exited</code>. Remove it:</p>
+<pre><code>docker rm seedbox
+</code></pre>
+<p>Ask: &quot;Where is <code>note.txt</code> now?&quot; (Gone. It was inside the box, and we threw the box away. Remember this for session 5.)</p>
+<p><strong>Step 4: A box that keeps running (minute 35)</strong></p>
+<p>If you do not have nginx yet: <code>docker pull nginx:alpine</code>.</p>
+<pre><code>docker run -d --name shop1 nginx:alpine
+</code></pre>
+<p>Docker prints a long ID like <code>3f9a1c...</code>. That is the box&#39;s number. You get your terminal back at once.</p>
+<pre><code>docker ps
+</code></pre>
+<p>Now <code>shop1</code> is listed with STATUS <code>Up ... seconds</code> and PORTS <code>80/tcp</code>. It is running.</p>
+<p><strong>Step 5: Read its diary</strong></p>
+<pre><code>docker logs shop1
+</code></pre>
+<p>You see nginx start-up lines, ending with lines like <code>start worker process ...</code>. No visitors yet. (In session 4 we open a door so visitors can come.)</p>
+<p><strong>Step 6: Go inside a running box</strong></p>
+<pre><code>docker exec -it shop1 sh
+</code></pre>
+<ul>
+<li><code>exec</code> = &quot;run a command <strong>inside</strong> a box that is already running&quot;.</li>
+</ul>
+<p>Inside, look at the web page nginx serves:</p>
+<pre><code>ls /usr/share/nginx/html
+cat /usr/share/nginx/html/index.html
+exit
+</code></pre>
+<p>You see <code>50x.html  index.html</code>, and the text of the &quot;Welcome to nginx!&quot; page. This time <code>exit</code> only leaves; the box keeps running, because nginx is its main job, not <code>sh</code>. Check with <code>docker ps</code>.</p>
+<p><strong>Step 7: Many boxes from one image</strong></p>
+<pre><code>docker run -d --name shop2 nginx:alpine
+docker ps
+</code></pre>
+<p>Two boxes, one image. Same recipe, two batches.</p>
+<p><strong>Step 8: Stop, remove, clean the shelf (minute 55)</strong></p>
+<pre><code>docker stop shop1 shop2
+docker ps
+docker ps -a
+docker rm shop1 shop2
+docker ps -a
+</code></pre>
+<p><code>stop</code> closes the shop (box still exists, STATUS <code>Exited</code>). <code>rm</code> throws the box away.</p>
+<p>Now remove the hello-world image from the shelf:</p>
+<pre><code>docker rmi hello-world
+docker images
+</code></pre>
+<p>If Docker says the image is used by a container, remove that container first with <code>docker rm</code>.</p>
+<p>Shortcut to know (use with care): <code>docker rm -f shop1</code> stops <strong>and</strong> removes in one go.</p>
+<h3>Role-play: the life of a container (paper fallback)</h3><p>Put the 4 signs on the floor in a line: <strong>CREATED → RUNNING → STOPPED → REMOVED (bin)</strong>. One learner holds a box labelled <code>shop1</code> and a recipe card <code>nginx:alpine</code> stays on a &quot;shelf&quot; chair.</p>
+<p>The trainer calls commands; the box-holder walks to the right sign; the class shouts whether they are right:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Trainer calls</th>
+<th>Box goes to</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker run -d --name shop1 nginx:alpine</code></td>
+<td>RUNNING</td>
+</tr>
+<tr>
+<td><code>docker ps</code></td>
+<td>(stays; the class counts RUNNING boxes)</td>
+</tr>
+<tr>
+<td><code>docker logs shop1</code></td>
+<td>(stays; the box reads its diary aloud: &quot;nginx started&quot;)</td>
+</tr>
+<tr>
+<td><code>docker stop shop1</code></td>
+<td>STOPPED</td>
+</tr>
+<tr>
+<td><code>docker start shop1</code></td>
+<td>RUNNING again</td>
+</tr>
+<tr>
+<td><code>docker rm shop1</code> while running</td>
+<td><strong>Error!</strong> Docker says <code>container is running: stop the container before removing or force remove</code>. Stop first (or use <code>-f</code>)</td>
+</tr>
+<tr>
+<td><code>docker stop shop1</code>, then <code>docker rm shop1</code></td>
+<td>STOPPED, then REMOVED (bin)</td>
+</tr>
+<tr>
+<td><code>docker rmi nginx:alpine</code></td>
+<td>The recipe card leaves the shelf</td>
+</tr>
+</tbody></table>
+</div><p>Groups without a working laptop write each command and the expected result on their paper terminal while the trainer runs it on the projector.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Recap (minute 0):</strong></p>
+<blockquote>
+<p>&quot;An image is the recipe on the shelf. A container is a box made from it. Today we learn to look after our boxes: list them, look inside, read their messages, stop them and throw them away. Like a shopkeeper who knows every box in the store.&quot;</p>
+</blockquote>
+<p><strong>Two lists (minute 5):</strong></p>
+<blockquote>
+<p>&quot;<code>docker images</code> shows the <strong>recipes on the shelf</strong>. <code>docker ps</code> shows the <strong>boxes that are working right now</strong>. <code>docker ps -a</code> shows <strong>all</strong> boxes, including the ones that have stopped. The <code>-a</code> means &#39;all&#39;.&quot;</p>
+</blockquote>
+<p><strong>Inside a container:</strong></p>
+<blockquote>
+<p>&quot;A container is like a tiny computer of its own. <code>alpine</code> is a very small Linux, only a few megabytes, like a packet of seeds. We can go inside and type commands, like walking into a shop&#39;s store room.&quot;</p>
+</blockquote>
+<p><strong>Background and names:</strong></p>
+<blockquote>
+<p>&quot;Some boxes, like hello-world, do one job and stop. Others, like a web server, must keep running all day, like a shop that stays open. We start those <strong>in the background</strong> with <code>-d</code> (detached: it runs quietly and gives us back our terminal). And we give it a name with <code>--name</code>, so we do not have to remember a random name like <code>brave_euler</code>.&quot;</p>
+</blockquote>
+<p><strong>Logs:</strong></p>
+<blockquote>
+<p>&quot;<code>docker logs</code> is the box&#39;s <strong>diary</strong>. Every time someone visits, or something goes wrong, it writes a line. When something does not work, read the logs first.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Which command shows the recipes on the shelf?</summary><div class="answer"><p><code>docker images</code>.</p>
+</div></details></li><li><details class="qa"><summary><code>docker ps</code> shows nothing, but you are sure you ran a container. Why?</summary><div class="answer"><p>it has stopped. Use <code>docker ps -a</code> to see stopped ones too.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>-d</code> mean in <code>docker run -d</code>?</summary><div class="answer"><p>run in the background (detached), so you get your terminal back.</p>
+</div></details></li><li><details class="qa"><summary>What does <code>--name shop1</code> do?</summary><div class="answer"><p>gives the container an easy name instead of a random one.</p>
+</div></details></li><li><details class="qa"><summary>What is the difference between <code>docker run</code> and <code>docker exec</code>?</summary><div class="answer"><p><code>run</code> makes a new box from an image; <code>exec</code> runs a command inside a box that is already running.</p>
+</div></details></li><li><details class="qa"><summary>What is the difference between <code>docker stop</code> and <code>docker rm</code>?</summary><div class="answer"><p>stop closes the box but keeps it; rm throws it away.</p>
+</div></details></li><li><details class="qa"><summary>We wrote <code>note.txt</code> in the alpine box, then removed the box. Where is the file?</summary><div class="answer"><p>gone, because it lived inside the box.</p>
+</div></details></li><li><details class="qa"><summary>Which command do you use first when a container is not working?</summary><div class="answer"><p><code>docker logs &lt;name&gt;</code>.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Without looking, write on paper the commands to: start nginx in the background named <code>market</code>, show it is running, read its logs, stop it, remove it. Then check against the cheat sheet.</li>
+<li>Explain to a partner, using the shop: &quot;stop&quot; vs &quot;remove&quot;.</li>
+<li>Optional with a laptop: start 3 nginx boxes named <code>stall1</code>, <code>stall2</code>, <code>stall3</code>, list them, then remove all three in one command: <code>docker rm -f stall1 stall2 stall3</code>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker working (from session 2).</li>
+<li>Images <code>alpine:3</code> and <code>nginx:alpine</code> on each laptop: either <code>docker pull</code> them, or <code>docker load -i course-images.tar</code> from USB (see <a href="../../docker/">overview</a>).</li>
+<li>4 cardboard boxes with labels, a marker, and 4 paper signs: <strong>CREATED</strong>, <strong>RUNNING</strong>, <strong>STOPPED</strong>, <strong>REMOVED (bin)</strong>.</li>
+<li>Paper terminal sheets for the fallback.</li>
+<li>Video 9.3 &quot;First commands&quot;, see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Recap: image = recipe, container = running box</td>
+</tr>
+<tr>
+<td>5-20 min</td>
+<td><code>docker images</code>, <code>docker ps -a</code>, clean up the hello-world boxes</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>A small Linux box: <code>docker run -it alpine:3 sh</code></td>
+</tr>
+<tr>
+<td>35-55 min</td>
+<td>A box that keeps running: nginx in the background, <code>ps</code>, <code>logs</code>, <code>exec</code></td>
+</tr>
+<tr>
+<td>55-65 min</td>
+<td>Stop, remove, remove the image</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Role-play: the life of a container</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Make learners <strong>say the command in words</strong> before typing: &quot;docker, run, in the background, name shop one, from nginx alpine&quot;.</li>
+<li>The most common mistakes are a missing space (<code>docker ps-a</code>) and one dash instead of two (<code>-name</code>). The Checker&#39;s job is to catch these.</li>
+<li>If a name is &quot;already in use&quot;, an old box has it. <code>docker rm -f name</code> and try again.</li>
+<li>Keep the shelf tidy: at the end of each session, have groups run <code>docker ps -a</code> and remove their boxes, so the next group on the shared laptop starts clean. Do <strong>not</strong> remove other groups&#39; images (they take data to download again).</li>
+<li><code>docker images</code> output looks a bit different in different Docker versions. Teach learners to look for the image <strong>name</strong>, not the exact columns.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.3" href="../../docker/step-4/"><span>I can do this. Next: <b>Ports</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-2/">Back to First commands</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

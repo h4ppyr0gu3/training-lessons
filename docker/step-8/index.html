@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good habits · Docker</title>
+<meta name="description" content="Step 8 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Good habits</h1><p class="where">Step 8 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-current="page" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Choose images carefully: official or verified images, read the image page, avoid random images. </li>
+<li>Keep images small: <code>slim</code>/<code>alpine</code> bases, <code>.dockerignore</code>, <code>--no-cache-dir</code>. </li>
+<li>Show why passwords must never go inside an image, and keep them in <code>.env</code> (and out of Git with <code>.gitignore</code>). </li>
+<li>Avoid opening database ports to the network or the internet. </li>
+<li>Check disk use and clean up safely: <code>docker system df</code>, <code>docker container prune</code>, <code>docker image prune</code>, <code>docker volume prune</code>, and know what <code>docker system prune</code> removes. </li>
+<li>Complete the final practical tasks for the topic, including the topic check (DK7). <strong>(DK1-DK8)</strong></li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles: Driver, Navigator, Checker. Swap every step.</p>
+<p><strong>Step 1: Card game (minute 0)</strong></p>
+<p>Give each group 7 story cards and 7 habit cards. Match them.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Story card (mistake)</th>
+<th>Habit card</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Juma ran an image a stranger sent on WhatsApp. His laptop became very slow and full of strange programs.&quot;</td>
+<td>Use official or verified images; read the page</td>
+</tr>
+<tr>
+<td>&quot;Amina put the database password in the Dockerfile and shared the image with the co-op in the next village.&quot;</td>
+<td>Never put passwords in images</td>
+</tr>
+<tr>
+<td>&quot;Grace put her <code>.env</code> file on GitHub with the project.&quot;</td>
+<td><code>.env</code> in <code>.gitignore</code>; share only <code>.env.example</code></td>
+</tr>
+<tr>
+<td>&quot;Peter&#39;s image was so big it used his whole bundle to download.&quot;</td>
+<td>Small base images, <code>.dockerignore</code>, <code>--no-cache-dir</code></td>
+</tr>
+<tr>
+<td>&quot;Mary opened port 5432 on the co-op&#39;s internet server. Strangers kept trying passwords.&quot;</td>
+<td>Only open the ports visitors need</td>
+</tr>
+<tr>
+<td>&quot;Joseph&#39;s laptop disk was full of old stopped containers and images.&quot;</td>
+<td>Check with <code>docker system df</code>; clean up</td>
+</tr>
+<tr>
+<td>&quot;Rose ran <code>docker compose down -v</code> and lost all the orders.&quot;</td>
+<td>Know which commands delete data; think before pressing Enter</td>
+</tr>
+</tbody></table>
+</div><p><strong>Step 2: Read two image pages (minute 10)</strong></p>
+<p>Look at the official <code>nginx</code> page on Docker Hub (live or printed). Groups find and write down:</p>
+<ol>
+<li>The badge (Docker Official Image).</li>
+<li>The tags available (e.g. <code>alpine</code>), and what &quot;alpine&quot; means (a smaller version).</li>
+<li>How to run it (the page shows examples with <code>-p</code> and <code>-v</code>, just like we did).</li>
+</ol>
+<p>Then look at the paper example of an unknown image: no badge, no description, no source. Ask: &quot;Would you run this on the co-op&#39;s laptop?&quot; (No.)</p>
+<p><strong>Step 3: See a password leak out of an image (minute 25)</strong></p>
+<p>Make a test folder anywhere (not inside <code>coop-project</code>) called <code>badbox</code>, with one file named <code>Dockerfile</code>:</p>
+<pre><code class="language-dockerfile">FROM alpine:3
+ENV DB_PASSWORD=my-secret-123
+</code></pre>
+<p>In the terminal, inside the folder that <strong>contains</strong> <code>badbox</code>:</p>
+<pre><code>docker build -t badbox badbox
+docker image inspect --format &quot;{{.Config.Env}}&quot; badbox
+</code></pre>
+<p>Output:</p>
+<pre><code>[PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin DB_PASSWORD=my-secret-123]
+</code></pre>
+<p>And:</p>
+<pre><code>docker history badbox
+</code></pre>
+<p>The line <code>ENV DB_PASSWORD=my-secret-123</code> is right there. Anyone who gets this image can read it. Remove it:</p>
+<pre><code>docker rmi badbox
+</code></pre>
+<p><strong>Step 4: Check our project follows the rules</strong></p>
+<p>In <code>coop-project</code>:</p>
+<ol>
+<li>Open <code>coop-app/Dockerfile</code>: no password. Good.</li>
+<li>Open <code>coop-app/.dockerignore</code>: <code>.env</code> is listed. Good.</li>
+<li>Open <code>.gitignore</code>: <code>.env</code> is listed. Good.</li>
+<li>Open <code>coop-app/app.py</code>: passwords come from <code>os.environ[...]</code>. Good.</li>
+<li>Open <code>compose.yaml</code>: passwords are <code>${...}</code> from <code>.env</code>. <code>db</code> has no <code>ports:</code>. Good.</li>
+</ol>
+<p><strong>Step 5: Small images (minute 40)</strong></p>
+<pre><code>docker images
+</code></pre>
+<p>Find <code>alpine</code>, <code>nginx</code> (alpine tag), <code>python</code> (slim) and <code>coop-project-web</code>. Write down their sizes from <strong>your</strong> screen and compare. Discuss: &quot;Which would be quickest to send to the next village on a slow connection?&quot; If you have both <code>postgres:16</code> and <code>postgres:16-alpine</code> (only the trainer, do not download extra images on a bundle), compare them.</p>
+<p><strong>Step 6: Clean up safely (minute 50)</strong></p>
+<p>First, look:</p>
+<pre><code>docker system df
+</code></pre>
+<p>You see how much space images, containers and volumes use, and how much could be freed (&quot;RECLAIMABLE&quot;).</p>
+<p>Remove only <strong>stopped containers</strong>:</p>
+<pre><code>docker container prune
+</code></pre>
+<p>Docker asks <code>Are you sure you want to continue? [y/N]</code>. Read the question aloud, then type <code>y</code>.</p>
+<p>Remove only <strong>dangling images</strong> (old layers with no name, left over from rebuilding):</p>
+<pre><code>docker image prune
+</code></pre>
+<p>Again, read the question, then <code>y</code>.</p>
+<p>Remove only <strong>unnamed volumes that no box uses</strong> (the long random names PostgreSQL made when we gave it no <code>-v</code>, session 5):</p>
+<pre><code>docker volume ls
+docker volume prune
+</code></pre>
+<p>Read the question, then <code>y</code>. Named store rooms like <code>coopdata</code> or <code>coop-project_dbdata</code> are <strong>not</strong> removed by this command (<code>docker volume prune -a</code> would remove them too if no box uses them: never on a shared laptop).</p>
+<p>Know this one, but <strong>do not run it on a shared class laptop</strong>:</p>
+<pre><code>docker system prune
+</code></pre>
+<p>It removes all stopped containers, unused networks, dangling images and build cache in one go. With <code>-a</code> it also removes <strong>every image not used by a container</strong>, so the whole class must download them again. Unnamed volumes are only removed with <code>--volumes</code>, which deletes their data. On a shared laptop, ask the trainer first.</p>
+<h3>Final practical tasks (minute 60-85)</h3><p>Set up 4 stations. Each learner visits as many as time allows; the trainer ticks the tick-sheet from the <a href="../../docker/">overview</a> section 8. The group may help with typing, but the learner explains.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Task</th>
+<th>Learner shows / says</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A. Boxes</td>
+<td>Start <code>nginx:alpine</code> in the background named <code>test</code>, list it, read its logs, stop and remove it</td>
+<td><code>docker run -d --name test nginx:alpine</code>, <code>docker ps</code>, <code>docker logs test</code>, <code>docker stop test</code>, <code>docker rm test</code></td>
+</tr>
+<tr>
+<td>B. Ports and website</td>
+<td>Serve <code>farm-site</code> on 8080 and open it on a phone</td>
+<td>The <code>-p 8080:80 -v ...</code> command; &quot;laptop first, container second&quot;; the laptop IP on the phone</td>
+</tr>
+<tr>
+<td>C. Volumes</td>
+<td>Explain with the tin, or show with PostgreSQL, that data survives a removed container</td>
+<td>The <code>-v coopdata:/var/lib/postgresql/data</code> command, or the role-play</td>
+</tr>
+<tr>
+<td>D. Compose (the topic check, DK7)</td>
+<td>Start <code>coop-project</code>, place an order with a photo, find the order in <code>psql</code> and the photo in the bucket, then <code>down</code>, <code>up -d</code> and show both are still there</td>
+<td><code>docker compose up -d --build</code>, <code>docker compose exec db psql ...</code>, RustFS console (<code>localhost:9001</code>) or the <strong>view</strong> link; <code>docker compose down</code> (not <code>-v</code>), <code>docker compose up -d</code>; &quot;the data is in the volumes&quot;</td>
+</tr>
+</tbody></table>
+</div><p>Everyone, at any station: explain image vs container with the shipping story (DK1, DK2), say how a container differs from a virtual machine (a flat vs a whole house), and name 3 good habits (DK8).</p>
+<p>Paper fallback: station A and B commands written on a paper terminal with the expected output; station C with tins and boxes; station D by reading <code>compose.yaml</code> aloud and drawing the market.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (minute 0):</strong></p>
+<blockquote>
+<p>&quot;A good farmer does not only know how to plant. She also knows good habits: buy seed from a trusted shop, keep the store room locked, clean the tools after use. Docker is the same. Today we learn the good habits, then you show me everything you can do.&quot;</p>
+</blockquote>
+<p><strong>Habit 1: choose images carefully (minute 10):</strong></p>
+<blockquote>
+<p>&quot;Anybody can put an image on Docker Hub, like anybody can sell seed at the roadside. Some seed is good. Some is old, or mixed with weeds, or even poisoned. If you run a bad image, it runs on <strong>your</strong> laptop, with your files nearby.</p>
+<p>So we buy from trusted sellers. On Docker Hub look for the badges <strong>Docker Official Image</strong> or <strong>Verified Publisher</strong>. Read the page: who made it, when it was last updated, how to use it. If a stranger in a WhatsApp group says &#39;run this image, it is free money&#39; or &#39;it makes your laptop faster&#39;, do <strong>not</strong> run it.&quot;</p>
+</blockquote>
+<p><strong>Habit 2: never put passwords inside an image (minute 25):</strong></p>
+<blockquote>
+<p>&quot;An image is like a sealed container that we send to many people. If a password is packed inside, <strong>everyone who gets the box gets the password</strong>. And it cannot be taken out later: it stays in the layers. Let me show you.&quot;</p>
+</blockquote>
+<p><strong>Habit 3: <code>.env</code> and <code>.gitignore</code>:</strong></p>
+<blockquote>
+<p>&quot;Passwords go in the sealed envelope <code>.env</code>, which stays on our computer. <code>.dockerignore</code> stops it going into an image. <code>.gitignore</code> stops it going onto GitHub (topic 08 showed GitHub Pages). We share <code>.env.example</code>, which has the <strong>names</strong> of the settings but fake values.&quot;</p>
+</blockquote>
+<p><strong>Habit 4: keep images small (minute 40):</strong></p>
+<blockquote>
+<p>&quot;Every megabyte in an image costs data bundle to download and space on the laptop. Start from small bases (<code>slim</code> or <code>alpine</code>), do not pack rubbish (<code>.dockerignore</code>), and throw away packaging (<code>--no-cache-dir</code>). A small box travels faster on a slow road.&quot;</p>
+</blockquote>
+<p><strong>Habit 5: do not open database doors:</strong></p>
+<blockquote>
+<p>&quot;In session 7, <code>db</code> had no <code>ports:</code>. Only the web app talks to the database. If you open 5432 on a laptop or server that is on the internet, strangers can knock on your database&#39;s door all day, trying passwords. Open only the doors visitors really need: usually only the website&#39;s door.&quot;</p>
+</blockquote>
+<p><strong>Habit 6: clean up, carefully (minute 50):</strong></p>
+<blockquote>
+<p>&quot;Old boxes and recipes fill the laptop&#39;s store. We clean up, but carefully: like clearing the store, first check what is rubbish and what is this season&#39;s seed.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>How do you know an image on Docker Hub is from a trusted source?</summary><div class="answer"><p>it has the Docker Official Image or Verified Publisher badge; the page explains who made it and how to use it.</p>
+</div></details></li><li><details class="qa"><summary>Why should a password never go in a Dockerfile?</summary><div class="answer"><p>it is stored in the image; anyone with the image can read it (<code>docker history</code>, <code>docker image inspect</code>).</p>
+</div></details></li><li><details class="qa"><summary>Where do passwords go instead?</summary><div class="answer"><p>in a <code>.env</code> file, kept out of images (<code>.dockerignore</code>) and out of Git (<code>.gitignore</code>).</p>
+</div></details></li><li><details class="qa"><summary>Name two ways to keep images small.</summary><div class="answer"><p>small bases like <code>slim</code>/<code>alpine</code>; <code>.dockerignore</code>; <code>--no-cache-dir</code> with pip.</p>
+</div></details></li><li><details class="qa"><summary>Should the database have <code>ports: - &quot;5432:5432&quot;</code> on a server on the internet?</summary><div class="answer"><p>no. Only open the doors visitors need; the web app reaches the database inside Docker&#39;s network.</p>
+</div></details></li><li><details class="qa"><summary>Which command shows how much space Docker uses?</summary><div class="answer"><p><code>docker system df</code>.</p>
+</div></details></li><li><details class="qa"><summary>What is the danger of <code>docker system prune -a</code> on a shared laptop?</summary><div class="answer"><p>it removes all unused images; everyone must download them again.</p>
+</div></details></li><li><details class="qa"><summary>What deletes your data: <code>docker compose down</code> or <code>docker compose down -v</code>?</summary><div class="answer"><p><code>down -v</code>.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write the 6 good habits in your own language on one page and stick it near the class laptop.</li>
+<li>Teach a friend or family member the shipping-container story and the image vs container difference.</li>
+<li>Bring one question about the co-op system for the next topic (AI): for example, &quot;Could a box look at our crop photos and tell if the leaves are sick?&quot;</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Docker and the <code>coop-project</code> folder from session 7.</li>
+<li>Printed screenshots (or live pages) of two Docker Hub pages: the official <code>nginx</code> image page and an unknown image with no description, few details and no badge (make up a name on paper; do <strong>not</strong> pull a random image to show this).</li>
+<li>7 &quot;habit cards&quot; on paper (one habit each, see below) and 7 &quot;story cards&quot; (one mistake each).</li>
+<li>The tick-sheet from the <a href="../../docker/">overview</a>, section 8, one copy per learner, and the topic check steps from section 7.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Card game: match each mistake story to a good habit</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Habit 1: choosing images (read two Docker Hub pages)</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Habit 2-3: passwords never in images (see it happen), <code>.env</code> and <code>.gitignore</code></td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>Habit 4-5: small images; do not open database doors</td>
+</tr>
+<tr>
+<td>50-60 min</td>
+<td>Habit 6: cleaning up safely</td>
+</tr>
+<tr>
+<td>60-85 min</td>
+<td>Final practical tasks (stations)</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Close: what comes next (AI and Drones)</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Never pull an unknown image in class to &quot;show a bad one&quot;. Use a paper example.</li>
+<li>Keep the <code>badbox</code> demo short and remove the image at the end.</li>
+<li>Before closing the topic, decide with the class whether to keep the <code>coop-project</code> volumes. If the laptops are shared with another class, run <code>docker compose down -v</code> at the very end, so the next class starts clean and no one&#39;s test data (names, phone numbers) is left behind.</li>
+<li>Link forward: &quot;In AI, we train models on many photos. Those photos could live in a bucket just like ours. In Drones, the photos a drone takes over a farm could flow into a system like the one we built.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.8" href="../../ai/step-1/"><span>I can do this. Next: <b>What is an algorithm?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-7/">Back to Compose: the whole system</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

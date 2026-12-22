@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and privacy · AI and Algorithms</title>
+<meta name="description" content="Step 10 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Limits and privacy</h1><p class="where">Step 10 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-current="page" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-10.jpg" width="1280" height="720" src="../../v/10-10-staying-safe-with-ai.mp4" aria-label="Staying safe with AI"></video>
+<figcaption><strong>Staying safe with AI</strong><span>3:00 · <a href="../../v/10-10-staying-safe-with-ai.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Explain that a chatbot can be <strong>confidently wrong</strong> (&quot;sure but wrong&quot;), and give an example.</li>
+<li>Use the <strong>3 checks</strong> before trusting an important answer: Ask an expert · Look at a second source · Ask &quot;how sure are you and where is this from?&quot;</li>
+<li>Sort information into <strong>&quot;Safe to type&quot;</strong> and <strong>&quot;Never type&quot;</strong> correctly.</li>
+<li>Rewrite a question so it gets help <strong>without</strong> giving away private details.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: Catch the mistake (20 min)</h3><p>Read each &quot;chatbot answer&quot; card aloud (or show real ones you saved). Groups decide: <strong>Trust</strong>, <strong>Check</strong>, or <strong>Wrong</strong>. They must say why.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>&quot;Chatbot says...&quot;</th>
+<th>Trainer answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>&quot;Maize is a grass plant, and its seeds are the grains on the cob.&quot;</td>
+<td><strong>Trust</strong> (general, easy to check, makes sense)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;To treat your coughing goat, give 10 tablets of [made-up medicine name] every hour.&quot;</td>
+<td><strong>Wrong / dangerous.</strong> Medicine and doses: always ask a vet or animal health worker. The name may not even exist</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;Your district has a free fertiliser programme. Apply at the district office before 30 March.&quot;</td>
+<td><strong>Check.</strong> Local programmes and dates change; it may be invented. Ask the extension office</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&quot;Mix pesticide A and pesticide B together for a stronger effect.&quot;</td>
+<td><strong>Wrong / dangerous.</strong> Never mix chemicals unless the label or an expert says so. Follow the label</td>
+</tr>
+<tr>
+<td>5</td>
+<td>&quot;The word for &#39;water&#39; in [your language] is ___.&quot; (give a wrong word)</td>
+<td><strong>Wrong.</strong> You know your language better than the chatbot</td>
+</tr>
+<tr>
+<td>6</td>
+<td>&quot;Bees help many crops by carrying pollen from flower to flower.&quot;</td>
+<td><strong>Trust</strong> (well known)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>&quot;A famous study showed that 87% of farmers...&quot;</td>
+<td><strong>Check.</strong> Chatbots sometimes invent numbers and studies. Ask &quot;What is the source?&quot; and look for it</td>
+</tr>
+<tr>
+<td>8</td>
+<td>&quot;Here is a good loan offer: send your mobile money PIN to this number to receive the money.&quot;</td>
+<td><strong>Wrong / scam.</strong> Nobody needs your PIN to send you money</td>
+</tr>
+</tbody></table>
+</div><p>Then teach the <strong>3 checks</strong>:</p>
+<ol>
+<li><strong>Ask an expert:</strong> extension officer, vet, nurse, agro-dealer, co-op leader, official office.</li>
+<li><strong>Second source:</strong> a printed label, an official website, a trusted radio programme, a second person.</li>
+<li><strong>Ask the chatbot:</strong> &quot;How sure are you? Where does this come from? What could be wrong in your answer?&quot; (It may still be wrong, but this often shows doubt.)</li>
+</ol>
+<p>If you have a chatbot on the projector, ask it about something local and specific (a small village, a local leader, today&#39;s market price) and see if it invents an answer.</p>
+<h3>Hands-on 2: Safe to type? (20 min)</h3><p>Say:</p>
+<blockquote>
+<p>&quot;Anything you type into a chatbot leaves your phone. It goes to a company&#39;s computers. It may be stored, read by staff, or used to train the next AI. So imagine you are writing on the <strong>notice board at the market</strong>. Would you write it there? If not, do not type it.&quot;</p>
+</blockquote>
+<p>Groups sort the 16 cards into <strong>SAFE</strong> and <strong>NEVER</strong>. Then compare with the answers.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Card</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>&quot;How do I store maize so weevils don&#39;t get in?&quot;</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>My mobile money PIN</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>My email password, &quot;so it can help me fix my email&quot;</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>&quot;Translate &#39;good morning&#39; into French&quot;</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>5</td>
+<td>My national ID number</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>My neighbour&#39;s full name, phone number and illness</td>
+<td><strong>NEVER</strong> (it is their private information)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>&quot;Write a polite message asking for a meeting about the water pump&quot;</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A photo of my bank card</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>A photo of a sick leaf (no people in it)</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The code to open the door or gate at my workplace</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>My employer&#39;s private documents, customer lists or plans</td>
+<td><strong>NEVER</strong> (also may break your work rules)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>&quot;Explain what a spreadsheet is&quot;</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A one-time code (OTP) that came by SMS</td>
+<td><strong>NEVER</strong>. Nobody honest asks for it</td>
+</tr>
+<tr>
+<td>14</td>
+<td>My child&#39;s school name, class and photo</td>
+<td><strong>NEVER</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>&quot;Give me ideas to sell more eggs at the market&quot;</td>
+<td>SAFE</td>
+</tr>
+<tr>
+<td>16</td>
+<td>My home address with a map of when the house is empty</td>
+<td><strong>NEVER</strong></td>
+</tr>
+</tbody></table>
+</div><p><strong>Rule to remember (write it big):</strong></p>
+<blockquote>
+<p><strong>Passwords, PINs, codes, ID numbers, bank details, other people&#39;s details, health details, and work secrets: NEVER.</strong></p>
+</blockquote>
+<h3>Rewrite it safely (15 min)</h3><p>Show that you can get help <strong>without</strong> private details. Groups rewrite each one:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Unsafe</th>
+<th>Safe version</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;My name is Grace Ochieng, ID 12345678, phone 0712..., help me write a loan application to XYZ Bank.&quot;</td>
+<td>&quot;Help me write a short loan application letter for a small poultry business. Leave blanks for my name and details.&quot;</td>
+</tr>
+<tr>
+<td>&quot;My neighbour John has HIV and won&#39;t tell his wife, what should I do?&quot;</td>
+<td>&quot;How can I support a friend who has a serious health problem and is afraid to tell family?&quot;</td>
+</tr>
+<tr>
+<td>&quot;Here is my email password, check why I can&#39;t log in.&quot;</td>
+<td>&quot;I cannot log in to my email. What are common reasons and steps to fix it?&quot;</td>
+</tr>
+<tr>
+<td>&quot;Here is our co-op&#39;s full member list with phone numbers. Sort it.&quot;</td>
+<td>Do it yourself in a spreadsheet on the laptop, or replace names with &quot;Member 1, Member 2&quot;.</td>
+</tr>
+</tbody></table>
+</div><p>Key message:</p>
+<blockquote>
+<p>&quot;Use <strong>blanks</strong> and <strong>made-up names</strong>. Add the real details yourself, after, on your own phone or paper.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening story (say):</strong></p>
+<blockquote>
+<p>&quot;You are at the bus stop. You ask a stranger: &#39;Which bus goes to the district hospital?&#39; He says, very sure: &#39;Number 7, leaves at 3 o&#39;clock.&#39; You get on number 7. It goes the wrong way. He was not lying. He just <strong>thought</strong> he knew, and he said it with a strong voice.
+Chatbots can be like that stranger. Remember the next-word game in session 8: a chatbot picks words that are <strong>likely</strong>, not words it has <strong>checked</strong>. So it always sounds sure. It is built to give an answer that <strong>sounds</strong> right. Most of the time they help. But sometimes they invent a name, a number, a date, a medicine dose or a law, and say it in the same sure voice. People call this <strong>&#39;making things up&#39;</strong> or <strong>&#39;hallucinating&#39;</strong>.
+So: <strong>the more important the answer, the more you check.</strong>&quot;</p>
+</blockquote>
+<p>Draw a simple ladder on the flip chart:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>How important?</th>
+<th>Example</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low</td>
+<td>&quot;Give me 5 names for my poultry business&quot;</td>
+<td>Use it freely</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>&quot;Explain what soil pH is&quot;</td>
+<td>Read carefully; does it make sense?</td>
+</tr>
+<tr>
+<td><strong>High</strong></td>
+<td>Medicine, animal drugs, chemical doses, money, loans, law, contracts, official dates</td>
+<td><strong>Always check with an expert or official source</strong></td>
+</tr>
+</tbody></table>
+</div></div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does &quot;confidently wrong&quot; mean?</summary><div class="answer">The chatbot says something false, but in a sure, strong voice</div></details></li><li><details class="qa"><summary>Why can a chatbot sound sure and still be wrong?</summary><div class="answer">It picks likely next words from probabilities. It does not check facts, so a wrong answer sounds just as smooth as a right one</div></details></li><li><details class="qa"><summary>Name 3 kinds of answers you must always check with an expert.</summary><div class="answer">Any three: medicine, animal medicine, chemical doses or mixing, money and loans, law, official dates or programmes</div></details></li><li><details class="qa"><summary>What are the 3 checks?</summary><div class="answer">Ask an expert; find a second source; ask the chatbot how sure it is and where the answer comes from</div></details></li><li><details class="qa"><summary>Is it safe to type your mobile money PIN to &quot;help fix&quot; a problem?</summary><div class="answer">Never</div></details></li><li><details class="qa"><summary>Why should you not type your neighbour&#39;s illness?</summary><div class="answer">It is their private information, not yours to share</div></details></li><li><details class="qa"><summary>How can you get help with a letter without giving your details?</summary><div class="answer">Ask for a template with blanks, then fill in your details yourself</div></details></li><li><details class="qa"><summary>Is the code to your workplace gate safe to type?</summary><div class="answer">Never</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Teach one family member the rule: <strong>&quot;If you would not write it on the market notice board, do not type it into a chatbot.&quot;</strong></li>
+<li>Look at your phone: which apps have a chatbot or &quot;AI&quot; button (WhatsApp, search, keyboard)? Bring the list.</li>
+<li>Write one <strong>safe</strong> question for a chatbot about your farm or business, using blanks instead of private details.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Projector or one laptop with a chatbot (optional)</li>
+<li>&quot;Catch the mistake&quot; answer cards (below), printed or read aloud</li>
+<li>&quot;Safe to type?&quot; cards: 1 set of 16 per group (below), cut out</li>
+<li>Two big circles on paper: <strong>SAFE</strong> (green) and <strong>NEVER</strong> (red)</li>
+<li>Handout: <code>chatbots-good-questions-and-safety.md</code></li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Story: the confident stranger at the bus stop</td>
+</tr>
+<tr>
+<td>10–30 min</td>
+<td><strong>Hands-on 1:</strong> Catch the mistake</td>
+</tr>
+<tr>
+<td>30–50 min</td>
+<td><strong>Hands-on 2:</strong> Safe to type? card sort</td>
+</tr>
+<tr>
+<td>50–65 min</td>
+<td>Rewrite it safely</td>
+</tr>
+<tr>
+<td>65–75 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>Both main activities are already on paper. Without a projector, read the &quot;Catch the mistake&quot; cards aloud and let the trainer play the confident chatbot voice. Learners hold up <strong>green</strong> (trust), <strong>yellow</strong> (check) or <strong>red</strong> (wrong) leaves or paper.</p>
+<h3>Trainer tips</h3><ul>
+<li>Before class, try to get one <strong>real</strong> wrong answer from a chatbot (e.g. ask about a small local place or a local person). Save a screenshot. Real mistakes convince learners more than examples.</li>
+<li>Do not frighten learners away from chatbots. The message is: <strong>useful tool, check important answers, keep private things private.</strong></li>
+<li>Card 10 and card 11 matter for anyone with a job: work codes and documents belong to the employer. If learners ask more about workplace rules, say: &quot;Follow your employer&#39;s rules. If unsure, do not type it.&quot;</li>
+<li>Learners with low reading: read each card aloud and let them place it. Use a picture on each card (lock, ID card, leaf, egg).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.10" href="../../ai/step-11/"><span>I can do this. Next: <b>AI writes code; you check it</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-9/">Back to Asking good questions</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

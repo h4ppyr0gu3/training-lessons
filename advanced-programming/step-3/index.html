@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loops inside loops · Speed and Big O</title>
+<meta name="description" content="Step 3 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Loops inside loops</h1><p class="where">Step 3 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-current="page" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-04.jpg" width="1280" height="720" src="../../v/11-04-loops-inside-loops.mp4" aria-label="Loops inside loops"></video>
+<figcaption><strong>Loops inside loops</strong><span>2:18 · <a href="../../v/11-04-loops-inside-loops.mp4" download>Download, 2.5 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/11-05.jpg" width="1280" height="720" src="../../v/11-05-hidden-loops.mp4" aria-label="Hidden loops"></video>
+<figcaption><strong>Hidden loops</strong><span>2:56 · <a href="../../v/11-05-hidden-loops.mp4" download>Download, 3.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Spot a loop inside a loop and say it is O(n²) (AV3, AV2).</li>
+<li>Spot <strong>hidden loops</strong>: <code>x in my_list</code> inside a loop, and <code>my_list.index(x)</code> inside a loop (AV3).</li>
+<li>Explain the <strong>N+1 problem</strong>: a database query inside a loop means N trips to the database (AV3; we code it in session 7).</li>
+<li>Time code with <code>time.perf_counter()</code> for the first time (AV7).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: <code>nested_and_hidden.py</code> (laptops, 20 min)</h3><ol>
+<li>Open <code>speed-lab/nested_and_hidden.py</code> in Thonny.</li>
+</ol>
+<pre><code class="language-python"># nested_and_hidden.py
+# Three ways to find members who are on BOTH the maize list and the goat list.
+import random
+import time
+
+random.seed(1)
+
+def make_lists(n):
+    maize = random.sample(range(1, 10 * n), n)
+    goats = random.sample(range(1, 10 * n), n)
+    return maize, goats
+
+def both_nested(maize, goats):          # a loop you can see inside a loop
+    found = []
+    for m in maize:
+        for g in goats:
+            if m == g:
+                found.append(m)
+    return found
+
+def both_hidden(maize, goats):          # the inner loop is hidden in &quot;in&quot;
+    found = []
+    for m in maize:
+        if m in goats:                  # &#39;in&#39; on a list checks one by one
+            found.append(m)
+    return found
+
+def both_set(maize, goats):             # a set answers in one look
+    goat_set = set(goats)
+    found = []
+    for m in maize:
+        if m in goat_set:
+            found.append(m)
+    return found
+
+for n in [1_000, 2_000, 4_000]:
+    maize, goats = make_lists(n)
+    print(&quot;n =&quot;, n)
+    for job in [both_nested, both_hidden, both_set]:
+        start = time.perf_counter()
+        answer = job(maize, goats)
+        seconds = time.perf_counter() - start
+        print(&quot;   &quot;, job.__name__.ljust(12), len(answer), &quot;found in&quot;,
+              round(seconds, 4), &quot;s&quot;)
+</code></pre>
+<ol start="2">
+<li>Navigator reads the three functions aloud. The group says the Big O of each <strong>before running</strong>:<ul>
+<li><code>both_nested</code>: O(n²), a loop you can see inside a loop.</li>
+<li><code>both_hidden</code>: O(n²), the inner loop is hidden in <code>in</code> on a list.</li>
+<li><code>both_set</code>: about O(n), because <code>in</code> on a <strong>set</strong> is one look (session 6 explains why).</li>
+</ul>
+</li>
+<li>New Python today: <code>time.perf_counter()</code> is a stopwatch. We read it before and after, and subtract. ⟳</li>
+<li>Run it. Output on our test laptop (your seconds will differ; the <strong>pattern</strong> will not):</li>
+</ol>
+<pre><code>n = 1000
+    both_nested  90 found in 0.0207 s
+    both_hidden  90 found in 0.0085 s
+    both_set     90 found in 0.0001 s
+n = 2000
+    both_nested  191 found in 0.0707 s
+    both_hidden  191 found in 0.0389 s
+    both_set     191 found in 0.0002 s
+n = 4000
+    both_nested  405 found in 0.2601 s
+    both_hidden  405 found in 0.1448 s
+    both_set     405 found in 0.0004 s
+</code></pre>
+<ol start="5">
+<li>Read it together:<ul>
+<li>All three find the <strong>same</strong> number of members. Correct first!</li>
+<li><code>both_nested</code> and <code>both_hidden</code> go up about <strong>4 times</strong> each time n doubles (0.07 → 0.26; 0.039 → 0.145). That is n².</li>
+<li><code>both_hidden</code> is faster than <code>both_nested</code> because Python&#39;s hidden loop is written in fast C code. <strong>But it grows the same way.</strong> Faster lorry, same bad road.</li>
+<li><code>both_set</code> only about doubles. That is n.</li>
+</ul>
+</li>
+<li>⟳ Add <code>8_000</code> to the list <code>[1_000, 2_000, 4_000]</code> and predict the time for <code>both_nested</code> before running. (On our test laptop: about 1 second, 4 × 0.26.)</li>
+</ol>
+<h3>Hands-on activity B: <code>hidden_index.py</code> (10 min)</h3><pre><code class="language-python"># hidden_index.py
+# list.index() is a hidden loop: it walks the list until it finds the name.
+import time
+
+crops = [&quot;crop&quot; + str(i) for i in range(20_000)]     # names of 20,000 crops
+prices = [i % 500 + 50 for i in range(20_000)]       # their prices, same order
+sales = list(reversed(crops))                        # one sale of each crop
+
+start = time.perf_counter()
+total = 0
+for crop in sales:
+    place = crops.index(crop)          # hidden loop: walk the list to find it
+    total = total + prices[place]
+print(&quot;with list.index():&quot;, total, round(time.perf_counter() - start, 3), &quot;s&quot;)
+
+price_of = {}                          # crop name -&gt; price, built once
+for i in range(len(crops)):
+    price_of[crops[i]] = prices[i]
+start = time.perf_counter()
+total = 0
+for crop in sales:
+    total = total + price_of[crop]     # one look in a dictionary
+print(&quot;with a dictionary:&quot;, total, round(time.perf_counter() - start, 4), &quot;s&quot;)
+</code></pre>
+<p>Output on our test laptop:</p>
+<pre><code>with list.index(): 5990000 1.437 s
+with a dictionary: 5990000 0.0013 s
+</code></pre>
+<p>Ask: &quot;Same total. Which line is the hidden loop?&quot; (<code>crops.index(crop)</code>, inside the <code>for crop in sales</code> loop.) &quot;The dictionary version is about a thousand times faster here. We learn dictionaries properly in session 6.&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The grid (draw a 6 × 6 grid; write 6 member names down the side and across the top):</strong></p>
+<blockquote>
+<p>&quot;Two lists: members who grow <strong>maize</strong>, and members who keep <strong>goats</strong>. We want the members who do <strong>both</strong>. The simple way: take the first maize grower, and check every goat keeper. Then the second maize grower, and check every goat keeper again. Each check fills one box of the grid. 6 by 6: 36 boxes.</p>
+<p>If both lists double to 12, the grid becomes 12 by 12: 144 boxes. <strong>Four times</strong> bigger. That is O(n²): a loop inside a loop.&quot;</p>
+</blockquote>
+<p><strong>The hidden loop (the most important idea today):</strong></p>
+<p>Give one learner the pile of 200 unsorted slips. Ask: &quot;Is the phone number 0712 345 678 in this pile?&quot; Let them search. They must look at the slips one by one.</p>
+<blockquote>
+<p>&quot;How did she answer? She looked at slip after slip. That is a <strong>loop</strong>. In Python, <code>if phone in seen_phones:</code> looks like one small line. But when <code>seen_phones</code> is a <strong>list</strong>, Python does exactly what she did: it walks the list, one by one. It is a loop <strong>hidden</strong> inside the word <code>in</code>.</p>
+<p>Now put that line <strong>inside</strong> a <code>for</code> loop over all the members. For every member, we walk the whole list. A loop inside a loop. O(n²). It just doesn&#39;t look like one.&quot;</p>
+</blockquote>
+<p>Write on the board, and draw a second loop arrow around <code>in</code>:</p>
+<pre><code class="language-python">for m in maize:
+    if m in goats:        # goats is a LIST: hidden loop!
+        found.append(m)
+</code></pre>
+<blockquote>
+<p>&quot;Same for <code>goats.index(m)</code>: &#39;tell me <strong>where</strong> m is in the list&#39;. Python walks the list to find it. Hidden loop.&quot;</p>
+</blockquote>
+<p><strong>N+1 (act it out):</strong></p>
+<p>One learner is the <strong>Clerk</strong> at the co-op desk. The <strong>records office</strong> is at the far end of the room. The trainer asks: &quot;Give me the total paid by each of these 10 members.&quot;</p>
+<ul>
+<li>Bad way: the Clerk walks to the office, asks for member 1, walks back, writes it. Walks again for member 2... <strong>10 walks</strong>. (Plus 1 walk at the start to get the member list: <strong>N + 1</strong> walks.)</li>
+<li>Good way: the Clerk walks <strong>once</strong> and says &quot;Give me the totals for all members, please&quot; (that is <code>GROUP BY</code>).</li>
+</ul>
+<blockquote>
+<p>&quot;A database is like that office. Every query is a walk. A query inside a loop over 50,000 members is 50,000 walks. We call it the <strong>N+1 problem</strong>. We will time it on the computer in session 7.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><code>for a in members:</code> / <code>    for b in members:</code> - Big O?</summary><div class="answer">O(n²)</div></details></li><li><details class="qa"><summary><code>for p in new_phones:</code> / <code>    if p in old_phones_list:</code> - how many loops?</summary><div class="answer">Two: the <code>for</code>, and the hidden loop in <code>in</code> on a list. O(n²).</div></details></li><li><details class="qa"><summary>Same code, but <code>old_phones</code> is a <strong>set</strong>. Big O?</summary><div class="answer">About O(n). <code>in</code> on a set is one look.</div></details></li><li><details class="qa"><summary>Why is <code>names.index(x)</code> inside a loop slow?</summary><div class="answer"><code>index</code> walks the list to find x: a hidden loop inside the loop.</div></details></li><li><details class="qa"><summary>What is the N+1 problem?</summary><div class="answer">Doing one database query per item inside a loop: N trips (plus 1 to get the list) instead of one query for all.</div></details></li><li><details class="qa"><summary><code>both_hidden</code> took 0.04 s for 2,000. Guess for 4,000?</summary><div class="answer">About 0.16 s (four times). Our test laptop: 0.145 s.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><p>&quot;Find the Slow Part&quot; practice sheet, questions 1-4. Answers are at the end of the sheet; cover them first.</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Chalk or masking tape to draw a 6 × 6 grid on the floor or board.</li>
+<li>200 paper slips with phone numbers (or any numbers), in a pile, <strong>not</strong> in order.</li>
+<li>Laptops with <code>nested_and_hidden.py</code> and <code>hidden_index.py</code>.</li>
+<li>Printed &quot;Find the Slow Part&quot; sheet.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Review: the six Big O cards</td>
+</tr>
+<tr>
+<td>5-20 min</td>
+<td>The handshake grid (video 11.4)</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>The hidden loop: &quot;is this phone in the pile?&quot; (video 11.5)</td>
+</tr>
+<tr>
+<td>35-45 min</td>
+<td>N+1: the clerk who walks to the office for every member</td>
+</tr>
+<tr>
+<td>45-75 min</td>
+<td>Laptops: <code>nested_and_hidden.py</code>, then <code>hidden_index.py</code></td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>&quot;Find the slow part&quot; sheet, questions 1-4</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>Do the grid, the slip search and the N+1 walk.</li>
+<li>Write <code>both_hidden</code> on the board. Two learners hold lists of 8 slips each (maize, goats). A third learner &quot;is Python&quot;: for each maize slip, she walks along the goats slips. Count the looks: up to 64 (8 × 8).</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>The word to repeat today: <strong>&quot;<code>in</code> on a list is a walk.&quot;</strong></li>
+<li><code>in</code> on a <strong>list</strong> walks; <code>in</code> on a <strong>set</strong> or <strong>dictionary</strong> jumps straight there. Same word, very different cost. This surprises everyone; it&#39;s fine.</li>
+<li>Hidden loops are not mistakes in small programs. They become problems when the list is big <strong>and</strong> the line is inside another loop. Don&#39;t make learners afraid of <code>in</code>.</li>
+<li>Timings under 0.001 s are mostly noise. Point to the big ones.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.3" href="../../advanced-programming/step-4/"><span>I can do this. Next: <b>Binary search</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-2/">Back to Big O in plain words</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

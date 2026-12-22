@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en" style="--topic:#7A3E9D;--soft:#EBDDF3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover, focus and cursors · How Websites Work</title>
+<meta name="description" content="Step 6 of How Websites Work. Build a page for the co-op, and learn what makes it easy to use.">
+<meta name="theme-color" content="#7A3E9D">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../websites/">How Websites Work</a></nav><h1>Hover, focus and cursors</h1><p class="where">Step 6 of 9</p><ol class="squares"><li><a href="../../websites/step-1/" data-step="8.1" aria-label="Step 1: From address to page" title="From address to page"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-2/" data-step="8.2" aria-label="Step 2: HTML: your first page" title="HTML: your first page"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-3/" data-step="8.3" aria-label="Step 3: Lists, pictures, links, tables" title="Lists, pictures, links, tables"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-4/" data-step="8.4" aria-label="Step 4: CSS: the paint" title="CSS: the paint"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-5/" data-step="8.5" aria-label="Step 5: JavaScript: a calculator" title="JavaScript: a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-6/" data-step="8.6" aria-current="page" aria-label="Step 6: Hover, focus and cursors" title="Hover, focus and cursors"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-7/" data-step="8.7" aria-label="Step 7: Front end and back end" title="Front end and back end"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-8/" data-step="8.8" aria-label="Step 8: A small back end" title="A small back end"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../websites/step-9/" data-step="8.9" aria-label="Step 9: Going online" title="Going online"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/8-10.jpg" width="1280" height="720" src="../../v/8-10-hover-focus-active-disabled.mp4" aria-label="Hover, focus, active, disabled"></video>
+<figcaption><strong>Hover, focus, active, disabled</strong><span>3:15 · <a href="../../v/8-10-hover-focus-active-disabled.mp4" download>Download, 3.8 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/8-11.jpg" width="1280" height="720" src="../../v/8-11-why-the-cursor-changes.mp4" aria-label="Why the cursor changes"></video>
+<figcaption><strong>Why the cursor changes</strong><span>2:58 · <a href="../../v/8-11-why-the-cursor-changes.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Write links of every kind: to another site (<strong>absolute</strong>), to another page of their own site (<strong>relative</strong>), to a part of the same page (<code>#prices</code>), to a phone number (<code>tel:</code>) and to an email address (<code>mailto:</code>). (WB11)</li>
+<li>Open a link in a new tab with <code>target=&quot;_blank&quot; rel=&quot;noopener&quot;</code>, and say why we add <code>rel=&quot;noopener&quot;</code>. (WB11)</li>
+<li>Name the six <strong>interface states</strong> and show each one on their own page: <strong>hover</strong>, <strong>focus</strong>, <strong>active</strong>, <strong>visited</strong>, <strong>disabled</strong>, <strong>checked</strong>. (WB9)</li>
+<li>Style each state with CSS: <code>:hover</code>, <code>:focus-visible</code>, <code>:active</code>, <code>:visited</code>, <code>:disabled</code>, <code>:checked</code>. (WB9)</li>
+<li>Explain that each <strong>cursor</strong> shape is a promise (hand = &quot;click me&quot;, I-beam = &quot;type here&quot;, no-entry sign = &quot;this will not work&quot;), set it with <code>cursor:</code>, and never fake it. (WB10)</li>
+<li>Use the whole page <strong>with the keyboard only</strong> (Tab, Shift+Tab, Enter, Space, arrows) and keep the focus ring for keyboard users. (WB9, WB10)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles: <strong>Driver</strong> types, <strong>Navigator</strong> reads from this plan or the build card, <strong>Checker</strong> tests every change with the mouse <strong>and</strong> with the keyboard. Swap after each hands-on part. Rhythm: <strong>Save, switch, refresh.</strong></p>
+<h3 id="hands-on-1-links-of-every-kind-wb11">Hands-on 1: Links of every kind (WB11)</h3>
+<blockquote>
+<p>&quot;In session 3 we made two kinds of link. <code>https://www.fao.org</code> is an <strong>absolute</strong> link: the full address with the domain, like a full postal address. <code>eggs.html</code> is a <strong>relative</strong> link: &#39;in the same folder as this page&#39;, like saying &#39;the house next door&#39;. Today we add four more kinds.&quot;</p>
+</blockquote>
+<p><strong>Step 1: Name the places to jump to.</strong> In <code>index.html</code>, give three headings an <code>id</code> (a name, like a house number):</p>
+<pre><code class="language-html">    &lt;h2 id=&quot;prices&quot;&gt;Prices&lt;/h2&gt;
+</code></pre>
+<pre><code class="language-html">    &lt;h2 id=&quot;calculator&quot;&gt;Price calculator&lt;/h2&gt;
+</code></pre>
+<pre><code class="language-html">    &lt;h2 id=&quot;contact&quot;&gt;Contact&lt;/h2&gt;
+</code></pre>
+<p><strong>Step 2: A jump menu.</strong> Just after <code>&lt;/header&gt;</code> and before <code>&lt;main&gt;</code>, add:</p>
+<pre><code class="language-html">  &lt;nav&gt;
+    &lt;a href=&quot;#prices&quot;&gt;Prices&lt;/a&gt;
+    &lt;a href=&quot;#calculator&quot;&gt;Calculator&lt;/a&gt;
+    &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+</code></pre>
+<p>Save, switch, refresh. Click <strong>Prices</strong>: the page jumps down to the price table. Look at the address bar: it now ends with <code>#prices</code>.</p>
+<blockquote>
+<p>&quot;The <code>#</code> means &#39;a place on <strong>this same page</strong>&#39;. <code>#prices</code> means &#39;jump to the thing with <code>id=&quot;prices&quot;</code>&#39;. On a long page on a small phone, this saves a lot of scrolling. <code>&lt;nav&gt;</code> means &#39;the menu of the site&#39;; screen readers announce it as navigation.&quot;</p>
+</blockquote>
+<p><strong>Step 3: Put the eggs link back (if it is missing).</strong> In &quot;What we sell&quot;, the eggs line should be the relative link from session 3:</p>
+<pre><code class="language-html">      &lt;li&gt;&lt;a href=&quot;eggs.html&quot;&gt;Eggs&lt;/a&gt;&lt;/li&gt;
+</code></pre>
+<p><strong>Step 4: Phone and email links.</strong> In the Contact part, under the market paragraph, add:</p>
+<pre><code class="language-html">    &lt;p&gt;Call us: &lt;a href=&quot;tel:+254700000000&quot;&gt;0700 000 000&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;Email us: &lt;a href=&quot;mailto:orders@tumaini.example&quot;&gt;orders@tumaini.example&lt;/a&gt;&lt;/p&gt;
+</code></pre>
+<blockquote>
+<p>&quot;<code>tel:</code> opens the phone&#39;s <strong>dialler</strong> with the number ready. The person only presses the green button. Write the number with the country code and no spaces inside <code>href</code>: <code>+254</code> is Kenya&#39;s code (use your own country&#39;s code). The words between <code>&lt;a&gt;</code> and <code>&lt;/a&gt;</code> can have spaces, so they are easy to read. <code>mailto:</code> opens the email app with the address filled in. This number and email are <strong>examples</strong>: put your co-op&#39;s real ones.&quot;</p>
+</blockquote>
+<p>On the laptop, clicking the phone link may show a window asking which app to use, or do nothing. That is normal: a laptop is not a phone. Click <strong>Cancel</strong>. We will try it on a real phone in session 7.</p>
+<p><strong>Step 5: A link that opens in a new tab.</strong> Change the FAO link to:</p>
+<pre><code class="language-html">    &lt;p&gt;&lt;a href=&quot;https://www.fao.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Learn more about farming (FAO website, opens in a new tab)&lt;/a&gt;&lt;/p&gt;
+</code></pre>
+<blockquote>
+<p>&quot;<code>target=&quot;_blank&quot;</code> opens the link in a <strong>new tab</strong>, so our page stays open behind it. Use it only for other people&#39;s sites, and <strong>say so</strong> in the link words (&#39;opens in a new tab&#39;); a sudden new tab confuses people. <code>rel=&quot;noopener&quot;</code> closes a back door: the new site gets no handle to change our page. New browsers do this by themselves, but old phones may not, so we always write it.&quot;</p>
+</blockquote>
+<p><strong>Step 6: Back to the top.</strong> In the footer, change the paragraph to:</p>
+<pre><code class="language-html">    &lt;p&gt;Tumaini Farmers Co-op · &lt;a href=&quot;#top&quot;&gt;Back to top&lt;/a&gt;&lt;/p&gt;
+</code></pre>
+<blockquote>
+<p>&quot;<code>#top</code> is a special name: every browser understands it as &#39;the very top of the page&#39;, even with no <code>id</code>.&quot;</p>
+</blockquote>
+<p>Test all the links with the mouse. Then ask: &quot;Which links are absolute, which are relative, which jump on the same page?&quot; (Absolute: FAO. Relative: <code>eggs.html</code>. Same page: <code>#prices</code>, <code>#calculator</code>, <code>#contact</code>, <code>#top</code>. Special: <code>tel:</code> and <code>mailto:</code>.)</p>
+<h3 id="hands-on-2-style-every-state-wb9">Hands-on 2: Style every state (WB9)</h3>
+<p>First add the calculator&#39;s last two parts in <code>index.html</code>. After the kg box (<code>&lt;input type=&quot;number&quot; id=&quot;kg&quot; ...&gt;</code>) and <strong>before</strong> the Calculate button, add a tick box:</p>
+<pre><code class="language-html">    &lt;p class=&quot;tick-row&quot;&gt;
+      &lt;input type=&quot;checkbox&quot; id=&quot;delivery&quot; class=&quot;tick&quot;&gt;
+      &lt;label for=&quot;delivery&quot;&gt;Deliver to my village (+100)&lt;/label&gt;
+    &lt;/p&gt;
+</code></pre>
+<p>After <code>&lt;p id=&quot;answer&quot;&gt;Total: 0&lt;/p&gt;</code>, add a button that is not ready yet:</p>
+<pre><code class="language-html">    &lt;button id=&quot;order-button&quot; disabled&gt;Order online (coming soon)&lt;/button&gt;
+</code></pre>
+<p>Make the tick box do something real. In <code>script.js</code>, replace the click function so the whole file is:</p>
+<pre><code class="language-javascript">// Tumaini Farmers Co-op: the electricity
+
+let button = document.getElementById(&quot;calc-button&quot;);
+
+button.addEventListener(&quot;click&quot;, function () {
+  let price = Number(document.getElementById(&quot;product&quot;).value);
+  let kg = Number(document.getElementById(&quot;kg&quot;).value);
+  let total = price * kg;
+  console.log(&quot;Price &quot; + price + &quot; x &quot; + kg + &quot; kg = &quot; + total);
+  if (document.getElementById(&quot;delivery&quot;).checked) {
+    total = total + 100;
+    console.log(&quot;Delivery + 100 = &quot; + total);
+  }
+  document.getElementById(&quot;answer&quot;).textContent = &quot;Total: &quot; + total;
+});
+</code></pre>
+<blockquote>
+<p>&quot;<code>.checked</code> is <code>true</code> when the box is ticked, like a <code>bool</code> in Python. A tick box that does nothing would be a broken promise, so we make it add the delivery price. 100 is an example: use your own delivery price.&quot;</p>
+</blockquote>
+<p>Save, refresh, test: <strong>Beans</strong>, <code>3</code> kg, tick the box, <strong>Calculate</strong> → <code>Total: 460</code>. Untick → <code>Total: 360</code>.</p>
+<p>Now the paint. Add each rule at the <strong>end</strong> of <code>style.css</code>, one step at a time. After each step: save, switch, refresh, and <strong>test it</strong>.</p>
+<p><strong>Step 1: The menu strip.</strong></p>
+<pre><code class="language-css">/* ===== Session 6: links, states and cursors ===== */
+
+/* The menu of jump links */
+nav {
+  background-color: #e8f5e9;
+  text-align: center;
+  padding: 8px;
+}
+
+nav a {
+  display: inline-block;
+  margin: 4px 8px;
+  padding: 8px 12px;
+}
+</code></pre>
+<blockquote>
+<p>&quot;<code>padding</code> on the links makes them <strong>bigger targets</strong>: easier for a thumb on a phone.&quot;</p>
+</blockquote>
+<p><strong>Step 2: Visited, hover and active links.</strong></p>
+<pre><code class="language-css">/* Links: visited, hover, active (keep this order) */
+a:visited {
+  color: #6a1b9a;
+}
+
+a:hover {
+  background-color: #fff3c4;
+}
+
+a:active {
+  color: #b71c1c;
+}
+
+footer a,
+footer a:visited {
+  color: white;
+}
+
+footer a:hover {
+  color: #222222;
+}
+</code></pre>
+<p>Test:</p>
+<ul>
+<li><strong>Visited:</strong> click <strong>Eggs</strong>, then <strong>Back to the home page</strong>. The Eggs link is now purple: &quot;you have been there&quot;.</li>
+<li><strong>Hover:</strong> rest the mouse on any link, do not click. A light yellow background appears.</li>
+<li><strong>Active:</strong> press and <strong>hold</strong> the mouse button on a link. While you hold, it turns red. Move the mouse away before you let go, so the link does not open.</li>
+</ul>
+<blockquote>
+<p>&quot;The order matters. Remember <strong>LoVe HAte</strong>: <strong>L</strong>ink, <strong>V</strong>isited, <strong>H</strong>over, <strong>A</strong>ctive. If <code>:visited</code> comes after <code>:hover</code>, the hover colour may never show on visited links. For privacy, browsers only let <code>:visited</code> change <strong>colours</strong>, so other websites cannot find out which pages you have opened.&quot;</p>
+</blockquote>
+<p><strong>Step 3: Focus, the ring for the keyboard.</strong></p>
+<pre><code class="language-css">/* Focus: the ring that shows where the keyboard is */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid #0d47a1;
+  outline-offset: 3px;
+}
+
+footer a:focus-visible {
+  outline-color: white;
+}
+</code></pre>
+<p>Test: click once on an empty part of the page. Now press <strong>Tab</strong> again and again. A thick dark blue ring jumps from link to link, then to the drop-down, the kg box, the tick box and the button. Press <strong>Shift+Tab</strong> to go back.</p>
+<blockquote>
+<p>&quot;<code>:focus-visible</code> means: &#39;show the ring when the person <strong>needs</strong> it&#39;. When you <strong>click</strong> a button with the mouse, you already know where you are, so the browser does not show the ring. When you use <strong>Tab</strong>, it does. And in a <strong>text box</strong> it always shows, because you are about to type there: look for the blinking <strong>caret</strong> too. The dark blue ring stands out on the cream page and outside the green button. In the dark footer we make it white, so it is still easy to see.&quot;</p>
+</blockquote>
+<p><strong>Step 4: Pressing a button.</strong></p>
+<pre><code class="language-css">/* The drop-down list can be clicked, so promise it with the hand */
+select {
+  cursor: pointer;
+}
+
+/* Button being pressed: it moves down a little */
+button:active {
+  background-color: #0b3d0f;
+  transform: translateY(2px);
+}
+</code></pre>
+<p>Test: press and hold <strong>Calculate</strong>. It goes darker and moves down 2 dots, like a real bell push. Let go: it comes back.</p>
+<blockquote>
+<p>&quot;<code>transform: translateY(2px)</code> moves it down 2 pixels without moving anything else on the page. Small, but the hand feels it.&quot;</p>
+</blockquote>
+<p><strong>Step 5: A disabled button.</strong></p>
+<pre><code class="language-css">/* A button that cannot be used yet: grey, no hand, no movement */
+button:disabled {
+  background-color: #cccccc;
+  color: #555555;
+  cursor: not-allowed;
+  transform: none;
+}
+</code></pre>
+<p>Test: rest the mouse on <strong>Order online (coming soon)</strong>. It stays grey and the cursor is a circle with a line across: &quot;not allowed&quot;. Click it: nothing happens. Press <strong>Tab</strong> through the page: the ring <strong>skips</strong> it.</p>
+<blockquote>
+<p>&quot;This rule must come <strong>after</strong> <code>button:hover</code> and <code>button:active</code>, so it wins. Otherwise a grey button would turn green under the mouse and make a false promise. Always say <strong>why</strong> a button is disabled, here with the words &#39;coming soon&#39;. A grey button with no reason makes people think the page is broken.&quot;</p>
+</blockquote>
+<p><strong>Step 6: A checked tick box.</strong></p>
+<pre><code class="language-css">/* The tick box and its words */
+.tick-row label {
+  display: inline;
+  margin-left: 8px;
+  cursor: pointer;
+}
+
+.tick {
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  accent-color: #2e7d32;
+  cursor: pointer;
+}
+
+.tick:checked + label {
+  color: #2e7d32;
+  text-decoration: underline;
+}
+</code></pre>
+<p>Test: click the words &quot;Deliver to my village&quot;. The box ticks (because the <code>label</code> is joined to the box by <code>for=&quot;delivery&quot;</code>), and the words turn green and underlined. Click again: back to normal.</p>
+<blockquote>
+<p>&quot;<code>:checked</code> means &#39;the box is ticked&#39;. The <code>+</code> means &#39;the thing <strong>right after</strong> it&#39;. So <code>.tick:checked + label</code> says: &#39;the label right after a ticked box&#39;. <code>accent-color</code> paints the tick in our green. A bigger box (24 by 24) is easier to hit with a thumb.&quot;</p>
+</blockquote>
+<p>Your page and <code>style.css</code> should now match part 7 of the <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>.</p>
+<h3 id="hands-on-3-cursor-promises-and-two-bad-examples-wb10">Hands-on 3: Cursor promises and two bad examples (WB10)</h3>
+<p><strong>Step 1: The cursor gallery.</strong> Copy <code>cursors.html</code> from the USB stick into <code>farm-site</code> (or type it):</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Cursor promises&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 20px;
+      background-color: #fdf8ec;
+      padding: 16px;
+    }
+    .box {
+      border: 2px solid #333333;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 12px 0;
+      background-color: white;
+    }
+    .pointer { cursor: pointer; }
+    .text { cursor: text; }
+    .not-allowed { cursor: not-allowed; }
+    .wait { cursor: wait; }
+    .grab { cursor: grab; }
+    .grab:active { cursor: grabbing; }
+    .default { cursor: default; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Cursor promises&lt;/h1&gt;
+  &lt;p&gt;Move the mouse slowly over each box. Watch the cursor change.&lt;/p&gt;
+  &lt;p&gt;These boxes only show the shapes. On a real page, every shape must keep its promise.&lt;/p&gt;
+  &lt;div class=&quot;box pointer&quot;&gt;pointer: &quot;Click me and something happens.&quot;&lt;/div&gt;
+  &lt;div class=&quot;box text&quot;&gt;text: &quot;You can type or select words here.&quot;&lt;/div&gt;
+  &lt;div class=&quot;box not-allowed&quot;&gt;not-allowed: &quot;This will not work now.&quot;&lt;/div&gt;
+  &lt;div class=&quot;box wait&quot;&gt;wait: &quot;I am busy. Please wait.&quot;&lt;/div&gt;
+  &lt;div class=&quot;box grab&quot;&gt;grab: &quot;Hold the button down and drag me.&quot;&lt;/div&gt;
+  &lt;div class=&quot;box default&quot;&gt;default (the arrow): &quot;Nothing special here.&quot;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Open it (double-click). Move the mouse slowly over each box. The Navigator says each promise aloud. On the <strong>grab</strong> box, press and hold: the open hand closes (<code>grabbing</code>). The shapes look a little different on Windows, Linux and Mac, but the promise is the same.</p>
+<blockquote>
+<p>&quot;<code>&lt;style&gt;</code> inside the page is CSS written straight into the HTML file. It is fine for a small practice page. For a real site, keep the paint in <code>style.css</code>.&quot;</p>
+</blockquote>
+<p><strong>Step 2: Find the cursors on our own page.</strong> Go back to <code>index.html</code>. Move the mouse over: a link (hand), the drop-down (hand, from our new rule), the kg box (I-beam: the browser gives it by itself), the Calculate button (hand, from session 5), the grey button (not allowed), plain text (I-beam: &quot;you can select these words&quot;), and empty space (arrow).</p>
+<p><strong>Step 3: The wait cursor.</strong> Press <strong>F12</strong> → <strong>Console</strong>. Type and press Enter:</p>
+<pre><code class="language-javascript">document.body.style.cursor = &quot;wait&quot;;
+</code></pre>
+<p>Move the mouse over the page: it says &quot;busy&quot;. Now put it back:</p>
+<pre><code class="language-javascript">document.body.style.cursor = &quot;&quot;;
+</code></pre>
+<blockquote>
+<p>&quot;A real site shows &#39;wait&#39; while it is really working, for example while it sends an order, and takes it away the moment it finishes. A wait cursor that never stops is another broken promise.&quot;</p>
+</blockquote>
+<p><strong>Step 4: Bad example 1, a fake hand.</strong> At the end of <code>style.css</code>, add for a moment:</p>
+<pre><code class="language-css">.note {
+  cursor: pointer;
+}
+</code></pre>
+<p>Save, refresh, move the mouse over &quot;Example prices only...&quot;. The hand appears instead of the I-beam. Click. Nothing happens. Ask: &quot;How do you feel?&quot; (Confused; I think the page is broken.) &quot;That is a <strong>lie</strong>. Delete these lines now.&quot; Save, refresh.</p>
+<p><strong>Step 5: Bad example 2, a hidden focus ring.</strong> At the end of <code>style.css</code>, add for a moment:</p>
+<pre><code class="language-css">button:focus-visible {
+  outline: none;
+}
+</code></pre>
+<p>Save, refresh. Put the mouse away and press <strong>Tab</strong> until you reach the Calculate button. Where are you? You cannot tell. Press <strong>Enter</strong>: something happens, but you did not know where you were. &quot;This is what many websites do to keyboard users. Delete these lines now.&quot; Save, refresh, and check the ring is back.</p>
+<h3 id="hands-on-4-the-mouse-and-keyboard-test">Hands-on 4: The mouse and keyboard test</h3>
+<p>Each group tests its own page first, then swaps laptops with another group and tests theirs. Fill in the tick sheet:</p>
+<p><strong>Mouse test</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do this</th>
+<th>You should see</th>
+<th>Tick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Rest the mouse on a link, then on Calculate</td>
+<td>Yellow behind the link; the button gets darker; hand cursor</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Press and hold Calculate</td>
+<td>It goes darker and moves down</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Click Eggs, then come back</td>
+<td>Eggs link is purple (visited)</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rest the mouse on the grey button and click it</td>
+<td>Not-allowed cursor; nothing happens</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Click the words &quot;Deliver to my village&quot;</td>
+<td>The box ticks; the words go green and underlined</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Click in the kg box</td>
+<td>Blinking caret, I-beam cursor, blue ring</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Click Prices, Calculator, Contact, Back to top</td>
+<td>The page jumps to the right place</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Move over all plain text and pictures</td>
+<td>No hand anywhere that does nothing</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p><strong>Keyboard-only test</strong> (turn the mouse over or put it in a bag; do not touch the touchpad)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Do this</th>
+<th>You should see</th>
+<th>Tick</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Click the address bar once, then press <strong>Tab</strong> until the ring is on the page</td>
+<td>The ring is on the first link, &quot;Prices&quot;</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Tab</strong> to &quot;Calculator&quot;, press <strong>Enter</strong></td>
+<td>The page jumps to the calculator</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Tab</strong> to the drop-down, press <strong>↓</strong> (Down arrow) to choose Beans (on a Mac the list opens: press ↓ then <strong>Enter</strong>)</td>
+<td>The ring is on the drop-down and &quot;Beans&quot; shows</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Tab</strong> to the kg box, delete the number with <strong>Backspace</strong>, type <code>3</code></td>
+<td>Caret and ring in the box</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Tab</strong> to the tick box, press <strong>Space</strong></td>
+<td>It ticks; the words go green</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Tab</strong> to Calculate, press <strong>Enter</strong> (or Space)</td>
+<td><code>Total: 460</code></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Press <strong>Tab</strong> again</td>
+<td>The ring skips the grey button and goes to the phone link</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Shift+Tab</strong> back one step</td>
+<td>The ring goes back to Calculate</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Tab</strong> to &quot;Back to top&quot; (white ring in the dark footer), press <strong>Enter</strong></td>
+<td>The page goes to the top</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>At every step: could you always see where you were?</td>
+<td>Yes, always</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>On a Mac with Safari, <strong>Tab</strong> may skip links. Press <strong>Option+Tab</strong> instead, or use Chrome or Firefox.</p>
+</blockquote>
+<p>Keys to remember: <strong>Tab</strong> = next, <strong>Shift+Tab</strong> = back, <strong>Enter</strong> = follow a link or press a button, <strong>Space</strong> = press a button or tick a box, <strong>arrows</strong> = change a choice in a list.</p>
+<p>Finish: each group writes on the board one thing another group&#39;s page did well and one state that was missing or unclear.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: the shop door</strong> (point to the flip chart drawing)</p>
+<blockquote>
+<p>&quot;Look at the co-op shop door. Before you touch it, it already talks to you. A flat plate says <strong>push</strong>. A handle says <strong>pull</strong>. A sign says <strong>closed</strong>: don&#39;t even try. When you press the bell, it goes <strong>down</strong> under your finger, so you know your press was felt. Designers have a word for this: <strong>affordance</strong>. It means: the thing shows you what you can do with it.</p>
+<p>A web page must talk to you in the same way. When you rest the mouse on a button, it changes colour: &#39;yes, you can press me&#39;. When you press it, it moves down a little: &#39;I felt that&#39;. When a box is ready for typing, a small line blinks inside it. When a button is grey, it says: &#39;not now&#39;. These are called <strong>states</strong>. A good page shows every state clearly, so nobody has to guess.&quot;</p>
+</blockquote>
+<p><strong>The six states</strong> (write them on the flip chart, one line each, with a small drawing):</p>
+<blockquote>
+<p>&quot;There are six states to know:</p>
+<ol>
+<li><strong>Hover</strong>: the mouse is <strong>resting on</strong> it, not pressing. Like a hand that hovers over the mangoes before choosing.</li>
+<li><strong>Focus</strong>: it is <strong>selected</strong> and ready for the keyboard. In a text box you see the blinking line, the <strong>caret</strong>. When you press the <strong>Tab</strong> key, a ring or outline jumps from thing to thing. That ring is the focus.</li>
+<li><strong>Active</strong>: it is <strong>being pressed</strong> right now, while the finger or mouse button is down.</li>
+<li><strong>Visited</strong>: a link you <strong>already opened</strong>. It changes colour, like ticking a name on a list.</li>
+<li><strong>Disabled</strong>: greyed out, it <strong>cannot be used</strong> now. Like a water point with a &#39;closed&#39; sign.</li>
+<li><strong>Checked</strong>: a tick box that is <strong>ticked</strong>, or a round choice that is chosen.</li>
+</ol>
+<p>In CSS, a state is written with a colon after the name: <code>button:hover</code>, <code>a:visited</code>. You met <code>button:hover</code> in session 5 already.&quot;</p>
+</blockquote>
+<p><strong>Cursors are promises:</strong></p>
+<blockquote>
+<p>&quot;The mouse arrow also changes shape. Each shape is a <strong>promise</strong>:</p>
+<ul>
+<li>The <strong>hand</strong> (<code>pointer</code>) promises: &#39;click here and something will happen&#39;.</li>
+<li>The <strong>I-beam</strong>, a tall thin line (<code>text</code>), promises: &#39;you can type or pick words here&#39;.</li>
+<li>A <strong>circle with a line across</strong> (<code>not-allowed</code>) says: &#39;this will not work now&#39;.</li>
+<li>The <strong>spinning circle or hourglass</strong> (<code>wait</code>) says: &#39;I am busy, wait&#39;.</li>
+<li>An <strong>open hand</strong> (<code>grab</code>) says: &#39;hold and drag me&#39;, like a map you can move.</li>
+</ul>
+<p>If a shopkeeper promises &#39;come back tomorrow, the maize will be here&#39; and it is never there, you stop trusting him. A page is the same. <strong>Never</strong> put the hand on something that does nothing.&quot;</p>
+</blockquote>
+<p><strong>Keyboard users:</strong></p>
+<blockquote>
+<p>&quot;Not everyone uses a mouse. Some people cannot hold a mouse because of their hands. Some people cannot see the screen and use the keyboard with a voice that reads the page. Some laptops have a broken touchpad. These people use <strong>Tab</strong> to move and <strong>Enter</strong> or <strong>Space</strong> to press. For them, the focus ring is like the torch in a dark room: it shows where they are. Some designers hide the ring because they think it is ugly. That is like switching off the torch. <strong>Keep the focus ring.</strong>&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the difference between hover and focus?</summary><div class="answer"><p>Hover: the mouse is resting on it. Focus: it is selected for the keyboard (the ring after Tab, or the blinking caret in a text box).</p>
+</div></details></li><li><details class="qa"><summary>Which CSS state is &quot;being pressed right now&quot;?</summary><div class="answer"><p><code>:active</code>.</p>
+</div></details></li><li><details class="qa"><summary>Why do we use <code>:focus-visible</code> and never delete the focus ring?</summary><div class="answer"><p>Keyboard users need the ring to see where they are. <code>:focus-visible</code> shows it when it is needed (Tab, text boxes) and hides it after a mouse click on a button.</p>
+</div></details></li><li><details class="qa"><summary>A link has <code>href=&quot;#contact&quot;</code>. Where does it go?</summary><div class="answer"><p>To the part of the same page with <code>id=&quot;contact&quot;</code>.</p>
+</div></details></li><li><details class="qa"><summary>Absolute or relative: <code>https://www.fao.org</code> and <code>eggs.html</code>?</summary><div class="answer"><p><code>https://www.fao.org</code> is absolute (full address with the domain). <code>eggs.html</code> is relative (in the same folder as this page).</p>
+</div></details></li><li><details class="qa"><summary>What does <code>tel:</code> do on a phone? What does <code>mailto:</code> do?</summary><div class="answer"><p><code>tel:</code> opens the dialler with the number ready. <code>mailto:</code> opens the email app with the address filled in.</p>
+</div></details></li><li><details class="qa"><summary>What do <code>target=&quot;_blank&quot;</code> and <code>rel=&quot;noopener&quot;</code> do?</summary><div class="answer"><p><code>target=&quot;_blank&quot;</code> opens the link in a new tab. <code>rel=&quot;noopener&quot;</code> stops the new page from reaching back to change our page.</p>
+</div></details></li><li><details class="qa"><summary>A designer puts <code>cursor: pointer</code> on a heading that does nothing. What is wrong?</summary><div class="answer"><p>The hand promises &quot;click me and something happens&quot;. Nothing happens, so the page lies and people stop trusting it.</p>
+</div></details></li><li><details class="qa"><summary>The grey &quot;Order online&quot; button: which state, which cursor, and what does Tab do?</summary><div class="answer"><p>Disabled; <code>not-allowed</code>; Tab skips it.</p>
+</div></details></li><li><details class="qa"><summary>Which keys press a button? Which key ticks a box?</summary><div class="answer"><p>Enter or Space presses a button. Space ticks a box.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Do the keyboard-only test on 3 websites you use (a laptop at a cyber café, a school, or at home). Write down: could you see the focus ring all the time? Did any site fail?</li>
+<li>On your phone, find one <code>tel:</code> link on a real site (a bank, a clinic, a bus company). Tap it: does the dialler open? (Press back; you do not need to call.)</li>
+<li>Add a jump link to &quot;What we sell&quot; in your <code>&lt;nav&gt;</code>. Remember the <code>id</code>.</li>
+<li>Draw 3 things in your home or market that &quot;promise&quot; what to do (a door handle, a tap, a switch). Which ones keep their promise? Which are broken?</li>
+<li>No computer: draw your page&#39;s buttons in all six states on paper, with the CSS state name under each one.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with each group&#39;s <code>farm-site</code> folder from session 5 (the working calculator).</li>
+<li>Printed <a href="../../websites/sheet/farm-site-build-card/">Farm Site Build Card</a>, part 7 (the finished files after this session).</li>
+<li><code>cursors.html</code> on the trainer&#39;s USB stick (the code is in Hands-on 3 below), one copy per group into <code>farm-site</code>.</li>
+<li>Flip chart: a drawing of the co-op shop door with a <strong>PUSH</strong> sign, a door handle, a &quot;CLOSED&quot; sign and a bell (see Trainer script).</li>
+<li>For the paper fallback: 6 cards per group (A6 size or a quarter of a page), coloured pens, sticky notes or small paper squares, a torch (or a phone torch), and a large drawing of the co-op page with its buttons, boxes and links.</li>
+<li>Tick sheet for this session (one per group, see &quot;Mouse and keyboard test&quot;).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: the shop door tells you what to do (states, cursors, promises)</td>
+</tr>
+<tr>
+<td>8-28 min</td>
+<td>Hands-on 1: links of every kind (jump menu, phone, email, new tab)</td>
+</tr>
+<tr>
+<td>28-58 min</td>
+<td>Hands-on 2: style every state (visited, hover, active, focus, disabled, checked)</td>
+</tr>
+<tr>
+<td>58-70 min</td>
+<td>Hands-on 3: cursor promises, and two bad examples (a fake hand, a hidden focus ring)</td>
+</tr>
+<tr>
+<td>70-82 min</td>
+<td>Hands-on 4: the mouse and keyboard test, group swap</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Check for understanding, homework, USB backup</td>
+</tr>
+</tbody></table>
+</div><p><strong>Split into two (for slower groups):</strong> Part A (60 min) = warm-up, Hands-on 1, and Hands-on 2 steps 1 to 4 (visited, hover, active, focus). Part B (60 min) = a 5-minute recap, Hands-on 2 steps 5 to 6 (disabled, checked), Hands-on 3, Hands-on 4, and the check. The overview counts this as one session; add the extra one to your timetable if you need it.</p>
+<h3>Paper fallback (no power or no laptops)</h3><ol>
+<li><strong>The human button (states).</strong> One learner is the BUTTON and holds 4 cards, drawn by the group: a green button (normal), a darker green button (hover), a darker button drawn lower (active), a grey button with &quot;coming soon&quot; (disabled). Another learner is the MOUSE: a hand moving slowly towards the button. When the hand <strong>hovers</strong> above, BUTTON shows the hover card. When the hand <strong>presses</strong>, the active card. If the trainer says &quot;disabled&quot;, BUTTON shows the grey card and does nothing, whatever the hand does.</li>
+<li><strong>The torch walk (focus and the keyboard).</strong> Put the big drawing of the co-op page on the wall. Learners stick numbered notes on every link, box and button in the order Tab would visit them (top to bottom, left to right). Cross out the grey &quot;Order online&quot; button: Tab skips it. One learner holds a torch: that is the focus ring. Another learner says &quot;Tab&quot;, &quot;Shift+Tab&quot;, &quot;Enter&quot;, &quot;Space&quot;, and the torch moves to the next number, back, or &quot;presses&quot; it. Then switch the torch off and try again: &quot;Where are we now?&quot; Nobody knows. That is a page with <code>outline: none</code>.</li>
+<li><strong>Promise cards (cursors).</strong> Draw the 5 cursor shapes on cards (hand, I-beam, circle with a line, hourglass, open hand). The trainer holds one up; learners shout its promise. Then the trainer points to things in the room: &quot;Should the light switch get a hand? The wall? The door handle? The broken tap?&quot; (The broken tap gets &quot;not allowed&quot;.)</li>
+<li><strong>Link sorting.</strong> On strips: <code>https://www.fao.org</code>, <code>eggs.html</code>, <code>#prices</code>, <code>tel:+254700000000</code>, <code>mailto:orders@tumaini.example</code>, <code>#top</code>. Groups sort them into: ANOTHER SITE (absolute) · OUR OWN SITE (relative) · SAME PAGE (<code>#</code>) · PHONE · EMAIL.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li><strong>Test with the keyboard every time</strong>, not only with the mouse. Make the Checker hold the mouse in the air during Hands-on 4.</li>
+<li><strong>Phones have no hover.</strong> A finger cannot rest above the screen. Never hide important information so it only shows on hover. The focus and active states still matter on phones.</li>
+<li><strong>Visited link stays blue?</strong> Some browsers forget visited links in private windows, and new Chrome only remembers a link as visited if you clicked it from the same site. Click Eggs from the page itself, not by typing the address. If it still stays blue, move on: the rule is right.</li>
+<li><strong>The ring does not show after a mouse click on a button.</strong> That is correct: it is <code>:focus-visible</code>, not <code>:focus</code>. Use Tab to see it.</li>
+<li><strong>A state does not work:</strong> check the colon (<code>button:hover</code>, no space before the colon), the rule order (disabled last, LoVe HAte for links), and that the rule is in <code>style.css</code>, which is saved.</li>
+<li><strong>The tick does not change the words:</strong> the <code>&lt;label&gt;</code> must come <strong>right after</strong> the <code>&lt;input&gt;</code> for the <code>+</code> to work, and <code>for=&quot;delivery&quot;</code> must match <code>id=&quot;delivery&quot;</code>.</li>
+<li><strong>Phone numbers:</strong> use the co-op&#39;s real number only if the co-op agrees it can be public on the internet. A web page can be seen by anyone. The same goes for the email address.</li>
+<li><strong>Learners who finish early:</strong> add a <code>:hover</code> and <code>:focus-visible</code> style for <code>select</code> and the kg box (for example a green border); add a second disabled control with the words explaining why; try <code>cursor: help</code> on an <code>&lt;abbr title=&quot;kilogram&quot;&gt;kg&lt;/abbr&gt;</code>.</li>
+<li><strong>Link to topic 01:</strong> learners met cursor shapes when they learned the mouse. Now they know who sets them: the person who writes the CSS.</li>
+<li>End with a USB backup of <code>farm-site</code>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="8.6" href="../../websites/step-7/"><span>I can do this. Next: <b>Front end and back end</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-5/">Back to JavaScript: a calculator</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

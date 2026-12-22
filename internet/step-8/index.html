@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi, mobile data and safety · How the Internet Works</title>
+<meta name="description" content="Step 8 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>Wi-Fi, mobile data and safety</h1><p class="where">Step 8 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-current="page" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain the difference between <strong>Wi-Fi</strong> (a router nearby, a LAN) and <strong>mobile data</strong> (the mast, paid by bundle), and choose the right one. (IN7)</li>
+<li>Use a phone as a <strong>hotspot</strong> and explain that it shares the phone&#39;s bundle. (IN7)</li>
+<li>Name three risks of <strong>public Wi-Fi</strong> and what to do about them. (IN7)</li>
+<li>Check a web address for the <strong>HTTPS padlock</strong> and the <strong>right name</strong> before typing a password. (IN7)</li>
+<li>Show, in a practical review, all the skills from sessions 1-7: the role-play &quot;deliver a web page&quot;, and <code>ping</code> and <code>nslookup</code> explained line by line. (IN1-IN7)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity, part 1: Wi-Fi vs mobile data (12 min)</h3><ol>
+<li>On the phone, pull down from the top of the screen (quick settings). Find the <strong>Wi-Fi</strong> button and the <strong>Mobile data</strong> button.</li>
+<li>Turn Wi-Fi <strong>on</strong> (classroom network). Look at the top bar: the Wi-Fi fan symbol. Open <strong>Settings → Wi-Fi → (network) → details</strong> and find the IP address: <code>192.168.x.x</code> (session 2).</li>
+<li>Turn Wi-Fi <strong>off</strong>, mobile data <strong>on</strong>. Top bar shows <code>4G</code> / <code>LTE</code> / <code>5G</code> / <code>H+</code> and bars. Find the IP address under <strong>About phone → Status</strong>. Different street.</li>
+<li>Question: &quot;If both are on, which does the phone use?&quot; (Usually Wi-Fi, when it&#39;s connected and working.)</li>
+</ol>
+<p><strong>Hotspot (trainer demonstrates on one phone; learners watch, to save bundles):</strong></p>
+<ol>
+<li><strong>Settings → Network &amp; internet → Hotspot &amp; tethering</strong> (or <strong>Connections → Mobile Hotspot and Tethering</strong> on Samsung). Turn on <strong>Wi-Fi hotspot</strong>.</li>
+<li>Set a strong hotspot password (never leave it open).</li>
+<li>A laptop joins the hotspot&#39;s Wi-Fi name. Run <code>ipconfig</code> / <code>ip addr</code> on the laptop: a new private address from the phone.<blockquote>
+<p>&quot;The phone is now a little router. It lends addresses, just like the classroom router. But every MB the laptop uses comes out of <strong>your</strong> bundle. Laptops use a lot, because they download updates by themselves. Turn the hotspot off when you&#39;re done.&quot;</p>
+</blockquote>
+</li>
+</ol>
+<h3>Hands-on activity, part 2: Public Wi-Fi role-play (12 min)</h3><blockquote>
+<p>&quot;Free Wi-Fi at the bus park, the café or the hotel is like a public notice board in the market. Useful, but everyone in the market can stand next to you.&quot;</p>
+</blockquote>
+<p>Set up &quot;Bus Park Free Wi-Fi&quot;:</p>
+<ol>
+<li>One learner is the <strong>bus park router</strong> with the sign <code>FREE_BUSPARK_WIFI</code>.</li>
+<li>Four learners are <strong>customers</strong> on that Wi-Fi.</li>
+<li>One learner is a <strong>nosy person</strong> on the same Wi-Fi. Give them no special powers, just eyes.</li>
+<li>Customer 1 sends an <strong>open postcard</strong> (HTTP): <code>TO: shop.example  &quot;My name is Juma, my PIN is 4321&quot;</code>. It passes the router; the nosy person reads it aloud. Everyone gasps.</li>
+<li>Customer 2 sends a <strong>sealed envelope</strong> (HTTPS) to the bank. The nosy person can only read the outside: <code>TO: bank.example</code>. Inside is safe.</li>
+<li>A second &quot;router&quot; appears, also called <code>FREE_BUSPARK_WIFI</code> (a fake one with the same name). One customer joins it by mistake. &quot;Anyone can make a Wi-Fi with any name. A name doesn&#39;t prove who owns it.&quot;</li>
+<li>Customer 4 has <code>http.server</code> from session 6 still running on their laptop: &quot;door 8000 open&quot;. The nosy person walks in and reads their shared folder. &quot;Close your doors!&quot;</li>
+</ol>
+<p><strong>What to do on public Wi-Fi</strong> (learners say them, you write):</p>
+<ul>
+<li>Prefer your <strong>mobile data</strong> for money, passwords and private things.</li>
+<li>If you must use public Wi-Fi: only sites with the <strong>padlock and https://</strong>.</li>
+<li>Ask staff for the <strong>exact</strong> Wi-Fi name; don&#39;t join a random free one.</li>
+<li>Don&#39;t share folders or run servers on public Wi-Fi. When the phone asks, choose <strong>Public</strong> network for laptops (Windows) so sharing stays off.</li>
+<li><strong>Forget</strong> the network after use (Settings → Wi-Fi → tap it → Forget).</li>
+<li>Keep phone and apps <strong>updated</strong> (on trusted Wi-Fi).</li>
+</ul>
+<h3>Hands-on activity, part 3: The padlock game (10 min)</h3><blockquote>
+<p>&quot;Before you type a password or PIN on a website, check two things: (1) the <strong>padlock</strong> and <code>https://</code>, (2) the <strong>name</strong> is exactly right. The padlock only means the envelope is sealed. It does <strong>not</strong> mean the person you&#39;re writing to is honest. A fake site can have a padlock too. So the name matters.&quot;</p>
+</blockquote>
+<p>Show on a phone or laptop browser: open any https site and tap the padlock (or the &quot;site information&quot; symbol; Chrome now shows a small settings-looking icon instead of a padlock). It says &quot;Connection is secure&quot;.</p>
+<p>Print these 8 cards. Groups sort them: <strong>OK to type my password</strong> / <strong>NOT OK</strong>. (<code>.example</code> names are pretend.)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>https://www.mybank.example/login</code></td>
+<td>OK: padlock (https) and the right name</td>
+</tr>
+<tr>
+<td><code>http://www.mybank.example/login</code></td>
+<td>NOT OK: no <code>s</code>, no padlock (postcard)</td>
+</tr>
+<tr>
+<td><code>https://www.mybank.example.free-bonus.example/login</code></td>
+<td>NOT OK: the real name is at the end, before the first <code>/</code>: <code>free-bonus.example</code></td>
+</tr>
+<tr>
+<td><code>https://www.mybаnk.example/login</code> (Cyrillic а)</td>
+<td>NOT OK if you can&#39;t trust the spelling. Tell learners: &quot;looks almost the same&quot; is a warning sign; type the address yourself or use the official app</td>
+</tr>
+<tr>
+<td><code>https://mybank-secure-update.example</code></td>
+<td>NOT OK: not the real name; &quot;secure&quot; and &quot;update&quot; in the name are a trick</td>
+</tr>
+<tr>
+<td><code>https://www.mybank.example/help</code></td>
+<td>OK to <em>read</em>. Only log in if you went there yourself</td>
+</tr>
+<tr>
+<td>A link in an SMS: &quot;Your account is closed, click <a href="https://bit.example/x">https://bit.example/x</a>&quot;</td>
+<td>NOT OK: don&#39;t follow links in surprise messages; open the app or type the address yourself</td>
+</tr>
+<tr>
+<td><code>https://www.wikipedia.org</code></td>
+<td>OK, but why would Wikipedia ask for a password? Only if you made an account there</td>
+</tr>
+</tbody></table>
+</div><p>(Trainer: the 4th card uses a look-alike letter. If your printer or font can&#39;t show it, write <code>mybannk</code> or <code>rnybank</code> (r+n looks like m) instead.)</p>
+<h3>Review stations: practical assessment (36 min)</h3><p>Set up 6 stations. Groups rotate every 6 minutes. Trainer and helpers fill in the tick-sheet (overview, section 6). Every learner does the action themselves and says what it means in their own words (any language).</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Task</th>
+<th>Pass</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Chain</strong></td>
+<td>Draw phone → ... → data centre on paper; circle the LAN</td>
+<td>Correct order, LAN circled</td>
+<td>IN1, IN2</td>
+</tr>
+<tr>
+<td><strong>2. Address</strong></td>
+<td><code>ipconfig</code> / <code>ip addr</code>; phone IP</td>
+<td>Points to IPv4 and gateway; says private/public and why</td>
+<td>IN3</td>
+</tr>
+<tr>
+<td><strong>3. Ping and trace</strong></td>
+<td><code>ping</code> the trainer laptop; <code>tracert -d</code> / <code>traceroute</code> a website (or read a printed one)</td>
+<td><strong>Explains each line of the ping</strong>: who answered, <code>time=</code> in ms, the summary (sent, received, lost). Says &quot;each line of the trace is a router&quot;</td>
+<td>IN4</td>
+</tr>
+<tr>
+<td><strong>4. Phonebook and doors</strong></td>
+<td><code>nslookup</code> a name; match port cards 80/443/22/5432/9000 to pictures</td>
+<td><strong>Explains each line of nslookup</strong>: who we asked (top), the answer (bottom). 4 of 5 ports correct</td>
+<td>IN5, IN6</td>
+</tr>
+<tr>
+<td><strong>5. Be a server</strong></td>
+<td><code>python -m http.server 8000</code> (or <code>py</code> / <code>python3</code>) in the <code>share</code> folder, open from a phone with <code>http://&lt;laptop-ip&gt;:8000</code>, then Ctrl+C</td>
+<td>Works; says which is the client and which is the server</td>
+<td>IN6</td>
+</tr>
+<tr>
+<td><strong>6. Speed, data, padlock</strong></td>
+<td>Sort 5 data cards from most to least; explain bandwidth vs latency with the road; sort 3 padlock cards</td>
+<td>Video and updates at the top, text at the bottom; lorry/boda boda story; padlock <strong>and</strong> right name</td>
+<td>IN7</td>
+</tr>
+</tbody></table>
+</div><h3>Final check: deliver a web page (12 min)</h3><p>This is the plan&#39;s main check. Run it 2-3 times so every learner plays a role at least once.</p>
+<ol>
+<li>Five learners wear signs: <code>PHONE</code> (holds <code>192.168.1.10</code>), <code>WI-FI ROUTER</code>, <code>ISP ROUTER</code>, <code>DNS</code> (holds the phonebook sheet, role-play cards part C), <code>SERVER 203.0.113.5 : 443</code> (holds a paper &quot;home page&quot;: <em>Welcome to Tumaini Co-op</em>).</li>
+<li>The trainer says to the phone: &quot;Open <code>tumaini-coop.example</code>.&quot;</li>
+<li>Each learner acts <strong>and says aloud what their role does</strong>:<ul>
+<li><strong>Phone:</strong> &quot;I don&#39;t know the number. I ask DNS.&quot; Walks to DNS.</li>
+<li><strong>DNS:</strong> &quot;<code>tumaini-coop.example</code> is <code>203.0.113.5</code>.&quot;</li>
+<li><strong>Phone:</strong> writes an envelope <code>TO: 203.0.113.5  PORT: 443  FROM: 192.168.1.10  PIECE 1 of 1: &quot;Please send your home page&quot;</code> and seals it (&quot;HTTPS: sealed&quot;). Gives it to the Wi-Fi router.</li>
+<li><strong>Wi-Fi router:</strong> &quot;Not our street. I pass it to the ISP.&quot; (one hop)</li>
+<li><strong>ISP router:</strong> &quot;203.0.113.x goes that way.&quot; Passes it to the server. (next hop)</li>
+<li><strong>Server:</strong> &quot;Door 443, secure web. Here is the page.&quot; Puts the page in a sealed envelope <code>TO: 192.168.1.10</code>.</li>
+<li>The envelope goes back the same way. The <strong>phone</strong> opens it and shows the page to the class.</li>
+</ul>
+</li>
+<li>The rest of the class watches with the tick-sheet: did each actor say what their role does?</li>
+</ol>
+<p><strong>Pass (task 11 on the tick-sheet):</strong> the learner does their role&#39;s action and explains it. Ask one extra question per actor, e.g. &quot;Router, do you know the whole road?&quot; (No, only the next hop.) &quot;DNS, do you keep the web page?&quot; (No, only the number.)</p>
+<h3>Close (3 min)</h3><p>Stand in front of the chain poster from session 1. Walk the whole story once more, with learners calling out each word:</p>
+<blockquote>
+<p>&quot;I type <code>tumaini-coop.example</code> on my <strong>phone</strong>. → The phone asks <strong>DNS</strong>: what&#39;s the number? → DNS says <code>203.0.113.5</code>. → The phone cuts the request into <strong>packets</strong> with <strong>to</strong> and <strong>from</strong> addresses and the <strong>port</strong> 443. → Over <strong>Wi-Fi</strong> to the <strong>router</strong>, or through the air to the <strong>mast</strong>. → The <strong>ISP</strong>. → <strong>Routers</strong>, hop by hop, through <strong>fibre</strong> and maybe an <strong>undersea cable</strong>. → The <strong>data centre</strong>, the <strong>server</strong>, door 443. → <strong>TCP</strong> checks every piece, <strong>HTTPS</strong> seals the envelope. → The answer comes back the same way. → All in less than a second.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Next topic: <strong>Websites</strong>. You&#39;ll build the page that sits on that server.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;Two ways to get water. You can use the tank at your own homestead: it&#39;s there, you know who built it, and you don&#39;t pay per bucket. Or you buy from the vendor on the road: available anywhere, but you pay for each jerrican.</p>
+<p><strong>Wi-Fi</strong> is like the tank: a router nearby, usually with a cable or SIM behind it, someone has paid for the line, and you use it in that place only.
+<strong>Mobile data</strong> is like the vendor: available wherever there&#39;s signal from a mast, and you pay per MB or GB with a bundle.</p>
+<p>Both reach the same internet in the end. The difference is the first step: through the air to a router, or through the air to a mast.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Wi-Fi</th>
+<th>Mobile data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First step</td>
+<td>Phone → router (a few metres)</td>
+<td>Phone → mast (can be kilometres)</td>
+</tr>
+<tr>
+<td>Who pays</td>
+<td>Whoever owns the router&#39;s line</td>
+<td>You, with your bundle or airtime</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>Only near the router</td>
+<td>Wherever there is signal</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Updates, big downloads, videos</td>
+<td>On the road, in the field, when no trusted Wi-Fi</td>
+</tr>
+<tr>
+<td>Watch out</td>
+<td>Public Wi-Fi: strangers on the same LAN</td>
+<td>Bundle runs out; costs</td>
+</tr>
+</tbody></table>
+</div></div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>You want to download a big phone update. Wi-Fi or mobile data?</summary><div class="answer"><p>Trusted Wi-Fi (saves your bundle).</p>
+</div></details></li><li><details class="qa"><summary>Your friend&#39;s laptop uses your phone&#39;s hotspot. Whose bundle pays?</summary><div class="answer"><p>Yours.</p>
+</div></details></li><li><details class="qa"><summary>Name two dangers of public Wi-Fi.</summary><div class="answer"><p>Others on the same network can see unsealed (HTTP) traffic; fake Wi-Fi with a real-looking name; others can reach open doors (ports) and shared folders on your laptop.</p>
+</div></details></li><li><details class="qa"><summary>What does the padlock mean? What does it NOT mean?</summary><div class="answer"><p>It means the connection is sealed (encrypted). It does NOT mean the site is honest or the real one; check the name too.</p>
+</div></details></li><li><details class="qa"><summary><code>https://mobilemoney.example.prize-winner.example/</code>: what is the real site name?</summary><div class="answer"><p><code>prize-winner.example</code> (the end part, just before the first <code>/</code>).</p>
+</div></details></li><li><details class="qa"><summary>You get an SMS with a link to &quot;update your account&quot;. What do you do?</summary><div class="answer"><p>Don&#39;t click. Open the official app or type the address yourself; ask the company through its official number.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Set your phone so apps update on Wi-Fi only.</li>
+<li>Teach someone at home the padlock check, using 3 addresses you write on paper.</li>
+<li>Write the whole chain story in your own words (or tell it as a voice note to the trainer, in any language).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Phones; laptops on the classroom Wi-Fi.</li>
+<li>Sealed envelope and open postcard from session 7.</li>
+<li>Printed &quot;address cards&quot; with 8 web addresses for the padlock game (below).</li>
+<li>Assessment tick-sheet (overview, section 6), one per group.</li>
+<li>Envelopes, door signs, router signs and the DNS phonebook sheet for the review stations and the final role-play.</li>
+<li>Signs for the final role-play: <code>PHONE</code>, <code>WI-FI ROUTER</code>, <code>ISP ROUTER</code>, <code>DNS</code>, <code>SERVER 203.0.113.5 : 443</code>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: the water tank at home vs the water vendor</td>
+</tr>
+<tr>
+<td>8-20 min</td>
+<td>Hands-on: Wi-Fi vs mobile data on the phone; hotspot</td>
+</tr>
+<tr>
+<td>20-32 min</td>
+<td>Public Wi-Fi: role-play the bus park</td>
+</tr>
+<tr>
+<td>32-42 min</td>
+<td>The padlock game</td>
+</tr>
+<tr>
+<td>42-78 min</td>
+<td>Review stations (practical assessment, 6 stations × 6 min)</td>
+</tr>
+<tr>
+<td>78-90 min</td>
+<td>Final check: deliver a web page (role-play), then close at the chain poster</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no power or no laptops)</h3><p>Stations 2-5 become role-play: act the router lending addresses; be the ping timer and read a printed <code>ping</code> answer line by line; be the DNS phonebook and read a printed <code>nslookup</code> answer; be the District Office doors and the shopkeeper at door 8000. Station 1, station 6 and the final check need no power. The learner passes by explaining while acting.</p>
+<h3>Trainer tips</h3><ul>
+<li>Don&#39;t scare learners away from the internet. The message is &quot;check before you type&quot;, not &quot;the internet is dangerous&quot;.</li>
+<li>Some browsers have replaced the padlock with a different &quot;site settings&quot; symbol. Teach &quot;look at <code>https://</code> and the name&quot; as the main check; the padlock picture is a helper.</li>
+<li>Keep the assessment light. A learner who can act it out correctly in role-play has understood; reading speed shouldn&#39;t stop anyone from passing.</li>
+<li>Collect the tick-sheets. Learners who missed a station can redo it at the start of 08 Websites session 1, which also uses DNS, ports and HTTP.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.8" href="../../websites/step-1/"><span>I can do this. Next: <b>From address to page</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-7/">Back to Speed and data</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

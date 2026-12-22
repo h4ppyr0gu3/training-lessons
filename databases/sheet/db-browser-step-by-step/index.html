@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DB Browser for SQLite: Step by Step · Databases</title>
+<meta name="description" content="DB Browser for SQLite: Step by Step. A help page for Databases.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../databases/">Databases</a></nav><h1>DB Browser for SQLite: Step by Step</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt).</em></p>
+<p>See also: <a href="../../../databases/sheet/sql-cheat-sheet/">SQL cheat sheet</a> · <a href="../../../databases/sheet/practice-exercises-with-answers/">Practice exercises</a></p>
+<p>DB Browser for SQLite is a free program. It is a <strong>window into a database file</strong> (like <code>coop.db</code>). It works with <strong>no internet</strong>.</p>
+<hr>
+<h2 id="1-open-db-browser-and-a-database">1. Open DB Browser and a database</h2>
+<ol>
+<li>Press <strong>Super / Windows ⊞</strong>. Type <code>DB Browser</code>. Press <strong>Enter</strong>.</li>
+<li>Click <strong>Open Database</strong> (or <strong>Ctrl+O</strong>).</li>
+<li>Go to <strong>Documents → coop</strong>. Click <code>coop.db</code>. Click <strong>Open</strong>.</li>
+</ol>
+<p>The 4 tabs at the top:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Database Structure</strong></td>
+<td>See the tables and their columns</td>
+</tr>
+<tr>
+<td><strong>Browse Data</strong></td>
+<td>Look at the rows, like a spreadsheet</td>
+</tr>
+<tr>
+<td><strong>Edit Pragmas</strong></td>
+<td>Settings (you can see <strong>Foreign Keys</strong> here)</td>
+</tr>
+<tr>
+<td><strong>Execute SQL</strong></td>
+<td>Type SQL and run it</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="2-look-at-the-rows-browse-data">2. Look at the rows (Browse Data)</h2>
+<ol>
+<li>Click <strong>Browse Data</strong>.</li>
+<li>Next to <strong>Table:</strong> choose <code>members</code>.</li>
+<li>At the bottom you see how many rows: <code>1 - 8 of 8</code>.</li>
+<li><strong>Sort:</strong> click a column heading. Click again for the other way.</li>
+</ol>
+<hr>
+<h2 id="3-find-rows-with-the-filter-boxes">3. Find rows with the filter boxes</h2>
+<ol>
+<li>Under each heading there is a small box: <strong>Filter</strong>.</li>
+<li>Click the box under <code>village</code>. Type <code>Valley</code>.</li>
+<li>Only Valley rows stay.</li>
+<li>To see all rows again: delete the word in the box.</li>
+</ol>
+<p>You can also type <code>&gt;500</code> in the <code>amount</code> filter box to see only amounts bigger than 500.</p>
+<hr>
+<h2 id="4-make-a-new-database">4. Make a new database</h2>
+<ol>
+<li>Click <strong>New Database</strong> (or <strong>Ctrl+N</strong>).</li>
+<li>Go to <strong>Documents → coop</strong>. Type a name, e.g. <code>my-coop</code>. Click <strong>Save</strong>.</li>
+<li>A window <strong>Edit table definition</strong> opens. Click <strong>Cancel</strong>. (We will use SQL.)</li>
+</ol>
+<hr>
+<h2 id="5-run-sql-and-save">5. Run SQL and SAVE</h2>
+<ol>
+<li>Click <strong>Execute SQL</strong>.</li>
+<li>Type your SQL in the big white box.</li>
+<li>Run it: press <strong>Ctrl+Return</strong> (or <strong>F5</strong>, or <strong>Ctrl+R</strong>, or the ▶ button).<ul>
+<li>Run only <strong>one line</strong>: click in it, press <strong>Shift+F5</strong>.</li>
+<li>Run only <strong>part</strong>: select it with the mouse, then <strong>Ctrl+Return</strong>.</li>
+</ul>
+</li>
+<li>Read the message box under the results:<ul>
+<li><code>Execution finished without errors.</code> → good</li>
+<li>an error → read it: it says what is wrong</li>
+</ul>
+</li>
+<li><strong>SAVE: press Ctrl+S (Write Changes).</strong></li>
+</ol>
+<blockquote>
+<p><strong>Nothing goes into the file until you press Write Changes (Ctrl+S).</strong>
+Remember: <strong>Run, check, Ctrl+S.</strong></p>
+</blockquote>
+<p>To keep your SQL text for next time: the <strong>Save SQL file</strong> button (above the white box) saves it as a <code>.sql</code> file.</p>
+<hr>
+<h2 id="6-undo-a-mistake">6. Undo a mistake</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>You have <strong>not</strong> pressed Write Changes</td>
+<td>Click <strong>Revert Changes</strong>. Everything goes back.</td>
+</tr>
+<tr>
+<td>You <strong>already</strong> pressed Write Changes</td>
+<td>Close DB Browser. Copy your backup file back (section 7).</td>
+</tr>
+<tr>
+<td>Python says &quot;database is locked&quot;</td>
+<td>In DB Browser press Write Changes or Revert Changes, or close DB Browser.</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="7-backup">7. Backup</h2>
+<p><strong>Copy the file (the easy way):</strong></p>
+<ol>
+<li><strong>Close DB Browser.</strong></li>
+<li>Open the file manager (<strong>⊞ + E</strong> on Windows, <strong>Files</strong> on Ubuntu). Go to <strong>Documents → coop</strong>.</li>
+<li>Click <code>coop.db</code>. <strong>Ctrl+C</strong>, then <strong>Ctrl+V</strong>.</li>
+<li>Rename the copy (<strong>F2</strong>) with the date: <code>coop-backup-2026-12-22.db</code>.</li>
+<li>Also copy it to a <strong>USB stick</strong> kept in another place.</li>
+</ol>
+<p><strong>Bring a backup back:</strong></p>
+<ol>
+<li>Close DB Browser.</li>
+<li>Rename the broken <code>coop.db</code> to <code>coop-broken.db</code> (keep it, just in case).</li>
+<li>Copy <code>coop-backup-2026-12-22.db</code>, paste, rename the copy to <code>coop.db</code>.</li>
+</ol>
+<p><strong>Backup as SQL text:</strong> <strong>File → Export → Database to SQL file...</strong> → <strong>OK</strong> → save as <code>coop-backup-2026-12-22.sql</code>.</p>
+<hr>
+<h2 id="8-import-a-csv-file-from-the-spreadsheet">8. Import a CSV file (from the spreadsheet)</h2>
+<p><strong>First</strong>, open the CSV in a text editor (right-click → <strong>Open With</strong> → Text Editor / Notepad) and check:</p>
+<ul>
+<li>First line = the headings</li>
+<li>Phones start with <code>0</code></li>
+<li>Dates look like <code>2026-03-15</code></li>
+<li>No &quot;TOTAL&quot; line and no empty lines at the end</li>
+</ul>
+<p><strong>Then:</strong></p>
+<ol>
+<li>Make the real table <strong>with rules</strong> first (<code>CREATE TABLE ...</code>).</li>
+<li><strong>File → Import → Table from CSV file...</strong> → choose the file → <strong>Open</strong>.</li>
+<li><strong>Table name:</strong> a waiting-room name, e.g. <code>members_import</code>.</li>
+<li>Tick <strong>Column names in first line</strong>. Separator: <strong>,</strong> (comma). Encoding: <strong>UTF-8</strong>.</li>
+<li>Check the preview at the bottom. Click <strong>OK</strong>.</li>
+<li>Move the rows in (the rules check every row):</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+SELECT TRIM(member_no), TRIM(full_name), TRIM(village), TRIM(phone), TRIM(joined)
+FROM members_import;
+</code></pre>
+<ol start="7">
+<li>If there is an error, find and fix the bad rows in <code>members_import</code>, then run step 6 again.</li>
+<li>Remove the waiting room: <code>DROP TABLE members_import;</code></li>
+<li><strong>Ctrl+S.</strong></li>
+</ol>
+<p><strong>Export a table to CSV:</strong> <strong>File → Export → Table(s) as CSV file...</strong> → choose the table → <strong>Save</strong>.</p>
+<hr>
+<h2 id="9-the-starter-script-makes-the-class-coopdb">9. The starter script (makes the class <code>coop.db</code>)</h2>
+<p>For the trainer, or to start again. <strong>New Database</strong> → <code>coop</code> → <strong>Cancel</strong> the table window → <strong>Execute SQL</strong> → paste all of this → <strong>F5</strong> → <strong>Ctrl+S</strong>.</p>
+<blockquote>
+<p>Warning: the first two lines <strong>throw away</strong> the old tables and all their rows. Use this only for the class practice file.</p>
+</blockquote>
+<pre><code class="language-sql">DROP TABLE IF EXISTS contributions;
+DROP TABLE IF EXISTS members;
+
+CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT,
+  phone     TEXT,
+  joined    TEXT
+);
+CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+INSERT INTO members (member_no, full_name, village, phone, joined) VALUES
+(&#39;M001&#39;, &#39;Amina Okello&#39;,  &#39;Riverside&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;),
+(&#39;M002&#39;, &#39;John Banda&#39;,    &#39;Hillside&#39;,  &#39;0700000102&#39;, &#39;2024-01-15&#39;),
+(&#39;M003&#39;, &#39;Grace Mwangi&#39;,  &#39;Valley&#39;,    &#39;0700000103&#39;, &#39;2024-02-03&#39;),
+(&#39;M004&#39;, &#39;Peter Phiri&#39;,   &#39;Riverside&#39;, &#39;0700000104&#39;, &#39;2024-03-10&#39;),
+(&#39;M005&#39;, &#39;Mary Achieng&#39;,  &#39;Hillside&#39;,  &#39;0700000105&#39;, &#39;2024-03-10&#39;),
+(&#39;M006&#39;, &#39;Joseph Tembo&#39;,  &#39;Valley&#39;,    &#39;0700000106&#39;, &#39;2024-05-21&#39;),
+(&#39;M007&#39;, &#39;Esther Njeri&#39;,  &#39;Riverside&#39;, &#39;0700000107&#39;, &#39;2024-06-02&#39;),
+(&#39;M008&#39;, &#39;Samuel Mensah&#39;, &#39;Hillside&#39;,  &#39;0700000108&#39;, &#39;2024-08-19&#39;);
+INSERT INTO contributions (member_no, paid_on, amount, method) VALUES
+(&#39;M001&#39;, &#39;2026-01-10&#39;, 500,  &#39;cash&#39;),
+(&#39;M002&#39;, &#39;2026-01-12&#39;, 500,  &#39;mobile money&#39;),
+(&#39;M003&#39;, &#39;2026-01-15&#39;, 300,  &#39;cash&#39;),
+(&#39;M004&#39;, &#39;2026-02-05&#39;, 500,  &#39;mobile money&#39;),
+(&#39;M001&#39;, &#39;2026-02-10&#39;, 500,  &#39;cash&#39;),
+(&#39;M005&#39;, &#39;2026-02-20&#39;, 200,  &#39;cash&#39;),
+(&#39;M002&#39;, &#39;2026-03-08&#39;, 500,  &#39;mobile money&#39;),
+(&#39;M006&#39;, &#39;2026-03-15&#39;, 400,  &#39;mobile money&#39;),
+(&#39;M007&#39;, &#39;2026-04-02&#39;, 300,  &#39;cash&#39;),
+(&#39;M001&#39;, &#39;2026-04-11&#39;, 500,  &#39;mobile money&#39;),
+(&#39;M003&#39;, &#39;2026-05-06&#39;, 300,  &#39;cash&#39;),
+(&#39;M004&#39;, &#39;2026-06-18&#39;, 1000, &#39;mobile money&#39;),
+(&#39;M007&#39;, &#39;2026-07-01&#39;, 300,  &#39;mobile money&#39;),
+(&#39;M005&#39;, &#39;2026-08-09&#39;, 200,  &#39;cash&#39;),
+(&#39;M002&#39;, &#39;2026-09-14&#39;, 500,  &#39;cash&#39;);
+</code></pre>
+<p>Check: <code>SELECT COUNT(*), SUM(amount) FROM contributions;</code> → <strong>15, 6500</strong>. <code>SELECT COUNT(*) FROM members;</code> → <strong>8</strong>.</p>
+<hr>
+<h2 id="10-settings-to-check-once">10. Settings to check once</h2>
+<ul>
+<li><strong>Edit → Preferences → Database</strong>: <strong>Foreign keys</strong> must be ticked. (Then close and open the database again.)</li>
+<li><strong>Edit Pragmas</strong> tab: <strong>Foreign Keys</strong> should be ticked.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

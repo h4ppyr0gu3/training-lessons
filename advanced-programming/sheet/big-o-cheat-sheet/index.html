@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big O Cheat Sheet · Speed and Big O</title>
+<meta name="description" content="Big O Cheat Sheet. A help page for Speed and Big O.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../advanced-programming/">Speed and Big O</a></nav><h1>Big O Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><strong>Big O = how the work grows when the data grows.</strong> Not seconds. The <strong>shape</strong>.</p>
+<p><strong>n</strong> = how many: members, sacks, records, payments.</p>
+<p><strong>The main question:</strong> <em>If the data doubles, what happens to the work?</em></p>
+<h2 id="1-the-six-shapes">1. The six shapes</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Big O</th>
+<th>Name</th>
+<th>Farm picture</th>
+<th>Data doubles → work...</th>
+<th>Code pattern</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>O(1)</strong></td>
+<td>constant</td>
+<td><strong>Take the top sack.</strong> Opening the gate takes the same time however many goats are inside</td>
+<td>stays the same</td>
+<td><code>sacks[0]</code>, <code>price_of[&quot;maize&quot;]</code>, <code>x in my_set</code></td>
+</tr>
+<tr>
+<td><strong>O(log n)</strong></td>
+<td>logarithmic</td>
+<td><strong>Halving search.</strong> A sorted line of sacks: look at the middle, throw away half, again</td>
+<td>goes up by <strong>one step</strong></td>
+<td>binary search: <code>middle = (low + high) // 2</code> in a <code>while</code> loop</td>
+</tr>
+<tr>
+<td><strong>O(n)</strong></td>
+<td>linear</td>
+<td><strong>Check every sack once.</strong> Counting goats through the gate</td>
+<td><strong>doubles</strong></td>
+<td>one <code>for</code> loop over the list; <code>x in my_list</code>; <code>my_list.index(x)</code>; <code>max(my_list)</code>; <code>sum(my_list)</code></td>
+</tr>
+<tr>
+<td><strong>O(n log n)</strong></td>
+<td>&quot;n log n&quot;</td>
+<td><strong>Good sorting.</strong> Split the baskets in halves, sort, merge two queues into one</td>
+<td>a bit more than doubles</td>
+<td><code>sorted(my_list)</code>, <code>my_list.sort()</code></td>
+</tr>
+<tr>
+<td><strong>O(n²)</strong></td>
+<td>quadratic</td>
+<td><strong>Compare every member with every other.</strong> Every member shakes every hand at the meeting</td>
+<td><strong>four times</strong></td>
+<td>a loop inside a loop over the same list; <strong>a hidden loop inside a loop</strong></td>
+</tr>
+<tr>
+<td><strong>O(2ⁿ)</strong></td>
+<td>exponential</td>
+<td><strong>Try every combination.</strong> Which goats to take to market: each goat yes/no</td>
+<td>each <strong>one</strong> extra item <strong>doubles</strong> it</td>
+<td>naive recursion that calls itself twice: <code>fib(n - 1) + fib(n - 2)</code></td>
+</tr>
+</tbody></table>
+</div><p>Order, best to worst: <strong>O(1) → O(log n) → O(n) → O(n log n) → O(n²) → O(2ⁿ)</strong></p>
+<p>These are the runners from the <strong>Growth Table</strong> in Basic Maths: O(log n) is the <strong>tortoise</strong>, O(n) is <strong>walking</strong>, O(n²) is <strong>running</strong>, O(2ⁿ) is the <strong>rocket</strong>. O(1) stands still. O(n log n) walks a little faster than walking.</p>
+<h2 id="2-the-growth-race-pretend-1-million-steps-per-second">2. The growth race (pretend: 1 million steps per second)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>O(log n)</th>
+<th>O(n)</th>
+<th>O(n log n)</th>
+<th>O(n²)</th>
+<th>O(2ⁿ)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10</td>
+<td>3</td>
+<td>10</td>
+<td>33</td>
+<td>100</td>
+<td>1,024</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>10</td>
+<td>1,000</td>
+<td>10,000</td>
+<td>1,000,000 = <strong>1 second</strong></td>
+<td>never finishes</td>
+</tr>
+<tr>
+<td>1,000,000</td>
+<td>20</td>
+<td>1 second</td>
+<td>20 seconds</td>
+<td><strong>11½ days</strong></td>
+<td>impossible</td>
+</tr>
+</tbody></table>
+</div><p>With 10 records, every method feels instant. Bad methods show up when the data grows.</p>
+<h2 id="3-hidden-loops-these-words-walk-the-whole-list">3. Hidden loops: these words walk the whole list</h2>
+<p>When <code>my_list</code> is a <strong>list</strong>, each of these is a loop you can&#39;t see:</p>
+<ul>
+<li><code>x in my_list</code> and <code>x not in my_list</code></li>
+<li><code>my_list.index(x)</code></li>
+<li><code>my_list.count(x)</code></li>
+<li><code>max(my_list)</code>, <code>min(my_list)</code>, <code>sum(my_list)</code></li>
+<li><code>sorted(my_list)</code> (even more: O(n log n))</li>
+<li><code>my_list.remove(x)</code></li>
+</ul>
+<p>One of these on its own is fine. <strong>Inside another loop</strong> over big data, it makes O(n²).</p>
+<p><strong>A database query inside a loop</strong> is the same trap: N trips to the database (the <strong>N+1 problem</strong>). Ask for everything in one query (<code>GROUP BY</code>, <code>JOIN</code>).</p>
+<h2 id="4-fixes-that-work">4. Fixes that work</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Slow pattern</th>
+<th>Fix</th>
+<th>New Big O</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>if x in my_list:</code> inside a loop</td>
+<td>Make a set <strong>once</strong> before the loop: <code>my_set = set(my_list)</code>, then <code>if x in my_set:</code></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><code>my_list.index(name)</code> inside a loop to find a matching value</td>
+<td>Build a dictionary <strong>once</strong>: <code>price_of[name]</code></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>Compare every item with every other to find repeats</td>
+<td>One loop with a <code>seen = set()</code></td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><code>max(...)</code> or <code>sorted(...)</code> inside a loop</td>
+<td>Work it out <strong>once</strong>, before or after the loop</td>
+<td>O(n) or O(n log n)</td>
+</tr>
+<tr>
+<td>Searching a sorted list many times</td>
+<td>Binary search (<code>import bisect</code>)</td>
+<td>O(log n) per search</td>
+</tr>
+<tr>
+<td>Your own bubble sort</td>
+<td><code>sorted()</code></td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>A query inside a loop (N+1)</td>
+<td>One query with <code>GROUP BY</code> or <code>JOIN</code></td>
+<td>1 trip</td>
+</tr>
+<tr>
+<td><code>WHERE member_no = ...</code> is slow on a big table</td>
+<td><code>CREATE INDEX idx_name ON table(column);</code></td>
+<td>SEARCH instead of SCAN</td>
+</tr>
+<tr>
+<td>A recursive function works out the same answers again and again</td>
+<td><code>from functools import lru_cache</code> and <code>@lru_cache(maxsize=None)</code> above it, or a plain loop</td>
+<td>O(n) instead of O(2ⁿ)</td>
+</tr>
+</tbody></table>
+</div><p><strong>The price:</strong> sets, dictionaries, indexes and memos use <strong>more memory</strong> (or disk). We trade memory for time.</p>
+<h2 id="5-sets-and-dictionaries-quick-reminder">5. Sets and dictionaries: quick reminder</h2>
+<pre><code class="language-python">seen = set()             # empty set   (NOT {} - that is an empty dictionary)
+seen.add(&quot;0712345678&quot;)   # add
+&quot;0712345678&quot; in seen     # True: one look
+
+price_of = {}                    # empty dictionary
+price_of[&quot;maize&quot;] = 450          # label -&gt; value
+price_of[&quot;maize&quot;]                # 450
+price_of.get(&quot;salt&quot;, 0)          # 0 if &quot;salt&quot; is missing
+&quot;maize&quot; in price_of              # True: looks at the labels
+</code></pre>
+<h2 id="6-measuring">6. Measuring</h2>
+<pre><code class="language-python">import time
+start = time.perf_counter()
+# ... the code you want to time ...
+seconds = time.perf_counter() - start
+print(&quot;Time:&quot;, round(seconds, 3), &quot;seconds&quot;)
+</code></pre>
+<pre><code class="language-python">import timeit
+t = timeit.timeit(&quot;x in data&quot;, setup=&quot;data = set(range(100000)); x = -1&quot;, number=1000)
+print(round(t * 1000, 3), &quot;ms for 1000 runs&quot;)   # ms = thousandths of a second
+</code></pre>
+<ul>
+<li>Time it with <strong>small data first</strong> (5,000), then double (10,000, 20,000). Watch the pattern: ×2 is O(n), ×4 is O(n²).</li>
+<li>Timings wobble. Run 3 times; trust the smallest. Under 0.001 s is mostly noise.</li>
+<li>In SQLite: <code>EXPLAIN QUERY PLAN SELECT ...;</code> shows <code>SCAN</code> (reads every row) or <code>SEARCH ... USING INDEX</code> (jumps straight there).</li>
+</ul>
+<h2 id="7-the-three-rules">7. The three rules</h2>
+<ol>
+<li><strong>Correct.</strong> A fast wrong answer is worthless. Check the fast version gives the <strong>same answer</strong> as the simple one.</li>
+<li><strong>Clear.</strong> Write it so others can read it.</li>
+<li><strong>Fast.</strong> Only if it&#39;s too slow for the real job. <strong>Measure first</strong>, then fix only the slow part.</li>
+</ol>
+<p>&quot;Fast enough&quot; is a real answer: 300 members and 0.01 seconds? Leave it alone.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

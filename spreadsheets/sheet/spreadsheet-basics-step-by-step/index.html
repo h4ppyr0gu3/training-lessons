@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spreadsheets: Step by Step · Spreadsheets</title>
+<meta name="description" content="Spreadsheets: Step by Step. A help page for Spreadsheets.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../spreadsheets/">Spreadsheets</a></nav><h1>Spreadsheets: Step by Step</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt).</em></p>
+<p>See also: <a href="../../../spreadsheets/sheet/formula-cheat-sheet/">Formula cheat sheet</a> · <a href="../../../spreadsheets/sheet/practice-exercises-with-answers/">Practice exercises</a></p>
+<p>The steps are for <strong>LibreOffice Calc</strong> (free, works without internet). Excel and Google Sheets are in the small boxes.</p>
+<hr>
+<h2 id="1-the-parts-of-the-screen">1. The parts of the screen</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Where</th>
+<th>Like</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Column</strong></td>
+<td>goes <strong>down</strong>, has a <strong>letter</strong>: A, B, C…</td>
+<td>a pillar</td>
+</tr>
+<tr>
+<td><strong>Row</strong></td>
+<td>goes <strong>across</strong>, has a <strong>number</strong>: 1, 2, 3…</td>
+<td>a line in the sales book</td>
+</tr>
+<tr>
+<td><strong>Cell</strong></td>
+<td>where a row and a column meet</td>
+<td>one box, one thing</td>
+</tr>
+<tr>
+<td><strong>Cell address</strong></td>
+<td>letter + number: <code>B3</code></td>
+<td>a plot number</td>
+</tr>
+<tr>
+<td><strong>Name Box</strong></td>
+<td>top left, shows the address of the cell you clicked</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Formula bar</strong></td>
+<td>long box at the top, shows what is <strong>really</strong> in the cell</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Sheet tabs</strong></td>
+<td>at the bottom: <code>Sales</code>, <code>Members</code>…</td>
+<td>pages of a file</td>
+</tr>
+</tbody></table>
+</div><p>Open Calc: press <strong>Super / Windows</strong>, type <code>calc</code>, click <strong>LibreOffice Calc</strong>.</p>
+<hr>
+<h2 id="2-addresses">2. Addresses</h2>
+<ul>
+<li><strong>Letter first, then number:</strong> <code>B3</code>, not <code>3B</code>.</li>
+<li><code>B2:B13</code> = from B2 <strong>down to</strong> B13.</li>
+<li><code>A1:G13</code> = the box from A1 to G13 (the whole table).</li>
+<li>Go to a cell: click the <strong>Name Box</strong>, type <code>H20</code>, press <strong>Enter</strong>.</li>
+<li>Back to the start: <strong>Ctrl+Home</strong>.</li>
+</ul>
+<hr>
+<h2 id="3-typing-text-numbers-dates">3. Typing: text, numbers, dates</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>You type</th>
+<th>Calc puts it</th>
+<th>It is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Maize</code></td>
+<td>on the <strong>left</strong></td>
+<td>text</td>
+</tr>
+<tr>
+<td><code>50</code></td>
+<td>on the <strong>right</strong></td>
+<td>number</td>
+</tr>
+<tr>
+<td><code>2026-01-05</code></td>
+<td>on the <strong>right</strong></td>
+<td>date (a number of days inside)</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Move:</strong> <strong>Tab</strong> = right · <strong>Enter</strong> = down · arrows.</li>
+<li><strong>Dates:</strong> always <strong>year-month-day</strong>: <code>2026-01-05</code>.</li>
+<li><strong>Phone numbers and member numbers are TEXT.</strong><ul>
+<li>Quick: type <code>&#39;</code> first: <code>&#39;0700000101</code>.</li>
+<li>Whole column: click the column letter → right-click → <strong>Format Cells... &gt; Numbers &gt; Category: Text</strong> → <strong>OK</strong>. Then type.</li>
+</ul>
+</li>
+<li><strong>Fix a mistake:</strong> click the cell, type again, <strong>Enter</strong>. Or <strong>Ctrl+Z</strong> (undo).</li>
+</ul>
+<hr>
+<h2 id="4-formulas">4. Formulas</h2>
+<ol>
+<li>Click the cell for the answer.</li>
+<li>Type <strong><code>=</code></strong></li>
+<li>Type the sum with <strong>addresses</strong>: <code>=C2*D2</code></li>
+<li>Press <strong>Enter</strong>.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Sign</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+</code></td>
+<td>add</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>take away</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>times</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>divide</td>
+</tr>
+<tr>
+<td><code>( )</code></td>
+<td>do first</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>Cell</strong> shows the answer. <strong>Formula bar</strong> shows the formula.</li>
+<li>Change a number → the answer changes by itself.</li>
+<li>Tip: type <code>=</code>, then <strong>click</strong> the cells instead of typing addresses.</li>
+</ul>
+<hr>
+<h2 id="5-make-it-readable">5. Make it readable</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>To do</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bold</td>
+<td>select → <strong>Ctrl+B</strong></td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>select → paint bucket (Background Color)</td>
+</tr>
+<tr>
+<td>Lines</td>
+<td>select → <strong>Borders</strong> button → All Borders</td>
+</tr>
+<tr>
+<td>Wider column</td>
+<td>double-click the line between two column letters</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>select → right-click → <strong>Format Cells... &gt; Numbers &gt; Number</strong> → tick <strong>Thousands separator</strong></td>
+</tr>
+<tr>
+<td>Rename sheet</td>
+<td>double-click the tab at the bottom → type the name</td>
+</tr>
+<tr>
+<td>New sheet</td>
+<td>right-click a tab → <strong>Insert Sheet...</strong></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Excel:</strong> these are on the <strong>Home</strong> tab. <strong>Google Sheets:</strong> on the toolbar and the <strong>Format</strong> menu.</p>
+</blockquote>
+<hr>
+<h2 id="6-save">6. Save</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>When</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.ods</code></td>
+<td>our normal file (keeps everything)</td>
+<td><strong>Ctrl+S</strong></td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>to share with Excel users</td>
+<td><strong>File &gt; Save As...</strong> → type <strong>Excel 2007-365</strong> → <strong>Use Excel 2007-365!</strong></td>
+</tr>
+<tr>
+<td><code>.csv</code></td>
+<td>to move data to a database (topic 04)</td>
+<td>see section 13</td>
+</tr>
+</tbody></table>
+</div><p>Save often: <strong>Ctrl+S</strong>. Keep files in <strong>Documents/spreadsheets</strong>.</p>
+<hr>
+<h2 id="7-copy-a-formula-the-fill-handle-and">7. Copy a formula: the fill handle and <code>$</code></h2>
+<ol>
+<li>Click the cell with the formula.</li>
+<li>Find the <strong>small square</strong> at the bottom right of the cell.</li>
+<li>Drag it down (or <strong>double-click</strong> it).</li>
+</ol>
+<p><code>=C2*D2</code> copied down becomes <code>=C3*D3</code>, <code>=C4*D4</code>… (relative).</p>
+<p><strong>Pin a cell with <code>$</code>:</strong> <code>=A4*$B$1</code> → every row uses <strong>B1</strong> (the price board).</p>
+<ul>
+<li><code>$B$1</code> pin both · <code>$A2</code> pin column · <code>B$1</code> pin row.</li>
+<li>Calc: <strong>Shift+F4</strong> cycles the <code>$</code>. Excel and Sheets: <strong>F4</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>No mouse grip?</strong> Copy the cell (<strong>Ctrl+C</strong>), select the cells below, paste (<strong>Ctrl+V</strong>).</p>
+</blockquote>
+<hr>
+<h2 id="8-sort">8. Sort</h2>
+<ol>
+<li>Select the <strong>whole table</strong>: <code>A1:G13</code>.</li>
+<li><strong>Data &gt; Sort...</strong></li>
+<li>Sort Key 1: choose the column (for example <strong>Total</strong>), <strong>Ascending</strong> (small → big) or <strong>Descending</strong> (big → small).</li>
+<li><strong>Options</strong> tab: <strong>Range contains column labels</strong> ✓.</li>
+<li><strong>OK</strong>.</li>
+</ol>
+<p>⚠ Never sort one column alone. If Calc asks, click <strong>Extend selection</strong>.</p>
+<blockquote>
+<p><strong>Excel:</strong> Data &gt; Sort, tick <strong>My data has headers</strong>. <strong>Sheets:</strong> Data &gt; Sort range &gt; Advanced.</p>
+</blockquote>
+<hr>
+<h2 id="9-filter-and-freeze">9. Filter and freeze</h2>
+<p><strong>Filter (show only some rows):</strong></p>
+<ol>
+<li>Click <strong>A1</strong> → <strong>Data &gt; AutoFilter</strong>.</li>
+<li>Click the arrow in a heading → untick <strong>All</strong> → tick what you want → <strong>OK</strong>.</li>
+<li>Off: <strong>Data &gt; AutoFilter</strong> again.</li>
+</ol>
+<p>Hidden rows are <strong>not deleted</strong>. <code>SUM</code> still counts them. <code>=SUBTOTAL(9,E2:E13)</code> counts only what you see.</p>
+<p><strong>Freeze the heading row:</strong> <strong>View &gt; Freeze Cells &gt; Freeze First Row</strong>.</p>
+<blockquote>
+<p><strong>Excel:</strong> Data &gt; Filter; View &gt; Freeze Panes &gt; Freeze Top Row. <strong>Sheets:</strong> Data &gt; Create a filter; View &gt; Freeze &gt; 1 row.</p>
+</blockquote>
+<hr>
+<h2 id="10-charts">10. Charts</h2>
+<ol>
+<li>Select a small table with labels and numbers (for example <code>D16:E19</code>: Crop, Total money).</li>
+<li><strong>Insert &gt; Chart...</strong></li>
+<li>Choose the type → <strong>Finish</strong>.</li>
+<li>Click outside the chart when done.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Chart</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Which is bigger? (maize vs beans)</td>
+<td><strong>Column</strong> (bars)</td>
+</tr>
+<tr>
+<td>What share of the whole?</td>
+<td><strong>Pie</strong></td>
+</tr>
+<tr>
+<td>Going up or down over time?</td>
+<td><strong>Line</strong></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="11-pivot-table-summary-by-month-and-crop">11. Pivot table (summary by month and crop)</h2>
+<ol>
+<li>Add a helper column <strong>H</strong> <code>Month</code>: <code>=TEXT(A2,&quot;yyyy-mm&quot;)</code>, fill down.</li>
+<li>Select <code>A1:H13</code> → <strong>Insert &gt; Pivot Table...</strong> → <strong>Current selection</strong> → <strong>OK</strong>.</li>
+<li>Drag <strong>Month</strong> to <strong>Row Fields</strong>, <strong>Crop</strong> to <strong>Column Fields</strong>, <strong>Total</strong> to <strong>Data Fields</strong> (Sum) → <strong>OK</strong>.</li>
+<li>After changing data: right-click the pivot → <strong>Refresh</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Excel:</strong> Insert &gt; PivotTable. <strong>Sheets:</strong> Insert &gt; Pivot table.</p>
+</blockquote>
+<hr>
+<h2 id="12-rules-and-colours">12. Rules and colours</h2>
+<p><strong>Drop-down list:</strong> select the cells → <strong>Data &gt; Validity...</strong> → Allow: <strong>List</strong> → type each item on its own line (<code>Maize</code>, <code>Beans</code>, <code>Tomatoes</code>) → <strong>OK</strong>.</p>
+<p><strong>Number limit:</strong> <strong>Data &gt; Validity...</strong> → Allow: <strong>Whole Numbers</strong> → between <code>1</code> and <code>1000</code> → <strong>Error Alert</strong> tab: tick, write a message → <strong>OK</strong>.</p>
+<p><strong>Colour rule:</strong> select the cells → <strong>Format &gt; Conditional &gt; Condition...</strong> → <code>Cell value is</code> <code>equal to</code> <code>&quot;No&quot;</code> → Apply Style: <strong>Bad</strong> (red) → <strong>OK</strong>.</p>
+<p>⚠ Pasting can go around the rules. A database (topic 04) does not let that happen.</p>
+<blockquote>
+<p><strong>Excel:</strong> Data &gt; Data Validation; Home &gt; Conditional Formatting. <strong>Sheets:</strong> Data &gt; Data validation; Format &gt; Conditional formatting.</p>
+</blockquote>
+<hr>
+<h2 id="13-csv-a-plain-list-for-other-programs">13. CSV: a plain list for other programs</h2>
+<p>A <strong>CSV</strong> file is only text: one line per row, commas between the values. No formulas, no colours, <strong>only one sheet</strong>.</p>
+<pre><code>member_no,full_name,village,phone,joined
+M001,Amina Okello,Riverside,0700000101,2024-01-15
+</code></pre>
+<p><strong>Save as CSV:</strong></p>
+<ol>
+<li>Click the sheet tab you want (only that sheet is saved).</li>
+<li><strong>File &gt; Save As...</strong> → File type <strong>Text CSV (.csv)</strong> → name → <strong>Save</strong> → <strong>Use Text CSV Format!</strong></li>
+<li>Character set <strong>Unicode (UTF-8)</strong>, Field delimiter <code>,</code>, String delimiter <code>&quot;</code> → <strong>OK</strong>.</li>
+<li>Close it. Keep working in your <code>.ods</code> file.</li>
+</ol>
+<p><strong>Open a CSV safely:</strong> in the <strong>Text Import</strong> window, click the <strong>phone</strong> and <strong>member_no</strong> columns and set <strong>Column type: Text</strong>, so the <code>0</code> stays.</p>
+<p><strong>Look inside a CSV:</strong> right-click → <strong>Open With</strong> → <strong>Text Editor</strong> (or Notepad).</p>
+<blockquote>
+<p><strong>Excel:</strong> Save As → <strong>CSV UTF-8 (Comma delimited)</strong>. <strong>Sheets:</strong> File &gt; Download &gt; Comma-separated values.</p>
+</blockquote>
+<hr>
+<h2 id="14-sheet-tabs-and-links">14. Sheet tabs and links</h2>
+<p><strong>One table per tab.</strong> The tabs are at the bottom left: <code>Contents</code>, <code>Sales</code>, <code>Prices</code>, <code>Summary</code>…</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>To do</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Next tab / tab before</td>
+<td><strong>Ctrl+Page Down</strong> / <strong>Ctrl+Page Up</strong> (small laptops: with <strong>Fn</strong>)</td>
+</tr>
+<tr>
+<td>Add a tab</td>
+<td>right-click a tab → <strong>Insert Sheet...</strong> → before or after, name → <strong>OK</strong> (or the <strong>+</strong> button)</td>
+</tr>
+<tr>
+<td>Rename</td>
+<td>double-click the tab → type the name → <strong>OK</strong></td>
+</tr>
+<tr>
+<td>Colour</td>
+<td>right-click the tab → <strong>Tab Color...</strong></td>
+</tr>
+<tr>
+<td>Move</td>
+<td>drag the tab left or right (or right-click → <strong>Move or Copy Sheet...</strong> → <strong>Move</strong>)</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>right-click → <strong>Move or Copy Sheet...</strong> → <strong>Copy</strong> → new name → <strong>OK</strong></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>right-click → <strong>Delete Sheet...</strong> → <strong>Yes</strong>. Undo at once: <strong>Ctrl+Z</strong></td>
+</tr>
+</tbody></table>
+</div><p>Names: short, one word, no spaces: <code>Sales</code>, <code>Prices</code>, <code>Summary</code>.</p>
+<p><strong>A cell on another tab:</strong> <code>=Prices!B2</code> means &quot;tab Prices, cell B2&quot;. Easiest: type <code>=</code>, <strong>click the tab</strong>, click the cell, press <strong>Enter</strong>.</p>
+<ul>
+<li>Calc&#39;s own setting (Calc A1) writes the same cell as <code>$Prices.B2</code>. Same cell, another style.</li>
+<li>Rename a tab: formulas follow. Delete a tab: formulas show <code>#REF!</code>.</li>
+</ul>
+<p><strong>Links:</strong></p>
+<ul>
+<li><strong>Ctrl+K</strong> → <strong>Document</strong> → <strong>Target in Document</strong> → choose the tab → <strong>Apply</strong>, <strong>Close</strong> → Text → <strong>OK</strong>.</li>
+<li><strong>Ctrl+K</strong> → <strong>Internet</strong> → URL <code>https://…</code> → Text → <strong>OK</strong> (a web page).</li>
+<li>Formula: <code>=HYPERLINK(&quot;#Prices.A1&quot;,&quot;Prices&quot;)</code>.</li>
+<li><strong>Follow a link in Calc: hold Ctrl and click.</strong></li>
+<li>A <strong>Contents</strong> tab at the front lists every tab with a link to it.</li>
+</ul>
+<blockquote>
+<p><strong>Excel:</strong> right-click a tab for Rename, Tab Color, Move or Copy, Delete; Ctrl+K → <strong>Place in This Document</strong>; <code>=HYPERLINK(&quot;#Prices!A1&quot;,&quot;Prices&quot;)</code>. <strong>Sheets:</strong> right-click a tab for Rename, Change color, Duplicate, Delete; Ctrl+K → <strong>Sheets and named ranges</strong>.</p>
+</blockquote>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

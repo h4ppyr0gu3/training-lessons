@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules, changes and backups · Databases</title>
+<meta name="description" content="Step 8 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Rules, changes and backups</h1><p class="where">Step 8 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-current="page" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-08.jpg" width="1280" height="720" src="../../v/4-08-changing-data-safely.mp4" aria-label="Changing data safely"></video>
+<figcaption><strong>Changing data safely</strong><span>2:58 · <a href="../../v/4-08-changing-data-safely.mp4" download>Download, 3.4 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/4-09.jpg" width="1280" height="720" src="../../v/4-09-rules-that-protect-data.mp4" aria-label="Rules that protect data"></video>
+<figcaption><strong>Rules that protect data</strong><span>2:43 · <a href="../../v/4-09-rules-that-protect-data.mp4" download>Download, 3.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Make a <strong>backup</strong> of <code>coop.db</code> with the date in its name, and know how to bring it back. </li>
+<li>Name the rules (constraints) and what each stops: <code>PRIMARY KEY</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>REFERENCES</code>, and <code>DEFAULT</code> (fills in a value). </li>
+<li>Read a constraint error and say which rule refused the data. </li>
+<li>Change data with <code>UPDATE ... SET ... WHERE ...</code>, after first running a <code>SELECT</code> with the same <code>WHERE</code>. </li>
+<li>Remove data with <code>DELETE FROM ... WHERE ...</code>, the same careful way. </li>
+<li>Undo a mistake with <strong>Revert Changes</strong> (before saving) or by copying the backup back (after saving). </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Backup (laptops, 10 min)</h3><ol>
+<li><strong>Close DB Browser</strong> first (a database file should not be copied while it is open and being changed).</li>
+<li>Open the file manager: <strong>Windows: ⊞ + E</strong>; <strong>Ubuntu: Files</strong>.</li>
+<li>Go to <strong>Documents → coop</strong>.</li>
+<li>Click <code>coop.db</code> once. Press <strong>Ctrl+C</strong>, then <strong>Ctrl+V</strong>. A copy appears (Windows: <code>coop - Copy.db</code>; Ubuntu: <code>coop (copy).db</code>).</li>
+<li>Right-click the copy → <strong>Rename</strong> (or press <strong>F2</strong>). Name it with today&#39;s date: <code>coop-backup-2026-12-22.db</code> (use the real date, year-month-day). Press <strong>Enter</strong>.</li>
+<li>Even better: copy the backup to a <strong>USB stick</strong> too. &quot;A backup on the same laptop does not help if the laptop is stolen or breaks.&quot;</li>
+</ol>
+<p><strong>Second kind of backup (SQL text file):</strong></p>
+<ol start="7">
+<li>Open <code>coop.db</code> in DB Browser. <strong>File → Export → Database to SQL file...</strong>. Leave the options as they are. Click <strong>OK</strong>. Save as <code>coop-backup-2026-12-22.sql</code> in <strong>Documents/coop</strong>.</li>
+<li>Open that <code>.sql</code> file in a text editor (right-click → Open With → Text Editor / Notepad). It contains the <code>CREATE TABLE</code> and <code>INSERT</code> commands for everything. &quot;With this text you can rebuild the whole database, even in another program.&quot;</li>
+</ol>
+<h3>Activity B: Break every rule (laptops, 15 min)</h3><p>In <strong>Execute SQL</strong> on <code>coop.db</code>. Run each one. Before running, the navigator guesses which rule will refuse it. <strong>Revert Changes</strong> at the end.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>SQL</th>
+<th>Error</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>INSERT INTO members (member_no, full_name) VALUES (&#39;M001&#39;, &#39;Someone Else&#39;);</code></td>
+<td><code>UNIQUE constraint failed: members.member_no</code></td>
+<td>PRIMARY KEY</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>INSERT INTO members (member_no, village) VALUES (&#39;M009&#39;, &#39;Valley&#39;);</code></td>
+<td><code>NOT NULL constraint failed: members.full_name</code></td>
+<td>NOT NULL</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M001&#39;, &#39;2026-10-01&#39;, -50, &#39;cash&#39;);</code></td>
+<td><code>CHECK constraint failed: amount &gt; 0</code></td>
+<td>CHECK</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M001&#39;, &#39;2026-10-01&#39;, 500, &#39;Cash&#39;);</code></td>
+<td><code>CHECK constraint failed: method IN (&#39;cash&#39;, &#39;mobile money&#39;)</code></td>
+<td>CHECK (capital C!)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M099&#39;, &#39;2026-10-01&#39;, 500, &#39;cash&#39;);</code></td>
+<td><code>FOREIGN KEY constraint failed</code></td>
+<td>REFERENCES</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>INSERT INTO contributions (member_no, paid_on, amount, method) VALUES (&#39;M008&#39;, &#39;2026-10-01&#39;, 500, &#39;mobile money&#39;);</code></td>
+<td>no error: &quot;1 row affected&quot;</td>
+<td>All rules happy</td>
+</tr>
+</tbody></table>
+</div><p>Talk about number 4: &quot;<code>Cash</code> with a capital C is refused. The rule only allows exactly <code>cash</code>. In the spreadsheet, <code>Cash</code>, <code>cash</code> and <code>CASH</code> all got in, and COUNTIF counted them wrong. The database stops this at the door.&quot;</p>
+<p>Click <strong>Revert Changes</strong> so row 6 is not saved (we keep M008 as the member who has not paid).</p>
+<h3>Activity C: A table with all the rules (laptops, 10 min)</h3><p>Open your own <code>my-coop.db</code> (from session 2). If you made <code>water_points</code> there, remove it first: <code>DROP TABLE water_points;</code>. Then:</p>
+<pre><code class="language-sql">CREATE TABLE water_points (
+  point_id     INTEGER PRIMARY KEY,
+  name         TEXT NOT NULL UNIQUE,
+  village      TEXT NOT NULL,
+  working      INTEGER NOT NULL DEFAULT 1 CHECK (working IN (0, 1)),
+  last_checked TEXT
+);
+
+INSERT INTO water_points (name, village) VALUES (&#39;Riverside borehole&#39;, &#39;Riverside&#39;);
+INSERT INTO water_points (name, village, working, last_checked)
+VALUES (&#39;Hillside tap&#39;, &#39;Hillside&#39;, 0, &#39;2026-11-20&#39;);
+</code></pre>
+<p>Look in Browse Data: the borehole got <code>working = 1</code> by itself (DEFAULT). Now try, one at a time:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>SQL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>INSERT INTO water_points (name, village, working) VALUES (&#39;Valley well&#39;, &#39;Valley&#39;, 2);</code></td>
+<td><code>CHECK constraint failed: working IN (0, 1)</code></td>
+</tr>
+<tr>
+<td><code>INSERT INTO water_points (name, village) VALUES (&#39;Riverside borehole&#39;, &#39;Riverside&#39;);</code></td>
+<td><code>UNIQUE constraint failed: water_points.name</code></td>
+</tr>
+<tr>
+<td><code>INSERT INTO water_points (name) VALUES (&#39;School tap&#39;);</code></td>
+<td><code>NOT NULL constraint failed: water_points.village</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Write Changes</strong> (Ctrl+S).</p>
+<h3>Activity D: UPDATE and DELETE safely (laptops, 25 min)</h3><p>Work in <code>coop.db</code>. You made a backup in activity A.</p>
+<p><strong>1. Grace has a new phone number: 0700000199.</strong></p>
+<p>Step 1, SELECT first:</p>
+<pre><code class="language-sql">SELECT * FROM members WHERE member_no = &#39;M003&#39;;
+</code></pre>
+<p>Exactly 1 row: Grace Mwangi. Good. Step 2, UPDATE with the <strong>same</strong> WHERE:</p>
+<pre><code class="language-sql">UPDATE members SET phone = &#39;0700000199&#39; WHERE member_no = &#39;M003&#39;;
+</code></pre>
+<p>Message: &quot;1 row affected&quot;. Check with the SELECT again. ⟳</p>
+<p><strong>2. Payment 13 was typed as 300 but was really 350.</strong></p>
+<pre><code class="language-sql">SELECT * FROM contributions WHERE contribution_id = 13;
+UPDATE contributions SET amount = 350 WHERE contribution_id = 13;
+</code></pre>
+<p>(Run the SELECT first, look, then the UPDATE.) ⟳</p>
+<p><strong>3. A payment was typed twice by mistake.</strong> Pretend payment 15 was a mistake:</p>
+<pre><code class="language-sql">SELECT * FROM contributions WHERE contribution_id = 15;
+DELETE FROM contributions WHERE contribution_id = 15;
+SELECT COUNT(*) FROM contributions;
+</code></pre>
+<p>Count is now 14. ⟳</p>
+<p><strong>4. The disaster, on purpose (trainer watches).</strong> Run an UPDATE with <strong>no WHERE</strong>:</p>
+<pre><code class="language-sql">UPDATE members SET village = &#39;Valley&#39;;
+</code></pre>
+<p>Message: <strong>&quot;8 rows affected&quot;</strong>. Browse Data: everyone is in Valley! Now click <strong>Revert Changes</strong> (toolbar). Browse Data again: villages are back. Say: &quot;Revert saved us because we had not pressed Write Changes. If we had, only the backup could save us.&quot;</p>
+<p><strong>5. Undo everything from this activity:</strong> click <strong>Revert Changes</strong> now, so <code>coop.db</code> stays as the class data. (Or, if someone already pressed Write Changes: close DB Browser, delete <code>coop.db</code>, copy <code>coop-backup-2026-12-22.db</code>, rename the copy to <code>coop.db</code>.)</p>
+<h3>Talk: backups for a real cooperative (10 min)</h3><blockquote>
+<p>&quot;How often do you photocopy the register? After every meeting? Every month? A database is the same. Agree a rule, for example:</p>
+<ul>
+<li>Every day it is used: copy <code>coop.db</code> with the date in the name.</li>
+<li>Every week: copy to a USB stick kept in a <strong>different building</strong>.</li>
+<li>Keep several old copies, not only the newest. If a mistake happened last Tuesday, you need the copy from before Tuesday.</li>
+<li>Once a month: <strong>test</strong> a backup. Open the copy in DB Browser and check the members are there. A backup you have never opened might be broken.&quot;</li>
+</ul>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (then start activity A at once):</strong></p>
+<blockquote>
+<p>&quot;Today we change and delete data. That is the most dangerous thing you can do in a database. So before we do anything: a <strong>backup</strong>. A backup is a copy kept somewhere safe. Like photocopying the register book before the new secretary starts. If something goes wrong, we still have the old copy.&quot;</p>
+</blockquote>
+<p><strong>The rules (after activity A):</strong></p>
+<blockquote>
+<p>&quot;In the spreadsheet topic you saw: <code>John</code>, <code>JOHN</code>, <code>john</code>; a phone with no 0; a payment of minus 50; <code>Cash</code>, <code>cash</code>, <code>CASH</code>. The spreadsheet let it all in. You could add <strong>data validation</strong> in the spreadsheet, but anyone could copy-paste around it, or delete it. In the database, the rules are part of the table. <strong>Nobody</strong> can get round them, not even the boss, not even a program.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Stops...</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PRIMARY KEY</code></td>
+<td>two rows with the same key</td>
+<td>two members called M001</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>an empty value</td>
+<td>a member with no name</td>
+</tr>
+<tr>
+<td><code>UNIQUE</code></td>
+<td>the same value twice in that column</td>
+<td>two water points with the same name</td>
+</tr>
+<tr>
+<td><code>CHECK (...)</code></td>
+<td>values that break a condition</td>
+<td><code>amount &gt; 0</code>, <code>method IN (&#39;cash&#39;, &#39;mobile money&#39;)</code>, <code>working IN (0, 1)</code></td>
+</tr>
+<tr>
+<td><code>REFERENCES</code> (foreign key)</td>
+<td>a link to something that does not exist</td>
+<td>a payment for member M099</td>
+</tr>
+<tr>
+<td><code>DEFAULT</code></td>
+<td>(not a stop) fills in a value if none is given</td>
+<td><code>working</code> is 1 unless you say otherwise</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;The best time to write the rules is <strong>when you create the table</strong>. SQLite cannot easily add a CHECK rule to a table later. So: think about the rules first, like printing the headings and instructions in the register book before the first page is used.&quot;</p>
+</blockquote>
+<p><strong>UPDATE and DELETE:</strong></p>
+<blockquote>
+<p>&quot;UPDATE changes values in rows. DELETE removes rows. Both have the same danger: if you forget <code>WHERE</code>, they work on <strong>every</strong> row. &#39;Change the phone number&#39; with no WHERE changes <strong>all 8</strong> members&#39; phones to the same number. So we have <strong>three habits</strong>:</p>
+<ol>
+<li><strong>Backup first.</strong></li>
+<li><strong>SELECT first.</strong> Run a SELECT with the same WHERE and look: are these exactly the rows I want to change?</li>
+<li><strong>Then UPDATE or DELETE</strong>, copying the same WHERE. Check the message: &#39;1 row affected&#39;. If it says 8, Revert!&quot;</li>
+</ol>
+</blockquote>
+<blockquote>
+<p>&quot;In DB Browser, nothing is written to the file until you press <strong>Write Changes</strong>. Before that, <strong>Revert Changes</strong> takes everything back. After Write Changes, only the backup can save you.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What are the 3 habits before UPDATE or DELETE?&quot;</summary><div class="answer">Backup first; SELECT with the same WHERE first; then UPDATE/DELETE with that WHERE and check the row count.</div></details></li><li><details class="qa"><summary>&quot;What happens with <code>DELETE FROM contributions;</code> (no WHERE)?&quot;</summary><div class="answer">Every payment is deleted.</div></details></li><li><details class="qa"><summary>&quot;You ran a wrong UPDATE but did not press Write Changes. What do you do?&quot;</summary><div class="answer">Click Revert Changes.</div></details></li><li><details class="qa"><summary>&quot;You pressed Write Changes after a wrong DELETE. Now what?&quot;</summary><div class="answer">Close DB Browser and copy the backup back in place of coop.db.</div></details></li><li><details class="qa"><summary>&quot;Which rule stops <code>&#39;Cash&#39;</code> with a capital C?&quot;</summary><div class="answer"><code>CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))</code></div></details></li><li><details class="qa"><summary>&quot;Which rule stops a payment for M099?&quot;</summary><div class="answer">The foreign key (<code>REFERENCES members(member_no)</code>).</div></details></li><li><details class="qa"><summary>&quot;Write: change Joseph Tembo&#39;s (M006) village to Hillside.&quot;</summary><div class="answer"><code>UPDATE members SET village = &#39;Hillside&#39; WHERE member_no = &#39;M006&#39;;</code> (after <code>SELECT * FROM members WHERE member_no = &#39;M006&#39;;</code>)</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 5</strong> (rules, UPDATE, DELETE).</li>
+<li>Write a backup plan for one real book or file you care about (cooperative register, school marks, church accounts): what is copied, how often, where it is kept, who checks it.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <code>coop.db</code></li>
+<li>A real exercise book and a photocopy (or a hand copy) of one page, for the backup talk</li>
+<li>Rule cards for the clerk game (see paper fallback)</li>
+<li>Handouts: SQL cheat sheet sections 7-8; DB Browser step by step sections 6-7</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Activity A (hands on at once): make a backup of coop.db</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk: the rules the spreadsheet did not have</td>
+</tr>
+<tr>
+<td>20-35 min</td>
+<td>Activity B: break every rule, read every error</td>
+</tr>
+<tr>
+<td>35-45 min</td>
+<td>Activity C: a new table with all the rules</td>
+</tr>
+<tr>
+<td>45-70 min</td>
+<td>Activity D: UPDATE and DELETE safely (and one disaster on purpose)</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Talk: backups for a real cooperative</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Clerk game:</strong> one learner is the clerk with 5 rule cards: &quot;Member number never repeats&quot;, &quot;Name must be written&quot;, &quot;Amount more than 0&quot;, &quot;Method: <code>cash</code> or <code>mobile money</code> exactly&quot;, &quot;Member must exist&quot;. Other learners bring slips (bad and good). The clerk refuses and must say which rule.</li>
+<li><strong>UPDATE without WHERE:</strong> a learner reads &quot;Change village to Valley&quot; with no WHERE; the &quot;database&quot; must cross out <strong>every</strong> village on every member card (use pencil on photocopies). Then: &quot;How do we get them back?&quot; (The backup photocopy.)</li>
+<li><strong>Backup:</strong> photocopy or hand-copy a register page, write the date on top, and keep it in a different place.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Make <strong>&quot;Backup, SELECT, then change&quot;</strong> a chant. Write it on the wall.</li>
+<li>Use the <code>WHERE</code> on the <strong>primary key</strong> (<code>member_no = &#39;M003&#39;</code>, <code>contribution_id = 13</code>) when you change one row. A name is not safe: there might be two John Bandas.</li>
+<li>SQLite&#39;s <code>DELETE</code> and <code>UPDATE</code> have no &quot;Are you sure?&quot; question. DB Browser&#39;s Revert is the only safety net before saving. Real systems use transactions (<code>BEGIN; ... COMMIT;</code> or <code>ROLLBACK;</code>). DB Browser does this for you in the background; mention the words only to strong learners.</li>
+<li>Do not copy <code>coop.db</code> while a Python program or DB Browser is writing to it. Close them first. (For a busy database, SQLite has a proper <code>.backup</code> command and <code>VACUUM INTO &#39;file&#39;</code>; PostgreSQL has <code>pg_dump</code>. Mention for strong learners only.)</li>
+<li>SQLite&#39;s <code>ALTER TABLE</code> can add a new column (<code>ALTER TABLE members ADD COLUMN email TEXT;</code>) and rename things, but cannot add a CHECK rule to an existing column. That is why we plan rules first.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.8" href="../../databases/step-9/"><span>I can do this. Next: <b>From spreadsheet to database</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-7/">Back to Joining tables</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

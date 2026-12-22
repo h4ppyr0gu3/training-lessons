@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" style="--topic:#9A3412;--soft:#F7DFD2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database indexes · Speed and Big O</title>
+<meta name="description" content="Step 7 of Speed and Big O. Why some programs crawl when the data grows, and how to fix them.">
+<meta name="theme-color" content="#9A3412">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../advanced-programming/">Speed and Big O</a></nav><h1>Database indexes</h1><p class="where">Step 7 of 9</p><ol class="squares"><li><a href="../../advanced-programming/step-1/" data-step="11.1" aria-label="Step 1: Counting steps" title="Counting steps"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-2/" data-step="11.2" aria-label="Step 2: Big O in plain words" title="Big O in plain words"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-3/" data-step="11.3" aria-label="Step 3: Loops inside loops" title="Loops inside loops"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-4/" data-step="11.4" aria-label="Step 4: Binary search" title="Binary search"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-5/" data-step="11.5" aria-label="Step 5: Sorting race" title="Sorting race"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-6/" data-step="11.6" aria-label="Step 6: Dictionaries and sets" title="Dictionaries and sets"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-7/" data-step="11.7" aria-current="page" aria-label="Step 7: Database indexes" title="Database indexes"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-8/" data-step="11.8" aria-label="Step 8: The exponential trap" title="The exponential trap"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../advanced-programming/step-9/" data-step="11.9" aria-label="Step 9: Measure first: final project" title="Measure first: final project"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/11-09.jpg" width="1280" height="720" src="../../v/11-09-database-indexes.mp4" aria-label="Database indexes"></video>
+<figcaption><strong>Database indexes</strong><span>2:59 · <a href="../../v/11-09-database-indexes.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain a <strong>database index</strong> like the index at the back of a book: jump straight to the right page instead of reading every page (AV8).</li>
+<li>Add an index in SQLite with <code>CREATE INDEX</code>, and see the change with <code>EXPLAIN QUERY PLAN</code>: <code>SCAN</code> before, <code>SEARCH ... USING INDEX</code> after (AV8).</li>
+<li>Time a query before and after the index (AV8, AV7).</li>
+<li>Spot a <strong>query inside a loop</strong> (N+1) and replace it with one <code>GROUP BY</code> query (AV3).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity A: <code>index_demo.py</code> (25 min)</h3><ol>
+<li>Open <code>speed-lab/index_demo.py</code>. Navigator reads it aloud. It:<ul>
+<li>makes a <code>contributions</code> table, the same shape as in the Databases topic,</li>
+<li>fills it with <strong>500,000</strong> made-up payments from 50,000 members (seed fixed, so every laptop is the same),</li>
+<li>asks &quot;total paid by this member?&quot; for 100 members, <strong>before</strong> and <strong>after</strong> an index on <code>member_no</code>.</li>
+</ul>
+</li>
+</ol>
+<pre><code class="language-python"># index_demo.py
+# A big contributions table: how fast is one member&#39;s total,
+# before and after we add an index?
+import random
+import sqlite3
+import time
+
+random.seed(11)
+
+db = sqlite3.connect(&quot;coop_big.db&quot;)
+db.execute(&quot;DROP TABLE IF EXISTS contributions&quot;)
+db.execute(&quot;&quot;&quot;
+CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL,
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+)&quot;&quot;&quot;)
+
+rows = []
+for i in range(500_000):
+    rows.append((
+        &quot;M&quot; + str(random.randint(1, 50_000)).zfill(5),
+        &quot;2026-&quot; + str(random.randint(1, 12)).zfill(2) + &quot;-&quot;
+                + str(random.randint(1, 28)).zfill(2),
+        random.choice([100, 200, 300, 500, 1000]),
+        random.choice([&quot;cash&quot;, &quot;mobile money&quot;]),
+    ))
+db.executemany(&quot;INSERT INTO contributions (member_no, paid_on, amount, method)&quot;
+               &quot; VALUES (?, ?, ?, ?)&quot;, rows)
+db.commit()
+print(&quot;Rows in contributions:&quot;, len(rows))
+
+QUERY = &quot;SELECT SUM(amount) FROM contributions WHERE member_no = ?&quot;
+ASK_FOR = [&quot;M&quot; + str(random.randint(1, 50_000)).zfill(5) for _ in range(100)]
+
+def show_plan():
+    for line in db.execute(&quot;EXPLAIN QUERY PLAN &quot; + QUERY, (&quot;M00001&quot;,)):
+        print(&quot;   plan:&quot;, line[-1])
+
+def time_100_lookups():
+    start = time.perf_counter()
+    for member in ASK_FOR:
+        db.execute(QUERY, (member,)).fetchone()
+    return time.perf_counter() - start
+
+print(&quot;BEFORE the index&quot;)
+show_plan()
+before = time_100_lookups()
+print(&quot;   100 member totals took&quot;, round(before, 3), &quot;s&quot;)
+
+db.execute(&quot;CREATE INDEX idx_contrib_member ON contributions(member_no)&quot;)
+
+print(&quot;AFTER the index&quot;)
+show_plan()
+after = time_100_lookups()
+print(&quot;   100 member totals took&quot;, round(after, 4), &quot;s&quot;)
+db.close()
+</code></pre>
+<ol start="2">
+<li>New things: <code>db.executemany(...)</code> inserts many rows in one go. The <code>?</code> marks are filled in with values from the tuple; that is the safe way to put values into SQL from Python. <code>EXPLAIN QUERY PLAN</code> asks SQLite: &quot;<strong>How</strong> would you answer this question?&quot; without answering it. ⟳</li>
+<li>Run. Output on our test laptop:</li>
+</ol>
+<pre><code>Rows in contributions: 500000
+BEFORE the index
+   plan: SCAN contributions
+   100 member totals took 2.41 s
+AFTER the index
+   plan: SEARCH contributions USING INDEX idx_contrib_member (member_no=?)
+   100 member totals took 0.0025 s
+</code></pre>
+<p>(Another run gave 2.05 s and 0.0028 s. Timings wobble; the story does not.)</p>
+<ol start="4">
+<li>Read it together:<ul>
+<li><code>SCAN contributions</code>: read every one of the 500,000 rows, for <strong>every</strong> question. Like reading the book from page 1, 100 times.</li>
+<li><code>SEARCH ... USING INDEX</code>: jump straight to that member&#39;s rows.</li>
+<li><strong>Hundreds of times faster</strong> on our test laptop, and the query text did not change.</li>
+</ul>
+</li>
+<li>⟳ Ask: &quot;What did the index cost?&quot; On our test laptop the database file grew from about 19 MB to about 26.6 MB: the index is about 7.5 MB of &#39;extra pages&#39;.</li>
+</ol>
+<h3>Hands-on activity B: see it in DB Browser (20 min)</h3><ol>
+<li>Open <strong>DB Browser for SQLite</strong> → <strong>Open Database</strong> → <code>speed-lab/coop_big.db</code>.</li>
+<li>Click <strong>Execute SQL</strong>. The index from activity A is already there. Remove it so we can see &quot;before&quot;:</li>
+</ol>
+<pre><code class="language-sql">DROP INDEX idx_contrib_member;
+</code></pre>
+<p>Run (Ctrl+Return). Then:</p>
+<pre><code class="language-sql">EXPLAIN QUERY PLAN
+SELECT SUM(amount) FROM contributions WHERE member_no = &#39;M00001&#39;;
+</code></pre>
+<p>The result shows <code>SCAN contributions</code>. ⟳</p>
+<ol start="3">
+<li>Run the real query (without <code>EXPLAIN QUERY PLAN</code>):</li>
+</ol>
+<pre><code class="language-sql">SELECT SUM(amount), COUNT(*) FROM contributions WHERE member_no = &#39;M00001&#39;;
+</code></pre>
+<p>Answer (same on every laptop): <code>6100</code> and <code>14</code>. Look at the message box under the results: DB Browser shows how many <strong>ms</strong> it took. Write it down.</p>
+<ol start="4">
+<li>Add the index:</li>
+</ol>
+<pre><code class="language-sql">CREATE INDEX idx_contrib_member ON contributions(member_no);
+</code></pre>
+<p>Click <strong>Write Changes</strong> (Ctrl+S) to save it. ⟳</p>
+<ol start="5">
+<li>Run the <code>EXPLAIN QUERY PLAN</code> line again: now <code>SEARCH contributions USING INDEX idx_contrib_member (member_no=?)</code>. Run the real query again: same answer, 6100 and 14, and the ms number is much smaller.</li>
+<li>⟳ <strong>Does the index help every question?</strong> Try:</li>
+</ol>
+<pre><code class="language-sql">EXPLAIN QUERY PLAN
+SELECT COUNT(*) FROM contributions WHERE amount = 500;
+</code></pre>
+<p>Still <code>SCAN contributions</code>. &quot;The index is sorted by member number, not by amount. A book index of <strong>topics</strong> does not help you find every page with a <strong>picture</strong>. An index helps only the column it was built on.&quot;</p>
+<h3>Hands-on activity C: the N+1 trap (15 min)</h3><p>Remember the clerk walking to the records office once per member (session 3).</p>
+<pre><code class="language-python"># n_plus_one.py
+# Total paid by every member: one query per member (N+1) vs one GROUP BY query.
+# Run index_demo.py first: it makes coop_big.db and adds the index.
+import sqlite3
+import time
+
+db = sqlite3.connect(&quot;coop_big.db&quot;)
+
+# The &quot;N+1&quot; way: 1 query to get the members, then 1 more query PER member.
+start = time.perf_counter()
+members = [row[0] for row in
+           db.execute(&quot;SELECT DISTINCT member_no FROM contributions&quot;)]
+totals_slow = {}
+for member in members:                          # a query inside a loop!
+    row = db.execute(&quot;SELECT SUM(amount) FROM contributions WHERE member_no = ?&quot;,
+                     (member,)).fetchone()
+    totals_slow[member] = row[0]
+slow = time.perf_counter() - start
+print(&quot;N+1 way:&quot;, len(members) + 1, &quot;queries,&quot;, round(slow, 3), &quot;s&quot;)
+
+# The one-trip way: ask the database to do all the totals at once.
+start = time.perf_counter()
+totals_fast = {}
+for member, total in db.execute(
+        &quot;SELECT member_no, SUM(amount) FROM contributions GROUP BY member_no&quot;):
+    totals_fast[member] = total
+fast = time.perf_counter() - start
+print(&quot;GROUP BY way: 1 query,&quot;, round(fast, 3), &quot;s&quot;)
+
+assert totals_slow == totals_fast               # same answers
+
+# SQLite lives inside our program, so each trip is short. A big database
+# (like PostgreSQL) is often on another computer: every trip then crosses
+# the network. If each trip costs just 2 ms (0.002 s) more:
+print(&quot;Over a network, N+1 would add about&quot;,
+      round((len(members) + 1) * 0.002), &quot;s; GROUP BY adds 0.002 s&quot;)
+db.close()
+</code></pre>
+<p>Output on our test laptop:</p>
+<pre><code>N+1 way: 49998 queries, 1.337 s
+GROUP BY way: 1 query, 0.7 s
+Over a network, N+1 would add about 100 s; GROUP BY adds 0.002 s
+</code></pre>
+<p>Read it together, honestly:</p>
+<ul>
+<li>&quot;Here, with SQLite and the index, the N+1 way is only about twice as slow. SQLite lives <strong>inside</strong> our program, so each &#39;walk&#39; is very short.&quot;</li>
+<li>&quot;But a big co-op union will use a database server like PostgreSQL on <strong>another computer</strong>. Then every query travels over the network. Even 2 ms per trip × 50,000 trips = 100 seconds of waiting. One <code>GROUP BY</code> query makes one trip.&quot;</li>
+<li>&quot;And without the index, each of those 50,000 queries would be a full SCAN. 100 queries took about 2 seconds; 50,000 queries is 500 times more: about 1,000 seconds, <strong>about 17 minutes</strong>.&quot;</li>
+<li>The rule: <strong>don&#39;t put a query inside a loop. Ask the database for everything in one query.</strong></li>
+</ul>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The book (hold it up):</strong></p>
+<blockquote>
+<p>&quot;I want the page about <strong>maize stalk borer</strong> in this farming book. Way 1: start at page 1 and read every page until I find it. A 400-page book: up to 400 pages. That is a <strong>scan</strong>: O(n).</p>
+<p>Way 2: turn to the <strong>index</strong> at the back. It is sorted A to Z. I find &#39;Maize stalk borer ... page 212&#39; in a few looks, because the index is sorted, like our binary search. Then I jump straight to page 212. That is a <strong>search using the index</strong>: about O(log n).</p>
+<p>A database <strong>index</strong> is exactly this. It is an extra, sorted list of one column, with a pointer to each row. <code>CREATE INDEX</code> makes it. After that, the database uses it by itself. We don&#39;t change our query at all.&quot;</p>
+</blockquote>
+<p><strong>The price:</strong></p>
+<blockquote>
+<p>&quot;The index is extra pages at the back of the book. It takes space. And every time we add a new row, the database must also update the index, a little extra work. So we index the columns we <strong>search by often</strong>, like <code>member_no</code>, not every column.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is a database index like?</summary><div class="answer">The index at the back of a book: sorted, points straight to the right page/row.</div></details></li><li><details class="qa"><summary><code>EXPLAIN QUERY PLAN</code> says <code>SCAN contributions</code>. What does it mean?</summary><div class="answer">SQLite will read every row.</div></details></li><li><details class="qa"><summary>What does it say after <code>CREATE INDEX ... ON contributions(member_no)</code> for a <code>WHERE member_no = ...</code> query?</summary><div class="answer"><code>SEARCH contributions USING INDEX idx_contrib_member (member_no=?)</code></div></details></li><li><details class="qa"><summary>Did we change the SELECT query to use the index?</summary><div class="answer">No. The database chooses to use it by itself.</div></details></li><li><details class="qa"><summary>Why not put an index on every column?</summary><div class="answer">Each index takes space, and slows down every INSERT and UPDATE a little.</div></details></li><li><details class="qa"><summary>Code: <code>for m in members:</code> / <code>    db.execute(&quot;SELECT SUM(amount) ... WHERE member_no = ?&quot;, (m,))</code>. What is the problem and the fix?</summary><div class="answer">N+1: one query per member. Fix: one query with <code>GROUP BY member_no</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><p>&quot;Find the Slow Part&quot; sheet, question 8.</p>
+<p>Extra: in DB Browser, on the small <code>coop.db</code> from the Databases topic, run <code>EXPLAIN QUERY PLAN SELECT * FROM members WHERE member_no = &#39;M003&#39;;</code>. It already says <code>SEARCH members USING INDEX sqlite_autoindex_members_1 (member_no=?)</code>. Why? (Answer: <code>member_no</code> is the PRIMARY KEY. SQLite builds an index for the primary key automatically, which is how it checks no two members share a number.)</p>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>A thick book with an index at the back (a farming guide, a dictionary, a hymn book with a first-line index). Or an exercise book where you have written an index.</li>
+<li>Laptops with <strong>DB Browser for SQLite</strong>, <code>index_demo.py</code> and <code>n_plus_one.py</code>.</li>
+<li>Trainer: run <code>index_demo.py</code> once on every laptop <strong>before</strong> class (it builds <code>coop_big.db</code>, about 26 MB; takes 2-10 seconds).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-15 min</td>
+<td>The book and its index (video 11.9)</td>
+</tr>
+<tr>
+<td>15-40 min</td>
+<td><code>index_demo.py</code>: before and after</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>The same in DB Browser with <code>EXPLAIN QUERY PLAN</code></td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>N+1: <code>n_plus_one.py</code></td>
+</tr>
+<tr>
+<td>75-85 min</td>
+<td>Check for understanding, practice sheet question 8</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li>The book race: two learners find the same topic, one by reading pages, one with the index. Count pages turned.</li>
+<li>Make a &quot;card index&quot;: 30 member slips in a random pile (the table). Write a sorted index slip: &quot;M003 → slip 17, M004 → slip 2, ...&quot;. Race finding 5 members with and without the index.</li>
+<li>N+1: the clerk walking to the office, 10 walks vs 1.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>On a tiny table (8 members), an index makes no visible difference. That&#39;s fine and true: &quot;With 8 pages, nobody needs an index.&quot; Use <code>coop_big.db</code> for the demo.</li>
+<li>If DB Browser shows &quot;database is locked&quot;, close Thonny&#39;s run of the script first (or close and reopen DB Browser).</li>
+<li><code>DROP INDEX</code> only removes the index, never the data. Still, remind learners of the Databases topic habit: work on a copy for experiments.</li>
+<li>In PostgreSQL the command is the same (<code>CREATE INDEX</code>) and the plan is seen with <code>EXPLAIN</code>. The output words are different (e.g. <code>Seq Scan</code>, <code>Index Scan</code>), but the idea is the same.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="11.7" href="../../advanced-programming/step-8/"><span>I can do this. Next: <b>The exponential trap</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../advanced-programming/step-6/">Back to Dictionaries and sets</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

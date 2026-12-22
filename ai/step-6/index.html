@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaf health project · AI and Algorithms</title>
+<meta name="description" content="Step 6 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>Leaf health project</h1><p class="where">Step 6 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-current="page" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Plan a small AI project: what question, what classes, what photos.</li>
+<li>Move photos from a phone to a laptop and <strong>upload</strong> them into Teachable Machine.</li>
+<li>Train a 2-class leaf model (Healthy / Sick) and test it on <strong>new</strong> leaves.</li>
+<li>Keep a simple score: how many right out of how many tested.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (40 min)</h3><h3 id="part-a-get-the-photos-onto-the-laptop-15-min">Part A: Get the photos onto the laptop (15 min)</h3>
+<ol>
+<li>On the laptop, make a folder on the Desktop with your group name, e.g. <code>group-2-beans</code>.</li>
+<li>Inside it, make three folders: <code>healthy</code>, <code>sick</code>, <code>test</code>.</li>
+<li>Connect a phone with the USB cable. On the phone, choose <strong>File transfer</strong> when it asks. (Or use Bluetooth, or a USB stick.)</li>
+<li>Open the phone in the laptop&#39;s file manager → <code>DCIM</code> → <code>Camera</code>. Copy the photos into the right folder.</li>
+<li><strong>Put 2 healthy and 2 sick photos in the <code>test</code> folder.</strong> Do not use these for training.</li>
+</ol>
+<blockquote>
+<p>No photos? Use the trainer&#39;s backup folder. Copy it to the Desktop.</p>
+</blockquote>
+<h3 id="part-b-upload-and-train-10-min">Part B: Upload and train (10 min)</h3>
+<ol>
+<li>In Teachable Machine, rename the classes: <strong>Healthy</strong> and <strong>Sick</strong>.</li>
+<li>Under <strong>Healthy</strong>, click <strong>Upload</strong> → <strong>Choose images from your files, or drag &amp; drop here</strong> → go to your <code>healthy</code> folder → select all (<strong>Ctrl + A</strong>) → <strong>Open</strong>. (Or drag the photos from the folder window onto that box.)</li>
+<li>Do the same for <strong>Sick</strong> with the <code>sick</code> folder.</li>
+<li>Checker writes the number of photos in each class. If one class has many more, add photos to the smaller one.</li>
+<li>Click <strong>Train Model</strong>. Wait. Do not close the tab.</li>
+</ol>
+<h3 id="part-c-test-15-min">Part C: Test (15 min)</h3>
+<ol>
+<li>In <strong>Preview</strong>, check that <strong>Input</strong> is <strong>ON</strong>, then change the drop-down from <strong>Webcam</strong> to <strong>File</strong>. Drag in each photo from the <code>test</code> folder, one at a time (or click to choose it).</li>
+<li>Checker fills in the table: guess, confidence, right or wrong.</li>
+<li>Switch back to <strong>Webcam</strong>. Hold real leaves from the bags (ones that were not photographed) in front of the camera.</li>
+<li>Count the score: <strong>___ right out of ___ tested</strong>.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Test leaf</th>
+<th>Really is</th>
+<th>Model says</th>
+<th>%</th>
+<th>✓ / ✗</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>test photo 1</td>
+<td>Healthy</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>test photo 2</td>
+<td>Healthy</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>test photo 3</td>
+<td>Sick</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>test photo 4</td>
+<td>Sick</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>real leaf 1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>real leaf 2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><h3>Presentations (15 min)</h3><p>Each group&#39;s Speaker answers in 2 minutes:</p>
+<ol>
+<li>What crop and what classes?</li>
+<li>How many photos in each class?</li>
+<li>Score: right out of tested.</li>
+<li>One leaf it got wrong, and <strong>why you think</strong> it went wrong.</li>
+</ol>
+<p>Trainer collects the &quot;why&quot; answers on the flip chart. Typical answers: &quot;photo too dark&quot;, &quot;different background&quot;, &quot;the leaf was dirty&quot;, &quot;only a little spot&quot;, &quot;it was a different plant&quot;. Say: &quot;<strong>Next session is all about these problems.</strong>&quot;</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (say):</strong></p>
+<blockquote>
+<p>&quot;A farmer walks the field and sees a spot on a leaf. Is it a disease? Which one? An extension officer knows, but she is not always near. People have built phone apps that look at a leaf photo and guess the disease. Today we build a small one ourselves. Ours will only answer one question: <strong>healthy or sick?</strong> It will not tell you the medicine. That is a job for a person who knows.&quot;</p>
+</blockquote>
+<p><strong>Planning (say):</strong></p>
+<blockquote>
+<p>&quot;Every AI project starts with three questions. Write them on your project sheet.&quot;</p>
+</blockquote>
+<h3 id="project-sheet">Project sheet</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Our answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. What do we want the computer to guess?</td>
+<td>e.g. &quot;Is this bean leaf healthy or sick?&quot;</td>
+</tr>
+<tr>
+<td>2. What are our classes (baskets)?</td>
+<td>e.g. Healthy, Sick</td>
+</tr>
+<tr>
+<td>3. Where do the examples come from?</td>
+<td>e.g. Our phones, 10+ photos per person</td>
+</tr>
+<tr>
+<td>Photos in Healthy</td>
+<td></td>
+</tr>
+<tr>
+<td>Photos in Sick</td>
+<td></td>
+</tr>
+<tr>
+<td>Test leaves right / tested</td>
+<td>___ / ___</td>
+</tr>
+<tr>
+<td>Where did it go wrong?</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p><strong>Keep it to one crop.</strong> A model trained on bean leaves knows nothing about maize leaves.</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Why do we keep test photos in a separate folder?</summary><div class="answer">So we test on leaves the model has never seen. Otherwise it is like giving the exam answers before the exam</div></details></li><li><details class="qa"><summary>Healthy has 80 photos and Sick has 10. Is that a problem?</summary><div class="answer">Yes. The model will mostly guess Healthy. Try to have about the same number in each class</div></details></li><li><details class="qa"><summary>Our model says &quot;Sick&quot;. Should the farmer spray chemicals now?</summary><div class="answer">No. The model only says healthy or sick. Ask an extension officer or agro-dealer which treatment is right, and follow the label</div></details></li><li><details class="qa"><summary>Can our bean model check maize leaves?</summary><div class="answer">No. It only learned bean leaves</div></details></li><li><details class="qa"><summary>Name two reasons a model gets a leaf wrong.</summary><div class="answer">Any two: dark photo, different background, too few photos, dirty leaf, very small spot, a different plant</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Take <strong>10 more photos</strong> of leaves, this time in <strong>places you did not use before</strong>: deep shade, evening, on the ground, in a hand, with a busy background.</li>
+<li>Ask a farmer or extension officer: &quot;What is the most common leaf disease on this crop here?&quot; Bring the name.</li>
+<li>Save your project (☰ → <strong>Download project as file</strong>) if the trainer says so.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Teachable Machine open (Image Project → Standard image model)</li>
+<li>Learners&#39; phones with their leaf photos from homework</li>
+<li>USB cables for phones, or Bluetooth, or a USB stick</li>
+<li><strong>Backup photo folder</strong> prepared by the trainer on a USB stick (see Trainer tips), in case learners have no photos</li>
+<li>Real leaves (healthy and sick) from the homework bags, for live testing with the webcam</li>
+<li>Project sheet (paper, template below), 1 per group</li>
+<li>Handout: <code>ai-basics-and-teachable-machine-guide.md</code></li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Why farmers want this; plan the project</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Sort and copy photos: phone → laptop folders</td>
+</tr>
+<tr>
+<td>25–50 min</td>
+<td><strong>Hands-on:</strong> upload, train, test</td>
+</tr>
+<tr>
+<td>50–70 min</td>
+<td>Test on new leaves (live, with the webcam) and fill in the score</td>
+</tr>
+<tr>
+<td>70–85 min</td>
+<td>Group presentations</td>
+</tr>
+<tr>
+<td>85–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p><strong>Paper &quot;model&quot; from photos or real leaves:</strong></p>
+<ol>
+<li>Groups lay out real leaves (or printed photos) on two sheets of paper: Healthy and Sick. This is the &quot;training&quot;.</li>
+<li>Each group writes <strong>3 rules</strong> they think the computer would learn, e.g. &quot;brown spots = sick&quot;, &quot;all green = healthy&quot;, &quot;holes = sick&quot;.</li>
+<li>Swap with another group. Use the other group&#39;s 3 rules to sort a new pile of 6 leaves. Count right and wrong.</li>
+<li>Discuss: &quot;Which rule failed? Which leaves broke the rules?&quot; (A leaf with insect holes but no disease; an old yellow leaf; a leaf in shadow.)</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li><strong>Prepare a backup folder</strong> before class: take 30+ photos yourself of healthy and sick leaves of one local crop (in good light, mixed backgrounds) and put them on USB sticks. Learners&#39; homework photos are often too few, blurry or all the same leaf.</li>
+<li>Taking photos of the farm is fine. Do not include <strong>people&#39;s faces</strong> in project photos. That is a good habit for every data project.</li>
+<li>Phones show a <strong>USB mode</strong> message when plugged in. Many learners miss it. Show it on one phone first.</li>
+<li>If uploads are slow on old laptops, use 20–30 photos per class.</li>
+<li>Some learners will expect the model to name the disease. Keep the focus on <strong>healthy vs sick</strong>. A 3-class model (Healthy / Spots / Holes) is a good stretch task for fast groups.</li>
+<li><strong>Do not let the model&#39;s answer become farming advice.</strong> Repeat: &quot;AI helps you notice. A person who knows decides the treatment.&quot;</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.6" href="../../ai/step-7/"><span>I can do this. Next: <b>Good and bad examples</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../ai/step-5/">Back to Train your first model</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

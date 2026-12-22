@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Cheat Sheet · Docker</title>
+<meta name="description" content="Docker Cheat Sheet. A help page for Docker.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../docker/">Docker</a></nav><h1>Docker Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Type commands in the terminal: <strong>PowerShell</strong> (Windows), <strong>Terminal</strong> (Mac, Linux).
+Small letters. A space between each word. Two dashes in <code>--name</code>, one dash in <code>-d</code>, <code>-p</code>, <code>-v</code>, <code>-e</code>.</p>
+<h2 id="1-check-docker">1. Check Docker</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See if Docker is installed</td>
+<td><code>docker --version</code></td>
+</tr>
+<tr>
+<td>Test that it works</td>
+<td><code>docker run hello-world</code></td>
+</tr>
+<tr>
+<td>See if Compose is installed</td>
+<td><code>docker compose version</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="2-images-the-recipes-on-the-shelf">2. Images (the recipes on the shelf)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>List my images</td>
+<td><code>docker images</code></td>
+</tr>
+<tr>
+<td>Download an image</td>
+<td><code>docker pull nginx:alpine</code></td>
+</tr>
+<tr>
+<td>Remove an image</td>
+<td><code>docker rmi nginx:alpine</code></td>
+</tr>
+<tr>
+<td>Build an image from a Dockerfile in this folder</td>
+<td><code>docker build -t coop-app .</code> (note the dot!)</td>
+</tr>
+<tr>
+<td>Save images to a file (for USB)</td>
+<td><code>docker save -o images.tar nginx:alpine alpine:3</code></td>
+</tr>
+<tr>
+<td>Load images from a file</td>
+<td><code>docker load -i images.tar</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="3-containers-the-running-boxes">3. Containers (the running boxes)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start a box in the background, with a name</td>
+<td><code>docker run -d --name shop1 nginx:alpine</code></td>
+</tr>
+<tr>
+<td>Start a box and type inside it</td>
+<td><code>docker run -it alpine:3 sh</code></td>
+</tr>
+<tr>
+<td>Start a box that removes itself when it stops</td>
+<td><code>docker run --rm alpine:3 echo hello</code></td>
+</tr>
+<tr>
+<td>List running boxes</td>
+<td><code>docker ps</code></td>
+</tr>
+<tr>
+<td>List all boxes, also stopped</td>
+<td><code>docker ps -a</code></td>
+</tr>
+<tr>
+<td>Read a box&#39;s diary</td>
+<td><code>docker logs shop1</code></td>
+</tr>
+<tr>
+<td>Go inside a running box</td>
+<td><code>docker exec -it shop1 sh</code> (leave with <code>exit</code>)</td>
+</tr>
+<tr>
+<td>Stop a box</td>
+<td><code>docker stop shop1</code></td>
+</tr>
+<tr>
+<td>Start it again</td>
+<td><code>docker start shop1</code></td>
+</tr>
+<tr>
+<td>Remove a stopped box</td>
+<td><code>docker rm shop1</code></td>
+</tr>
+<tr>
+<td>Stop and remove in one go</td>
+<td><code>docker rm -f shop1</code></td>
+</tr>
+<tr>
+<td>Remove a box and its unnamed volume</td>
+<td><code>docker rm -f -v tempdb</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="4-ports-volumes-settings">4. Ports, volumes, settings</h2>
+<p><strong>Ports:</strong> <code>-p LAPTOP:CONTAINER</code> (laptop first, container second)</p>
+<pre><code>docker run -d --name farmweb -p 8080:80 nginx:alpine
+</code></pre>
+<p>Open <code>http://localhost:8080</code>. From a phone on the same Wi-Fi: <code>http://&lt;laptop IP&gt;:8080</code>.</p>
+<p><strong>Lend a folder</strong> (your website):</p>
+<p>Mac / Linux:</p>
+<pre><code>docker run -d --name farmweb -p 8080:80 -v &quot;$(pwd)/farm-site&quot;:/usr/share/nginx/html:ro nginx:alpine
+</code></pre>
+<p>Windows PowerShell:</p>
+<pre><code>docker run -d --name farmweb -p 8080:80 -v &quot;${PWD}\farm-site:/usr/share/nginx/html:ro&quot; nginx:alpine
+</code></pre>
+<p><strong>Named volume</strong> (a store room that survives) and <strong>environment variable</strong> (a delivery note):</p>
+<pre><code>docker run -d --name coopdb -e POSTGRES_PASSWORD=practice-only-123 -v coopdata:/var/lib/postgresql/data postgres:16-alpine
+docker exec -it coopdb psql -U postgres
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>List volumes</td>
+<td><code>docker volume ls</code></td>
+</tr>
+<tr>
+<td>Delete a volume (<strong>deletes the data!</strong>)</td>
+<td><code>docker volume rm coopdata</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="5-dockerfile-for-the-co-op-app">5. Dockerfile for the co-op app</h2>
+<pre><code class="language-dockerfile">FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . .
+EXPOSE 5000
+CMD [&quot;flask&quot;, &quot;--app&quot;, &quot;app&quot;, &quot;run&quot;, &quot;--host=0.0.0.0&quot;, &quot;--port=5000&quot;]
+</code></pre>
+<pre><code>docker build -t coop-app .
+docker run -d --name coopapp -p 5000:5000 coop-app
+</code></pre>
+<h2 id="6-docker-compose-run-inside-the-folder-with-composeyaml">6. Docker Compose (run inside the folder with <code>compose.yaml</code>)</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Build and start everything</td>
+<td><code>docker compose up -d --build</code></td>
+</tr>
+<tr>
+<td>Start again (nothing changed)</td>
+<td><code>docker compose up -d</code></td>
+</tr>
+<tr>
+<td>List the boxes</td>
+<td><code>docker compose ps</code></td>
+</tr>
+<tr>
+<td>Read one box&#39;s diary</td>
+<td><code>docker compose logs web</code></td>
+</tr>
+<tr>
+<td>Storage console (RustFS)</td>
+<td>Browser: <code>http://localhost:9001</code>, log in with the keys from <code>.env</code></td>
+</tr>
+<tr>
+<td>Run a command in a box</td>
+<td><code>docker compose exec db psql -U coop -d coop</code></td>
+</tr>
+<tr>
+<td>Stop and remove boxes, <strong>keep data</strong></td>
+<td><code>docker compose down</code></td>
+</tr>
+<tr>
+<td>Stop, remove boxes <strong>and delete data</strong></td>
+<td><code>docker compose down -v</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="7-cleaning-up">7. Cleaning up</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See how much space Docker uses</td>
+<td><code>docker system df</code></td>
+</tr>
+<tr>
+<td>Remove stopped boxes</td>
+<td><code>docker container prune</code></td>
+</tr>
+<tr>
+<td>Remove old unnamed images</td>
+<td><code>docker image prune</code></td>
+</tr>
+<tr>
+<td>Remove unnamed volumes no box uses (named ones stay)</td>
+<td><code>docker volume prune</code></td>
+</tr>
+<tr>
+<td>Big clean (ask the trainer first on a shared laptop)</td>
+<td><code>docker system prune</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="8-when-something-goes-wrong">8. When something goes wrong</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What it means / fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>command not found</code> / <code>not recognized</code></td>
+<td>Docker not installed, or Docker Desktop not open</td>
+</tr>
+<tr>
+<td><code>Cannot connect to the Docker daemon</code></td>
+<td>Docker is not running. Open Docker Desktop, or on Linux <code>sudo systemctl start docker</code></td>
+</tr>
+<tr>
+<td><code>permission denied ... docker.sock</code> (Linux)</td>
+<td>Use <code>sudo docker ...</code>, or ask the trainer to add you to the <code>docker</code> group, then log out and in</td>
+</tr>
+<tr>
+<td><code>port is already allocated</code></td>
+<td>That laptop door is taken. Use another left number, e.g. <code>-p 8081:80</code></td>
+</tr>
+<tr>
+<td><code>name ... is already in use</code></td>
+<td><code>docker rm -f &lt;name&gt;</code>, then try again</td>
+</tr>
+<tr>
+<td><code>Unable to find image ... locally</code></td>
+<td>Not an error: Docker is downloading it</td>
+</tr>
+<tr>
+<td><code>pull access denied</code> / <code>not found</code></td>
+<td>Wrong image name or tag, or the image is not available. Check spelling</td>
+</tr>
+<tr>
+<td>Container shows <code>Exited (1)</code></td>
+<td>It crashed. Read <code>docker logs &lt;name&gt;</code></td>
+</tr>
+</tbody></table>
+</div><h2 id="9-good-habits">9. Good habits</h2>
+<ol>
+<li>Use <strong>official</strong> or <strong>verified</strong> images. Read the image page first.</li>
+<li><strong>Never</strong> put passwords in a Dockerfile or image. Use a <code>.env</code> file.</li>
+<li>Put <code>.env</code> in <code>.gitignore</code> and <code>.dockerignore</code>. Share only <code>.env.example</code>.</li>
+<li>Keep images small: <code>slim</code> or <code>alpine</code>, <code>.dockerignore</code>, <code>--no-cache-dir</code>.</li>
+<li>Open only the doors (ports) visitors need. Never open a database to the internet.</li>
+<li>Clean up, but read every &quot;Are you sure?&quot; question before typing <code>y</code>.</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

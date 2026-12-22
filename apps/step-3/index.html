@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" style="--topic:#A9540C;--soft:#F8E3CC">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first app · Apps</title>
+<meta name="description" content="Step 3 of Apps. Build a phone app that keeps records.">
+<meta name="theme-color" content="#A9540C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../apps/">Apps</a></nav><h1>Your first app</h1><p class="where">Step 3 of 8</p><ol class="squares"><li><a href="../../apps/step-1/" data-step="6.1" aria-label="Step 1: What is an app?" title="What is an app?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-2/" data-step="6.2" aria-label="Step 2: Draw it first" title="Draw it first"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-3/" data-step="6.3" aria-current="page" aria-label="Step 3: Your first app" title="Your first app"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-4/" data-step="6.4" aria-label="Step 4: Livestock register, part 1" title="Livestock register, part 1"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-5/" data-step="6.5" aria-label="Step 5: Livestock register: keep the data" title="Livestock register: keep the data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-6/" data-step="6.6" aria-label="Step 6: Water-point log" title="Water-point log"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-7/" data-step="6.7" aria-label="Step 7: Test and share" title="Test and share"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../apps/step-8/" data-step="6.8" aria-label="Step 8: Apps for everyone" title="Apps for everyone"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/6-03.jpg" width="1280" height="720" src="../../v/6-03-app-inventor-tour.mp4" aria-label="App Inventor tour"></video>
+<figcaption><strong>App Inventor tour</strong><span>2:33 · <a href="../../v/6-03-app-inventor-tour.mp4" download>Download, 3.1 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/6-04.jpg" width="1280" height="720" src="../../v/6-04-first-app-say-hello.mp4" aria-label="First app: say hello"></video>
+<figcaption><strong>First app: say hello</strong><span>2:33 · <a href="../../v/6-04-first-app-say-hello.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Open MIT App Inventor in a browser and sign in (AP3).</li>
+<li>Start a new project (AP3).</li>
+<li>Tell the difference between the <strong>Designer</strong> (how it looks) and <strong>Blocks</strong> (what it does) (AP3).</li>
+<li>Add a <strong>Label</strong>, <strong>TextBox</strong>, <strong>Button</strong> and <strong>TextToSpeech</strong> (AP3, AP4).</li>
+<li>Connect a phone using the <strong>MIT AI2 Companion</strong> and see the app live (AP3).</li>
+<li>Make a button speak a greeting (AP4).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Before the session (trainer)</h3><ol>
+<li>Make one Google account per group. Learners choose and type the password themselves. Write only the <strong>email</strong> on a card.</li>
+<li>Install <strong>MIT AI2 Companion</strong> on every phone and open it once.</li>
+<li>Test the Wi-Fi: open ai2.appinventor.mit.edu on a laptop, start a project, and connect one phone.</li>
+<li>Export your finished greeting app as <code>.aia</code> to a USB stick.</li>
+</ol>
+<h3>Hands-on activity</h3><h3 id="part-a-sign-in-and-start-1025-min">Part A: Sign in and start (10–25 min)</h3>
+<ol>
+<li>Open Chrome. In the address bar type: <code>ai2.appinventor.mit.edu</code> and press <strong>Enter</strong>.</li>
+<li>Sign in with the group&#39;s Google account. The owner of the password types it.</li>
+<li>If asked, accept the terms of service (read them together briefly).</li>
+<li>Click <strong>Projects → Start new project</strong> (or the <strong>Start new project</strong> button).</li>
+<li>Name: <code>Greeting</code> (no spaces). Click <strong>OK</strong>.</li>
+</ol>
+<p>Tour of the Designer (point at the projector):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Where</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Palette</strong></td>
+<td>Left</td>
+<td>The &quot;shop shelf&quot; of parts: Button, Label, TextBox…</td>
+</tr>
+<tr>
+<td><strong>Viewer</strong></td>
+<td>Middle</td>
+<td>A picture of the phone screen</td>
+</tr>
+<tr>
+<td><strong>Components</strong></td>
+<td>Right-middle</td>
+<td>A list of everything you added</td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td>Far right</td>
+<td>Settings for the selected part: text, colour, size</td>
+</tr>
+</tbody></table>
+</div><h3 id="part-b-build-the-screen-in-the-designer-2545-min">Part B: Build the screen in the Designer (25–45 min)</h3>
+<p>Follow the paper prototype.</p>
+<ol>
+<li>From <strong>Palette → User Interface</strong>, drag a <strong>Label</strong> onto the Viewer.<ul>
+<li>In <strong>Properties</strong>, change <strong>Text</strong> to <code>Welcome!</code>. Set <strong>FontSize</strong> to <code>24</code>.</li>
+</ul>
+</li>
+<li>Drag a <strong>TextBox</strong> under it.<ul>
+<li>Set <strong>Hint</strong> to <code>Type your name</code>. Clear the <strong>Text</strong> box.</li>
+</ul>
+</li>
+<li>Drag a <strong>Button</strong> under it.<ul>
+<li>Set <strong>Text</strong> to <code>Say hello</code>. <strong>FontSize</strong> <code>20</code>. <strong>Width</strong> → <strong>Fill parent</strong>.</li>
+</ul>
+</li>
+<li>Drag another <strong>Label</strong> under the button. Clear its <strong>Text</strong>. Set <strong>FontSize</strong> <code>24</code>.</li>
+<li>From <strong>Palette → Media</strong>, drag <strong>TextToSpeech</strong> onto the Viewer. It drops <strong>below</strong> the phone as a &quot;Non-visible component&quot;. This is normal: it has no picture, it only speaks.</li>
+</ol>
+<p><strong>Rename the parts (important).</strong> In <strong>Components</strong>, select each one and click <strong>Rename</strong>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Old name</th>
+<th>New name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Label1</td>
+<td><code>LabelTitle</code></td>
+</tr>
+<tr>
+<td>TextBox1</td>
+<td><code>TextBoxName</code></td>
+</tr>
+<tr>
+<td>Button1</td>
+<td><code>ButtonHello</code></td>
+</tr>
+<tr>
+<td>Label2</td>
+<td><code>LabelAnswer</code></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;If your goats all have the name <em>Goat</em>, you cannot say which one is sick. Give every part a clear name.&quot;</p>
+</blockquote>
+<h3 id="part-c-connect-the-phone-4555-min">Part C: Connect the phone (45–55 min)</h3>
+<ol>
+<li>On the laptop: <strong>Connect → AI Companion</strong>. A box with a <strong>QR code</strong> and a <strong>6-letter code</strong> appears.</li>
+<li>On the phone: open <strong>MIT AI2 Companion</strong>.</li>
+<li>Tap <strong>scan QR code</strong> and point the camera at the laptop screen, <strong>or</strong> type the 6 letters and tap <strong>connect with code</strong>.</li>
+<li>Wait. The app appears on the phone. Change the Label text on the laptop. Watch the phone change!</li>
+</ol>
+<p>If it does not connect:</p>
+<ul>
+<li>Check both are on the <strong>same Wi-Fi</strong>.</li>
+<li>On the laptop: <strong>Connect → Reset Connection</strong>, then try again.</li>
+<li>Make sure the Companion app is up to date.</li>
+<li>Backup: <strong>Connect → USB</strong> works with a cable, but the laptop needs the <em>aiStarter</em> program installed. Prepare that before class if you need it.</li>
+</ul>
+<h3 id="part-d-blocks-5575-min">Part D: Blocks (55–75 min)</h3>
+<p>Click <strong>Blocks</strong> (top right).</p>
+<ol>
+<li>On the left, click <strong>ButtonHello</strong>. Drag out the gold block <strong><code>when ButtonHello.Click do</code></strong>.</li>
+<li>Click <strong>LabelAnswer</strong>. Drag the green <strong><code>set LabelAnswer.Text to</code></strong> block into the <code>do</code> gap.</li>
+<li>Click <strong>Built-in → Text</strong>. Drag the <strong><code>join</code></strong> block and plug it into <code>set LabelAnswer.Text to</code>.</li>
+<li>Click <strong>Text</strong> again. Drag an empty <strong><code>&quot; &quot;</code></strong> block into the top of <code>join</code>. Click it and type <code>Hello, </code> (with the space).</li>
+<li>Click <strong>TextBoxName</strong>. Drag <strong><code>TextBoxName.Text</code></strong> into the bottom of <code>join</code>.</li>
+<li>Click <strong>TextToSpeech1</strong>. Drag <strong><code>call TextToSpeech1.Speak message</code></strong> under the <code>set</code> block (still inside <code>do</code>).</li>
+<li>Click <strong>LabelAnswer</strong>. Drag <strong><code>LabelAnswer.Text</code></strong> and plug it into <code>message</code>.</li>
+</ol>
+<p>The finished blocks read like this:</p>
+<pre><code>when ButtonHello.Click
+do  set LabelAnswer.Text to  join  &quot;Hello, &quot;
+                                   TextBoxName.Text
+    call TextToSpeech1.Speak  message  LabelAnswer.Text
+</code></pre>
+<p>Test on the phone: type your name, press <strong>Say hello</strong>. The phone shows and <strong>speaks</strong> &quot;Hello, Amina&quot;. Turn the phone volume up.</p>
+<p><strong>Extra (fast groups):</strong> add an <code>if</code> so the app does not say &quot;Hello, &quot; to nobody:</p>
+<pre><code>when ButtonHello.Click
+do  if  is empty  TextBoxName.Text
+    then  set LabelAnswer.Text to &quot;Please type your name&quot;
+    else  set LabelAnswer.Text to join &quot;Hello, &quot; TextBoxName.Text
+    call TextToSpeech1.Speak message LabelAnswer.Text
+</code></pre>
+<p>(<code>is empty</code> is in <strong>Built-in → Text</strong>. <code>if then else</code>: drag <code>if</code> from <strong>Control</strong>, then click its blue gear to add <code>else</code>.)</p>
+<h3 id="save-a-copy-8590-min">Save a copy (85–90 min)</h3>
+<p><strong>Projects → Export selected project (.aia) to my computer.</strong> Copy the file to the USB stick. Name it with the group name, e.g. <code>Greeting_GroupA.aia</code>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (0–10 min).</strong></p>
+<blockquote>
+<p>&quot;Think of a small shop in the market. There is the <strong>shop front</strong>: the shelves, the sign, the counter. Customers see it. And there is the <strong>shopkeeper</strong>: she listens, counts money, gives change. Customers do not see her thinking.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;App Inventor has two sides. The <strong>Designer</strong> is the shop front: what the app looks like, the buttons and boxes. The <strong>Blocks</strong> side is the shopkeeper: what the app does when someone presses a button. You switch with two buttons at the top right: <strong>Designer</strong> and <strong>Blocks</strong>.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Remember Scratch? The blocks snap together like puzzle pieces. Same here.&quot;</p>
+</blockquote>
+<p><strong>The magic sentence.</strong> Write on the board:</p>
+<pre><code>WHEN  something happens   DO  something
+when  Button1.Click       do  speak &quot;Hello&quot;
+</code></pre>
+<blockquote>
+<p>&quot;When the cock crows, do wake up. When the customer pays, do give the goods. When Button1 is clicked, do say hello. Every app is made of <strong>when… do…</strong>&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is the Designer for?</summary><div class="answer">How the app looks (the shop front).</div></details></li><li><details class="qa"><summary>What is Blocks for?</summary><div class="answer">What the app does (the shopkeeper).</div></details></li><li><details class="qa"><summary>Why does TextToSpeech1 appear below the phone and not on it?</summary><div class="answer">It is non-visible: it has no picture, it only speaks.</div></details></li><li><details class="qa"><summary>What must be true for the QR code to connect?</summary><div class="answer">Phone and laptop on the same Wi-Fi; Companion app open.</div></details></li><li><details class="qa"><summary>Practical: change the greeting to your local language (&quot;Habari, …&quot;, &quot;Mwaramutse, …&quot;, etc.) and make it speak.</summary><div class="answer">Learner edits the text block and tests.</div></details></li></ol><p>Tick <strong>A3</strong> (AP3, AP4) for each learner who made the phone speak (each person in the group should press the button and explain one block).</p>
+</section>
+<section><h2>Practise at home</h2><ol>
+<li>Draw the blocks for a <strong>&quot;Goodbye&quot;</strong> button on paper (<code>when ButtonBye.Click do …</code>).</li>
+<li>Think: what should your app say to a farmer arriving at the co-op? Example: <em>&quot;Good morning, Mama Neema. Your maize delivery is recorded.&quot;</em> Write it down.</li>
+<li>Read page 1 of <code>app-inventor-quick-guide.md</code>.</li>
+</ol>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>1 laptop per group, with Chrome or Firefox</li>
+<li>1 Android phone per group, with <strong>MIT AI2 Companion</strong> already installed from the Play Store</li>
+<li>Internet; laptop and phone on the <strong>same Wi-Fi</strong></li>
+<li>1 Google account per group (created before the session)</li>
+<li>Group&#39;s paper prototype of the greeting app (from Session 2)</li>
+<li>Handout: <code>../handouts/app-inventor-quick-guide.md</code></li>
+<li>Trainer: a finished greeting app exported as <code>greeting.aia</code> (backup)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Warm-up: Designer and Blocks = the shop and the shopkeeper</td>
+</tr>
+<tr>
+<td>10–25 min</td>
+<td>Sign in, new project, tour of the screen</td>
+</tr>
+<tr>
+<td>25–45 min</td>
+<td>Designer: build the greeting screen</td>
+</tr>
+<tr>
+<td>45–55 min</td>
+<td>Connect the phone with the Companion</td>
+</tr>
+<tr>
+<td>55–75 min</td>
+<td>Blocks: make the button work and speak</td>
+</tr>
+<tr>
+<td>75–85 min</td>
+<td>Check for understanding (each group shows its phone)</td>
+</tr>
+<tr>
+<td>85–90 min</td>
+<td>Export .aia, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged / no-computer fallback</h3><p>If there is no internet or no connection:</p>
+<ul>
+<li><strong>Block cards.</strong> Write the blocks on paper cards with the block colours: gold card <code>when ButtonHello.Click do</code>, green card <code>set LabelAnswer.Text to</code>, pink card <code>join</code>, <code>&quot;Hello, &quot;</code>, <code>TextBoxName.Text</code>, purple card <code>call TextToSpeech1.Speak</code>. Groups put the cards in the right order on the table.</li>
+<li><strong>Act it out.</strong> One learner is the TextBox (holds a paper with a name). One is the Button. One is the Label (holds a blank paper). One is TextToSpeech. When the Button is &quot;clicked&quot; (tapped on the shoulder), the Label writes &quot;Hello, ___&quot; and the TextToSpeech person says it out loud.</li>
+<li>Next time the internet works, import the trainer&#39;s <code>greeting.aia</code> (<strong>Projects → Import project (.aia) from my computer</strong>) and test it.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Videos 6.3 (<em>App Inventor tour</em>) and 6.4 (<em>First app: say hello</em>) follow this session step by step. Groups that fall behind can watch them on a phone and catch up.</li>
+<li><strong>Rotate the mouse</strong> every 10 minutes so everyone builds. Others read the steps aloud.</li>
+<li>The TextToSpeech voice and accent depend on the phone. Some phones speak local languages poorly. That is fine; it is the idea that matters. Session 8 covers this.</li>
+<li>If Google sign-in needs a phone code, the account owner handles it. Never type a learner&#39;s password for them.</li>
+<li>If the Companion keeps disconnecting, do not waste the session. Keep building on the laptop; the Viewer shows the design. Test at the end.</li>
+<li>Celebrate loudly the first time a phone speaks. This is the &quot;hook&quot; for the whole topic.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="6.3" href="../../apps/step-4/"><span>I can do this. Next: <b>Livestock register, part 1</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../apps/step-2/">Back to Draw it first</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

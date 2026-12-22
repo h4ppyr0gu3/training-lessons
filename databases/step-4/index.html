@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting and totals · Databases</title>
+<meta name="description" content="Step 4 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Counting and totals</h1><p class="where">Step 4 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-current="page" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-06.jpg" width="1280" height="720" src="../../v/4-06-counting-and-totals.mp4" aria-label="Counting and totals"></video>
+<figcaption><strong>Counting and totals</strong><span>2:49 · <a href="../../v/4-06-counting-and-totals.mp4" download>Download, 3.4 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Use <code>COUNT(*)</code>, <code>SUM()</code>, <code>AVG()</code>, <code>MIN()</code>, <code>MAX()</code> on a whole table or with <code>WHERE</code>. </li>
+<li>Use <code>GROUP BY</code> to get one total per member, per village, per payment method, per month. </li>
+<li>Use <code>HAVING</code> to keep only some groups (e.g. members who paid 1000 or more). </li>
+<li>Give a column a clear name with <code>AS</code>. </li>
+<li>Say which spreadsheet formula does the same job (<code>COUNTIF</code>, <code>SUMIF</code>, a pivot table). </li>
+<li>Divide correctly in SQLite: whole-number division (<code>7/2</code> → 3), decimal division (<code>7/2.0</code> → 3.5), remainder (<code>7 % 2</code> → 1), and know that dividing by 0 gives NULL (empty) in SQLite. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Whole-cooperative totals and dividing (laptops, 20 min)</h3><p>Open <code>coop.db</code> → <strong>Execute SQL</strong>. Navigators guess first, then run. ⟳ after every 2 queries.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>SQL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>How many members?</td>
+<td><code>SELECT COUNT(*) FROM members;</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How many payments?</td>
+<td><code>SELECT COUNT(*) FROM contributions;</code></td>
+<td>15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Total money paid</td>
+<td><code>SELECT SUM(amount) AS total FROM contributions;</code></td>
+<td>6500</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Average, smallest, biggest payment</td>
+<td><code>SELECT AVG(amount), MIN(amount), MAX(amount) FROM contributions;</code></td>
+<td>433.333..., 200, 1000</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Average rounded to a whole number</td>
+<td><code>SELECT ROUND(AVG(amount)) AS average FROM contributions;</code></td>
+<td>433.0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Total paid by Amina (M001)</td>
+<td><code>SELECT SUM(amount) FROM contributions WHERE member_no = &#39;M001&#39;;</code></td>
+<td>1500</td>
+</tr>
+<tr>
+<td>7</td>
+<td>How many cash payments?</td>
+<td><code>SELECT COUNT(*) FROM contributions WHERE method = &#39;cash&#39;;</code></td>
+<td>8</td>
+</tr>
+</tbody></table>
+</div><p><strong>Dividing: share the money (5 min, link to Basic Maths).</strong> &quot;The committee wants to share the 6500 equally among the 8 members. How much each?&quot; Learners work it out on paper first (812.5). Then run, one line at a time:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>SQL</th>
+<th>Result</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td><code>SELECT 6500 / 8;</code></td>
+<td><strong>812</strong></td>
+<td>&quot;Both are whole numbers, so SQLite does <strong>whole-number division</strong>: it throws away the part after the point. Like sharing sacks: you cannot cut a sack.&quot;</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>SELECT 6500 % 8;</code></td>
+<td><strong>4</strong></td>
+<td>&quot;<code>%</code> is the <strong>remainder</strong> (modulo) from Basic Maths: 8 × 812 = 6496, so 4 is left over.&quot;</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>SELECT 6500 * 1.0 / 8;</code></td>
+<td><strong>812.5</strong></td>
+<td>&quot;Multiply by <code>1.0</code> first (or write <code>8.0</code>) and SQLite keeps the decimals.&quot;</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>SELECT SUM(amount) / COUNT(*) FROM contributions;</code></td>
+<td><strong>433</strong></td>
+<td>&quot;Our own average: whole numbers again, so the .333 is lost.&quot;</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>SELECT AVG(amount) FROM contributions;</code></td>
+<td><strong>433.333...</strong></td>
+<td>&quot;<code>AVG</code> always gives a decimal. Use AVG, or multiply by 1.0.&quot;</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>SELECT 7 / 0;</code></td>
+<td><strong>empty (NULL)</strong></td>
+<td>&quot;Basic Maths: you cannot share among 0 people. SQLite does not shout; it quietly gives NULL, nothing. A spreadsheet shows <code>#DIV/0!</code>. PostgreSQL stops with an error: <code>division by zero</code>.&quot;</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;So, two warnings. One: whole number divided by whole number loses the decimals in SQLite (and in PostgreSQL too). Two: dividing by zero gives nothing in SQLite, <code>#DIV/0!</code> in a spreadsheet, and an error in PostgreSQL. Always ask: could the bottom number be 0? For example, the average for a member who has never paid.&quot;</p>
+</blockquote>
+<h3>Activity B: GROUP BY and HAVING (laptops, 20 min)</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>SQL</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>14</td>
+<td>Total per member</td>
+<td><code>SELECT member_no, COUNT(*) AS payments, SUM(amount) AS total FROM contributions GROUP BY member_no;</code></td>
+<td>M001 3/1500, M002 3/1500, M003 2/600, M004 2/1500, M005 2/400, M006 1/400, M007 2/600</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Same, biggest first</td>
+<td>add <code>ORDER BY total DESC</code> at the end</td>
+<td>1500, 1500, 1500, 600, 600, 400, 400</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Per payment method</td>
+<td><code>SELECT method, COUNT(*) AS payments, SUM(amount) AS total FROM contributions GROUP BY method;</code></td>
+<td>cash 8 / 2800, mobile money 7 / 3700</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Members per village</td>
+<td><code>SELECT village, COUNT(*) AS members FROM members GROUP BY village;</code></td>
+<td>Hillside 3, Riverside 3, Valley 2</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Per month</td>
+<td><code>SELECT substr(paid_on, 1, 7) AS month, SUM(amount) AS total FROM contributions GROUP BY month ORDER BY month;</code></td>
+<td>2026-01 1300, 2026-02 1200, 2026-03 900, 2026-04 800, 2026-05 300, 2026-06 1000, 2026-07 300, 2026-08 200, 2026-09 500</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Members who paid 1000 or more</td>
+<td><code>SELECT member_no, SUM(amount) AS total FROM contributions GROUP BY member_no HAVING SUM(amount) &gt;= 1000;</code></td>
+<td>M001, M002, M004 (1500 each)</td>
+</tr>
+</tbody></table>
+</div><p>Explain query 18: &quot;<code>substr(paid_on, 1, 7)</code> takes 7 letters starting at letter 1: from <code>2026-03-15</code> it takes <code>2026-03</code>. So all March payments go in the March basket.&quot; (Like <code>LEFT()</code> in the spreadsheet.)</p>
+<p>Ask after query 14: &quot;Where is M008?&quot; &quot;He has no payments, so he has no basket in the contributions table. To see him with 0, we need the members table too. That needs JOIN, in session 7.&quot;</p>
+<h3>Activity C: The treasurer&#39;s report (pairs, 10 min)</h3><p>The treasurer must read out at the meeting: total money, number of payments, total by method, and the 3 members who paid most. Each pair writes the 4 queries, runs them, and writes the answers on paper as a short report. One pair reads theirs out.</p>
+<p>Answers: 6500; 15; cash 2800 and mobile money 3700; M001, M002, M004 (all 1500).</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (cards, start at once).</strong> Give each group the 15 contribution cards and 8 baskets labelled M001 to M008. &quot;Put each payment in its member&#39;s basket. Then add up each basket.&quot; When done: &quot;Which basket is empty?&quot; (M008.) &quot;Which baskets have the most?&quot; (M001, M002, M004: 1500 each.)</p>
+<blockquote>
+<p>&quot;You just did <strong>GROUP BY</strong>. You made groups (baskets), one per member, and then you did a <strong>SUM</strong> in each group. The database does exactly this, in a blink, even with 100,000 cards.&quot;</p>
+</blockquote>
+<p><strong>The five counting words (write on the board):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>SQL</th>
+<th>Means</th>
+<th>Spreadsheet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>COUNT(*)</code></td>
+<td>how many rows</td>
+<td><code>=COUNT()</code> / <code>=COUNTA()</code></td>
+</tr>
+<tr>
+<td><code>SUM(amount)</code></td>
+<td>add them up</td>
+<td><code>=SUM()</code></td>
+</tr>
+<tr>
+<td><code>AVG(amount)</code></td>
+<td>the average</td>
+<td><code>=AVERAGE()</code></td>
+</tr>
+<tr>
+<td><code>MIN(amount)</code></td>
+<td>the smallest</td>
+<td><code>=MIN()</code></td>
+</tr>
+<tr>
+<td><code>MAX(amount)</code></td>
+<td>the biggest</td>
+<td><code>=MAX()</code></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;In the spreadsheet, you wrote <code>=SUM(D2:D16)</code>. In the database you write <code>SUM(amount)</code>. You don&#39;t say which cells. You say which <strong>column</strong>, and WHERE says which <strong>rows</strong>.&quot;</p>
+</blockquote>
+<p><strong>AS:</strong></p>
+<blockquote>
+<p>&quot;<code>AS</code> gives the answer column a nice name. <code>SUM(amount) AS total</code> puts the word <code>total</code> on top instead of <code>SUM(amount)</code>.&quot;</p>
+</blockquote>
+<p><strong>GROUP BY:</strong></p>
+<pre><code class="language-sql">SELECT member_no, COUNT(*) AS payments, SUM(amount) AS total
+FROM contributions
+GROUP BY member_no;
+</code></pre>
+<blockquote>
+<p>&quot;GROUP BY member_no: make one basket per member number. Then for each basket: count the cards and add up the amounts. One line comes back <strong>per basket</strong>.&quot;</p>
+</blockquote>
+<p><strong>HAVING:</strong></p>
+<blockquote>
+<p>&quot;WHERE chooses <strong>cards</strong> before they go into baskets. HAVING chooses <strong>baskets</strong> after they are added up. &#39;Show me only members whose basket has 1000 or more&#39;: that is HAVING, because you can only know the total after adding.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Total of all mobile money payments?&quot;</summary><div class="answer"><code>SELECT SUM(amount) FROM contributions WHERE method = &#39;mobile money&#39;;</code> → 3700</div></details></li><li><details class="qa"><summary>&quot;What does GROUP BY do?&quot;</summary><div class="answer">Makes groups (baskets) of rows with the same value, and gives one answer line per group.</div></details></li><li><details class="qa"><summary>&quot;WHERE or HAVING: &#39;only payments in 2026-03&#39;?&quot;</summary><div class="answer">WHERE (it chooses rows before grouping).</div></details></li><li><details class="qa"><summary>&quot;WHERE or HAVING: &#39;only villages with more than 2 members&#39;?&quot;</summary><div class="answer">HAVING (you know the count only after grouping): <code>SELECT village, COUNT(*) FROM members GROUP BY village HAVING COUNT(*) &gt; 2;</code> → Hillside 3, Riverside 3.</div></details></li><li><details class="qa"><summary>&quot;Which month had the most money?&quot;</summary><div class="answer">January 2026: 1300.</div></details></li><li><details class="qa"><summary>&quot;What spreadsheet function is like <code>SUM(...) ... WHERE member_no = &#39;M001&#39;</code>?&quot;</summary><div class="answer"><code>SUMIF</code>.</div></details></li><li><details class="qa"><summary>&quot;In SQLite, what is <code>9 / 2</code>? <code>9 % 2</code>? <code>9 / 2.0</code>?&quot;</summary><div class="answer">4; 1; 4.5</div></details></li><li><details class="qa"><summary>&quot;What does SQLite give for <code>SELECT 500 / 0;</code>? And PostgreSQL? And a spreadsheet?&quot;</summary><div class="answer">SQLite: NULL (empty, no error). PostgreSQL: error &quot;division by zero&quot;. Spreadsheet: <code>#DIV/0!</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 3</strong> (totals and groups).</li>
+<li>On paper: your household&#39;s spending for one week (food, transport, school, phone airtime). Group by kind, add up each group. Write the SQL you would use if it were a table called <code>spending</code> with columns <code>day</code>, <code>kind</code>, <code>amount</code>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with <code>coop.db</code></li>
+<li>The 15 contribution row cards; a few small baskets, bowls or envelopes (one per member)</li>
+<li>Handout: SQL cheat sheet, section 5</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (cards, hands on): sort payment cards into baskets per member, add up each basket</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk + demo: <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code></td>
+</tr>
+<tr>
+<td>20-40 min</td>
+<td>Activity A: totals for the whole cooperative, and dividing (link to Basic Maths)</td>
+</tr>
+<tr>
+<td>40-60 min</td>
+<td>Activity B: <code>GROUP BY</code> (per member, per method, per month), <code>HAVING</code></td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Activity C: the treasurer&#39;s report</td>
+</tr>
+<tr>
+<td>75-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>The basket game in the warm-up is the full paper version of <code>GROUP BY</code>. Repeat it with different baskets: one basket per <strong>method</strong> (cash / mobile money), then one per <strong>month</strong> (Jan to Sep).</li>
+<li><code>HAVING</code>: &quot;Keep only the baskets with 1000 or more. Put the others away.&quot;</li>
+<li><code>COUNT</code>, <code>MIN</code>, <code>MAX</code>: count the cards, find the smallest and biggest card.</li>
+<li>Write each SQL query on the board next to the basket picture.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>When <code>GROUP BY</code> is confusing, go back to the baskets. Every time.</li>
+<li>A common error: <code>SELECT member_no, full_name, SUM(amount) FROM contributions ...</code>: there is no <code>full_name</code> in contributions. Answer: &quot;That needs JOIN, in session 7. First, in sessions 5 and 6, we learn why the name is kept only in the members table.&quot;</li>
+<li>Another common mix-up: putting a column in <code>SELECT</code> that is not in <code>GROUP BY</code> and not inside <code>SUM</code>/<code>COUNT</code>. SQLite allows it and picks a value from the group; PostgreSQL refuses with an error such as <code>column &quot;m.full_name&quot; must appear in the GROUP BY clause or be used in an aggregate function</code>. (PostgreSQL does allow it when you group by that table&#39;s primary key, because then there is only one possible value.) Teach the safe habit: &quot;every plain column in SELECT must also be in GROUP BY.&quot;</li>
+<li>Basic Maths link: whole-number division and <code>%</code> (remainder) work the same in SQLite and PostgreSQL (<code>7/2</code> = 3, <code>7 % 2</code> = 1). Division by zero does <strong>not</strong>: SQLite gives NULL, PostgreSQL gives an error. A NULL can hide a mistake, so check for it.</li>
+<li><code>%</code> is useful for more than money: <code>WHERE contribution_id % 2 = 0</code> gives the even-numbered rows (2, 4, 6, ...), for example to split work between two clerks.</li>
+<li><code>AVG</code> gives a decimal (433.333...). Use <code>ROUND(AVG(amount))</code> or <code>ROUND(AVG(amount), 1)</code> for one decimal place.</li>
+<li>When two members have the same total, their order can change between runs. Add a second sort: <code>ORDER BY total DESC, member_no</code>.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.4" href="../../databases/step-5/"><span>I can do this. Next: <b>One fact, one place</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-3/">Back to Asking questions</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

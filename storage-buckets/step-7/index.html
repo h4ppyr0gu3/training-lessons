@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project and check · Storage Buckets</title>
+<meta name="description" content="Step 7 of Storage Buckets. Where photos and files live, and how to keep them safe.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../storage-buckets/">Storage Buckets</a></nav><h1>Project and check</h1><p class="where">Step 7 of 7</p><ol class="squares"><li><a href="../../storage-buckets/step-1/" data-step="5.1" aria-label="Step 1: Where do files live?" title="Where do files live?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-2/" data-step="5.2" aria-label="Step 2: Buckets, objects and keys" title="Buckets, objects and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-3/" data-step="5.3" aria-label="Step 3: Run your own storage" title="Run your own storage"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-4/" data-step="5.4" aria-label="Step 4: Private, public and share links" title="Private, public and share links"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-5/" data-step="5.5" aria-label="Step 5: Copies and backups" title="Copies and backups"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-6/" data-step="5.6" aria-label="Step 6: Photo in the bucket, key in the database" title="Photo in the bucket, key in the database"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../storage-buckets/step-7/" data-step="5.7" aria-current="page" aria-label="Step 7: Project and check" title="Project and check"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Plan storage for a real project: bucket name, key pattern, private/public, table columns, backup plan. (SB2, SB5, SB7)</li>
+<li>Explain what changes and what stays the same when the bucket is in the <strong>cloud</strong> (a rented store room): S3 is the same language everywhere. (SB3)</li>
+<li>List the things a cloud provider can charge for, and say &quot;check current prices&quot; before choosing. (SB3)</li>
+<li>Follow privacy rules for photos and voice notes of people. (SB7)</li>
+<li>Pass the practical assessment, including the main task: from any row of the <code>photos</code> table, produce the right photo (see <a href="../../storage-buckets/">00-overview.md</a>). (SB1-SB7)</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Project (20 min)</h3><p>Each group picks a card. They fill this <strong>plan sheet</strong> on flipchart paper first, then build it.</p>
+<pre><code>PROJECT: ______________________
+Bucket name:            ______________   (rules: small letters, 3-63, no spaces, no _)
+Key pattern:            ______________/______________/______________
+Example key:            ______________________________________________
+Private or public?      ______   Why? ________________________________
+Table name and columns: ______________________________________________
+Who may see it?         ______________________________________________
+Backup: where? how often? who checks? ________________________________
+</code></pre>
+<p><strong>Project cards (with a model answer for the trainer):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>Model answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Water point photo log.</strong> The water committee photographs each water point every month to see broken pumps and leaks.</td>
+<td>Bucket <code>waterpoint-photos</code>. Key <code>waterpoints/&lt;point id&gt;/&lt;YYYY-MM-DD&gt;-&lt;what&gt;.jpg</code>, e.g. <code>waterpoints/WP03/2026-12-18-pump.jpg</code>. Private (public only if no people in the photos and the committee agrees). Table <code>waterpoint_photos(photo_id INTEGER PRIMARY KEY, point_id TEXT NOT NULL, object_key TEXT NOT NULL UNIQUE, taken_on TEXT, status TEXT, note TEXT)</code>. Backup: copy to a USB stick monthly, kept by the secretary at home.</td>
+</tr>
+<tr>
+<td><strong>2. Cooperative receipts and minutes.</strong> Scan or photograph receipts and meeting minutes.</td>
+<td>Bucket <code>coop-docs</code>. Keys <code>docs/receipts/&lt;YYYY-MM-DD&gt;-&lt;what&gt;.pdf</code>, <code>docs/minutes/&lt;YYYY-MM-DD&gt;-&lt;meeting&gt;.pdf</code>. Private. Table <code>documents(doc_id, kind, object_key UNIQUE, doc_date, amount, note)</code>. Versioning <strong>on</strong> (never lose a receipt). Backup: weekly <code>rclone copy</code> to a second laptop&#39;s server (replication).</td>
+</tr>
+<tr>
+<td><strong>3. Farmers&#39; crop photos for the extension officer.</strong></td>
+<td>Bucket <code>coop-photos</code>. Key <code>farmers/&lt;member_no&gt;/&lt;YYYY-MM-DD&gt;-&lt;crop&gt;.jpg</code>. Private; share links of 1 day to the officer. Table <code>photos</code> (Session 6). Backup: 3-2-1.</td>
+</tr>
+<tr>
+<td><strong>4. Voice notes from members who don&#39;t write.</strong> Members record a question by voice; the secretary listens later.</td>
+<td>Bucket <code>coop-voice</code>. Key <code>voice-notes/&lt;member_no&gt;/&lt;YYYY-MM-DD&gt;-&lt;topic&gt;.m4a</code>. Private (voices are personal). Table <code>voice_notes(note_id, member_no REFERENCES members, object_key UNIQUE, recorded_on, answered TEXT)</code>. Delete on request.</td>
+</tr>
+<tr>
+<td><strong>5. School: pupils&#39; artwork for the parents&#39; day.</strong></td>
+<td>Bucket <code>school-artwork</code>. Key <code>artwork/&lt;class&gt;/&lt;YYYY-MM-DD&gt;-&lt;pupil code&gt;.jpg</code> (a <strong>code</strong>, not the child&#39;s name). Private; share links only to each pupil&#39;s parents. Ask parents&#39; permission first. No faces.</td>
+</tr>
+</tbody></table>
+</div><p><strong>Build it:</strong> on the laptop, create the bucket, upload 3 files with correct keys (console or rclone), set private/public as planned, make one share link, and back up with <code>rclone copy</code>. Stronger groups: create the table in SQLite and insert the 3 rows (by hand in DB Browser, or by changing <code>save_photo.py</code>).</p>
+<p><strong>Paper version:</strong> a box labelled with the bucket name, 3 envelopes with keys, a register sheet with 3 lines, a gate pass, and a second box for the backup.</p>
+<p>Each group presents in 2 minutes: &quot;our bucket, our key pattern, private or public and why, our backup.&quot;</p>
+<h3>Assessment stations (35 min)</h3><p>Set up 5 stations. Learners rotate in pairs. The trainer (and helpers) tick the tick-sheet from <a href="../../storage-buckets/">00-overview.md</a>. Station 5 is the <strong>main task</strong> and every learner must do it.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Station</th>
+<th>Task (supporting task # from the overview)</th>
+<th>Paper version</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. The story</td>
+<td>Explain with box and envelopes why the photo goes in the bucket and the key in the register (1). Write the key for M007, beans, 5 Jan 2027, and point to the bucket, object and key (2).</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>2. The console</td>
+<td>Say what S3 is; start RustFS, log in (3); upload to <code>farmers/M00x/</code> (4); download and open; delete a test object (5).</td>
+<td>Act as server with the box</td>
+</tr>
+<tr>
+<td>3. Links</td>
+<td>Make a 1-hour share link and open it in incognito; say who can open it (6). Say two privacy rules (8).</td>
+<td>Write a gate pass; say rules</td>
+</tr>
+<tr>
+<td>4. Backup</td>
+<td><code>rclone copy</code> to the USB folder and <code>rclone check</code> (7).</td>
+<td>Copy envelopes to the backup box and compare</td>
+</tr>
+<tr>
+<td>5. <strong>Main task</strong></td>
+<td>The learner uploads <strong>three crop photos for one member</strong> (console or rclone) and writes the three keys in <code>photos</code> (DB Browser, as in Session 6 Part 1). The trainer <strong>picks a row</strong> by <code>photo_id</code>. The learner reads the key and produces that photo (download or share link) and opens it. Stronger: the same with <code>save_photo.py</code> and <code>show_photos.py</code> (bonus).</td>
+<td>Three envelopes in the box, three lines on the register sheet; the trainer points at a line, the learner brings the right envelope</td>
+</tr>
+</tbody></table>
+</div><p><strong>Main task pass looks like:</strong> three objects under <code>farmers/&lt;member&gt;/</code>, three rows whose <code>object_key</code> matches them letter for letter, and the photo that opens is the one in the row the trainer picked.</p>
+<p>Learners who don&#39;t pass a station repeat it in the next review session. Use the handout&#39;s practice exercises meanwhile.</p>
+<h3>Closing (5 min)</h3><blockquote>
+<p>&quot;We started with a paper book. Then the spreadsheet did our sums. Then the database gave us one shared register with rules. Now the bucket keeps our photos, videos and documents, and the register keeps their labels. <strong>Register and store room, working together.</strong> Every app you use on your phone, WhatsApp, mobile money, the photo gallery, works like this inside.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Next: you build your own <strong>phone apps</strong> in App Inventor. Then you learn how the <strong>internet and websites</strong> carry these requests from the phone to the server. Then <strong>Docker</strong>, which makes starting servers like RustFS one line.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3>Trainer script: cloud storage and costs (12 min)</h3><blockquote>
+<p>&quot;Until now our store was on <strong>our own laptop</strong>. Big companies also rent out store rooms: this is <strong>cloud storage</strong>. Amazon S3 was the first big one, and that&#39;s why the language is called <strong>S3</strong>. Others are Cloudflare R2, Backblaze B2, Wasabi, and the big cloud companies all have one.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<strong>What stays the same:</strong> buckets, objects, keys, private and public, share links, versioning. rclone and Python work the same way. Only the <strong>endpoint</strong> (the address) and the <strong>keys</strong> change. That&#39;s why we learned the S3 words and not one company&#39;s buttons.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;<strong>What changes:</strong></p>
+<ul>
+<li>You don&#39;t have to keep a laptop running. The company keeps the store open and makes copies.</li>
+<li>You need <strong>internet</strong> to put files in and take them out. Each photo you upload uses mobile data.</li>
+<li>You <strong>pay</strong>, usually every month.</li>
+<li>Bucket names on Amazon S3 must be unique in the <strong>whole world</strong>: <code>coop-photos</code> is surely taken. Use something like <code>tumaini-coop-photos-2026</code>.&quot;</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>&quot;<strong>What can cost money?</strong> Read the price page and look for each of these:</p>
+<ol>
+<li><strong>Storage:</strong> how much you keep, per month.</li>
+<li><strong>Downloads</strong> (also called &#39;egress&#39; or &#39;data transfer out&#39;): each time someone looks at a photo.</li>
+<li><strong>Requests:</strong> each upload, list or download can count.</li>
+<li><strong>Minimum time:</strong> some cheap storage charges for days or months even if you delete sooner.</li>
+<li><strong>Old versions:</strong> with versioning on, old copies take space and cost too.
+Prices change, and &#39;free tiers&#39; change. <strong>Always check current prices</strong> on the provider&#39;s own page, and set a spending alert if they offer one.&quot;</li>
+</ol>
+</blockquote>
+<p>Do <strong>not</strong> write prices on the board. If there is internet, open one provider&#39;s pricing page and find the 5 items together.</p>
+<blockquote>
+<p>&quot;<strong>Your own server or the cloud?</strong> Own server: no monthly bill, works without internet, but you must keep it running, keep backups, and replace broken disks. Cloud: no machine to care for, reachable from anywhere, but needs internet and money. Many cooperatives start with their own, and keep a backup copy in the cloud.&quot;</p>
+</blockquote>
+<h3>Trainer script: privacy rules (8 min)</h3><blockquote>
+<p>&quot;A photo of a person is <strong>their</strong> photo too. A voice note is their voice. Treat them like money in the cooperative&#39;s box: careful, counted, private.&quot;</p>
+</blockquote>
+<p>Write these rules on the board and on the handout:</p>
+<ol>
+<li><strong>Ask first.</strong> Before you photograph a person (or their child, or their house), ask. If they say no, don&#39;t.</li>
+<li><strong>Private by default.</strong> People&#39;s photos and voice notes never go in a public bucket.</li>
+<li><strong>Short share links,</strong> sent only to the person who needs them. A link pasted into a big WhatsApp group is like a public stall.</li>
+<li><strong>No names or phone numbers in keys.</strong> Use member numbers (<code>M004</code>) or codes. The key is often visible in links.</li>
+<li><strong>Delete on request,</strong> in the bucket <strong>and</strong> the register, <strong>and</strong> the backups when they&#39;re next refreshed.</li>
+<li><strong>Watch hidden information:</strong> phone photos can hold the <strong>GPS location</strong> where they were taken (in the photo&#39;s details). For public photos, switch off location in the camera settings or remove it.</li>
+<li><strong>Few keys, few people.</strong> Only the people who need the store keeper&#39;s keys get them. Change them when someone leaves the committee.</li>
+<li><strong>Follow the law of your country</strong> about personal data. Ask the cooperative&#39;s leaders or the extension office if you&#39;re not sure.</li>
+</ol>
+<p>Quick check: show the phone camera settings → find <strong>Location tags</strong> / <strong>Save location</strong> and show how to turn it off.</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What changes when the bucket is in the cloud?&quot;</summary><div class="answer">The endpoint (address) and keys; it needs internet; you pay; names may need to be unique worldwide.</div></details></li><li><details class="qa"><summary>&quot;Name 3 things a cloud provider may charge for.&quot;</summary><div class="answer">Storage per month, downloads (egress), requests; also minimum storage time, old versions.</div></details></li><li><details class="qa"><summary>&quot;Where do you find the price?&quot;</summary><div class="answer">On the provider&#39;s own current price page. Check it each time.</div></details></li><li><details class="qa"><summary>&quot;A member asks you to delete her photos. Where must you delete?&quot;</summary><div class="answer">In the bucket, in the register (table rows), and in backups.</div></details></li><li><details class="qa"><summary>&quot;Why use <code>M004</code> and not <code>peter-phiri</code> in the key?&quot;</summary><div class="answer">The key can be seen in links; a code protects the person&#39;s name.</div></details></li><li><details class="qa"><summary>&quot;What hidden information can a phone photo hold?&quot;</summary><div class="answer">The GPS location (and the date and phone model).</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Finish the <a href="../../storage-buckets/sheet/practice-with-answers/">Practice with answers</a> handout. Check your answers at the end.</li>
+<li>Write a one-page storage plan for a real group you belong to (cooperative, church, school, water committee) using the plan sheet.</li>
+<li>At home: check your phone camera&#39;s location setting.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with RustFS, rclone and (for some) Python from Sessions 3-6</li>
+<li>Project cards (below), flipchart paper, markers</li>
+<li>Assessment checklist (one per learner, from the overview)</li>
+<li>Unplugged kit: boxes, envelopes, register sheets, gate-pass cards</li>
+<li>Optional, with internet: one cloud provider&#39;s price page on the projector</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td><strong>Hands on:</strong> groups pick a project card and start the plan sheet.</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Project: plan on paper, then build it on the laptop (or the paper store).</td>
+</tr>
+<tr>
+<td>30-42 min</td>
+<td>Cloud storage: same S3 words, someone else&#39;s store, costs.</td>
+</tr>
+<tr>
+<td>42-50 min</td>
+<td>Privacy rules for people&#39;s photos.</td>
+</tr>
+<tr>
+<td>50-85 min</td>
+<td>Assessment stations, including the main task.</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Closing: the whole story from paper book to bucket. What comes next.</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Let groups pick the project closest to their life. The water point and receipts cards work well for people who are not farmers.</li>
+<li>In the cloud discussion, avoid naming a &quot;best&quot; provider. Teach how to compare, not what to buy.</li>
+<li>If someone already uses Google Drive or similar, connect it: &quot;Drive is a store room too, with a friendlier front office. Underneath, the same ideas: files, names, sharing links, who can see.&quot;</li>
+<li>Keep the boxes, envelopes and register sheets. They are useful again in the App Inventor topic, when you draw how the app talks to the server.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="5.7" href="../../apps/step-1/"><span>I can do this. Next: <b>What is an app?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../storage-buckets/step-6/">Back to Photo in the bucket, key in the database</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

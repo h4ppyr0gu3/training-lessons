@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a game and a calculator · Programming</title>
+<meta name="description" content="Step 5 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>Build a game and a calculator</h1><p class="where">Step 5 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-current="page" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-06.jpg" width="1280" height="720" src="../../v/2-06-build-catch-the-mangoes.mp4" aria-label="Build: Catch the Mangoes"></video>
+<figcaption><strong>Build: Catch the Mangoes</strong><span>2:32 · <a href="../../v/2-06-build-catch-the-mangoes.mp4" download>Download, 3.1 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/2-07.jpg" width="1280" height="720" src="../../v/2-07-build-market-calculator-in-scratch.mp4" aria-label="Build: market calculator in Scratch"></video>
+<figcaption><strong>Build: market calculator in Scratch</strong><span>2:16 · <a href="../../v/2-07-build-market-calculator-in-scratch.mp4" download>Download, 2.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Build <strong>Catch the Mangoes</strong>: a basket that moves with the arrow keys, and a mango that falls from a random place at the top. Each catch adds 1 to the score.</li>
+<li>Point to the five programming ideas in their game and name them: <strong>event</strong>, <strong>loop</strong> (<code>forever</code>, <code>repeat until</code>), <strong>decision</strong> (<code>if touching</code>), <strong>variable</strong> (<code>score</code>) and <strong>random</strong>.</li>
+<li>Change the game on their own: faster mangoes, a rotten mango that takes a point away, a win at 10 points (PR10).</li>
+<li>Build the <strong>market calculator</strong> in Scratch: ask the kg, ask the price per kg, say the total (input, variables, a calculation, output).</li>
+<li>Save both projects so we can use them again in session 7, when the same calculator is written in Python.</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity (step by step)</h3><p>Roles in each group: <strong>Driver</strong> (mouse), <strong>Navigator</strong> (reads the steps), <strong>Checker</strong> (compares with the block card). Swap at the start of each Part.</p>
+<p>Block names below are exactly as they appear in <strong>Scratch 3</strong>. Round holes <code>( )</code> take numbers or words; pointed holes <code>&lt; &gt;</code> take yes/no blocks (the green and light-blue diamond-shaped blocks).</p>
+<h3 id="setup">Setup</h3>
+<ol>
+<li>Open Scratch. <strong>File &gt; New</strong>.</li>
+<li>Delete the cat: right-click the cat in the sprite list (bottom right) &gt; <strong>delete</strong>.</li>
+<li><strong>Basket sprite:</strong> hover over <strong>Choose a Sprite</strong> (the cat-face button) &gt; <strong>Paint</strong> (the paint brush). Draw a wide brown basket, about as wide as your thumb on the screen. In the <strong>Sprite</strong> name box above the sprite list, type <code>Basket</code>.</li>
+<li><strong>Mango sprite:</strong> <strong>Choose a Sprite &gt; Paint</strong> again. Draw a <strong>small</strong> yellow-orange oval. Keep it small, about the size of a fingernail. Name it <code>Mango</code>. (You can also pick a fruit from the library, for example <strong>Orange</strong>, and rename it <code>Mango</code>.)</li>
+<li><strong>Make the score tin:</strong> click <strong>Variables</strong> (orange) &gt; <strong>Make a Variable</strong>. Name: <code>score</code>. Choose <strong>For all sprites</strong>. Click <strong>OK</strong>. A box <code>score</code> appears on the stage.</li>
+<li>Optional: <strong>Choose a Backdrop</strong> (bottom right) &gt; pick an outdoor scene.</li>
+</ol>
+<h3 id="part-a1-the-basket-moves-click-the-basket-sprite-first">Part A1: the Basket moves (click the Basket sprite first)</h3>
+<pre><code>when green flag clicked
+go to x: (0) y: (-140)
+
+when [right arrow] key pressed
+change x by (20)
+
+when [left arrow] key pressed
+change x by (-20)
+</code></pre>
+<p>How:</p>
+<ol>
+<li><strong>Events &gt; when green flag clicked</strong>. Under it, <strong>Motion &gt; go to x: ( ) y: ( )</strong>. Type <code>0</code> and <code>-140</code>.</li>
+<li><strong>Events &gt; when (space) key pressed</strong>. Click the small arrow next to <code>space</code> and choose <code>right arrow</code>. Under it, <strong>Motion &gt; change x by (10)</strong>; type <code>20</code>.</li>
+<li>Right-click the <code>when right arrow key pressed</code> block &gt; <strong>duplicate</strong>. Drop the copy. Change it to <code>left arrow</code> and <code>-20</code>.</li>
+<li>Test: click the green flag, click once on the stage, then press the arrow keys. The basket slides along the bottom.</li>
+</ol>
+<blockquote>
+<p>Explain: &quot;x is left-right, like walking along the road. y is up-down, like climbing a tree. The middle of the stage is x 0, y 0. A minus number goes left, or down. -140 is near the bottom.&quot;</p>
+</blockquote>
+<h3 id="part-a2-the-mango-falls-click-the-mango-sprite-first">Part A2: the Mango falls (click the Mango sprite first)</h3>
+<pre><code>when green flag clicked
+set [score] to (0)
+forever
+    go to x: (pick random (-200) to (200)) y: (140)
+    repeat until &lt;&lt;touching (edge)?&gt; or &lt;touching (Basket)?&gt;&gt;
+        change y by (-5)
+    end
+    if &lt;touching (Basket)?&gt; then
+        change [score] by (1)
+        start sound (pop)
+    end
+end
+</code></pre>
+<p>How (build it from the top, one block at a time, and test often):</p>
+<ol>
+<li><strong>Events &gt; when green flag clicked</strong>.</li>
+<li><strong>Variables &gt; set (my variable) to (0)</strong>. Click the small arrow and choose <code>score</code>. Leave <code>0</code>.</li>
+<li><strong>Control &gt; forever</strong>. Snap it under <code>set score to 0</code>.</li>
+<li>Inside <code>forever</code>: <strong>Motion &gt; go to x: ( ) y: ( )</strong>. Type <code>140</code> in the y hole.</li>
+<li><strong>Operators &gt; pick random (1) to (10)</strong>. Drop it into the <strong>x</strong> hole. Change it to <code>-200</code> and <code>200</code>.</li>
+<li>Under <code>go to</code>, still inside <code>forever</code>: <strong>Control &gt; repeat until &lt; &gt;</strong>.</li>
+<li><strong>Operators &gt; &lt; &gt; or &lt; &gt;</strong>. Drop it into the pointed hole of <code>repeat until</code>.</li>
+<li><strong>Sensing &gt; touching (mouse-pointer)?</strong>. Drop it in the <strong>left</strong> hole of <code>or</code>; change <code>mouse-pointer</code> to <code>edge</code>. Drag in a second <strong>touching (mouse-pointer)?</strong> on the <strong>right</strong>; change it to <code>Basket</code>.</li>
+<li>Inside <code>repeat until</code>: <strong>Motion &gt; change y by (10)</strong>; type <code>-5</code>.</li>
+<li>Under <code>repeat until</code> (outside it, but still inside <code>forever</code>): <strong>Control &gt; if &lt; &gt; then</strong>.</li>
+<li><strong>Sensing &gt; touching (mouse-pointer)?</strong> into the <code>if</code> hole; change it to <code>Basket</code>.</li>
+<li>Inside the <code>if</code>: <strong>Variables &gt; change (my variable) by (1)</strong>, choose <code>score</code>. Then <strong>Sound &gt; start sound (pop)</strong>. (Painted sprites come with the sound <code>pop</code>. Pick any sound you like in the <strong>Sounds</strong> tab.)</li>
+<li>Test: green flag. The mango falls from a new place each time. Catch it with the basket. The score goes up and you hear a pop.</li>
+</ol>
+<p>What the mango does, in words: &quot;Go to a random place at the top. Fall 5 steps at a time <strong>until</strong> you touch the ground or the basket. <strong>If</strong> it was the basket, add 1 to the score and pop. Then go back to the top. Do this <strong>forever</strong>.&quot;</p>
+<h3 id="the-ideas-in-your-game-block-to-idea-table">The ideas in your game (block-to-idea table)</h3>
+<p>Draw this on the flip chart. Point to each block on a laptop screen as you read it. The last column is a preview: we will meet each one again in Python (sessions 7 to 10). Learners do <strong>not</strong> need to remember the Python column today.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Scratch 3 block</th>
+<th>Programming idea</th>
+<th>Later in Python</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>when green flag clicked</code></td>
+<td><strong>Event</strong>: start the program</td>
+<td>Press <strong>F5</strong> in Thonny, or type <code>python market.py</code> in the terminal</td>
+</tr>
+<tr>
+<td><code>when [right arrow] key pressed</code></td>
+<td><strong>Event</strong>: wait for the user to do something</td>
+<td><code>input()</code> waits for the user to type and press Enter</td>
+</tr>
+<tr>
+<td><code>forever</code></td>
+<td><strong>Loop</strong> that never stops</td>
+<td><code>while True:</code></td>
+</tr>
+<tr>
+<td><code>repeat until &lt; &gt;</code></td>
+<td><strong>Loop</strong> that stops when something is true</td>
+<td><code>while not (...):</code></td>
+</tr>
+<tr>
+<td><code>&lt;touching (Basket)?&gt;</code></td>
+<td>A <strong>yes/no question</strong> (a condition)</td>
+<td>A comparison that gives <code>True</code> or <code>False</code>, like <code>y &lt;= -140</code></td>
+</tr>
+<tr>
+<td><code>&lt; &gt; or &lt; &gt;</code></td>
+<td>Two conditions; either one is enough</td>
+<td><code>or</code></td>
+</tr>
+<tr>
+<td><code>if &lt; &gt; then</code></td>
+<td><strong>Decision</strong></td>
+<td><code>if ...:</code></td>
+</tr>
+<tr>
+<td><code>set [score] to (0)</code></td>
+<td><strong>Variable</strong>: put a value in the tin</td>
+<td><code>score = 0</code></td>
+</tr>
+<tr>
+<td><code>change [score] by (1)</code></td>
+<td><strong>Variable</strong>: change what is in the tin</td>
+<td><code>score = score + 1</code></td>
+</tr>
+<tr>
+<td><code>change y by (-5)</code></td>
+<td>A variable for the mango&#39;s height, made smaller</td>
+<td><code>y = y - 5</code></td>
+</tr>
+<tr>
+<td><code>pick random (-200) to (200)</code></td>
+<td><strong>Random</strong>: the computer picks a number</td>
+<td><code>random.randint(-200, 200)</code> (after <code>import random</code>)</td>
+</tr>
+<tr>
+<td><code>stop [all]</code> (in the challenges)</td>
+<td>End the program</td>
+<td><code>break</code> (leave the loop)</td>
+</tr>
+</tbody></table>
+</div><h3 id="part-b-now-change-it-challenges">Part B: &quot;now change it&quot; challenges</h3>
+<p>Each group picks at least <strong>one</strong> card. Strong groups try them all. Give the hint only if the group is stuck for 5 minutes. Save before each new challenge.</p>
+<p><strong>Challenge 1: faster mangoes.</strong>
+Make the mangoes fall faster.
+<em>Hint:</em> look inside <code>repeat until</code>. A bigger minus number means bigger steps down. Try <code>change y by (-10)</code>.
+<em>Extra:</em> make a tin <code>speed</code>, <code>set [speed] to (5)</code> on the green flag, use <code>change y by ((0) - (speed))</code>, and <code>change [speed] by (1)</code> after each catch. The game gets harder as you play.</p>
+<p><strong>Challenge 2: a rotten mango.</strong>
+Add a rotten mango that takes <strong>one point away</strong> if you catch it.
+<em>Hint:</em> right-click the Mango sprite in the sprite list &gt; <strong>duplicate</strong>. Rename the copy <code>Rotten</code>. In its <strong>Costumes</strong> tab, paint it brown. In its code, change <code>change [score] by (1)</code> to <code>change [score] by (-1)</code>, and <strong>remove</strong> <code>set [score] to (0)</code> (only one sprite should reset the score).</p>
+<p><strong>Challenge 3: win at 10 points.</strong>
+When the score reaches 10, say &quot;You win!&quot; and stop the game.
+<em>Hint:</em> on the Mango, inside the <code>if &lt;touching (Basket)?&gt; then</code>, under <code>start sound (pop)</code>, add:</p>
+<pre><code>if &lt;(score) = (10)&gt; then
+    say [You win!] for (2) seconds
+    stop [all]
+end
+</code></pre>
+<p><code>( ) = (50)</code> is in <strong>Operators</strong>. The round <code>score</code> block is in <strong>Variables</strong>. <code>stop [all]</code> is in <strong>Control</strong>.</p>
+<p><strong>Challenge 4: lives.</strong>
+Start with 3 lives. Each mango that hits the ground takes a life. At 0 lives: &quot;Game over&quot;.
+<em>Hint:</em> make a variable <code>lives</code>. Under <code>set [score] to (0)</code> add <code>set [lives] to (3)</code>. Change the <code>if &lt;touching (Basket)?&gt; then</code> block to <strong>if &lt; &gt; then ... else</strong> (in <strong>Control</strong>). In the <strong>else</strong> part:</p>
+<pre><code>change [lives] by (-1)
+if &lt;(lives) = (0)&gt; then
+    say [Game over] for (2) seconds
+    stop [all]
+end
+</code></pre>
+<p>Ask the group: &quot;Why does the <strong>else</strong> part mean &#39;the mango hit the ground&#39;?&quot; (The loop only stops when the mango touches the edge or the basket. If it is not the basket, it must be the edge.)</p>
+<p><strong>Save:</strong> <strong>File &gt; Save to your computer</strong> &gt; <code>Scratch-Projects</code> folder &gt; <code>group-name-mangoes</code>.</p>
+<h3 id="part-c-the-market-calculator-in-scratch">Part C: the market calculator in Scratch</h3>
+<blockquote>
+<p>&quot;Games are fun. Now a useful program. At the market a customer wants 2.5 kg of tomatoes at 120 per kg. How much does she pay? We make Scratch ask the questions and say the total. Remember these blocks: next week we write <strong>the same program</strong> in Python.&quot;</p>
+</blockquote>
+<ol>
+<li><strong>File &gt; New</strong>. Keep the cat (or pick any sprite).</li>
+<li><strong>Variables &gt; Make a Variable</strong>: <code>kg</code>. Again: <code>price</code>. Both <strong>For all sprites</strong>.</li>
+<li>Build this on the cat:</li>
+</ol>
+<pre><code>when green flag clicked
+ask [How many kg?] and wait
+set [kg] to (answer)
+ask [Price per kg?] and wait
+set [price] to (answer)
+say (join [Total: ] ((kg) * (price)))
+</code></pre>
+<p>How:</p>
+<ol>
+<li><strong>Events &gt; when green flag clicked</strong>.</li>
+<li><strong>Sensing &gt; ask (What&#39;s your name?) and wait</strong>. Change the words to <code>How many kg?</code>.</li>
+<li><strong>Variables &gt; set (my variable) to (0)</strong>, choose <code>kg</code>. Drag <strong>Sensing &gt; (answer)</strong> into the hole where <code>0</code> was.</li>
+<li>Do the same again: <code>ask [Price per kg?] and wait</code>, then <code>set [price] to (answer)</code>.</li>
+<li><strong>Looks &gt; say (Hello!)</strong>. Drag <strong>Operators &gt; join (apple) (banana)</strong> into its hole. Change <code>apple</code> to <code>Total: </code> (with a space after the colon). Drag <strong>Operators &gt; ( ) * ( )</strong> into the second hole of <code>join</code>. Drag the round <strong>kg</strong> block (Variables) into the left hole of <code>*</code> and <strong>price</strong> into the right hole.</li>
+<li>Test: green flag. Type <code>2.5</code>, press Enter. Type <code>120</code>, press Enter. The cat says <strong>Total: 300</strong>.</li>
+<li>Check with a phone calculator: 2.5 × 120 = 300.</li>
+</ol>
+<blockquote>
+<p>Explain: &quot;<code>answer</code> is a special tin: Scratch puts whatever the person typed inside it. We copy it into our own tins <code>kg</code> and <code>price</code>, because the next question will change <code>answer</code>. Then the computer <strong>thinks</strong> (<code>kg * price</code>) and <strong>tells</strong> (<code>say</code>). Ask, think, tell. Every useful program does these three things.&quot;</p>
+</blockquote>
+<p><strong>Save:</strong> <code>Scratch-Projects</code> &gt; <code>group-name-market-calculator</code>. <strong>Do not lose it</strong>: we open it again in session 7.</p>
+<h3>Optional extra for fast finishers: &quot;Goat Goes Home&quot;</h3><p>For groups that finish the challenges early. It practises the same ideas with keys that move in four directions.</p>
+<p>The game: move a goat with the arrow keys. When the goat eats maize, the score goes up. When it reaches the kraal, it says &quot;I am home!&quot;.</p>
+<p><strong>Setup:</strong> <strong>File &gt; New</strong>. Paint or choose three sprites: <code>Goat</code>, <code>Kraal</code> (a brown square or fence, on the right of the stage) and <code>Maize</code> (a yellow shape, in the middle). Make a variable <code>score</code> (For all sprites).</p>
+<p><strong>On the Goat:</strong></p>
+<pre><code>when [right arrow] key pressed
+change x by (10)
+
+when [left arrow] key pressed
+change x by (-10)
+
+when [up arrow] key pressed
+change y by (10)
+
+when [down arrow] key pressed
+change y by (-10)
+
+when green flag clicked
+set [score] to (0)
+go to x: (-180) y: (0)
+forever
+    if &lt;touching (Kraal)?&gt; then
+        say [I am home!] for (2) seconds
+        go to x: (-180) y: (0)
+    end
+end
+</code></pre>
+<p><strong>On the Maize:</strong></p>
+<pre><code>when green flag clicked
+show
+forever
+    if &lt;touching (Goat)?&gt; then
+        change [score] by (1)
+        go to (random position)
+    end
+end
+</code></pre>
+<p><strong>Extra challenge, ask the player&#39;s name</strong> (on the Goat, under <code>set [score] to (0)</code>):</p>
+<pre><code>ask [What is your name?] and wait
+say (join [Welcome, ] (answer)) for (2) seconds
+</code></pre>
+<p>Tip: if the goat says &quot;I am home!&quot; all the time, the kraal is covering the start position. Move the kraal.</p>
+<p><strong>Save:</strong> <code>Scratch-Projects</code> &gt; <code>group-name-goat-game</code>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The game:</strong></p>
+<blockquote>
+<p>&quot;Today we make a real game. A mango falls from the tree. You move a basket with the arrow keys and try to catch it. Every mango you catch gives one point. Then a new mango falls from a different place, so you never know where it comes from.</p>
+<p>Every idea from the floor and the tins comes back today: an <strong>event</strong> (when a key is pressed), a <strong>loop</strong> (the mango falls again and again), a <strong>decision</strong> (IF the mango touches the basket), a <strong>variable</strong> (<code>score</code>, the tin that counts mangoes) and something new: <strong>random</strong>, the computer picks a place, like closing your eyes and pointing.&quot;</p>
+</blockquote>
+<p><strong>Events:</strong></p>
+<blockquote>
+<p>&quot;Until now our programs started with the green flag. But a program can also wait for something to happen, like a shopkeeper waiting for a customer to come in. &#39;When the right arrow key is pressed&#39; is an <strong>event</strong>. When the event happens, the blocks under it run.&quot;</p>
+</blockquote>
+<p><strong>Loops: <code>forever</code> and <code>repeat until</code>:</strong></p>
+<blockquote>
+<p>&quot;<strong>forever</strong> is a loop that never stops, like a mango tree that drops fruit every season. The red STOP sign stops it.</p>
+<p><strong>repeat until</strong> is a loop that stops when something becomes true. The mango falls a little, and a little, and a little... <strong>until</strong> it touches the ground or the basket. Like pouring water <strong>until</strong> the bucket is full.&quot;</p>
+</blockquote>
+<p><strong>Variable:</strong></p>
+<blockquote>
+<p>(Hold up the tin labelled <code>score</code>.) &quot;We make a tin called <code>score</code>. When the green flag is clicked, we put 0 inside. Every time a mango lands in the basket, we <strong>change score by 1</strong>. Scratch shows the tin on the stage, so we can see the number.&quot;</p>
+</blockquote>
+<p><strong>Random:</strong></p>
+<blockquote>
+<p>&quot;If the mango always fell in the same place, the game would be boring. <strong>pick random -200 to 200</strong> means: the computer picks any number from -200 to 200, like shaking a tin of numbered bottle tops and taking one out. We use it for the left-right place of the mango.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>Which block makes the basket move when you press a key? What idea is it?</li>
+</ol>
+</summary><div class="answer"><code>when [right arrow] key pressed</code> with <code>change x by (20)</code> under it. It is an <strong>event</strong>.</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>Why does the mango use <code>repeat until</code> and not <code>repeat (10)</code>?</li>
+</ol>
+</summary><div class="answer">We don&#39;t know how many steps it needs. It must fall <strong>until</strong> it touches the edge or the basket.</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>Why is everything inside <code>forever</code>?</li>
+</ol>
+</summary><div class="answer">So a new mango falls again and again. Without <code>forever</code>, only one mango falls and the game ends.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>What is <code>score</code>? What happens to it when the green flag is clicked?</li>
+</ol>
+</summary><div class="answer">A variable (a labelled tin). <code>set [score] to (0)</code> puts 0 inside.</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>Which block makes the mango start in a different place each time?</li>
+</ol>
+</summary><div class="answer"><code>pick random (-200) to (200)</code>, inside <code>go to x: ( ) y: (140)</code>.</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>The mango never falls; it sits at the top. What is wrong?</li>
+</ol>
+</summary><div class="answer">It is touching the edge at the start, so <code>repeat until</code> stops at once. Make the mango smaller, or start lower (<code>y: (120)</code>).</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>The score never goes up. What could be wrong?</li>
+</ol>
+</summary><div class="answer"><code>change [score] by (1)</code> is not inside the <code>if</code>; or the <code>if</code> asks about the wrong sprite; or it names <code>my variable</code> instead of <code>score</code>.</div></details></li><li><details class="qa"><summary><ol start="8">
+<li>In the market calculator, why do we <code>set [kg] to (answer)</code> before the next <code>ask</code>?</li>
+</ol>
+</summary><div class="answer">The next <code>ask</code> puts a new answer into <code>answer</code>. We copy the first answer into its own tin so it is not lost.</div></details></li><li><details class="qa"><summary><ol start="9">
+<li>Practical: show Catch the Mangoes working, plus <strong>one change you made yourself</strong>.</li>
+</ol>
+</summary><div class="answer">Game runs; the learner shows and explains the change (PR10, &quot;How we check&quot; item 1).</div></details></li><li><details class="qa"><summary><ol start="10">
+<li>Practical: run the market calculator with 4 kg at 50 per kg.</li>
+</ol>
+</summary><div class="answer">The sprite says <code>Total: 200</code>.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Play another group&#39;s game and suggest one change.</li>
+<li>With a laptop: add a second mango, or a backdrop of a mango tree.</li>
+<li>No computer: draw your own game idea on paper: the sprites, what the keys do, what makes the score go up, what is random.</li>
+<li>Write down 3 things you buy at the market, with kg and price per kg. Work out each total by hand. Bring them to session 7: we will check them with Python.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Scratch (see session 4 for install notes) and the <code>Scratch-Projects</code> folder.</li>
+<li>Labelled tins from session 3 (one labelled <code>score</code>, two labelled <code>kg</code> and <code>price</code>).</li>
+<li>The &quot;block card&quot; for Catch the Mangoes: the finished code of both sprites, drawn on the flip chart (copy it from Part A below).</li>
+<li>The block-to-idea table (below), drawn on the flip chart or printed.</li>
+<li>Paper blocks and a basket or bucket plus a ball or a real mango for the unplugged fallback.</li>
+<li>&quot;Now change it&quot; challenge cards: one card per challenge (below), written large.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: show homework drawings; open last session&#39;s project</td>
+</tr>
+<tr>
+<td>10-15 min</td>
+<td>Explain the game: a basket, falling mangoes, a score</td>
+</tr>
+<tr>
+<td>15-30 min</td>
+<td>Part A1: the Basket moves with the arrow keys</td>
+</tr>
+<tr>
+<td>30-50 min</td>
+<td>Part A2: the Mango falls, is caught, and the score goes up</td>
+</tr>
+<tr>
+<td>50-55 min</td>
+<td>Name the ideas: the block-to-idea table</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Part B: &quot;now change it&quot; challenges</td>
+</tr>
+<tr>
+<td>70-82 min</td>
+<td>Part C: the market calculator in Scratch</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Save both projects, check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><p><strong>Two sessions of 60 minutes:</strong> session A = warm-up, Parts A1 and A2, the table, save. Session B = Part B challenges, Part C market calculator, check for understanding, homework.</p>
+<p>Fast finishers: the optional <strong>Goat Goes Home</strong> game at the end of this plan.</p>
+<h3>Unplugged fallback</h3><p><strong>Catch the Mangoes on the floor:</strong></p>
+<ol>
+<li>One learner is the <strong>Basket</strong>, holding a bucket or a basket, standing at the &quot;bottom&quot; of the floor grid. They may only take one step LEFT or RIGHT when the &quot;keyboard&quot; learner calls it (event).</li>
+<li>One learner is the <strong>Mango thrower</strong> at the top. Before each throw, they pick a random column: shake a tin of numbered bottle tops and take one out (random). The <strong>Mango</strong> (a ball, a rolled paper or a real mango) moves down one square each time the group claps (the loop: <code>change y by -5</code>, <code>repeat until</code> it reaches the bottom row or the basket).</li>
+<li>A learner holds the <code>score</code> tin. If the mango lands in the basket, they add a bean (<code>change score by 1</code>) and everyone says &quot;pop!&quot; (the sound).</li>
+<li>Then the mango goes back to the top: the <code>forever</code> loop.</li>
+<li>Now build the Mango&#39;s program with paper blocks on the table. Ask: &quot;Where is the event? Where is the loop? Where is the decision? Where is the variable? Where is random?&quot;</li>
+</ol>
+<p><strong>Market calculator on paper:</strong> one learner is &quot;Scratch&quot;. They ask a customer &quot;How many kg?&quot;, write the answer on a paper slip and drop it in the <code>kg</code> tin; the same for <code>price</code>. Then they multiply with a phone calculator and say &quot;Total: ...&quot;.</p>
+<h3>Trainer tips</h3><ul>
+<li>Many learners forget to click the right sprite before adding blocks. Each sprite has its <strong>own</strong> code. Point to the sprite list: &quot;Which sprite is selected? That is whose code you see.&quot;</li>
+<li>Arrow keys work only after clicking on the stage once.</li>
+<li><strong>The mango does not fall:</strong> it is too big, or starts too high, so it touches the edge at once. Make it smaller (the <strong>Size</strong> box under the stage, try <code>50</code>), or change <code>y: (140)</code> to <code>y: (120)</code>.</li>
+<li><strong>The score keeps jumping up while the mango sits on the basket:</strong> the <code>change score</code> block is inside <code>repeat until</code> instead of below it. Move it out.</li>
+<li>The <code>or</code> and <code>touching</code> blocks are fiddly to drop into the pointed holes. Show the trick: drop the block when the hole lights up white.</li>
+<li>Watch for <code>set [my variable] to (0)</code>: Scratch shows <code>my variable</code> first. Learners must choose <code>score</code>, <code>kg</code> or <code>price</code> from the small arrow.</li>
+<li>Split this session in two if needed (see the timed plan). Better to finish the game well than to rush the calculator.</li>
+<li>Celebrate finished games: let each group play another group&#39;s game.</li>
+<li>Point out: <code>answer</code> in Scratch is like <code>input()</code> in Python, and <code>say</code> is like <code>print()</code>. Both come in session 7.</li>
+<li>Before session 6 (the terminal), check that every group&#39;s market calculator is saved. Session 7 starts with it.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.5" href="../../programming/step-6/"><span>I can do this. Next: <b>The terminal</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-4/">Back to First steps in Scratch</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

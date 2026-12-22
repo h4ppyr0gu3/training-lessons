@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" style="--topic:#B83A0A;--soft:#FBE3D3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary and bytes · Basic Maths</title>
+<meta name="description" content="Step 8 of Basic Maths. The numbers behind every program and spreadsheet.">
+<meta name="theme-color" content="#B83A0A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../basic-maths/">Basic Maths</a></nav><h1>Binary and bytes</h1><p class="where">Step 8 of 9</p><ol class="squares"><li><a href="../../basic-maths/step-1/" data-step="0.1" aria-label="Step 1: Which sum comes first, and numbers below zero" title="Which sum comes first, and numbers below zero"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-2/" data-step="0.2" aria-label="Step 2: Percentages" title="Percentages"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-3/" data-step="0.3" aria-label="Step 3: Division and remainders" title="Division and remainders"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-4/" data-step="0.4" aria-label="Step 4: Dividing by zero, and rounding" title="Dividing by zero, and rounding"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-5/" data-step="0.5" aria-label="Step 5: Doubling" title="Doubling"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-6/" data-step="0.6" aria-label="Step 6: Halving, and the growth race" title="Halving, and the growth race"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-7/" data-step="0.7" aria-label="Step 7: Averages and charts" title="Averages and charts"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-8/" data-step="0.8" aria-current="page" aria-label="Step 8: Binary and bytes" title="Binary and bytes"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../basic-maths/step-9/" data-step="0.9" aria-label="Step 9: Check yourself: market day" title="Check yourself: market day"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/0-12.jpg" width="1280" height="720" src="../../v/0-12-binary-and-bytes.mp4" aria-label="Binary and bytes"></video>
+<figcaption><strong>Binary and bytes</strong><span>2:45 · <a href="../../v/0-12-binary-and-bytes.mp4" download>Download, 2.8 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Count from 0 to 15 in binary using four &quot;lights&quot; (bottle tops face up = 1, face down = 0). </li>
+<li>Turn a small binary number into a normal number and back (13 = <code>1101</code>). </li>
+<li>Say what a bit, byte, KB, MB and GB are, and use them to think about data bundles and file sizes. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity: four lights (groups, 20 minutes)</h3><ol>
+<li>Each group lays 4 bottle tops in a row, all <strong>face down</strong> (off). Under them, from left to right, the labels <strong>8 4 2 1</strong>.</li>
+<li>&quot;All off is <strong>0</strong>.&quot;</li>
+<li>Turn on the <strong>1</strong>: face up. &quot;That is <strong>1</strong>. We write <code>0001</code>.&quot;</li>
+<li>For <strong>2</strong>: turn off the 1, turn on the 2. <code>0010</code>.</li>
+<li>For <strong>3</strong>: 2 + 1 both on. <code>0011</code>.</li>
+<li>Keep counting. Rule: <strong>add up the labels of the tops that are face up.</strong></li>
+<li>Groups fill the table on paper. The trainer reveals the flip chart after each group reaches 15.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Number</th>
+<th>8</th>
+<th>4</th>
+<th>2</th>
+<th>1</th>
+<th>Binary</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0000</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0001</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0010</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0011</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0100</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0101</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0110</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0111</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1001</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1010</td>
+</tr>
+<tr>
+<td>11</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1011</td>
+</tr>
+<tr>
+<td>12</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1100</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1101</td>
+</tr>
+<tr>
+<td>14</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1110</td>
+</tr>
+<tr>
+<td>15</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1111</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;With 4 lights, the biggest number is 15: all on, <code>8 + 4 + 2 + 1</code>. How many different patterns? 0 to 15 is <strong>16</strong> patterns, which is <code>2⁴</code>. Each new light doubles the patterns. 8 lights give <code>2⁸ = 256</code> patterns: 0 to 255.&quot;</p>
+</blockquote>
+<p><strong>Binary to normal (reading):</strong></p>
+<blockquote>
+<p>&quot;<code>1101</code>: under each 1, read the label. 8 is on, 4 is on, 2 is off, 1 is on. <code>8 + 4 + 1 = 13</code>.&quot;</p>
+</blockquote>
+<p><strong>Normal to binary (writing):</strong> &quot;Make 10. Start from the biggest light. Does 8 fit in 10? Yes, turn it on, 2 left. Does 4 fit in 2? No, off. Does 2 fit in 2? Yes, on, 0 left. 1? Off. So <code>1010</code>.&quot;</p>
+<p>Quick fire: the trainer calls a number, groups show it with tops: 5 (<code>0101</code>), 9 (<code>1001</code>), 12 (<code>1100</code>), 7 (<code>0111</code>).</p>
+<h3>Computer link (5 minutes, trainer shows)</h3><p>In LibreOffice Calc:</p>
+<ul>
+<li><code>=DEC2BIN(13)</code> shows <strong>1101</strong>. <code>=BIN2DEC(1101)</code> shows <strong>13</strong>.</li>
+</ul>
+<p>In Python (Thonny shell):</p>
+<pre><code class="language-python">&gt;&gt;&gt; bin(13)
+&#39;0b1101&#39;
+&gt;&gt;&gt; int(&#39;1101&#39;, 2)
+13
+&gt;&gt;&gt; 2 ** 8
+256
+&gt;&gt;&gt; 500 / 20
+25.0
+</code></pre>
+<blockquote>
+<p>&quot;Python puts <code>0b</code> in front, which means &#39;binary follows&#39;. Then 1101, same as our bottle tops.&quot;</p>
+</blockquote>
+<p>On a phone or laptop: open the file manager, look at a photo&#39;s details. &quot;Size: 2.4 MB&quot; (or whatever it shows). Read it together.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><h3>Trainer script</h3><p><strong>Warm-up.</strong></p>
+<p>Switch a torch on and off.</p>
+<blockquote>
+<p>&quot;A light switch has only two answers: <strong>on</strong> or <strong>off</strong>. Inside a computer there are billions of tiny switches. Each switch is on or off. We write on as <strong>1</strong> and off as <strong>0</strong>. Everything a computer keeps, photos, money, music, messages, is stored as long rows of 0s and 1s. Counting with only 0 and 1 is called <strong>binary</strong>.&quot;</p>
+</blockquote>
+<p><strong>Why the labels are 8, 4, 2, 1:</strong></p>
+<blockquote>
+<p>&quot;We normally count with ten digits, 0 to 9. When we pass 9, we start a new column: 10. In binary we have only two digits, 0 and 1. So we need a new column very quickly. Each column is worth <strong>double</strong> the one on its right: 1, 2, 4, 8. Doubling again, like in session 5!&quot;</p>
+</blockquote>
+<h3>Trainer script (continued): bits and bytes</h3><blockquote>
+<p>&quot;One switch, one 0 or 1, is called a <strong>bit</strong>. Eight bits together make a <strong>byte</strong>. One byte can hold one letter, like &#39;A&#39;.</p>
+<p>Now the big words. You hear them when buying a data bundle.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Short</th>
+<th>About how much</th>
+<th>Picture</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit</td>
+<td>b</td>
+<td>one 0 or 1</td>
+<td>one bottle top</td>
+</tr>
+<tr>
+<td>byte</td>
+<td>B</td>
+<td>8 bits</td>
+<td>one letter of a text message</td>
+</tr>
+<tr>
+<td>kilobyte</td>
+<td>KB</td>
+<td>1,000 bytes</td>
+<td>a short text message is well under 1 KB; a page of plain writing is a few KB</td>
+</tr>
+<tr>
+<td>megabyte</td>
+<td>MB</td>
+<td>1,000 KB = 1 million bytes</td>
+<td>a phone photo is about 2-5 MB; a song about 3-5 MB</td>
+</tr>
+<tr>
+<td>gigabyte</td>
+<td>GB</td>
+<td>1,000 MB = 1,000 million bytes</td>
+<td>many hours of web browsing; a film is about 1 GB or more</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Kilo means a thousand, like a kilogram is a thousand grams. Mega means a million. Giga means a thousand million. Computers sometimes use 1,024 instead of 1,000, because <code>2¹⁰ = 1,024</code>. Remember from session 5! For planning, <strong>1,000 is close enough</strong>.&quot;</p>
+</blockquote>
+<p><strong>Data bundles:</strong></p>
+<blockquote>
+<p>&quot;You buy a bundle of 1 GB. That is about 1,000 MB. Chat apps usually shrink photos before sending, often to about 0.2 MB (200 KB). Then 1 GB sends about <code>1,000 ÷ 0.2 = 5,000</code> photos. But one 10-minute video at good quality may be 50-100 MB. Videos eat bundles. Text messages use almost nothing.&quot;</p>
+</blockquote>
+<p>Calculate together: &quot;Our course videos at 720p are about 10-30 MB each (check the files on the USB stick). How many fit in a 500 MB bundle?&quot; (If 20 MB each: <code>500 ÷ 20 = 25</code> videos.)</p>
+<blockquote>
+<p>&quot;Watch the letters: small <strong>b</strong> is bits, big <strong>B</strong> is bytes. Internet speed is often in <strong>Mb</strong>ps, mega<strong>bits</strong> per second. A file of 8 MB needs 64 Mb to send, because each byte is 8 bits.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>Bottle tops 8 4 2 1 show: up, down, up, down. What number?</li>
+</ol>
+</summary><div class="answer">10 (<code>1010</code> = 8 + 2)</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>Write 6 in binary with 4 lights.</li>
+</ol>
+</summary><div class="answer"><code>0110</code></div></details></li><li><details class="qa"><summary><ol start="3">
+<li>What is the biggest number with 4 lights?</li>
+</ol>
+</summary><div class="answer">15 (<code>1111</code>)</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>How many bits in a byte?</li>
+</ol>
+</summary><div class="answer">8</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>Which is bigger, 1 GB or 500 MB?</li>
+</ol>
+</summary><div class="answer">1 GB (about 1,000 MB)</div></details></li><li><details class="qa"><summary><ol start="6">
+<li>A bundle has 1 GB. Each video is 50 MB. About how many videos?</li>
+</ol>
+</summary><div class="answer">About 20 (1,000 ÷ 50)</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>★ With 5 lights (16, 8, 4, 2, 1), what is the biggest number?</li>
+</ol>
+</summary><div class="answer">31 (16 + 8 + 4 + 2 + 1)</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write your age in binary with the lights 32, 16, 8, 4, 2, 1. (Example: 37 = 32 + 4 + 1 = <code>100101</code>.)</li>
+<li>Look at your phone: Settings → Storage. How many GB does the phone have? How many are used?</li>
+<li>Check your last data bundle: how many MB or GB did you buy, and what did it cost? Work out the cost of 1 MB (cost ÷ MB).</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>4 bottle tops (or cups) per group, with labels <strong>8, 4, 2, 1</strong> written on paper under them.</li>
+<li>A torch or phone light (optional) to show &quot;on/off&quot;.</li>
+<li>Flip chart with the 0-15 table, answers hidden.</li>
+<li>A phone with &quot;Storage&quot; settings to look at file sizes (optional).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-5 min</td>
+<td>Warm-up: a light switch has two answers</td>
+</tr>
+<tr>
+<td>5-25 min</td>
+<td>Hands-on: four bottle-top lights count 0-15</td>
+</tr>
+<tr>
+<td>25-32 min</td>
+<td>Binary to normal numbers and back</td>
+</tr>
+<tr>
+<td>32-45 min</td>
+<td>Bits, bytes, KB, MB, GB and data bundles</td>
+</tr>
+<tr>
+<td>45-52 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>52-57 min</td>
+<td>Computer link</td>
+</tr>
+<tr>
+<td>57-60 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>If there is no power / no phone</h3><p>Bottle tops and the table are fully unplugged. For file sizes, write a list on the flip chart of typical sizes (&quot;about&quot; numbers from the table above).</p>
+<h3>Trainer tips</h3><ul>
+<li>Some learners find it easier to say &quot;on/off&quot; than &quot;1/0&quot;. Let them, then add the digits.</li>
+<li>Do not try to teach binary addition. Counting and reading is enough for MA11.</li>
+<li>Bundle sizes and app data use change a lot. Use &quot;about&quot; and real numbers from learners&#39; own phones when possible.</li>
+<li>The 1,000 vs 1,024 difference is real (phones and companies differ) but not important. If asked: &quot;1 KB is 1,000 or 1,024 bytes, depending on who counts. Both are fine for planning.&quot;</li>
+<li>This is the last teaching session. Next session is the market day station test: tell learners it is a fun day of showing what they can do, not an exam.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="0.8" href="../../basic-maths/step-9/"><span>I can do this. Next: <b>Check yourself: market day</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../basic-maths/step-7/">Back to Averages and charts</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

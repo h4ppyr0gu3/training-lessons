@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables and keys · Databases</title>
+<meta name="description" content="Step 2 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>Tables and keys</h1><p class="where">Step 2 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-current="page" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-02.jpg" width="1280" height="720" src="../../v/4-02-tables-rows-and-columns.mp4" aria-label="Tables, rows and columns"></video>
+<figcaption><strong>Tables, rows and columns</strong><span>2:59 · <a href="../../v/4-02-tables-rows-and-columns.mp4" download>Download, 3.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Choose a <strong>type</strong> for a column: TEXT, INTEGER, REAL, a date (TEXT as <code>YYYY-MM-DD</code>), yes/no (INTEGER 0 or 1). </li>
+<li>Explain a <strong>primary key</strong>: the member number, one per member, never repeated. </li>
+<li>Make a new database file and a table with <code>CREATE TABLE</code> in DB Browser. </li>
+<li>Add rows with <code>INSERT INTO ... VALUES ...</code>, with text in single quotes. </li>
+<li>Save with <strong>Write Changes</strong> (Ctrl+S) and check the rows are still there after opening again. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Make your own database (laptops, 25 min)</h3><p>Driver changes at each ⟳.</p>
+<ol>
+<li>Open <strong>DB Browser for SQLite</strong>.</li>
+<li>Click <strong>New Database</strong> (or press <strong>Ctrl+N</strong>).</li>
+<li>In the Save box, go to <strong>Documents → coop</strong> (make the folder if needed: click <strong>Create Folder</strong>). File name: <code>my-coop</code> (DB Browser adds <code>.db</code>). Click <strong>Save</strong>.</li>
+<li>A window called <strong>Edit table definition</strong> opens. Click <strong>Cancel</strong>. (That window builds tables with clicks; we will use SQL instead so we can see every word.)</li>
+<li>Click the <strong>Execute SQL</strong> tab.</li>
+<li>Type the <code>CREATE TABLE members ...</code> command exactly as on the board.</li>
+<li>Press <strong>Ctrl+Return</strong> (or <strong>F5</strong>, or click the ▶ <strong>Execute all</strong> button).</li>
+<li>Look at the message box under the editor. It should say something like <strong>&quot;Execution finished without errors.&quot;</strong></li>
+<li>Click the <strong>Database Structure</strong> tab: <code>members</code> is there, with 5 columns.</li>
+</ol>
+<p>⟳</p>
+<ol start="10">
+<li>Back to <strong>Execute SQL</strong>. Delete the old text (<strong>Ctrl+A</strong>, then <strong>Delete</strong>).</li>
+<li>Type 3 members in one command (note the comma after each row, the semicolon at the end):</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined) VALUES
+(&#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;),
+(&#39;M002&#39;, &#39;John Banda&#39;,   &#39;Hillside&#39;,  &#39;0700000102&#39;, &#39;2024-01-15&#39;),
+(&#39;M003&#39;, &#39;Grace Mwangi&#39;, &#39;Valley&#39;,    &#39;0700000103&#39;, &#39;2024-02-03&#39;);
+</code></pre>
+<ol start="12">
+<li>Press <strong>Ctrl+Return</strong>. Message: &quot;3 rows affected&quot; (or similar).</li>
+<li>Click <strong>Browse Data</strong>, table <code>members</code>. The 3 rows are there.</li>
+<li>Press <strong>Ctrl+S</strong> (<strong>Write Changes</strong>). <strong>Until you do this, nothing is saved in the file.</strong></li>
+</ol>
+<p>⟳</p>
+<ol start="15">
+<li>Each learner in the group adds <strong>one more member of their own</strong>: a real or made-up person from their village, number <code>M004</code>, <code>M005</code>, <code>M006</code>. Run, check in Browse Data, Ctrl+S.</li>
+</ol>
+<h3>Activity B: Break the key (laptops, 15 min)</h3><ol>
+<li>In <strong>Execute SQL</strong>, run:</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+VALUES (&#39;M001&#39;, &#39;Someone Else&#39;, &#39;Valley&#39;, &#39;0700000199&#39;, &#39;2026-01-01&#39;);
+</code></pre>
+<ol start="2">
+<li>Error: <strong><code>UNIQUE constraint failed: members.member_no</code></strong>. Read it together: &quot;The member number M001 is already used. The key must be unique: only one.&quot;</li>
+<li>Now try a member with no name:</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, village) VALUES (&#39;M009&#39;, &#39;Valley&#39;);
+</code></pre>
+<ol start="4">
+<li>Error: <strong><code>NOT NULL constraint failed: members.full_name</code></strong>. &quot;The clerk says: no name, no line.&quot;</li>
+<li><strong>The lost zero.</strong> Run this (phone <strong>without</strong> quotes):</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, phone) VALUES (&#39;M010&#39;, &#39;Test Person&#39;, 0700000110);
+</code></pre>
+<ol start="6">
+<li>Look in Browse Data: the phone is <code>700000110</code>. The <code>0</code> is gone, because without quotes SQLite read it as a number first. Delete this test row:</li>
+</ol>
+<pre><code class="language-sql">DELETE FROM members WHERE member_no = &#39;M010&#39;;
+</code></pre>
+<p>   &quot;We will learn DELETE properly in session 8. Always with WHERE.&quot;
+7. Press <strong>Ctrl+S</strong>. Close DB Browser (<strong>Ctrl+Q</strong> or the X). Open it again, <strong>Open Database</strong>, <code>my-coop.db</code>, <strong>Browse Data</strong>: your members are still there.</p>
+<h3>Activity C (challenge for fast groups): a water-point table</h3><p>Write and run a <code>CREATE TABLE</code> for the village water points. Columns: a number, the name, the village, is it working (yes/no), date last checked.</p>
+<p>One good answer:</p>
+<pre><code class="language-sql">CREATE TABLE water_points (
+  point_id     INTEGER PRIMARY KEY,
+  name         TEXT NOT NULL,
+  village      TEXT,
+  working      INTEGER,
+  last_checked TEXT
+);
+
+INSERT INTO water_points (name, village, working, last_checked) VALUES
+(&#39;Riverside borehole&#39;, &#39;Riverside&#39;, 1, &#39;2026-12-01&#39;),
+(&#39;Hillside tap&#39;,       &#39;Hillside&#39;,  0, &#39;2026-11-20&#39;),
+(&#39;Valley well&#39;,        &#39;Valley&#39;,    1, &#39;2026-12-10&#39;);
+</code></pre>
+<p>Point out: we did <strong>not</strong> give <code>point_id</code>. &quot;An <code>INTEGER PRIMARY KEY</code> fills itself in: 1, 2, 3. Like a receipt book with printed numbers.&quot; Check in Browse Data, then <strong>Ctrl+S</strong>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: text or number (start at once).</strong> Write on the board: <code>member_no</code>, <code>full_name</code>, <code>village</code>, <code>phone</code>, <code>joined</code>, <code>amount</code>, <code>kg of maize</code>, <code>price per kg</code>, <code>is the borehole working?</code>. Groups write T (text), N (whole number), D (number with decimals), DATE, or YES/NO next to each. Then:</p>
+<blockquote>
+<p>&quot;You remember from Computer Basics: a phone number is <strong>text</strong>. We never add phone numbers, and a number would lose its first 0. In a database we must decide the type of <strong>every</strong> column, <strong>before</strong> we write any rows. Like printing the headings in the register book before the first member signs.&quot;</p>
+</blockquote>
+<p><strong>The types (point at the board):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type in SQLite</th>
+<th>Use it for</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TEXT</code></td>
+<td>Names, villages, phone numbers, member numbers, ID numbers</td>
+<td><code>&#39;Amina Okello&#39;</code>, <code>&#39;0700000101&#39;</code></td>
+</tr>
+<tr>
+<td><code>INTEGER</code></td>
+<td>Whole numbers you count or add</td>
+<td><code>500</code>, <code>12</code> goats</td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>Numbers with a decimal point</td>
+<td><code>37.5</code> kg, <code>0.25</code></td>
+</tr>
+<tr>
+<td>Date → <code>TEXT</code> in the form <code>YYYY-MM-DD</code></td>
+<td>Dates</td>
+<td><code>&#39;2026-03-15&#39;</code></td>
+</tr>
+<tr>
+<td>Yes/No → <code>INTEGER</code> 0 or 1</td>
+<td>Is it working? Has paid?</td>
+<td><code>1</code> = yes, <code>0</code> = no</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;SQLite is a small database. It has no special date type, so we write dates as text, always <strong>year-month-day</strong>, like <code>2026-03-15</code>. Why that order? Because then sorting the text also sorts the dates correctly: <code>2026-01-10</code> comes before <code>2026-03-15</code>. If we wrote <code>15/03/2026</code>, the 15th of March would sort before the 20th of January. Wrong.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;SQLite also has no yes/no type. We use 1 for yes and 0 for no. Bigger databases like PostgreSQL have real <code>DATE</code> and <code>BOOLEAN</code> (yes/no) types. We meet PostgreSQL in session 10.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Money: in our cooperative we only use whole amounts, so <code>INTEGER</code> is fine. If you need cents, many people still store money as whole cents (INTEGER) so that adding never makes tiny errors.&quot;</p>
+</blockquote>
+<p><strong>Primary key:</strong></p>
+<blockquote>
+<p>&quot;When a new member joins, the secretary writes a number on the card: M001, M002, M003. Two members can both be called John Banda. But there is only <strong>one</strong> M002. This number is the <strong>primary key</strong>. Primary means <em>main</em>. Key means <em>the thing that opens exactly one door</em>. The database will <strong>never</strong> allow two rows with the same primary key.&quot;</p>
+</blockquote>
+<p><strong>CREATE TABLE (read it aloud slowly, pointing at each word):</strong></p>
+<pre><code class="language-sql">CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT,
+  phone     TEXT,
+  joined    TEXT
+);
+</code></pre>
+<blockquote>
+<p>&quot;CREATE TABLE members: make a new book called members. Inside the brackets, one line per column: the column&#39;s name, then its type. member_no is TEXT, and it is the PRIMARY KEY. full_name is TEXT and NOT NULL. Null means <em>empty, nothing</em>. NOT NULL means <em>you must write a name</em>. Commas between the lines, but not after the last one. A semicolon at the very end, like a full stop.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Column names: small letters, no spaces, use <code>_</code> (underscore) between words: <code>full_name</code>, not <code>Full Name</code>. Same as Python variable names.&quot;</p>
+</blockquote>
+<p><strong>INSERT:</strong></p>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+VALUES (&#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;);
+</code></pre>
+<blockquote>
+<p>&quot;INSERT INTO members: write a new line in the members book. First the list of columns, then VALUES and the values in the <strong>same order</strong>. Text always in <strong>single quotes</strong>, like a name tag around it. Numbers without quotes.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What type for a phone number?&quot;</summary><div class="answer">TEXT (we never add phone numbers; keeps the first 0).</div></details></li><li><details class="qa"><summary>&quot;What type for the number of bags sold?&quot;</summary><div class="answer">INTEGER.</div></details></li><li><details class="qa"><summary>&quot;How do we write the 5th of March 2026 in SQLite?&quot;</summary><div class="answer"><code>&#39;2026-03-05&#39;</code> (text, year-month-day).</div></details></li><li><details class="qa"><summary>&quot;How do we store &#39;is the borehole working?&#39;&quot;</summary><div class="answer">INTEGER: 1 = yes, 0 = no.</div></details></li><li><details class="qa"><summary>&quot;What does PRIMARY KEY mean?&quot;</summary><div class="answer">The column that names exactly one row; it can never repeat (like the member number).</div></details></li><li><details class="qa"><summary>&quot;What does NOT NULL mean?&quot;</summary><div class="answer">The value can&#39;t be empty.</div></details></li><li><details class="qa"><summary>&quot;I ran INSERT, then closed DB Browser and clicked No. Is my row saved?&quot;</summary><div class="answer">No. You must press Write Changes (Ctrl+S).</div></details></li><li><details class="qa"><summary>&quot;Find the 2 mistakes: <code>INSERT INTO members (member_no, full_name) VALUES (M011, &#39;Ruth Zulu&#39;)</code>&quot;</summary><div class="answer"><code>M011</code> needs quotes: <code>&#39;M011&#39;</code> (without them the error is <code>no such column: M011</code>, because SQLite thinks it is a column name); and the command should end with <code>;</code> (DB Browser runs a single command without it, but always add it).</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 1</strong> (types and CREATE TABLE).</li>
+<li>Design a table on paper for something from your life: your farm animals, a market stall&#39;s sales, school pupils&#39; fees, a water-point log. For each column write the name (small letters, <code>_</code>) and the type. Choose the primary key.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with DB Browser for SQLite</li>
+<li>Register book; member row cards; 3 blank cards per group</li>
+<li>Board: draw the members table with its 5 headings</li>
+<li>Handouts: SQL cheat sheet sections 1-2; DB Browser step by step sections 4-5</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (paper): give each column a type. Text or number?</td>
+</tr>
+<tr>
+<td>10-20 min</td>
+<td>Talk: types, dates, yes/no, the member number as primary key</td>
+</tr>
+<tr>
+<td>20-30 min</td>
+<td>Demo at the front: new database, <code>CREATE TABLE members</code></td>
+</tr>
+<tr>
+<td>30-55 min</td>
+<td>Activity A: every group makes <code>my-coop.db</code> and the members table, inserts 3 members</td>
+</tr>
+<tr>
+<td>55-70 min</td>
+<td>Activity B: break the key on purpose; save; close and open again</td>
+</tr>
+<tr>
+<td>70-80 min</td>
+<td>Activity C (challenge): <code>water_points</code> table</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>Design the book:</strong> each group draws a register page with column headings and writes the type under each heading (TEXT, INTEGER, DATE as YYYY-MM-DD, 0/1). This is the <code>CREATE TABLE</code>.</li>
+<li><strong>Insert = write a card:</strong> each learner writes one member card with all 5 values. The &quot;clerk&quot; (one learner) checks: &quot;Is the member number already used? Is there a name?&quot; and refuses bad cards.</li>
+<li><strong>Lost zero:</strong> write <code>0700000110</code> on the board, rub out the <code>0</code>, ask &quot;Can you call this?&quot;</li>
+<li>Write the <code>CREATE TABLE</code> and <code>INSERT</code> commands on paper too. Copying SQL by hand helps learners notice the commas, quotes and semicolons.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Insist on <strong>single quotes</strong> for text. Double quotes work in SQLite in many places by accident, but in other databases <code>&quot;village&quot;</code> means a column called village, not the word. One habit, no surprises later.</li>
+<li>SQLite is flexible: if you put the word <code>&#39;hello&#39;</code> into an INTEGER column, normal SQLite tables accept it. Newer SQLite (3.37 and later) has <strong>STRICT</strong> tables that refuse this: add the word <code>STRICT</code> after the closing bracket: <code>CREATE TABLE t (...) STRICT;</code>. Mention it to strong learners; we use normal tables plus <code>CHECK</code> rules (session 8) in this course.</li>
+<li>If a learner made a table wrong, the simplest fix at this level: <code>DROP TABLE members;</code> (throws the whole table away), then CREATE it again. Warn: &quot;DROP throws away the table and every row in it. Only in practice files.&quot;</li>
+<li>Keep <code>my-coop.db</code> (learners&#39; own practice) separate from <code>coop.db</code> (the full prepared data). From session 3 we mostly use <code>coop.db</code>.</li>
+<li><code>INTEGER PRIMARY KEY</code> filling itself in is special to SQLite. PostgreSQL uses <code>GENERATED ALWAYS AS IDENTITY</code> (or the older <code>SERIAL</code>). Same idea.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.2" href="../../databases/step-3/"><span>I can do this. Next: <b>Asking questions</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-1/">Back to Why databases?</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

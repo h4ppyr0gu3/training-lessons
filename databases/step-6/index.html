@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The normal forms · Databases</title>
+<meta name="description" content="Step 6 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>The normal forms</h1><p class="where">Step 6 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-current="page" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/4-12.jpg" width="1280" height="720" src="../../v/4-12-the-normal-forms-in-plain-words.mp4" aria-label="The normal forms in plain words"></video>
+<figcaption><strong>The normal forms in plain words</strong><span>2:53 · <a href="../../v/4-12-the-normal-forms-in-plain-words.mp4" download>Download, 3.2 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Say what <strong>second normal form (2NF)</strong> means: every column depends on the <strong>whole</strong> key. Example: <code>member_crops</code> (key <code>member_no</code> + <code>crop_id</code>) must not hold the member&#39;s name. </li>
+<li>Say what <strong>third normal form (3NF)</strong> means: nothing but the key. Example: <code>district</code> follows from <code>village</code>, so it goes in a <code>villages</code> table, not on every member row. </li>
+<li>Say the slogan: <strong>&quot;The key, the whole key, and nothing but the key.&quot;</strong> </li>
+<li>Build the normalised co-op database in SQLite (villages, members, crops, member_crops, contributions) with keys and foreign keys. </li>
+<li>Show that the three problems from session 5 are gone. </li>
+<li>Use one JOIN to rebuild the flat view, and say when a little <strong>denormalisation</strong> is fine (reports, read speed). </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Activity A: Build the normalised database (laptops, 25 min)</h3><ol>
+<li>DB Browser → <strong>New Database</strong> (Ctrl+N) → <strong>Documents/coop</strong> → <code>coop-normal</code> → <strong>Save</strong> → <strong>Cancel</strong> the table window.</li>
+<li><strong>Execute SQL</strong>. Type (or paste from the USB stick) the tables. Read each one aloud as you type: &quot;this table is about ... its key is ...&quot;.</li>
+</ol>
+<pre><code class="language-sql">CREATE TABLE villages (
+  village  TEXT PRIMARY KEY,
+  district TEXT NOT NULL
+);
+
+CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT REFERENCES villages(village),
+  phone     TEXT,
+  joined    TEXT
+);
+
+CREATE TABLE crops (
+  crop_id   INTEGER PRIMARY KEY,
+  crop_name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE member_crops (
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  crop_id   INTEGER NOT NULL REFERENCES crops(crop_id),
+  acres     REAL CHECK (acres &gt; 0),
+  PRIMARY KEY (member_no, crop_id)
+);
+
+CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+</code></pre>
+<ol start="3">
+<li>Press <strong>F5</strong>. &quot;Execution finished without errors.&quot; <strong>Ctrl+S.</strong> ⟳</li>
+<li>Now the rows. Use your session 5 papers: each fact is written <strong>once</strong>. John&#39;s phone: the group must <strong>decide</strong> which is right (ask &quot;John&quot;: the trainer says <code>0700000102</code>). Samuel (M008) is not in the flat sheet, so he is not here yet.</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO villages (village, district) VALUES
+(&#39;Riverside&#39;, &#39;North&#39;),
+(&#39;Hillside&#39;,  &#39;North&#39;),
+(&#39;Valley&#39;,    &#39;South&#39;);
+
+INSERT INTO members (member_no, full_name, village, phone, joined) VALUES
+(&#39;M001&#39;, &#39;Amina Okello&#39;, &#39;Riverside&#39;, &#39;0700000101&#39;, &#39;2024-01-15&#39;),
+(&#39;M002&#39;, &#39;John Banda&#39;,   &#39;Hillside&#39;,  &#39;0700000102&#39;, &#39;2024-01-15&#39;),
+(&#39;M003&#39;, &#39;Grace Mwangi&#39;, &#39;Valley&#39;,    &#39;0700000103&#39;, &#39;2024-02-03&#39;),
+(&#39;M004&#39;, &#39;Peter Phiri&#39;,  &#39;Riverside&#39;, &#39;0700000104&#39;, &#39;2024-03-10&#39;),
+(&#39;M005&#39;, &#39;Mary Achieng&#39;, &#39;Hillside&#39;,  &#39;0700000105&#39;, &#39;2024-03-10&#39;),
+(&#39;M006&#39;, &#39;Joseph Tembo&#39;, &#39;Valley&#39;,    &#39;0700000106&#39;, &#39;2024-05-21&#39;);
+
+INSERT INTO crops (crop_id, crop_name) VALUES
+(1, &#39;maize&#39;),
+(2, &#39;beans&#39;),
+(3, &#39;tomatoes&#39;),
+(4, &#39;cassava&#39;);
+
+INSERT INTO member_crops (member_no, crop_id, acres) VALUES
+(&#39;M001&#39;, 1, 2),
+(&#39;M001&#39;, 2, 1),
+(&#39;M002&#39;, 1, 3),
+(&#39;M003&#39;, 3, 0.5),
+(&#39;M003&#39;, 2, 1),
+(&#39;M003&#39;, 1, 1),
+(&#39;M004&#39;, 1, 4),
+(&#39;M004&#39;, 4, 1),
+(&#39;M005&#39;, 2, 1.5),
+(&#39;M006&#39;, 4, 2),
+(&#39;M006&#39;, 1, 1);
+
+INSERT INTO contributions (contribution_id, member_no, paid_on, amount, method) VALUES
+(1, &#39;M001&#39;, &#39;2026-01-10&#39;, 500, &#39;cash&#39;),
+(2, &#39;M002&#39;, &#39;2026-01-12&#39;, 500, &#39;mobile money&#39;),
+(3, &#39;M003&#39;, &#39;2026-01-15&#39;, 300, &#39;cash&#39;),
+(4, &#39;M004&#39;, &#39;2026-02-05&#39;, 500, &#39;mobile money&#39;),
+(5, &#39;M001&#39;, &#39;2026-02-10&#39;, 500, &#39;cash&#39;),
+(6, &#39;M005&#39;, &#39;2026-02-20&#39;, 200, &#39;cash&#39;),
+(7, &#39;M002&#39;, &#39;2026-03-08&#39;, 500, &#39;mobile money&#39;),
+(8, &#39;M006&#39;, &#39;2026-03-15&#39;, 400, &#39;mobile money&#39;);
+</code></pre>
+<ol start="5">
+<li><strong>F5</strong>, then <strong>Ctrl+S</strong>. Check the counts in <strong>Browse Data</strong>: villages 3, members 6, crops 4, member_crops 11, contributions 8.</li>
+<li>Click <strong>Database Structure</strong>: 5 tables. Draw them on the board with strings (crow&#39;s feet if you like): villages 1 → many members; members 1 → many contributions; members 1 → many member_crops; crops 1 → many member_crops.</li>
+</ol>
+<h3>Activity B: The three problems are gone (laptops, 15 min)</h3><p>Run each, one at a time. Driver changes at each ⟳.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem in session 5</th>
+<th>SQL now</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Update: John&#39;s phone in 2 places</td>
+<td><code>UPDATE members SET phone = &#39;0700000102&#39; WHERE member_no = &#39;M002&#39;;</code></td>
+<td>&quot;1 row affected&quot;. One fact, one place.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Insert: Samuel could not join before paying</td>
+<td><code>INSERT INTO members (member_no, full_name, village, phone, joined) VALUES (&#39;M008&#39;, &#39;Samuel Mensah&#39;, &#39;Hillside&#39;, &#39;0700000108&#39;, &#39;2024-08-19&#39;);</code></td>
+<td>Works. No fake payment.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Delete: Joseph vanished with his payment</td>
+<td><code>DELETE FROM contributions WHERE contribution_id = 8;</code> then <code>SELECT * FROM members WHERE member_no = &#39;M006&#39;;</code></td>
+<td>Joseph is still there.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>District on every member</td>
+<td><code>UPDATE villages SET district = &#39;Central&#39; WHERE village = &#39;Valley&#39;;</code> then <code>SELECT m.full_name, v.district FROM members AS m JOIN villages AS v ON m.village = v.village WHERE m.village = &#39;Valley&#39;;</code></td>
+<td>1 row changed; Grace <strong>and</strong> Joseph now show Central.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The same crop twice for one member</td>
+<td><code>INSERT INTO member_crops (member_no, crop_id, acres) VALUES (&#39;M001&#39;, 1, 5);</code></td>
+<td>Error: <code>UNIQUE constraint failed: member_crops.member_no, member_crops.crop_id</code>. The whole key stops it.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A village nobody knows</td>
+<td><code>INSERT INTO members (member_no, full_name, village) VALUES (&#39;M020&#39;, &#39;Test&#39;, &#39;Lakeside&#39;);</code></td>
+<td>Error: <code>FOREIGN KEY constraint failed</code>.</td>
+</tr>
+</tbody></table>
+</div><p>⟳ Then click <strong>Revert Changes</strong>, so the data is back as built in activity A.</p>
+<h3>Activity C: Glue it back together (laptops, 10 min)</h3><blockquote>
+<p>&quot;Splitting is good for <strong>storing</strong>. But the treasurer still wants to <strong>see</strong> one long sheet. The database can glue the tables back together in one question. That is <strong>JOIN</strong>. You will learn it properly next session; today just watch it work.&quot;</p>
+</blockquote>
+<ol>
+<li>Rebuild the flat payment sheet:</li>
+</ol>
+<pre><code class="language-sql">SELECT c.contribution_id, m.member_no, m.full_name, m.village, v.district,
+       m.phone, c.paid_on, c.amount, c.method
+FROM contributions AS c
+JOIN members  AS m ON c.member_no = m.member_no
+JOIN villages AS v ON m.village = v.village
+ORDER BY c.contribution_id;
+</code></pre>
+<p>Result: 8 rows, just like the flat sheet: <code>1, M001, Amina Okello, Riverside, North, 0700000101, 2026-01-10, 500, cash</code> ... <code>8, M006, Joseph Tembo, Valley, South, 0700000106, 2026-03-15, 400, mobile money</code>. But now John has <strong>one</strong> phone on both of his rows: <code>0700000102</code>.</p>
+<ol start="2">
+<li>Rebuild the crops, one row per member and crop:</li>
+</ol>
+<pre><code class="language-sql">SELECT m.full_name, cr.crop_name, mc.acres
+FROM member_crops AS mc
+JOIN members AS m  ON mc.member_no = m.member_no
+JOIN crops   AS cr ON mc.crop_id = cr.crop_id
+ORDER BY m.member_no, cr.crop_name;
+</code></pre>
+<p>Result: 11 rows: Amina Okello beans 1.0, Amina Okello maize 2.0, John Banda maize 3.0, Grace Mwangi beans 1.0, ... (acres show <code>.0</code> because acres is REAL).</p>
+<ol start="3">
+<li>Or one line per member, crops joined into one text (good for reading, <strong>not</strong> for storing):</li>
+</ol>
+<pre><code class="language-sql">SELECT m.member_no, m.full_name, group_concat(cr.crop_name, &#39;, &#39;) AS crops
+FROM members AS m
+JOIN member_crops AS mc ON mc.member_no = m.member_no
+JOIN crops        AS cr ON cr.crop_id = mc.crop_id
+GROUP BY m.member_no;
+</code></pre>
+<p>Result: M001 Amina Okello <code>maize, beans</code>; M002 John Banda <code>maize</code>; M003 Grace Mwangi <code>maize, beans, tomatoes</code>; ... (the order inside the text may differ).</p>
+<ol start="4">
+<li>A saved <strong>view</strong>: a stored question that looks like a table. Good for reports.</li>
+</ol>
+<pre><code class="language-sql">CREATE VIEW contributions_report AS
+SELECT c.contribution_id, m.member_no, m.full_name, m.village, v.district,
+       c.paid_on, c.amount, c.method
+FROM contributions AS c
+JOIN members  AS m ON c.member_no = m.member_no
+JOIN villages AS v ON m.village = v.village;
+
+SELECT district, SUM(amount) AS total FROM contributions_report GROUP BY district;
+</code></pre>
+<p>Result: <strong>North 2700, South 700</strong>. <strong>Ctrl+S.</strong> &quot;The view stores no data of its own. It asks the tables fresh every time, so it is never out of date.&quot;</p>
+<h3>Optional, for strong learners: move the flat data with SQL</h3><p>Instead of typing the INSERTs, you can move the data straight from the flat sheet. Open <code>coop-normal.db</code>, make the 5 empty tables (step 2 of activity A, not the INSERTs), and import <code>coop-flat.csv</code> as table <code>flat</code> (as in session 5). Then:</p>
+<pre><code class="language-sql">INSERT INTO villages (village, district)
+SELECT DISTINCT village, district FROM flat;
+
+INSERT INTO members (member_no, full_name, village, phone, joined)
+SELECT DISTINCT member_no, full_name, village, phone, joined FROM flat;
+</code></pre>
+<p>The second command fails: <strong><code>UNIQUE constraint failed: members.member_no</code></strong>. &quot;The database found John&#39;s two phones for us! <code>DISTINCT</code> gives two different John rows, and the key allows only one.&quot; Fix the fact, then run it again:</p>
+<pre><code class="language-sql">UPDATE flat SET phone = &#39;0700000102&#39; WHERE member_no = &#39;M002&#39;;
+
+INSERT INTO members (member_no, full_name, village, phone, joined)
+SELECT DISTINCT member_no, full_name, village, phone, joined FROM flat;
+
+INSERT INTO crops (crop_name)
+SELECT crop1 FROM flat WHERE crop1 &lt;&gt; &#39;&#39;
+UNION SELECT crop2 FROM flat WHERE crop2 &lt;&gt; &#39;&#39;
+UNION SELECT crop3 FROM flat WHERE crop3 &lt;&gt; &#39;&#39;;
+
+INSERT INTO member_crops (member_no, crop_id, acres)
+SELECT f.member_no, c.crop_id, f.acres1 FROM flat AS f JOIN crops AS c ON c.crop_name = f.crop1
+UNION
+SELECT f.member_no, c.crop_id, f.acres2 FROM flat AS f JOIN crops AS c ON c.crop_name = f.crop2
+UNION
+SELECT f.member_no, c.crop_id, f.acres3 FROM flat AS f JOIN crops AS c ON c.crop_name = f.crop3;
+
+INSERT INTO contributions (contribution_id, member_no, paid_on, amount, method)
+SELECT contribution_id, member_no, paid_on, amount, method FROM flat;
+
+DROP TABLE flat;
+</code></pre>
+<p>Counts: villages 3, members 6, crops 4, member_crops 11, contributions 8 (total 3400). Note: here the crop numbers come out in A-Z order (1 beans, 2 cassava, 3 maize, 4 tomatoes), different from the typed version. That is fine: the number is only a label; the JOIN shows the names.</p>
+<h3>Talk: when is a little repetition fine? (5 min)</h3><blockquote>
+<p>&quot;Normalise for <strong>storing</strong>. But sometimes we copy facts on purpose, and that is fine, if we know we did it and why:&quot;</p>
+</blockquote>
+<ul>
+<li><strong>Reports and printouts.</strong> The monthly report printed for the meeting has names, villages and totals all in one sheet. It is a picture of one day. Nobody types into it.</li>
+<li><strong>Exports.</strong> A CSV made for a spreadsheet or for the bank can be flat.</li>
+<li><strong>Views.</strong> <code>contributions_report</code> looks flat but stores nothing, so it cannot disagree with itself.</li>
+<li><strong>Speed in very big systems.</strong> A big app may keep a ready-made total so it does not add up millions of rows on every screen. It must update that copy carefully. Not needed for our cooperative.</li>
+<li><strong>History.</strong> The price per kg written on a <strong>sale</strong> row is not a repeat of today&#39;s price list: it is a different fact, &quot;the price <strong>on that day</strong>&quot;. Keep it on the sale.</li>
+</ul>
+<blockquote>
+<p>&quot;The rule: the <strong>true</strong> copy of each fact lives in one place. Other copies are for reading, and can be thrown away and made again.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up (start at once).</strong> Write the 16 column names of the flat sheet on separate cards: <code>contribution_id, member_no, full_name, village, district, phone, joined, crop1, acres1, crop2, acres2, crop3, acres3, paid_on, amount, method</code>. Groups sort them into piles by asking of each one: &quot;<strong>What is this fact about?</strong>&quot;</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Pile</th>
+<th>Facts</th>
+<th>Its key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>About a <strong>payment</strong></td>
+<td>contribution_id, paid_on, amount, method (and which member paid: member_no)</td>
+<td>contribution_id</td>
+</tr>
+<tr>
+<td>About a <strong>member</strong></td>
+<td>member_no, full_name, phone, joined, village</td>
+<td>member_no</td>
+</tr>
+<tr>
+<td>About a <strong>village</strong></td>
+<td>village, district</td>
+<td>village</td>
+</tr>
+<tr>
+<td>About a <strong>crop</strong></td>
+<td>crop name</td>
+<td>crop_id</td>
+</tr>
+<tr>
+<td>About a <strong>member growing a crop</strong></td>
+<td>acres</td>
+<td>member_no + crop_id</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;Each pile becomes a table. Each table is about <strong>one thing</strong>. That is the whole idea of normalisation.&quot;</p>
+</blockquote>
+<p><strong>2NF: the whole key.</strong></p>
+<blockquote>
+<p>&quot;Look at the member_crops pile. What is its key? Not member_no alone: Amina has two rows, maize and beans. Not crop_id alone: maize has five rows. The key is the <strong>pair</strong>: <code>member_no</code> + <code>crop_id</code>. Together they name exactly one row: &#39;Amina, maize&#39;.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Now, <code>acres</code>: does it depend on the member, or the crop, or both? Amina has 2 acres of maize but 1 of beans. So acres needs <strong>both</strong>: the whole key. Good, it belongs here.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;What if someone also wrote <code>full_name</code> in member_crops? Does Amina&#39;s name depend on maize? No. It depends only on <code>member_no</code>, <strong>part</strong> of the key. So Amina&#39;s name would be repeated on each of her crop rows: two places, and the update problem is back. <strong>Second normal form: every column must depend on the whole key.</strong> Name goes in members.&quot;</p>
+</blockquote>
+<p>Draw the bad table on the board and cross out <code>full_name</code>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>crop_id</th>
+<th><del>full_name</del></th>
+<th>acres</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M001</td>
+<td>1</td>
+<td><del>Amina Okello</del></td>
+<td>2</td>
+</tr>
+<tr>
+<td>M001</td>
+<td>2</td>
+<td><del>Amina Okello</del></td>
+<td>1</td>
+</tr>
+</tbody></table>
+</div><p><strong>3NF: nothing but the key.</strong></p>
+<blockquote>
+<p>&quot;Now the members pile. Is <code>district</code> a fact about the member? Riverside is in North district. Everyone in Riverside is in North. So district does not depend on the <strong>member</strong>; it depends on the <strong>village</strong>. If we write district on every member row and one day the district boundaries change, we must change every Riverside member: the update problem again. <strong>Third normal form: every column must depend on nothing but the key.</strong> District moves to a small villages table: one row per village.&quot;</p>
+</blockquote>
+<p><strong>The slogan (write under &quot;One fact, one place&quot;):</strong></p>
+<blockquote>
+<p>&quot;<strong>The key</strong> (every table has one), <strong>the whole key</strong> (2NF), <strong>and nothing but the key</strong> (3NF).&quot;</p>
+</blockquote>
+<p><strong>Our class database (say this so nobody is confused):</strong></p>
+<blockquote>
+<p>&quot;The class file <code>coop.db</code> keeps <code>village</code> as plain text in the members table, and has no district. That is fine for practice. In the fully normalised design today, the members table keeps exactly the same <code>village</code> column, but now it <strong>points</strong> to a villages table that knows the district. Nothing else changes, so the photos table in the next topic still works the same way.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;Say the slogan for 2NF and 3NF.&quot;</summary><div class="answer">The key, the whole key, and nothing but the key.</div></details></li><li><details class="qa"><summary>&quot;What is the key of member_crops?&quot;</summary><div class="answer">The pair <code>member_no</code> + <code>crop_id</code>.</div></details></li><li><details class="qa"><summary>&quot;Why must <code>full_name</code> not be in member_crops?&quot;</summary><div class="answer">It depends only on <code>member_no</code>, part of the key, not on the whole key (breaks 2NF); it would repeat for each crop.</div></details></li><li><details class="qa"><summary>&quot;Why does <code>district</code> go in a villages table?&quot;</summary><div class="answer">It depends on the village, not on the member (3NF). Then a district change is made in one place.</div></details></li><li><details class="qa"><summary>&quot;After normalising, how many places hold John&#39;s phone?&quot;</summary><div class="answer">One: his row in members.</div></details></li><li><details class="qa"><summary>&quot;The treasurer wants one long sheet again. Do we go back to the flat table?&quot;</summary><div class="answer">No. We use a JOIN (or a view) to build it when needed.</div></details></li><li><details class="qa"><summary>&quot;Name one time when repeating a fact is fine.&quot;</summary><div class="answer">A printed report, an export, a view, a history fact like the price on the day of a sale, or speed in very big systems.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Normalisation worked example handout, parts 4-6, with answers at the end.</li>
+<li>Normalise one book from your life on paper (the one you found after session 5): list the &quot;piles&quot;, give each a key, draw the strings.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with DB Browser; <code>coop-flat.db</code> from session 5</li>
+<li>The papers from session 5 activity C (member_crops and crops)</li>
+<li>Flat payment cards; blank cards in 5 colours if possible (one colour per table); string</li>
+<li>Handout: Normalisation worked example, parts 4-6</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up (cards, hands on): sort the 16 flat columns into &quot;what is this fact about?&quot;</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Talk: 2NF (the whole key), 3NF (nothing but the key)</td>
+</tr>
+<tr>
+<td>25-50 min</td>
+<td>Activity A: build the normalised database in SQLite</td>
+</tr>
+<tr>
+<td>50-65 min</td>
+<td>Activity B: the three problems are gone</td>
+</tr>
+<tr>
+<td>65-75 min</td>
+<td>Activity C: one JOIN rebuilds the flat sheet; a report view</td>
+</tr>
+<tr>
+<td>75-80 min</td>
+<td>Talk: when a little repetition is fine</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li>Warm-up: the column cards in piles, as written.</li>
+<li>Activity A: on coloured cards, one colour per table. Write each village once, each member once, each crop once, each member-crop pair once, each payment once. Tie strings: payment → member, member → village, member_crop → member and → crop.</li>
+<li>Activity B: John&#39;s phone is now on <strong>one</strong> card: change it once. Samuel gets a member card without a payment. Remove payment 8: Joseph&#39;s member card stays. Change Valley&#39;s district on the <strong>one</strong> village card: both Valley members follow the string and see it.</li>
+<li>Activity C: to &quot;JOIN&quot;, a learner walks along the strings and reads aloud a full flat line for each payment card.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Normalisation is mostly <strong>thinking</strong>, not typing. If time is short, do activity A on paper and only run the JOIN in activity C on the trainer laptop.</li>
+<li>The questions that help most: &quot;What is this fact about?&quot; and &quot;If this changes, how many places must I change?&quot; If the answer is more than one, the design is not normalised.</li>
+<li>There are higher normal forms (BCNF, 4NF, 5NF). Do not teach them here. 3NF is what most real apps aim for.</li>
+<li>Keep <code>coop-normal.db</code>. In session 7 we practise JOIN on the class <code>coop.db</code>, which has only two tables, so it is easier. Strong learners can repeat the session 7 queries on <code>coop-normal.db</code> and add <code>JOIN villages</code> for the district.</li>
+<li>Do not confuse learners by changing the class <code>coop.db</code>: the topic 05 photos table only needs <code>members.member_no</code>, which is the same in both designs.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.6" href="../../databases/step-7/"><span>I can do this. Next: <b>Joining tables</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-5/">Back to One fact, one place</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

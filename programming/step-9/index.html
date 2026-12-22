@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types and errors · Programming</title>
+<meta name="description" content="Step 9 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>Types and errors</h1><p class="where">Step 9 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-current="page" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/2-14.jpg" width="1280" height="720" src="../../v/2-14-reading-any-error-message.mp4" aria-label="Reading any error message"></video>
+<figcaption><strong>Reading any error message</strong><span>2:38 · <a href="../../v/2-14-reading-any-error-message.mp4" download>Download, 2.6 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Name the four basic <strong>data types</strong>: <strong>string</strong> (text) <code>&quot;goat&quot;</code>, <strong>integer</strong> (whole number) <code>12</code>, <strong>float</strong> (number with a dot) <code>2.5</code>, <strong>boolean</strong> (yes/no) <code>True</code>/<code>False</code>.</li>
+<li>Check a type with <code>type()</code> and change it with <code>int()</code>, <code>float()</code> and <code>str()</code>.</li>
+<li>Explain why <code>&quot;1&quot; + &quot;1&quot;</code> gives <code>11</code>, <code>1 + 1</code> gives <code>2</code>, and <code>&quot;1&quot; + 1</code> is a <code>TypeError</code>. Say that <code>input()</code> <strong>always</strong> gives a string.</li>
+<li>Use <code>/</code>, <code>//</code> and <code>%</code> in code: share mangoes, pack eggs into trays, find even and odd numbers.</li>
+<li>Trigger, read and fix six common errors: <code>ZeroDivisionError</code>, <code>TypeError</code>, <code>ValueError</code>, <code>NameError</code>, <code>IndentationError</code>, <code>SyntaxError</code>.</li>
+<li>Stop a divide-by-zero crash with <code>if count != 0:</code>, and with a simple <code>try</code> / <code>except</code>.</li>
+<li>Use <code>round()</code> because floats are not exact (<code>0.1 + 0.2</code>).</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>Roles as always: <strong>Driver</strong> (types), <strong>Navigator</strong> (reads the card), <strong>Checker</strong> (reads the error out loud). Swap at every station.</p>
+<h3 id="part-1-types-20-min">Part 1: Types (20 min)</h3>
+<p><strong>Step 1: Ask Python the type.</strong> Save as <code>four_types.py</code> (not <code>types.py</code>: a file with the same name as a part of Python can confuse it):</p>
+<pre><code class="language-python">print(type(&quot;goat&quot;))
+print(type(12))
+print(type(2.5))
+print(type(True))
+</code></pre>
+<p>Output:</p>
+<pre><code>&lt;class &#39;str&#39;&gt;
+&lt;class &#39;int&#39;&gt;
+&lt;class &#39;float&#39;&gt;
+&lt;class &#39;bool&#39;&gt;
+</code></pre>
+<p>Ask: &quot;Change <code>12</code> to <code>&quot;12&quot;</code>. What type now?&quot; (<code>str</code>, because of the quotes.)</p>
+<p><strong>Step 2: Booleans come from questions.</strong> A comparison is a yes/no question, so its answer is a boolean:</p>
+<pre><code class="language-python">goats = 12
+print(goats &gt; 10)
+print(goats == 5)
+sold = False
+print(type(sold))
+</code></pre>
+<pre><code>True
+False
+&lt;class &#39;bool&#39;&gt;
+</code></pre>
+<p><code>True</code> and <code>False</code> start with a <strong>capital</strong> letter and have <strong>no quotes</strong>.</p>
+<p><strong>Step 3: Change the type.</strong></p>
+<pre><code class="language-python">print(int(&quot;12&quot;) + 1)
+print(float(&quot;2.5&quot;) * 2)
+print(str(12) + &quot; goats&quot;)
+print(int(2.9))
+print(round(2.9))
+</code></pre>
+<pre><code>13
+5.0
+12 goats
+2
+3
+</code></pre>
+<p>Point out the last two: <code>int(2.9)</code> <strong>cuts off</strong> the part after the dot (2). It does not round. To round, use <code>round()</code> (3).</p>
+<p><strong>Step 4: The three ones.</strong> Save as <code>ones.py</code>:</p>
+<pre><code class="language-python">print(&quot;1&quot; + &quot;1&quot;)
+print(1 + 1)
+print(&quot;1&quot; + 1)
+</code></pre>
+<pre><code>11
+2
+Traceback (most recent call last):
+  File &quot;ones.py&quot;, line 3, in &lt;module&gt;
+    print(&quot;1&quot; + 1)
+          ~~~~^~~
+TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre>
+<p>Say: &quot;Text plus text <strong>joins</strong>. Number plus number <strong>adds</strong>. Text plus number: Python does not know if you want to join or to add, so it stops. <em>Concatenate</em> is a long word for <strong>join</strong>.&quot; Fix: <code>print(int(&quot;1&quot;) + 1)</code> gives <code>2</code>, or <code>print(&quot;1&quot; + str(1))</code> gives <code>11</code>. You choose what you mean.</p>
+<p><strong>Step 5: <code>input()</code> is always a string.</strong></p>
+<pre><code class="language-python">answer = input(&quot;How many goats? &quot;)
+print(type(answer))
+</code></pre>
+<pre><code>How many goats? 12
+&lt;class &#39;str&#39;&gt;
+</code></pre>
+<h3 id="part-2-division-in-code-15-min">Part 2: Division in code (15 min)</h3>
+<p><strong>Step 6: Three ways to divide.</strong> Save as <code>divide.py</code>. Put 7 mangoes on the table first.</p>
+<pre><code class="language-python">mangoes = 7
+children = 2
+print(mangoes / children)
+print(mangoes // children)
+print(mangoes % children)
+</code></pre>
+<pre><code>3.5
+3
+1
+</code></pre>
+<p><strong>Step 7: Eggs into trays.</strong> One tray holds 30 eggs.</p>
+<pre><code class="language-python">eggs = 100
+trays = eggs // 30
+left = eggs % 30
+print(&quot;Full trays:&quot;, trays)
+print(&quot;Eggs left over:&quot;, left)
+</code></pre>
+<pre><code>Full trays: 3
+Eggs left over: 10
+</code></pre>
+<p>Ask: &quot;Change <code>eggs</code> to 90. What do you expect?&quot; (3 trays, 0 left.) Then: &quot;Change 30 to the number in <strong>your</strong> tray or crate.&quot;</p>
+<p><strong>Step 8: Even or odd.</strong> A number is even when <code>% 2</code> is 0. Save as <code>evenodd.py</code>:</p>
+<pre><code class="language-python">goats = int(input(&quot;How many goats? &quot;))
+if goats % 2 == 0:
+    print(goats, &quot;is even: the goats pair up exactly&quot;)
+else:
+    print(goats, &quot;is odd: one goat has no partner&quot;)
+</code></pre>
+<pre><code>How many goats? 12
+12 is even: the goats pair up exactly
+</code></pre>
+<pre><code>How many goats? 7
+7 is odd: one goat has no partner
+</code></pre>
+<p><strong>Step 9: Every 3rd sack.</strong> The co-op checks every 3rd sack for weevils.</p>
+<pre><code class="language-python">for sack in range(1, 11):
+    if sack % 3 == 0:
+        print(&quot;Check sack&quot;, sack)
+</code></pre>
+<pre><code>Check sack 3
+Check sack 6
+Check sack 9
+</code></pre>
+<h3 id="part-3-the-error-museum-30-min">Part 3: The error museum (30 min)</h3>
+<p>Set up 7 stations. Each group spends about 4 minutes at a station, then claps and moves on. At each station the group:</p>
+<ol>
+<li><strong>Types</strong> the broken code from the card and runs it. The error must appear.</li>
+<li><strong>Reads</strong> the last line out loud.</li>
+<li><strong>Says</strong> in their own words (any language) what it means.</li>
+<li><strong>Fixes</strong> it and runs again.</li>
+<li><strong>Ticks</strong> the station on their Common Errors and Fixes handout.</li>
+</ol>
+<p>The traceback lines below show <code>File &quot;....py&quot;</code>. In Thonny you will see the full folder path there; that is normal. The <strong>last line</strong> is what matters. (These outputs come from Python 3.12. Another version may word a message a little differently, or not show the <code>^</code> marks. The error <strong>name</strong> is always the same.)</p>
+<p><strong>Station 1: ZeroDivisionError.</strong> The co-op shares 300 kg among its members, but nobody has joined yet. Save as <code>share.py</code>:</p>
+<pre><code class="language-python">total = 300
+members = 0
+print(total / members)
+</code></pre>
+<pre><code>Traceback (most recent call last):
+  File &quot;share.py&quot;, line 3, in &lt;module&gt;
+    print(total / members)
+          ~~~~~~^~~~~~~~~
+ZeroDivisionError: division by zero
+</code></pre>
+<p>Plain words: &quot;You tried to share among nobody.&quot; (Basic Maths: there is no answer.)</p>
+<p><strong>Fix A: check first</strong> (the main way; learn this one):</p>
+<pre><code class="language-python">total = 300
+members = 0
+if members != 0:
+    print(&quot;Each member gets&quot;, total / members)
+else:
+    print(&quot;No members, so we cannot share.&quot;)
+</code></pre>
+<pre><code>No members, so we cannot share.
+</code></pre>
+<p><strong>Fix B: try, and catch the error</strong> (show it, don&#39;t drill it):</p>
+<pre><code class="language-python">total = 300
+members = 0
+try:
+    print(&quot;Each member gets&quot;, total / members)
+except ZeroDivisionError:
+    print(&quot;No members, so we cannot share.&quot;)
+</code></pre>
+<pre><code>No members, so we cannot share.
+</code></pre>
+<p>Say: &quot;<code>try</code> means: try this. <code>except ZeroDivisionError</code> means: if that error happens, do this instead of crashing. It is like a net under a person on a ladder.&quot; Change <code>members</code> to 4 and run both fixes: <code>Each member gets 75.0</code>.</p>
+<p><strong>Station 2: TypeError.</strong> Save as <code>age.py</code>:</p>
+<pre><code class="language-python">age = input(&quot;Your age? &quot;)
+print(age + 1)
+</code></pre>
+<pre><code>Your age? 30
+Traceback (most recent call last):
+  File &quot;age.py&quot;, line 2, in &lt;module&gt;
+    print(age + 1)
+          ~~~~^~~
+TypeError: can only concatenate str (not &quot;int&quot;) to str
+</code></pre>
+<p>Plain words: &quot;You mixed text and a number.&quot; Fix: <code>age = int(input(&quot;Your age? &quot;))</code>. Now it prints <code>31</code>. Point out: the error shows <strong>line 2</strong>, but the fix is on <strong>line 1</strong>, where the text came in. Python stops where it trips, not always where the mistake was made.</p>
+<p><strong>Station 3: ValueError.</strong> Save as <code>five.py</code>:</p>
+<pre><code class="language-python">goats = int(&quot;five&quot;)
+</code></pre>
+<pre><code>Traceback (most recent call last):
+  File &quot;five.py&quot;, line 1, in &lt;module&gt;
+    goats = int(&quot;five&quot;)
+            ^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: &#39;five&#39;
+</code></pre>
+<p>Plain words: &quot;<code>int()</code> can only change digits into a number, not a word.&quot; Fix: <code>goats = int(&quot;5&quot;)</code>. Then try the safe way with a person typing. Save as <code>askgoats.py</code>:</p>
+<pre><code class="language-python">try:
+    goats = int(input(&quot;How many goats? &quot;))
+    print(&quot;You have&quot;, goats, &quot;goats&quot;)
+except ValueError:
+    print(&quot;Please type a number, like 12&quot;)
+</code></pre>
+<pre><code>How many goats? five
+Please type a number, like 12
+</code></pre>
+<pre><code>How many goats? 12
+You have 12 goats
+</code></pre>
+<p><strong>Station 4: NameError.</strong> Save as <code>name.py</code>:</p>
+<pre><code class="language-python">goats = 12
+print(goat)
+</code></pre>
+<pre><code>Traceback (most recent call last):
+  File &quot;name.py&quot;, line 2, in &lt;module&gt;
+    print(goat)
+          ^^^^
+NameError: name &#39;goat&#39; is not defined. Did you mean: &#39;goats&#39;?
+</code></pre>
+<p>Plain words: &quot;There is no tin with that label. Check the spelling.&quot; Python even suggests the right name. Fix: <code>print(goats)</code>. Also try <code>Print(goats)</code> with a capital P: the same error, because capitals matter.</p>
+<p><strong>Station 5: IndentationError.</strong> Save as <code>indent.py</code>:</p>
+<pre><code class="language-python">goats = 30
+if goats &gt; 20:
+print(&quot;Big herd&quot;)
+</code></pre>
+<pre><code>  File &quot;indent.py&quot;, line 3
+    print(&quot;Big herd&quot;)
+    ^
+IndentationError: expected an indented block after &#39;if&#39; statement on line 2
+</code></pre>
+<p>Plain words: &quot;The line after the <code>if</code> must be inside the kraal: pushed in 4 spaces.&quot; Fix: put 4 spaces before <code>print</code>.</p>
+<p>Note: this error and the next have <strong>no</strong> &quot;Traceback&quot; line. Python found the mistake <strong>before</strong> running anything.</p>
+<p><strong>Station 6: SyntaxError.</strong> Save as <code>colon.py</code>:</p>
+<pre><code class="language-python">goats = 30
+if goats &gt; 20
+    print(&quot;Big herd&quot;)
+</code></pre>
+<pre><code>  File &quot;colon.py&quot;, line 2
+    if goats &gt; 20
+                 ^
+SyntaxError: expected &#39;:&#39;
+</code></pre>
+<p>Plain words: &quot;Python cannot read this line. Something is missing.&quot; Fix: add the colon: <code>if goats &gt; 20:</code>.</p>
+<p><strong>Station 7: Floats are not exact.</strong> Save as <code>floaty.py</code>:</p>
+<pre><code class="language-python">print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(round(0.1 + 0.2, 2))
+</code></pre>
+<pre><code>0.30000000000000004
+False
+0.3
+</code></pre>
+<p>This is not an error message, but it is a surprise (Basic Maths MA7). Plain words: &quot;The computer keeps some decimals a tiny bit wrong. For money, round to 2 places.&quot; Fix: use <code>round(x, 2)</code> before you show money, and do not use <code>==</code> to compare two floats.</p>
+<p><strong>After the museum (5 min, whole group):</strong> each group says which error was the hardest to read, and what the last line told them.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up: four boxes (say this):</strong></p>
+<blockquote>
+<p>&quot;In session 3 we used tins. A tin has a label and one thing inside. Today we learn that the <strong>thing inside</strong> has a <strong>type</strong>. Python has four basic types.</p>
+<p>This box is for <strong>strings</strong>. A string is text, like words on a paper slip. It always has quotes: <code>&quot;goat&quot;</code>. A phone number is a string too.</p>
+<p>This box is for <strong>integers</strong>. An integer is a whole number: 12 goats. No dot.</p>
+<p>This box is for <strong>floats</strong>. A float is a number with a dot: 2.5 kg of beans. Think of a mango cut in half.</p>
+<p>This box is for <strong>booleans</strong>. A boolean is only <strong>True</strong> or <strong>False</strong>. Yes or no. Is the goat sold? True or False.&quot;</p>
+</blockquote>
+<p>Hold up papers one by one: <code>&quot;Neema&quot;</code>, <code>12</code>, <code>2.5</code>, <code>True</code>, <code>&quot;12&quot;</code>. Learners point to the right box. Stop at <code>&quot;12&quot;</code>:</p>
+<blockquote>
+<p>&quot;This one has quotes. So it is a string, not a number. It looks like a number, but it is a paper slip with 1 and 2 written on it. Python cannot do maths with a paper slip.&quot;</p>
+</blockquote>
+<p><strong>Types in Python:</strong></p>
+<blockquote>
+<p>&quot;Python can tell you the type. We write <code>type()</code> and put the thing inside the brackets. It answers with a short name: <code>str</code> means string, <code>int</code> means integer, <code>float</code> means float, <code>bool</code> means boolean.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Remember session 7: <code>input()</code> <strong>always</strong> gives a string. Even when the person types 12, Python gets the paper slip <code>&quot;12&quot;</code>. We change the slip into a number with <code>int()</code> or <code>float()</code>. We change a number into text with <code>str()</code>.&quot;</p>
+</blockquote>
+<p><strong>Division in code (say):</strong></p>
+<blockquote>
+<p>&quot;In Basic Maths you shared 7 mangoes between 2 children three ways. Python has a sign for each way.
+One slash <code>/</code> cuts the mango: 3.5 each.
+Two slashes <code>//</code> gives whole mangoes only: 3 each.
+The percent sign <code>%</code> gives what is <strong>left over</strong>: 1 mango.
+In Python, <code>%</code> does <strong>not</strong> mean percent. It means <strong>remainder</strong>.&quot;</p>
+</blockquote>
+<p><strong>How to read an error (say, pointing to the flip chart):</strong></p>
+<blockquote>
+<p>&quot;Red writing is not the computer being angry. It is a note from the computer. Read it from the <strong>bottom</strong>.
+The <strong>last line</strong> has two parts: the <strong>name</strong> of the error, then a colon, then <strong>what went wrong</strong>.
+Above it, Python shows the <strong>line number</strong> and the line itself. Small marks <code>^</code> or <code>~</code> point to the exact place.
+So: read the last line, find the line number, look at that line, fix it, run again.
+If that line looks right, look at the line <strong>above</strong> it. The line number shows where Python stopped, and sometimes the mistake was made one line earlier. You will see this at Station 2.&quot;</p>
+</blockquote>
+<p>Draw this on the flip chart:</p>
+<pre><code>Traceback (most recent call last):
+  File &quot;share.py&quot;, line 3, in &lt;module&gt;       &lt;- 2. which line
+    print(total / members)                    &lt;- 3. the line itself
+          ~~~~~~^~~~~~~~~                     &lt;- 4. the exact place
+ZeroDivisionError: division by zero           &lt;- 1. READ THIS FIRST
+</code></pre>
+<p><strong>Before the museum (say):</strong></p>
+<blockquote>
+<p>&quot;Today we break programs <strong>on purpose</strong>. A museum shows things so we can learn from them. Our museum shows errors. At each station you make the error happen, read it, say what it means in your own words, then fix it. A programmer who has seen an error before is not afraid of it.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary><ol>
+<li>Name the type: <code>&quot;maize&quot;</code>, <code>40</code>, <code>2.5</code>, <code>True</code>, <code>&quot;40&quot;</code>.</li>
+</ol>
+</summary><div class="answer">string, integer, float, boolean, string (it has quotes).</div></details></li><li><details class="qa"><summary><ol start="2">
+<li>What does <code>print(&quot;1&quot; + &quot;1&quot;)</code> show? And <code>print(1 + 1)</code>? And <code>print(&quot;1&quot; + 1)</code>?</li>
+</ol>
+</summary><div class="answer"><code>11</code> (text is joined); <code>2</code> (numbers are added); a <code>TypeError</code> (text and number cannot be mixed).</div></details></li><li><details class="qa"><summary><ol start="3">
+<li>A person types <code>25</code> into <code>input()</code>. What type does the program get? How do you make it a number?</li>
+</ol>
+</summary><div class="answer">A string, <code>&quot;25&quot;</code>. Use <code>int(input(...))</code>, or <code>float()</code> for a number with a dot.</div></details></li><li><details class="qa"><summary><ol start="4">
+<li>100 eggs, 30 in a tray. Write the code for full trays and eggs left over.</li>
+</ol>
+</summary><div class="answer"><code>100 // 30</code> gives 3 trays; <code>100 % 30</code> gives 10 eggs left.</div></details></li><li><details class="qa"><summary><ol start="5">
+<li>How does a program check if <code>n</code> is even?</li>
+</ol>
+</summary><div class="answer"><code>if n % 2 == 0:</code></div></details></li><li><details class="qa"><summary><ol start="6">
+<li><code>average = total / count</code> crashes with <code>ZeroDivisionError</code>. Fix it.</li>
+</ol>
+</summary><div class="answer">Check first: <code>if count != 0:</code> then divide, <code>else:</code> print a message. (Or <code>try:</code> / <code>except ZeroDivisionError:</code>.)</div></details></li><li><details class="qa"><summary><ol start="7">
+<li>Match the error to the cause: <code>ValueError</code>, <code>NameError</code>, <code>IndentationError</code>.</li>
+</ol>
+</summary><div class="answer"><code>ValueError</code>: a word where a number was needed (<code>int(&quot;five&quot;)</code>). <code>NameError</code>: a spelling mistake or capital in a name. <code>IndentationError</code>: the line after <code>:</code> is not pushed in.</div></details></li><li><details class="qa"><summary><ol start="8">
+<li><code>print(0.1 + 0.2)</code> shows <code>0.30000000000000004</code>. Is Python broken? What do you do?</li>
+</ol>
+</summary><div class="answer">No. Computers store some decimals a tiny bit wrong. Use <code>round(x, 2)</code> for money.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Fill in the &quot;My own example&quot; column on the Common Errors and Fixes handout: make each error happen once more at home or on paper.</li>
+<li>Write a program that asks for the number of bananas and how many go in one bunch, then prints the full bunches and the bananas left over. Make it safe when the bunch size is 0.</li>
+<li>No computer: write 5 values on paper (<code>&quot;goat&quot;</code>, <code>7</code>, <code>0.5</code>, <code>False</code>, <code>&quot;7&quot;</code>) and write the type next to each.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with Thonny, and the <code>programs</code> folder from session 6.</li>
+<li>Printed <strong>Common Errors and Fixes</strong> handout, one per learner.</li>
+<li>Four boxes or tins with a big label and a shape drawn on each:<ul>
+<li><strong>string</strong> (a speech bubble): papers with <code>&quot;goat&quot;</code>, <code>&quot;Neema&quot;</code>, <code>&quot;12&quot;</code></li>
+<li><strong>integer</strong> (a whole mango): <code>12</code>, <code>0</code>, <code>-3</code></li>
+<li><strong>float</strong> (a cut mango): <code>2.5</code>, <code>0.1</code></li>
+<li><strong>boolean</strong> (a tick and a cross): <code>True</code>, <code>False</code></li>
+</ul>
+</li>
+<li>7 mangoes or 7 stones, and beans (for division).</li>
+<li><strong>Error museum station cards:</strong> 7 sheets of paper, one per station (code below). Put each on a table next to a laptop, or tape it to the wall.</li>
+<li>Flip chart: the &quot;How to read an error&quot; picture (below).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Warm-up: four boxes, four types</td>
+</tr>
+<tr>
+<td>10-30 min</td>
+<td>Types in Python: <code>type()</code>, <code>int()</code>, <code>float()</code>, <code>str()</code>, the <code>&quot;1&quot; + 1</code> error</td>
+</tr>
+<tr>
+<td>30-45 min</td>
+<td>Division in code: <code>/</code>, <code>//</code>, <code>%</code> (trays, even/odd, every 3rd sack)</td>
+</tr>
+<tr>
+<td>45-50 min</td>
+<td>How to read an error (whole group)</td>
+</tr>
+<tr>
+<td>50-80 min</td>
+<td><strong>Error museum:</strong> groups visit 7 stations, break the code on purpose, read, fix</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><p>Two sessions of 60 minutes: <strong>A</strong> = warm-up, types, division (0-45 min, plus check questions 1-4). <strong>B</strong> = how to read an error, error museum, check questions 5-8.</p>
+<h3>Unplugged fallback</h3><ol>
+<li><strong>Types:</strong> play the four-boxes game with paper slips. Add tricky slips: <code>&quot;12&quot;</code>, <code>&quot;True&quot;</code>, <code>0</code>, <code>-3</code>, <code>2.0</code>. (<code>&quot;12&quot;</code> and <code>&quot;True&quot;</code> are strings because of the quotes; <code>2.0</code> is a float because of the dot.)</li>
+<li><strong><code>&quot;1&quot; + 1</code>:</strong> a learner holds a paper slip <code>&quot;1&quot;</code> and a bean. &quot;Join them or add them?&quot; Nobody can say. That is the <code>TypeError</code>. Swap the slip for a bean (<code>int()</code>): now 1 bean + 1 bean = 2 beans.</li>
+<li><strong>Division:</strong> share 7 stones between 2 learners: cut (<code>/</code>), whole (<code>//</code>), left over (<code>%</code>). Pack 100 beans into groups of 30 on the table.</li>
+<li><strong>Error museum on paper:</strong> write each station&#39;s broken code and its last error line on a card. Groups match each error card to a code card, then write the fix on the card in pencil. The trainer reads the errors aloud for non-readers.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>Practise every station on the class laptops <strong>before</strong> the session. Thonny may use a different Python version; check the messages it shows and correct the station cards if needed.</li>
+<li>The museum works best if errors are <strong>fun</strong>: &quot;Who can make the computer complain first?&quot; Celebrate each red message.</li>
+<li>Keep <code>try</code> / <code>except</code> light. The main habit is <strong>check before you divide</strong>: <code>if count != 0:</code>. <code>try</code> is shown so learners recognise it later.</li>
+<li><code>%</code> means <strong>remainder</strong> in Python, not percent. Say it every time; learners from Basic Maths may expect a percentage.</li>
+<li>Do not teach why floats are inexact (binary) here. &quot;The computer stores some decimals a tiny bit wrong; round money to 2 places&quot; is enough.</li>
+<li>Leave the &quot;How to read an error&quot; picture on the wall for sessions 10 and 11.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.9" href="../../programming/step-10/"><span>I can do this. Next: <b>Your own projects</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-8/">Back to If, loops and lists</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

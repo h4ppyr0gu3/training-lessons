@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first formulas · Spreadsheets</title>
+<meta name="description" content="Step 2 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Your first formulas</h1><p class="where">Step 2 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-current="page" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-03.jpg" width="1280" height="720" src="../../v/3-03-your-first-formula.mp4" aria-label="Your first formula"></video>
+<figcaption><strong>Your first formula</strong><span>2:15 · <a href="../../v/3-03-your-first-formula.mp4" download>Download, 2.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Write a formula that starts with <code>=</code> and uses <code>+ - * /</code>.</li>
+<li> Use <strong>cell addresses</strong> in a formula (<code>=C2*D2</code>), not the numbers themselves, and explain why.</li>
+<li> Change a number and watch the answer change by itself.</li>
+<li> Use brackets to control the order: <code>=(50+30)*40</code> vs <code>=50+30*40</code>.</li>
+<li> See the formula in the <strong>formula bar</strong> and the answer in the <strong>cell</strong>.</li>
+<li> Make a sheet readable: bold headings, a fill colour, borders, thousands separator.</li>
+<li> Save the same file as <code>.ods</code> and as <code>.xlsx</code>.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>⟳ = change the person at the keyboard.</p>
+<p><strong>A. Make room for Total (5 min)</strong></p>
+<ol>
+<li>Open <code>market-sales.ods</code>.</li>
+<li>Right-click the letter <strong>E</strong> at the top → <strong>Insert Columns Before</strong>. Buyer moves to F, Paid moves to G. Column E is empty.</li>
+<li>Click <strong>E1</strong>, type <code>Total</code>, Enter.</li>
+</ol>
+<p><strong>B. The first formula (10 min)</strong></p>
+<ol>
+<li>Click <strong>E2</strong>. Type exactly <code>=C2*D2</code> and press <strong>Enter</strong>.</li>
+<li>E2 shows <strong>2000</strong>.</li>
+<li>Click <strong>E2</strong> again. Look at the <strong>formula bar</strong> (the long box above the column letters): it shows <code>=C2*D2</code>. The <strong>cell</strong> shows the answer; the <strong>bar</strong> shows the formula.</li>
+<li>Click <strong>C2</strong>, type <code>55</code>, Enter. E2 changes to <strong>2200</strong> by itself. Clap!</li>
+<li>Put C2 back to <code>50</code>. E2 is <strong>2000</strong> again.</li>
+<li>Type <code>=C3*D3</code> in E3 (→ <strong>2400</strong>), <code>=C4*D4</code> in E4 (→ <strong>1200</strong>), <code>=C5*D5</code> in E5 (→ <strong>900</strong>).</li>
+</ol>
+<p>Tip: instead of typing <code>C2</code>, you can type <code>=</code>, then <strong>click</strong> C2, type <code>*</code>, <strong>click</strong> D2, press Enter. Calc writes the addresses for you.</p>
+<p>⟳</p>
+<p><strong>C. The four signs and brackets (15 min).</strong> Use the empty area from <strong>J1</strong> down. Type each, press Enter, read the answer aloud.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Type</th>
+<th>Answer</th>
+<th>Say</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J1</td>
+<td><code>=2000+2400</code></td>
+<td>4400</td>
+<td>first two sales added</td>
+</tr>
+<tr>
+<td>J2</td>
+<td><code>=2400-500</code></td>
+<td>1900</td>
+<td>the beans sale minus 500 transport</td>
+</tr>
+<tr>
+<td>J3</td>
+<td><code>=50*40</code></td>
+<td>2000</td>
+<td>50 kg times 40</td>
+</tr>
+<tr>
+<td>J4</td>
+<td><code>=2400/20</code></td>
+<td>120</td>
+<td>money ÷ kilos = price per kg</td>
+</tr>
+<tr>
+<td>J5</td>
+<td><code>=50+30*40</code></td>
+<td>1250</td>
+<td>times first! 30×40=1200, +50</td>
+</tr>
+<tr>
+<td>J6</td>
+<td><code>=(50+30)*40</code></td>
+<td>3200</td>
+<td>brackets first: 80 kg × 40</td>
+</tr>
+<tr>
+<td>J7</td>
+<td><code>=(40+120)/2</code></td>
+<td>80</td>
+<td>the middle (average) of two prices</td>
+</tr>
+<tr>
+<td>J8</td>
+<td><code>=10/0</code></td>
+<td><code>#DIV/0!</code></td>
+<td>you cannot share among nobody (Topic 0 Basic Maths)</td>
+</tr>
+<tr>
+<td>J9</td>
+<td><code>C2*D2</code> (no <code>=</code>)</td>
+<td><code>C2*D2</code></td>
+<td>no <code>=</code>, so it is just text</td>
+</tr>
+</tbody></table>
+</div><p><strong>Formula race:</strong> trainer says a market problem, first group to show the right answer on screen wins.</p>
+<ul>
+<li>&quot;3 bags of 90 kg each. How many kg?&quot; <code>=3*90</code> → 270</li>
+<li>&quot;2700 money for 60 kg. Price per kg?&quot; <code>=2700/60</code> → 45</li>
+<li>&quot;Sold 2000 and 2400, paid 650 transport. What is left?&quot; <code>=2000+2400-650</code> → 3750</li>
+</ul>
+<p>Clear J1:J9 when done (select, <strong>Delete</strong>).</p>
+<p>⟳</p>
+<p><strong>D. Fill in all 12 sales (15 min)</strong></p>
+<ol>
+<li>Type rows 6-13 from the table (or the trainer copies the full file from USB: then skip to step 3).</li>
+<li>Split the work: one person reads, one types, one checks.</li>
+<li>In each E cell, type the formula for that row: <code>=C6*D6</code>, <code>=C7*D7</code> … <code>=C13*D13</code>.</li>
+<li>Check: E9 = <strong>2700</strong>, E13 = <strong>3250</strong>.</li>
+<li>Say: &quot;Typing the same formula 12 times is boring. Next session the computer will copy it for us.&quot;</li>
+</ol>
+<p>⟳</p>
+<p><strong>E. Formatting (20 min)</strong></p>
+<ol>
+<li><strong>Bold headings:</strong> click the <strong>1</strong> at the left (selects row 1). Press <strong>Ctrl+B</strong>.</li>
+<li><strong>Colour:</strong> with row 1 still selected, click the small arrow next to the <strong>paint bucket</strong> (Background Color) on the toolbar, pick a light yellow.</li>
+<li><strong>Borders:</strong> select <strong>A1:G13</strong> (click A1, hold Shift, click G13). Click the arrow next to the <strong>Borders</strong> button → <strong>All Borders</strong> (the grid with all lines).</li>
+<li><strong>Thousands separator:</strong> select <strong>E2:E13</strong>. Right-click → <strong>Format Cells...</strong> → <strong>Numbers</strong> → Category <strong>Number</strong> → tick <strong>Thousands separator</strong> → <strong>OK</strong>. 2000 now shows <code>2,000</code> (or <code>2 000</code> / <code>2.000</code>, depending on the language setting). The <strong>value</strong> is still 2000.</li>
+<li><strong>Centre:</strong> select <strong>C2:C13</strong>, click <strong>Align Center</strong>.</li>
+<li><strong>Wrap a long heading:</strong> click <strong>D1</strong> (<code>Price per kg</code>). <strong>Format Cells... &gt; Alignment &gt; Wrap text automatically</strong> → OK.</li>
+<li><strong>Rename the sheet:</strong> double-click the tab <strong>Sheet1</strong> at the bottom (or right-click → <strong>Rename Sheet...</strong>) → type <code>Sales</code> → OK. Later sessions use the name <strong>Sales</strong>.</li>
+</ol>
+<blockquote>
+<p>&quot;Formatting changes how it <strong>looks</strong>, not what it <strong>is</strong>. 2,000 with a comma is still the number 2000. Like putting the maize in a nice bag: it is the same maize.&quot;</p>
+</blockquote>
+<p>⟳</p>
+<p><strong>F. Save two ways (7 min)</strong></p>
+<ol>
+<li><strong>Ctrl+S</strong>. It saves as <code>market-sales.ods</code> (LibreOffice&#39;s own format; keeps everything).</li>
+<li><strong>File &gt; Save As...</strong> → File type: <strong>Excel 2007-365 (.xlsx)</strong> → name <code>market-sales</code> → <strong>Save</strong> → a box asks: click <strong>Use Excel 2007-365!</strong>.</li>
+<li>Say: &quot;<code>.ods</code> is our home format. <code>.xlsx</code> is for sharing with someone who uses Excel. Keep working in the <code>.ods</code>.&quot; Close and reopen <code>market-sales.ods</code>.</li>
+</ol>
+<p><strong>Excel differences:</strong> insert column: right-click the E letter → <strong>Insert</strong>. Borders and fill colour are on the <strong>Home</strong> tab. Thousands separator: <strong>Home &gt; Number &gt; ,</strong> (Comma Style) or Format Cells &gt; Number &gt; <strong>Use 1000 Separator</strong>. Saves as <code>.xlsx</code> by default.
+<strong>Google Sheets differences:</strong> right-click E → <strong>Insert 1 column left</strong>. <strong>Format &gt; Number &gt; Number</strong> shows <code>2,000.00</code>; use the <strong>decrease decimal</strong> button twice. <strong>File &gt; Download &gt; Microsoft Excel (.xlsx)</strong> or <strong>OpenDocument (.ods)</strong>.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Why formulas:</strong></p>
+<blockquote>
+<p>&quot;In the exercise book, you do the sum with a pen. If the price was wrong, you cross out and do the sum again. In a spreadsheet, you write the <strong>sum itself</strong>, not the answer. We call this a <strong>formula</strong>. Change the price, and the answer changes by itself. The book does its own sums.&quot;</p>
+</blockquote>
+<p><strong>The = sign:</strong></p>
+<blockquote>
+<p>&quot;Every formula starts with <code>=</code>. The <code>=</code> is like saying &#39;Calculate!&#39; to the computer. Without it, Calc thinks you are just writing words, and it copies them as they are.&quot;</p>
+</blockquote>
+<p><strong>Addresses, not numbers:</strong></p>
+<blockquote>
+<p>&quot;We could write <code>=50*40</code>. It gives 2000. But if the kilos change to 55, the answer stays 2000: wrong! So we write <code>=C2*D2</code>: &#39;kilos in C2 times price in D2&#39;. Now the formula <strong>looks</strong> at the cells. Whatever is in them, the answer follows. Like saying &#39;the sack in stack C&#39; instead of &#39;the sack with 50 kg&#39;: the label stays true when the sack changes.&quot;</p>
+</blockquote>
+<p><strong>The signs:</strong></p>
+<blockquote>
+<p>&quot;On the keyboard: plus <code>+</code>, minus <code>-</code>, <strong>times is the star <code>*</code></strong>, <strong>divide is the slash <code>/</code></strong>. The computer does not use × or ÷.&quot;</p>
+</blockquote>
+<p><strong>Brackets:</strong></p>
+<blockquote>
+<p>&quot;Like in school maths (Topic 0), the computer does <strong>times and divide before plus and minus</strong>. If you want plus first, put it in brackets.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What must every formula start with?&quot;</summary><div class="answer"><code>=</code></div></details></li><li><details class="qa"><summary>&quot;Which key means times? Which means divide?&quot;</summary><div class="answer"><code>*</code> (star) and <code>/</code> (slash)</div></details></li><li><details class="qa"><summary>&quot;Why <code>=C2*D2</code> and not <code>=50*40</code>?&quot;</summary><div class="answer">With addresses, the answer changes when the kilos or price change.</div></details></li><li><details class="qa"><summary>&quot;What is <code>=50+30*40</code>?&quot;</summary><div class="answer">1250 (times first). With brackets <code>=(50+30)*40</code> → 3200.</div></details></li><li><details class="qa"><summary>Practical: &quot;Click E9. Show me the formula and the answer.&quot;</summary><div class="answer">Formula bar <code>=C9*D9</code>, cell 2700.</div></details></li><li><details class="qa"><summary>&quot;I typed <code>C2*D2</code> and the cell shows <code>C2*D2</code>. Why?&quot;</summary><div class="answer">No <code>=</code> at the start.</div></details></li><li><details class="qa"><summary>&quot;Does the thousands separator change the number?&quot;</summary><div class="answer">No, only how it looks.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write 5 sums from your own market or farm (bags × price, money ÷ kilos, income − costs) as spreadsheet formulas on paper, with <code>*</code> and <code>/</code>.</li>
+<li>Practice exercises handout, <strong>Set A</strong>, questions 5-10.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc. Each group&#39;s <code>market-sales.ods</code> from Session 1.</li>
+<li>Trainer USB stick with <code>market-sales.ods</code> already holding all 12 sales rows (for groups that are slow typists or lost the file).</li>
+<li>Paper: the sales book page from Session 1, calculators or phones, pencils.</li>
+<li>Handout: spreadsheet basics sections 4-6; formula cheat sheet section 1.</li>
+</ul>
+<p><strong>The 12 sales rows</strong> (rows 2-13 of the Sales sheet; rows 2-5 were typed in Session 1). Practice numbers, not real prices:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>A Date</th>
+<th>B Crop</th>
+<th>C Kg</th>
+<th>D Price per kg</th>
+<th>F Buyer</th>
+<th>G Paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>2026-01-05</td>
+<td>Maize</td>
+<td>50</td>
+<td>40</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-01-12</td>
+<td>Beans</td>
+<td>20</td>
+<td>120</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2026-01-19</td>
+<td>Maize</td>
+<td>30</td>
+<td>40</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2026-01-26</td>
+<td>Tomatoes</td>
+<td>15</td>
+<td>60</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2026-02-02</td>
+<td>Maize</td>
+<td>40</td>
+<td>45</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2026-02-09</td>
+<td>Beans</td>
+<td>10</td>
+<td>120</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-02-16</td>
+<td>Tomatoes</td>
+<td>25</td>
+<td>50</td>
+<td>Rose&#39;s Shop</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2026-02-23</td>
+<td>Maize</td>
+<td>60</td>
+<td>45</td>
+<td>Town Trader</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2026-03-02</td>
+<td>Beans</td>
+<td>15</td>
+<td>130</td>
+<td>Hillside School</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2026-03-09</td>
+<td>Tomatoes</td>
+<td>20</td>
+<td>55</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>12</td>
+<td>2026-03-16</td>
+<td>Maize</td>
+<td>35</td>
+<td>50</td>
+<td>Town Trader</td>
+<td>No</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2026-03-23</td>
+<td>Beans</td>
+<td>25</td>
+<td>130</td>
+<td>Rose&#39;s Shop</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div><p>Column <strong>E</strong> will be <strong>Total</strong> (a formula). In Session 1 we typed Buyer in E and Paid in F; today we make room for Total.</p>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Paper: work out the total of the first sale by hand. Who got it right? How long did it take?</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Hands on: insert the Total column, first formula <code>=C2*D2</code>, change a number, watch.</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>The four signs <code>+ - * /</code> and brackets. Formula race.</td>
+</tr>
+<tr>
+<td>40-55 min</td>
+<td>Type (or copy from USB) the other 8 sales rows. Totals by hand formula in each row.</td>
+</tr>
+<tr>
+<td>55-75 min</td>
+<td>Formatting: bold, colour, borders, thousands separator, text wrap.</td>
+</tr>
+<tr>
+<td>75-82 min</td>
+<td>Save as <code>.ods</code> and <code>.xlsx</code>.</td>
+</tr>
+<tr>
+<td>82-90 min</td>
+<td>Check, homework.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ol>
+<li>Each group gets the sales book page with an empty <strong>Total</strong> column.</li>
+<li>One learner is &quot;the computer&quot;. The others write <strong>formulas</strong> in the Total boxes, not answers: <code>C2 × D2</code>.</li>
+<li>&quot;The computer&quot; works out each formula with a phone calculator and writes the answer <strong>under</strong> it in another colour.</li>
+<li>Trainer changes a number (cross out 50 kg, write 55). Ask: &quot;What must change?&quot; Only the boxes whose formula points at C2. &quot;The computer&quot; redoes them. Point: a real spreadsheet does this instantly.</li>
+<li>Brackets on the board: <code>50 + 30 × 40</code> vs <code>(50 + 30) × 40</code>.</li>
+</ol>
+<h3>Trainer tips</h3><ul>
+<li>The most common mistakes: forgetting <code>=</code>, using <code>x</code> instead of <code>*</code>, typing a space or the letter O instead of zero.</li>
+<li>If a learner types <code>=c2*d2</code> in small letters, Calc changes it to <code>=C2*D2</code>. Addresses do not care about capitals.</li>
+<li>Some keyboards put <code>*</code> above <code>8</code> (Shift+8) and also on the number pad. Show both.</li>
+<li>If Enter moves down and learners want to stay, that is fine; tell them to click back on the cell to see the formula.</li>
+<li>Do not explain functions (SUM) yet. One idea per session: today is &quot;a formula is a sum that looks at cells&quot;.</li>
+<li><code>#DIV/0!</code> is introduced only lightly here. Session 6 covers all the error messages.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.2" href="../../spreadsheets/step-3/"><span>I can do this. Next: <b>SUM, copying and $</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-1/">Back to Cells, rows and columns</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

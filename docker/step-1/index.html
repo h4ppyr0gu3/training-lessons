@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why containers? · Docker</title>
+<meta name="description" content="Step 1 of Docker. Pack your whole system so it runs the same everywhere.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../docker/">Docker</a></nav><h1>Why containers?</h1><p class="where">Step 1 of 8</p><ol class="squares"><li><a href="../../docker/step-1/" data-step="9.1" aria-current="page" aria-label="Step 1: Why containers?" title="Why containers?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-2/" data-step="9.2" aria-label="Step 2: First commands" title="First commands"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-3/" data-step="9.3" aria-label="Step 3: Images and containers" title="Images and containers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-4/" data-step="9.4" aria-label="Step 4: Ports" title="Ports"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-5/" data-step="9.5" aria-label="Step 5: Volumes: keeping data" title="Volumes: keeping data"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-6/" data-step="9.6" aria-label="Step 6: Your own image" title="Your own image"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-7/" data-step="9.7" aria-label="Step 7: Compose: the whole system" title="Compose: the whole system"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../docker/step-8/" data-step="9.8" aria-label="Step 8: Good habits" title="Good habits"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/9-01.jpg" width="1280" height="720" src="../../v/9-01-it-works-on-my-computer.mp4" aria-label="&quot;It works on my computer&quot;"></video>
+<figcaption><strong>&quot;It works on my computer&quot;</strong><span>2:42 · <a href="../../v/9-01-it-works-on-my-computer.mp4" download>Download, 3.2 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/9-02.jpg" width="1280" height="720" src="../../v/9-02-images-and-containers.mp4" aria-label="Images and containers"></video>
+<figcaption><strong>Images and containers</strong><span>2:23 · <a href="../../v/9-02-images-and-containers.mp4" download>Download, 2.7 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Tell the &quot;it works on my computer&quot; problem in their own words. </li>
+<li>Explain how a shipping container fixes the problem for goods, and how a software container fixes it for programs. </li>
+<li>Say the difference between an <strong>image</strong> (the design, the recipe, the sealed box plan) and a <strong>container</strong> (a real box, running). </li>
+<li>Explain a <strong>registry</strong> (Docker Hub) as a depot where box designs are kept and collected. </li>
+<li>Compare a container with a virtual machine: a flat in a building vs a whole house. </li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><p>This session is unplugged so everyone gets the idea before touching a laptop. It starts at minute 10.</p>
+<p><strong>Role-play 1: Before and after containers (15 min)</strong></p>
+<p>Roles: 2 <strong>Shippers</strong>, 1 <strong>Ship</strong> (holds the SHIP sign), 1 <strong>Lorry</strong>, 2 <strong>Port workers</strong>, the rest watch and time it.</p>
+<ol>
+<li><strong>Round A, no containers:</strong> the Shippers hand loose items (bottle top, pen, beans, cup, recipe paper) to the Port workers. The Port workers carry them one by one to the Ship, then the Ship hands them one by one to the Lorry. A watcher counts time. Some beans fall. That is the point.</li>
+<li><strong>Round B, containers:</strong> the Shippers pack all items into one box and write a label on it: <code>farm-shop</code>. The Port worker lifts the box once to the Ship, the Ship passes it once to the Lorry. Time it.</li>
+<li>Ask: &quot;Which was faster? Did the Ship need to know what was inside the box?&quot; (No. It only needs a standard box.)</li>
+<li>Swap the label: write <code>website</code>, <code>database</code>, <code>storage</code> on three boxes. Say: &quot;The ship carries them all the same way. Docker runs them all the same way.&quot;</li>
+</ol>
+<p><strong>Role-play 2: Image vs container, and the depot (15 min)</strong></p>
+<p>Make 3 recipe cards on paper. These are <strong>images</strong>:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Card (image)</th>
+<th>Written on it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>nginx</code></td>
+<td>&quot;A box that shows web pages. Door 80.&quot;</td>
+</tr>
+<tr>
+<td><code>postgres</code></td>
+<td>&quot;A box that keeps tables of data. Door 5432.&quot;</td>
+</tr>
+<tr>
+<td><code>hello-world</code></td>
+<td>&quot;A box that says Hello and then stops.&quot;</td>
+</tr>
+</tbody></table>
+</div><p>Roles: 1 <strong>Depot keeper</strong> (Docker Hub) at a table with the 3 cards and the DEPOT sign; 1 <strong>Laptop</strong> (a learner with an empty shelf, a chair); 3-4 <strong>Containers</strong> (learners who will &quot;run&quot;).</p>
+<ol>
+<li>The trainer says the command out loud: <strong>&quot;docker run hello-world&quot;</strong>.</li>
+<li>The Laptop looks on its shelf: no <code>hello-world</code> card. The Laptop walks to the Depot, asks for <code>hello-world</code>, and <strong>copies</strong> the card onto a new paper (the Depot keeps the original). This is a <strong>pull</strong>.</li>
+<li>The Laptop gives the copied card to a Container learner. That learner stands up, reads the card and says &quot;Hello!&quot;, then sits down. The container ran and <strong>stopped</strong>.</li>
+<li>Trainer says: <strong>&quot;docker run nginx&quot;</strong>. The Laptop pulls the nginx card, and gives it to a Container learner, who stands and <strong>stays standing</strong> (a web server keeps running), holding up a sign &quot;door 80&quot;.</li>
+<li>Trainer says <strong>&quot;docker run nginx&quot;</strong> again. The Laptop <strong>does not</strong> go to the Depot this time (it already has the card) and gives a copy to a second Container learner. Now there are <strong>two</strong> running containers from <strong>one</strong> image.</li>
+<li>Trainer says: &quot;Remove the first nginx container.&quot; That learner sits down and tears up their copy. Ask: &quot;Is the nginx image gone?&quot; (No. The card is still on the Laptop&#39;s shelf.)</li>
+</ol>
+<p><strong>Paper fallback (if space is too small to move about):</strong> do the same on a desk with sticky notes. The depot is one corner of the desk, the laptop shelf is another, and containers are sticky notes stood up (running) or laid flat (stopped).</p>
+<p><strong>Optional trainer demo (5 min, only if Docker is ready on the trainer laptop):</strong> project and run:</p>
+<pre><code>docker run hello-world
+</code></pre>
+<p>Point at the line <code>Hello from Docker!</code>. Say: &quot;That is exactly what our hello-world learner did.&quot; Do not explain everything now; session 2 goes slowly.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Story: it works on my computer (start here, minute 0):</strong></p>
+<blockquote>
+<p>&quot;Amina makes the best mandazi in the village. Her cousin in town asks for the recipe. Amina writes it down: flour, sugar, milk, fry. The cousin tries it. It fails. Why? The cousin&#39;s flour is a different type. Her oil is different. Her cooker is gas, not charcoal. Amina says: &#39;But it works in <strong>my</strong> kitchen!&#39;</p>
+<p>Programs have the same problem. In topic 08 we made the co-op Flask app. On our laptop it works. We give the folder to a friend. On their laptop: error! They have a different Python, or Flask is missing, or a different version. Programmers say: <strong>&#39;But it works on my computer!&#39;</strong> This is one of the oldest problems in computing.&quot;</p>
+</blockquote>
+<p>Ask: &quot;How could Amina make sure her cousin gets the <strong>same</strong> mandazi?&quot; Let them answer. Good answers: send the same flour and oil, send the cooker, or send the mandazi already made.</p>
+<blockquote>
+<p>&quot;Yes. Send the recipe <strong>and</strong> the exact ingredients <strong>and</strong> the cooker, all packed together. That is what Docker does for programs. It packs the program <strong>with everything it needs</strong> into one box.&quot;</p>
+</blockquote>
+<p><strong>Shipping containers:</strong></p>
+<blockquote>
+<p>&quot;Long ago, ships carried sacks, barrels, crates, bicycles and goats, all different shapes. At each port, workers had to carry each item by hand. Slow. Things got lost or broken.</p>
+<p>Then someone had an idea: put everything into <strong>steel boxes of the same size</strong>. Now any crane can lift any box. Any ship, any lorry, any train can carry any box. The ship does <strong>not care</strong> what is inside: maize, phones or shoes. It only knows: &#39;this is a standard box&#39;.</p>
+<p>Docker does the same for programs. A Docker <strong>container</strong> is a standard box. Inside is the program and everything it needs. Any computer with Docker can run any container. Docker does not care if inside is a website, a database or a storage server.&quot;</p>
+</blockquote>
+<p><strong>Image vs container:</strong></p>
+<blockquote>
+<p>&quot;There are two words we will use every day: <strong>image</strong> and <strong>container</strong>.</p>
+<p>An <strong>image</strong> is the design and the sealed contents, like a recipe card plus the packed ingredients, ready to copy. It does not move. It is a plan.</p>
+<p>A <strong>container</strong> is a real box made from that image, and <strong>running</strong>: the program inside is working.</p>
+<p>From <strong>one</strong> image we can make <strong>many</strong> containers, like one mandazi recipe making many batches. If you throw one container away, the image is still there. You can make a new one in a second.&quot;</p>
+</blockquote>
+<p><strong>Registry / Docker Hub:</strong></p>
+<blockquote>
+<p>&quot;Where do images come from? From a <strong>registry</strong>: a big depot where box designs are stored. The biggest public one is called <strong>Docker Hub</strong>. When you say &#39;give me the nginx image&#39;, Docker goes to the depot, collects it, and keeps a copy on your laptop. Next time, it uses the copy. No need to go back to the depot. That saves data bundles!&quot;</p>
+</blockquote>
+<p><strong>Container vs virtual machine:</strong></p>
+<blockquote>
+<p>&quot;Some of you have heard of a <strong>virtual machine</strong>, a whole pretend computer inside your computer. Think of houses.</p>
+<p>A <strong>virtual machine</strong> is like building a <strong>whole house</strong> for each family: its own walls, roof, water tank, toilet, kitchen. Strong, but costly and slow to build.</p>
+<p>A <strong>container</strong> is like a <strong>flat in one building</strong>: each family has its own locked rooms, but they <strong>share</strong> the same roof, the same water pipe and the same foundation. Quick to build and cheap. The shared foundation is the computer&#39;s operating system core (called the kernel).&quot;</p>
+</blockquote>
+<p><strong>Link to the course (minute 50):</strong></p>
+<blockquote>
+<p>&quot;In this topic we will put <strong>everything we built</strong> into boxes: the farm website from topic 08, the Flask co-op app, the PostgreSQL database from topic 04, and the RustFS storage server from topic 05. At the end, <strong>one command</strong> will start the whole co-op system on any computer.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>Why do programs often fail on another person&#39;s computer?</summary><div class="answer"><p>the other computer has different versions of things, or missing parts (a different Python, missing Flask, a different database version).</p>
+</div></details></li><li><details class="qa"><summary>Does a ship need to know what is inside a container?</summary><div class="answer"><p>no. It only needs a standard box. Docker is the same: it runs any container the same way.</p>
+</div></details></li><li><details class="qa"><summary>Which is the recipe and which is the meal: image or container?</summary><div class="answer"><p>the image is the recipe (the plan); the container is the meal being cooked (it is running).</p>
+</div></details></li><li><details class="qa"><summary>Can one image make many containers?</summary><div class="answer"><p>yes, like one recipe for many batches.</p>
+</div></details></li><li><details class="qa"><summary>If I delete a container, is the image deleted?</summary><div class="answer"><p>no. The image stays on the laptop.</p>
+</div></details></li><li><details class="qa"><summary>What is Docker Hub?</summary><div class="answer"><p>a registry, a depot where images are stored and from which we download (pull) them.</p>
+</div></details></li><li><details class="qa"><summary>A virtual machine is like a ___; a container is like a ___.</summary><div class="answer"><p>a whole house; a flat in a shared building.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Draw on paper: a ship carrying 3 boxes labelled <code>website</code>, <code>database</code>, <code>storage</code>. Under it write &quot;Docker&quot; next to the ship and &quot;my laptop&quot; next to the sea.</li>
+<li>Tell someone at home the mandazi story and how sending the whole kitchen in a box would fix it. Come back with one question they asked.</li>
+<li>Read pages 1-2 of <a href="../../docker/sheet/docker-words-and-pictures/">Docker Words and Pictures</a>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>6-10 cardboard boxes (shoe boxes are fine), markers, tape.</li>
+<li>Small items to &quot;pack&quot;: a bottle top, a pen, a folded paper &quot;recipe&quot;, a few beans, a small cup.</li>
+<li>4 large paper signs: <strong>SHIP</strong>, <strong>LORRY</strong>, <strong>PORT</strong>, <strong>DEPOT (REGISTRY)</strong>.</li>
+<li>3 paper &quot;recipe cards&quot; (see the activity).</li>
+<li>Flip chart and markers.</li>
+<li>Videos 9.1 &quot;It works on my computer&quot; and 9.2 &quot;Images and containers&quot; (see <a href="https://github.com/h4ppyr0gu3/training-lessons/blob/main/09-docker/videos/video-scripts.md">video scripts</a>), if you have a screen.</li>
+<li>Optional: trainer laptop with Docker and a projector, to show <code>docker run hello-world</code> at the end (only if Docker is already installed; otherwise wait for session 2).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Story: &quot;It works on my computer&quot; (the mandazi recipe that fails in another kitchen)</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>Role-play 1: goods without containers vs goods in containers</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>Role-play 2: image vs container (recipe card vs boxes), and the depot (registry)</td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>A flat vs a whole house: container vs virtual machine</td>
+</tr>
+<tr>
+<td>50-60 min</td>
+<td>Link back: our website, Flask app, PostgreSQL and RustFS, all in boxes</td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Trainer tips</h3><ul>
+<li>Keep the words <strong>image</strong> and <strong>container</strong> on the flip chart for the whole topic, with a small drawing next to each (a recipe card; a box with a running person).</li>
+<li>Many learners mix image and container for weeks. Every time someone says &quot;container&quot;, ask: &quot;Is it the recipe or the box that is running?&quot;</li>
+<li>Do not go into Linux kernels, namespaces or cgroups. &quot;The flats share one foundation&quot; is enough.</li>
+<li>If anyone asks &quot;Is Docker the same as a virtual machine?&quot;, use the house vs flat comparison. Both are useful; containers are lighter.</li>
+<li>Check before session 2 which laptops can run Docker (RAM, 64-bit, virtualisation). See the <a href="../../docker/">overview</a> low-RAM fallback.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="9.1" href="../../docker/step-2/"><span>I can do this. Next: <b>First commands</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../websites/step-9/">Back to Going online</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

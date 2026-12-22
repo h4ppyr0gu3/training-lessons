@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From spreadsheet to database · Databases</title>
+<meta name="description" content="Step 9 of Databases. Keep records that many people can use, with no repeats and no mess.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../databases/">Databases</a></nav><h1>From spreadsheet to database</h1><p class="where">Step 9 of 10</p><ol class="squares"><li><a href="../../databases/step-1/" data-step="4.1" aria-label="Step 1: Why databases?" title="Why databases?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-2/" data-step="4.2" aria-label="Step 2: Tables and keys" title="Tables and keys"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-3/" data-step="4.3" aria-label="Step 3: Asking questions" title="Asking questions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-4/" data-step="4.4" aria-label="Step 4: Counting and totals" title="Counting and totals"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-5/" data-step="4.5" aria-label="Step 5: One fact, one place" title="One fact, one place"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-6/" data-step="4.6" aria-label="Step 6: The normal forms" title="The normal forms"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-7/" data-step="4.7" aria-label="Step 7: Joining tables" title="Joining tables"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-8/" data-step="4.8" aria-label="Step 8: Rules, changes and backups" title="Rules, changes and backups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-9/" data-step="4.9" aria-current="page" aria-label="Step 9: From spreadsheet to database" title="From spreadsheet to database"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../databases/step-10/" data-step="4.10" aria-label="Step 10: PostgreSQL and project" title="PostgreSQL and project"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Check a CSV file from the spreadsheet topic before importing it (header row, first <code>0</code> of phones, dates as <code>YYYY-MM-DD</code>). </li>
+<li>Import a CSV into a table <strong>that already has rules</strong>, using DB Browser&#39;s <strong>Import → Table from CSV file</strong> and <code>INSERT INTO ... SELECT</code>. </li>
+<li>See the rules catch bad rows from the spreadsheet, and fix them. </li>
+<li>Run a short Python program (in Thonny) that <strong>asks</strong> the database a question and prints the <strong>answer</strong>. </li>
+<li>Explain how a real app talks to a database: the app asks, the database answers; for many users, through a server in the middle. </li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>The CSV files</h3><p><code>members.csv</code> (open a text editor, type or paste this, save as <code>members.csv</code>, encoding UTF-8):</p>
+<pre><code>member_no,full_name,village,phone,joined
+M001,Amina Okello,Riverside,0700000101,2024-01-15
+M002,John Banda,Hillside,0700000102,2024-01-15
+M003,Grace Mwangi,Valley,0700000103,2024-02-03
+M004,Peter Phiri,Riverside,0700000104,2024-03-10
+M005,Mary Achieng,Hillside,0700000105,2024-03-10
+M006,Joseph Tembo,Valley,0700000106,2024-05-21
+M007,Esther Njeri,Riverside,0700000107,2024-06-02
+M008,Samuel Mensah,Hillside,0700000108,2024-08-19
+</code></pre>
+<p><code>contributions.csv</code>:</p>
+<pre><code>contribution_id,member_no,paid_on,amount,method
+1,M001,2026-01-10,500,cash
+2,M002,2026-01-12,500,mobile money
+3,M003,2026-01-15,300,cash
+4,M004,2026-02-05,500,mobile money
+5,M001,2026-02-10,500,cash
+6,M005,2026-02-20,200,cash
+7,M002,2026-03-08,500,mobile money
+8,M006,2026-03-15,400,mobile money
+9,M007,2026-04-02,300,cash
+10,M001,2026-04-11,500,mobile money
+11,M003,2026-05-06,300,cash
+12,M004,2026-06-18,1000,mobile money
+13,M007,2026-07-01,300,mobile money
+14,M005,2026-08-09,200,cash
+15,M002,2026-09-14,500,cash
+</code></pre>
+<p><strong>For the &quot;rules catch it&quot; moment,</strong> the trainer prepares one learner group&#39;s copy of <code>contributions.csv</code> with two bad lines changed (or uses the learners&#39; real messy file from topic 03):</p>
+<pre><code>6,M005,2026-02-20,200,Cash
+14,M05,2026-08-09,200,cash
+</code></pre>
+<h3>Activity A: Look at the CSV first (laptops, 10 min)</h3><ol>
+<li>Open the file manager → <strong>Documents → coop</strong>.</li>
+<li>Right-click <code>members.csv</code> → <strong>Open With</strong> → <strong>Text Editor</strong> (Ubuntu) or <strong>Notepad</strong> (Windows). Do <strong>not</strong> double-click: that may open Calc, which can hide problems.</li>
+<li>Check, and tick on paper:<ul>
+<li>First line is the headings: <code>member_no,full_name,village,phone,joined</code> ✓</li>
+<li>Phones start with <code>0</code> ✓ (If they show <code>700000101</code>, the spreadsheet lost the <code>0</code>. Go back to Calc, format the phone column as <strong>Text</strong>, retype or fix, save as CSV again.)</li>
+<li>Dates look like <code>2024-01-15</code> ✓ (If they show <code>15/01/2024</code> or <code>1/15/24</code>: in Calc select the date column → <strong>Format → Cells → Numbers → Date</strong> → choose the format <code>1999-12-31</code> (ISO 8601) → <strong>OK</strong>, save as CSV again.)</li>
+<li>No extra empty lines or &quot;TOTAL&quot; line at the bottom ✓ (A total row from the spreadsheet must be removed: it is not a member!)</li>
+</ul>
+</li>
+<li>Do the same for <code>contributions.csv</code>. Close the editor without saving.</li>
+</ol>
+<h3>Activity B: Import into tables with rules (laptops, 30 min)</h3><p>Driver changes at each ⟳.</p>
+<p><strong>Step 1: a new database with empty tables and rules.</strong></p>
+<ol>
+<li>DB Browser → <strong>New Database</strong> (Ctrl+N) → <strong>Documents/coop</strong> → name <code>coop-import</code> → <strong>Save</strong> → <strong>Cancel</strong> the table window.</li>
+<li><strong>Execute SQL</strong>, run:</li>
+</ol>
+<pre><code class="language-sql">CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT,
+  phone     TEXT,
+  joined    TEXT
+);
+
+CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+</code></pre>
+<ol start="3">
+<li><strong>Ctrl+S</strong> (Write Changes).</li>
+</ol>
+<p>⟳</p>
+<p><strong>Step 2: import the members CSV into a waiting-room table.</strong></p>
+<ol start="4">
+<li><strong>File → Import → Table from CSV file...</strong></li>
+<li>Choose <code>members.csv</code> → <strong>Open</strong>.</li>
+<li>In the Import window:<ul>
+<li><strong>Table name:</strong> type <code>members_import</code> (not <code>members</code>!)</li>
+<li>Tick <strong>Column names in first line</strong></li>
+<li><strong>Field separator:</strong> <code>,</code> (comma)</li>
+<li><strong>Quote character:</strong> <code>&quot;</code></li>
+<li><strong>Encoding:</strong> UTF-8</li>
+<li>Tick <strong>Trim fields?</strong> if you see it (removes spaces at the start and end)</li>
+<li>Look at the preview at the bottom: 5 columns, 8 rows, phones with their <code>0</code>.</li>
+</ul>
+</li>
+<li>Click <strong>OK</strong>. A new table <code>members_import</code> appears.</li>
+</ol>
+<p><strong>Step 3: move the rows into the real table (the clerk checks each).</strong></p>
+<ol start="8">
+<li><strong>Execute SQL</strong>:</li>
+</ol>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+SELECT TRIM(member_no), TRIM(full_name), TRIM(village), TRIM(phone), TRIM(joined)
+FROM members_import;
+</code></pre>
+<ol start="9">
+<li>Message: &quot;8 rows affected&quot;. Check: <code>SELECT * FROM members;</code></li>
+<li>Throw away the waiting room: <code>DROP TABLE members_import;</code></li>
+<li><strong>Ctrl+S</strong>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>Step 4: the same for contributions.</strong> Import <code>contributions.csv</code> as table <code>contributions_import</code> (steps 4-7), then:</p>
+<pre><code class="language-sql">INSERT INTO contributions (contribution_id, member_no, paid_on, amount, method)
+SELECT contribution_id, TRIM(member_no), TRIM(paid_on), amount, TRIM(method)
+FROM contributions_import;
+</code></pre>
+<ul>
+<li><strong>Clean file:</strong> &quot;15 rows affected&quot;. Then <code>DROP TABLE contributions_import;</code> and <strong>Ctrl+S</strong>.</li>
+<li><strong>Group with the bad lines:</strong> an error, for example <strong><code>CHECK constraint failed: method IN (&#39;cash&#39;, &#39;mobile money&#39;)</code></strong>, and <strong>no</strong> rows are copied (the whole command is refused, not half of it). Now find the bad rows:</li>
+</ul>
+<pre><code class="language-sql">SELECT * FROM contributions_import
+WHERE method NOT IN (&#39;cash&#39;, &#39;mobile money&#39;)
+   OR member_no NOT IN (SELECT member_no FROM members);
+</code></pre>
+<p>Result: row 6 (<code>Cash</code>) and row 14 (<code>M05</code>). Fix them in the waiting room:</p>
+<pre><code class="language-sql">UPDATE contributions_import SET method = LOWER(TRIM(method));
+UPDATE contributions_import SET member_no = &#39;M005&#39; WHERE contribution_id = &#39;14&#39;;
+</code></pre>
+<p>(The quotes around <code>&#39;14&#39;</code> work whether the importer made that column TEXT or INTEGER.) Run the <code>INSERT INTO contributions ... SELECT ...</code> again: 15 rows. <code>DROP TABLE contributions_import;</code> <strong>Ctrl+S</strong>.</p>
+<ol start="12">
+<li>Check the totals match the spreadsheet: <code>SELECT COUNT(*), SUM(amount) FROM contributions;</code> → <strong>15, 6500</strong>. &quot;Same as the spreadsheet&#39;s <code>=SUM()</code>. The data arrived complete.&quot;</li>
+</ol>
+<p><strong>Shortcut (tell learners it exists):</strong> if, in step 6, you type the table name of an <strong>existing</strong> table (<code>members</code>), DB Browser asks whether to import into it. Rows that break a rule then fail during the import. The waiting-room way is slower but lets you see and fix the bad rows calmly.</p>
+<h3>Activity C: Python asks the database (laptops, 25 min)</h3><p>Use <code>coop.db</code> (the class database), not <code>coop-import.db</code>. <strong>Close DB Browser first</strong> (or make sure there are no unsaved changes), otherwise Python may get &quot;database is locked&quot;.</p>
+<ol>
+<li>Open <strong>Thonny</strong>. <strong>File → New</strong>.</li>
+<li>Type (or copy from the USB stick) <code>check_member.py</code>:</li>
+</ol>
+<pre><code class="language-python">import sqlite3
+from pathlib import Path
+
+# coop.db is in the same folder as this program
+DB_FILE = Path(__file__).parent / &quot;coop.db&quot;
+
+con = sqlite3.connect(DB_FILE)
+con.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+
+member = input(&quot;Member number: &quot;).strip().upper()
+
+# The app ASKS. The ? is filled in safely with the member number.
+row = con.execute(
+    &quot;SELECT full_name, village FROM members WHERE member_no = ?&quot;,
+    (member,),
+).fetchone()
+
+if row is None:
+    print(&quot;No member with number&quot;, member)
+else:
+    name, village = row
+    total = con.execute(
+        &quot;SELECT IFNULL(SUM(amount), 0) FROM contributions WHERE member_no = ?&quot;,
+        (member,),
+    ).fetchone()[0]
+    # The database ANSWERED. Now the app shows it.
+    print(name, &quot;from&quot;, village, &quot;has paid&quot;, total, &quot;in total.&quot;)
+
+con.close()
+</code></pre>
+<ol start="3">
+<li><strong>File → Save as</strong> → <strong>Documents/coop</strong> → <code>check_member.py</code>. (It <strong>must</strong> be in the same folder as <code>coop.db</code>.)</li>
+<li>Press <strong>F5</strong> (Run). Type <code>m004</code> → Enter. Output: <strong><code>Peter Phiri from Riverside has paid 1500 in total.</code></strong> (<code>.upper()</code> turned <code>m004</code> into <code>M004</code>, and <code>.strip()</code> removed any spaces: the cleaning we learned.)</li>
+<li>Run again with <code>M008</code> → <code>Samuel Mensah from Hillside has paid 0 in total.</code> And with <code>M123</code> → <code>No member with number M123</code>.</li>
+</ol>
+<p>⟳</p>
+<ol start="6">
+<li><p>Explain the <code>?</code>: &quot;We never glue the member number into the SQL text ourselves. We put a <code>?</code> and give the value separately. Python and SQLite fill it in safely. If someone types a name with an apostrophe, like <code>N&#39;Golo</code>, or types strange SQL words into the box, nothing breaks.&quot;</p>
+</li>
+<li><p>Second program, <code>add_payment.py</code> (saves a payment; the rules still protect us):</p>
+</li>
+</ol>
+<pre><code class="language-python">import sqlite3
+from datetime import date
+from pathlib import Path
+
+DB_FILE = Path(__file__).parent / &quot;coop.db&quot;
+
+con = sqlite3.connect(DB_FILE)
+con.execute(&quot;PRAGMA foreign_keys = ON&quot;)   # switch the foreign key rule on
+
+member = input(&quot;Member number: &quot;).strip().upper()
+amount = int(input(&quot;Amount: &quot;))
+method = input(&quot;cash or mobile money? &quot;).strip().lower()
+today = date.today().isoformat()          # like &#39;2026-12-22&#39;
+
+try:
+    con.execute(
+        &quot;INSERT INTO contributions (member_no, paid_on, amount, method) &quot;
+        &quot;VALUES (?, ?, ?, ?)&quot;,
+        (member, today, amount, method),
+    )
+    con.commit()                          # like Write Changes
+    print(&quot;Saved.&quot;)
+except sqlite3.IntegrityError as error:
+    print(&quot;Not saved. The database said:&quot;, error)
+
+con.close()
+</code></pre>
+<ol start="8">
+<li>Try, and write down each answer:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>m002</code>, <code>300</code>, <code>Cash</code></td>
+<td><code>Saved.</code> (<code>.lower()</code> turned <code>Cash</code> into <code>cash</code>)</td>
+</tr>
+<tr>
+<td><code>M099</code>, <code>300</code>, <code>cash</code></td>
+<td><code>Not saved. The database said: FOREIGN KEY constraint failed</code></td>
+</tr>
+<tr>
+<td><code>M002</code>, <code>0</code>, <code>cash</code></td>
+<td><code>Not saved. The database said: CHECK constraint failed: amount &gt; 0</code></td>
+</tr>
+<tr>
+<td><code>M002</code>, <code>100</code>, <code>bank</code></td>
+<td><code>Not saved. The database said: CHECK constraint failed: method IN (&#39;cash&#39;, &#39;mobile money&#39;)</code></td>
+</tr>
+</tbody></table>
+</div><p>   Say: &quot;The app cleans what it can (<code>strip</code>, <code>lower</code>). The database still checks everything. Two layers of care.&quot;
+   Note: in Python, foreign keys are only checked after <code>PRAGMA foreign_keys = ON</code>. DB Browser switches this on for you; in your own programs, always write that line.</p>
+<ol start="9">
+<li><p>Check the saved payment: run <code>check_member.py</code> with <code>M002</code>: the total is now <strong>1800</strong>.</p>
+</li>
+<li><p><strong>Challenge (fast groups):</strong> <code>list_unpaid.py</code>, the secretary&#39;s call list:</p>
+</li>
+</ol>
+<pre><code class="language-python">import sqlite3
+from pathlib import Path
+
+DB_FILE = Path(__file__).parent / &quot;coop.db&quot;
+con = sqlite3.connect(DB_FILE)
+
+rows = con.execute(
+    &quot;SELECT m.full_name, m.phone &quot;
+    &quot;FROM members AS m &quot;
+    &quot;LEFT JOIN contributions AS c ON c.member_no = m.member_no &quot;
+    &quot;WHERE c.contribution_id IS NULL &quot;
+    &quot;ORDER BY m.full_name&quot;
+).fetchall()
+
+print(&quot;Members who have not paid:&quot;, len(rows))
+for name, phone in rows:
+    print(&quot;-&quot;, name, phone)
+
+con.close()
+</code></pre>
+<p>Output: <code>Members who have not paid: 1</code> and <code>- Samuel Mensah 0700000108</code>. &quot;<code>rows</code> is a Python <strong>list</strong>. We loop over it with <code>for</code>, like in topic 02.&quot;</p>
+<ol start="11">
+<li>At the end, put the class data back: close Thonny, copy your backup <code>coop-backup-....db</code> over <code>coop.db</code> (or leave the extra payment; the trainer decides).</li>
+</ol>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>CSV (after activity A):</strong></p>
+<blockquote>
+<p>&quot;Remember CSV from the spreadsheet topic? Comma-Separated Values. It is the plainest way to write a table: one line per row, commas between the columns, the first line is the headings. No colours, no formulas, just the data. Almost every program can read it: spreadsheets, databases, Python, phones. It is the <strong>bridge</strong> from the spreadsheet to the database.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;But CSV has no types and no rules. A phone is just characters. If the spreadsheet already lost the <code>0</code>, the CSV has no <code>0</code>. If dates were written as <code>15/01/2024</code>, the CSV has that. So we <strong>look</strong> at the CSV before we import it.&quot;</p>
+</blockquote>
+<p><strong>Import with rules (before activity B):</strong></p>
+<blockquote>
+<p>&quot;DB Browser can make a brand new table from a CSV. But that new table has <strong>no rules</strong>: every column becomes plain TEXT, no primary key, no checks. Then all the spreadsheet&#39;s mess walks straight in. So we do it the careful way:</p>
+<ol>
+<li>First make the tables <strong>with rules</strong> (<code>CREATE TABLE</code>).</li>
+<li>Import the CSV into a <strong>temporary</strong> table, like a waiting room.</li>
+<li>Move the rows from the waiting room into the real table with <code>INSERT INTO ... SELECT</code>. Here the clerk checks every row.</li>
+<li>Throw the waiting room away.&quot;</li>
+</ol>
+</blockquote>
+<p><strong>How an app talks to a database (before activity C):</strong></p>
+<blockquote>
+<p>&quot;When you check your mobile money balance, your phone does not keep the bank&#39;s whole book. Your phone <strong>asks</strong>: &#39;What is the balance for this number?&#39; A computer far away looks in its database and <strong>answers</strong>: &#39;2,350&#39;. Your phone shows the answer. <strong>The app asks, the database answers.</strong>&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;In App Inventor (topic 06, coming soon), <strong>TinyDB</strong> keeps data only inside one phone. Good for one person. For a cooperative where 5 clerks on 5 phones must see the same book, the data must live in <strong>one shared database</strong> on a server. The app sends a question over the internet to a small program on the server (a <em>web service</em>), that program asks the database, and sends the answer back. The phone never opens the database file itself. You will learn how the internet carries these questions in the Internet (07) and Websites (08) topics.&quot;</p>
+</blockquote>
+<pre><code> Phone app  --question--&gt;  web service on a server  --SQL--&gt;  database
+ Phone app  &lt;--answer----  web service on a server  &lt;--rows--  database
+</code></pre>
+<blockquote>
+<p>&quot;Today, Python plays the app. Python asks coop.db with SQL and prints the answer.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>&quot;What is a CSV file?&quot;</summary><div class="answer">A plain text table: one row per line, commas between columns, headings on the first line.</div></details></li><li><details class="qa"><summary>&quot;Two things to check in the CSV before import?&quot;</summary><div class="answer">Any two: header row present; phones keep the first 0; dates are YYYY-MM-DD; no total/empty rows at the bottom.</div></details></li><li><details class="qa"><summary>&quot;Why import into a waiting-room table first?&quot;</summary><div class="answer">The CSV import makes a table with no rules. Moving rows into the real table makes the rules check every row, and we can fix the refused ones.</div></details></li><li><details class="qa"><summary>&quot;In Python, why use <code>?</code> instead of gluing the value into the SQL text?&quot;</summary><div class="answer">It fills the value in safely: apostrophes or strange input can&#39;t break the SQL.</div></details></li><li><details class="qa"><summary>&quot;What line does Python need so foreign keys are checked?&quot;</summary><div class="answer"><code>con.execute(&quot;PRAGMA foreign_keys = ON&quot;)</code></div></details></li><li><details class="qa"><summary>&quot;What does <code>con.commit()</code> do?&quot;</summary><div class="answer">Saves the changes (like Write Changes).</div></details></li><li><details class="qa"><summary>&quot;Does a phone app open the cooperative&#39;s database file directly?&quot;</summary><div class="answer">No. It asks a web service on a server, which asks the database and sends back the answer.</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Practice exercises handout, <strong>Set 6</strong> (CSV and Python).</li>
+<li>Change <code>check_member.py</code> so it also prints the member&#39;s phone number. (Add <code>phone</code> to the SELECT and to <code>name, village, phone = row</code>.)</li>
+<li>Think: which app on your phone asks a database far away? (Mobile money, WhatsApp, a bank app, a bus ticket app.) What question does it ask?</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with DB Browser, Thonny (from topic 02), LibreOffice Calc</li>
+<li><code>members.csv</code> and <code>contributions.csv</code> from the spreadsheet topic, in <strong>Documents/coop</strong>. If learners don&#39;t have them, make them with a text editor from the text in &quot;The CSV files&quot; below.</li>
+<li>The three Python files below, typed in advance on a USB stick for slow typists (<code>check_member.py</code>, <code>add_payment.py</code>, <code>list_unpaid.py</code>)</li>
+<li>Paper: a &quot;request slip&quot; pad (small papers) for the paper fallback</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>Activity A (hands on at once): open the CSV in a text editor; spot the problems</td>
+</tr>
+<tr>
+<td>10-15 min</td>
+<td>Talk: CSV is the bridge between spreadsheet and database</td>
+</tr>
+<tr>
+<td>15-45 min</td>
+<td>Activity B: empty tables with rules → import → move rows in → fix refused rows</td>
+</tr>
+<tr>
+<td>45-55 min</td>
+<td>Talk: how an app talks to a database</td>
+</tr>
+<tr>
+<td>55-80 min</td>
+<td>Activity C: Python asks coop.db</td>
+</tr>
+<tr>
+<td>80-90 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>CSV:</strong> write 3 member lines as CSV on the board, with commas. Learners copy one line onto a member card, column by column. Show a bad line (<code>M005,Mary Achieng,Hillside,700000105,15/03/2024</code>) and ask what is wrong.</li>
+<li><strong>Waiting room:</strong> a tray marked &quot;waiting room&quot; holds new cards. The clerk moves each card into the register box only if it passes the rule cards. Refused cards stay in the tray for fixing.</li>
+<li><strong>App asks, database answers:</strong> one learner is the <strong>app</strong> (holds a phone or a paper phone), one is the <strong>web service</strong> (a messenger), one is the <strong>database</strong> (holds the cards). The app writes a request slip: &quot;Total paid by M004?&quot; The messenger carries it, the database adds up Peter&#39;s cards, writes &quot;1500&quot;, the messenger brings it back. The app reads it out. Then: &quot;Add a payment: M099, 300, cash&quot; → the database refuses, the messenger brings back &quot;Not saved: no member M099&quot;.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>If the import preview shows everything in <strong>one column</strong>, the separator is wrong. Some spreadsheets (in countries that use a comma for decimals) save CSV with <code>;</code>. Choose <strong>Semicolon</strong> in <strong>Field separator</strong>.</li>
+<li><strong>Phones lost their <code>0</code> after import, but the CSV had it?</strong> Some DB Browser versions guess a type for each column while importing, and a column of digits can become a number. Fix: before importing, make the waiting room yourself with every column TEXT, for example <code>CREATE TABLE members_import (member_no TEXT, full_name TEXT, village TEXT, phone TEXT, joined TEXT);</code>, then import the CSV with the table name <code>members_import</code> and say <strong>Yes</strong> when DB Browser asks to import into the existing table. Always check the phones with <code>SELECT phone FROM members_import;</code> before moving rows on.</li>
+<li>If names look broken (<code>Ã©</code> instead of <code>é</code>), the file was not saved as UTF-8. In Calc: <strong>File → Save As → File type: Text CSV (.csv)</strong> → tick <strong>Edit filter settings</strong> → <strong>Character set: Unicode (UTF-8)</strong>.</li>
+<li>If Thonny says <code>no such table: members</code>, the program is not in the same folder as <code>coop.db</code>, so SQLite <strong>made a new empty file</strong> called <code>coop.db</code> next to the program. Delete that empty file and save the program in <strong>Documents/coop</strong>.</li>
+<li>&quot;Database is locked&quot; means DB Browser (or another program) is in the middle of a change. Write Changes or Revert in DB Browser, then run Python again.</li>
+<li>Keep the arrow picture (app → web service → database) on the wall. It comes back in App Inventor (06), in Internet (07) and Websites (08), and in Docker (09, where the database runs in its own container).</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="4.9" href="../../databases/step-10/"><span>I can do this. Next: <b>PostgreSQL and project</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../databases/step-8/">Back to Rules, changes and backups</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

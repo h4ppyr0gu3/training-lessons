@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" style="--topic:#8A4B2A;--soft:#F1E0D4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Cheat Sheet · Databases</title>
+<meta name="description" content="SQL Cheat Sheet. A help page for Databases.">
+<meta name="theme-color" content="#8A4B2A">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../databases/">Databases</a></nav><h1>SQL Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Keep it next to the computer.</em></p>
+<p>See also: <a href="../../../databases/sheet/db-browser-step-by-step/">DB Browser step by step</a> · <a href="../../../databases/sheet/normalisation-worked-example/">Normalisation worked example</a> · <a href="../../../databases/sheet/practice-exercises-with-answers/">Practice exercises</a></p>
+<hr>
+<h2 id="1-the-words">1. The words</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Means</th>
+<th>In the cooperative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Database</strong></td>
+<td>A register book kept by a computer, with rules</td>
+<td>The cooperative&#39;s records</td>
+</tr>
+<tr>
+<td><strong>Table</strong></td>
+<td>One book</td>
+<td><code>members</code>, <code>contributions</code></td>
+</tr>
+<tr>
+<td><strong>Row</strong> (record)</td>
+<td>One line</td>
+<td>One member, one payment</td>
+</tr>
+<tr>
+<td><strong>Column</strong> (field)</td>
+<td>One heading</td>
+<td><code>full_name</code>, <code>village</code>, <code>phone</code></td>
+</tr>
+<tr>
+<td><strong>Primary key</strong></td>
+<td>The number that names exactly one row</td>
+<td><code>member_no</code> like <code>M004</code></td>
+</tr>
+<tr>
+<td><strong>Foreign key</strong></td>
+<td>A column that points to another table</td>
+<td><code>contributions.member_no</code></td>
+</tr>
+<tr>
+<td><strong>Query</strong></td>
+<td>A question to the database</td>
+<td>&quot;Who paid in March?&quot;</td>
+</tr>
+<tr>
+<td><strong>NULL</strong></td>
+<td>Empty, nothing written</td>
+<td>No phone number</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="2-types-and-making-a-table">2. Types and making a table</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Type (SQLite)</th>
+<th>For</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TEXT</code></td>
+<td>names, phones, member numbers</td>
+<td><code>&#39;Amina Okello&#39;</code>, <code>&#39;0700000101&#39;</code></td>
+</tr>
+<tr>
+<td><code>INTEGER</code></td>
+<td>whole numbers</td>
+<td><code>500</code></td>
+</tr>
+<tr>
+<td><code>REAL</code></td>
+<td>numbers with a point</td>
+<td><code>37.5</code></td>
+</tr>
+<tr>
+<td>date → <code>TEXT</code></td>
+<td>always <strong>year-month-day</strong></td>
+<td><code>&#39;2026-03-15&#39;</code></td>
+</tr>
+<tr>
+<td>yes/no → <code>INTEGER</code></td>
+<td>1 = yes, 0 = no</td>
+<td><code>1</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Text in &#39;single quotes&#39;. Numbers with no quotes.</strong></p>
+<pre><code class="language-sql">CREATE TABLE members (
+  member_no TEXT PRIMARY KEY,
+  full_name TEXT NOT NULL,
+  village   TEXT,
+  phone     TEXT,
+  joined    TEXT
+);
+</code></pre>
+<pre><code class="language-sql">INSERT INTO members (member_no, full_name, village, phone, joined)
+VALUES (&#39;M009&#39;, &#39;Ruth Zulu&#39;, &#39;Valley&#39;, &#39;0700000109&#39;, &#39;2026-11-02&#39;);
+</code></pre>
+<p>Names of tables and columns: small letters, no spaces, use <code>_</code>.</p>
+<hr>
+<h2 id="3-asking-questions">3. Asking questions</h2>
+<p>The order is always:</p>
+<p><strong>SELECT</strong> → <strong>FROM</strong> → <strong>WHERE</strong> → <strong>GROUP BY</strong> → <strong>HAVING</strong> → <strong>ORDER BY</strong> → <strong>LIMIT</strong></p>
+<pre><code class="language-sql">SELECT full_name, phone      -- show me these columns
+FROM members                 -- from this table
+WHERE village = &#39;Riverside&#39;  -- only these rows
+ORDER BY full_name           -- sorted A to Z
+LIMIT 5;                     -- only the first 5
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>SELECT *</code></td>
+<td>all columns</td>
+</tr>
+<tr>
+<td><code>=</code> <code>&lt;&gt;</code></td>
+<td>equal, not equal</td>
+</tr>
+<tr>
+<td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></td>
+<td>bigger, smaller, bigger or equal, smaller or equal</td>
+</tr>
+<tr>
+<td><code>AND</code> / <code>OR</code></td>
+<td>both / at least one</td>
+</tr>
+<tr>
+<td><code>IN (&#39;Valley&#39;, &#39;Hillside&#39;)</code></td>
+<td>one of these</td>
+</tr>
+<tr>
+<td><code>BETWEEN &#39;2026-03-01&#39; AND &#39;2026-03-31&#39;</code></td>
+<td>from ... to (both included)</td>
+</tr>
+<tr>
+<td><code>IS NULL</code> / <code>IS NOT NULL</code></td>
+<td>empty / not empty</td>
+</tr>
+<tr>
+<td><code>ORDER BY joined DESC</code></td>
+<td>newest first (DESC = big to small)</td>
+</tr>
+<tr>
+<td><code>DISTINCT</code></td>
+<td>each line only once</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="4-searching-names">4. Searching names</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Finds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>= &#39;John&#39;</code></td>
+<td>exactly <code>John</code>. Capitals and spaces count.</td>
+</tr>
+<tr>
+<td><code>LIKE &#39;jo%&#39;</code></td>
+<td>starts with <code>jo</code></td>
+</tr>
+<tr>
+<td><code>LIKE &#39;%an%&#39;</code></td>
+<td>has <code>an</code> anywhere</td>
+</tr>
+<tr>
+<td><code>LIKE &#39;J_hn&#39;</code></td>
+<td><code>J</code>, one letter, <code>hn</code></td>
+</tr>
+<tr>
+<td><code>LOWER(TRIM(name)) = &#39;john&#39;</code></td>
+<td><code>John</code>, <code>JOHN</code>, <code>john </code> (all of them)</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><code>%</code> = any letters (any number, even none)</li>
+<li><code>_</code> = exactly one letter</li>
+<li><code>TRIM()</code> cuts spaces from the start and end. <code>LOWER()</code> makes small letters.</li>
+</ul>
+<p><strong>Capitals: it depends on the database. Test with <code>John</code> and <code>john</code>.</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>LIKE</code></th>
+<th><code>ILIKE</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>SQLite</strong> (DB Browser)</td>
+<td>ignores capitals (A-Z only)</td>
+<td>does not exist: error</td>
+</tr>
+<tr>
+<td><strong>PostgreSQL</strong></td>
+<td><strong>checks</strong> capitals</td>
+<td>ignores capitals</td>
+</tr>
+<tr>
+<td><strong>Every database</strong></td>
+<td><code>LOWER(name) LIKE &#39;jo%&#39;</code> works</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="5-counting-and-totals">5. Counting and totals</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Does</th>
+<th>Spreadsheet</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>COUNT(*)</code></td>
+<td>how many rows</td>
+<td><code>COUNT</code> / <code>COUNTA</code></td>
+</tr>
+<tr>
+<td><code>SUM(amount)</code></td>
+<td>add up</td>
+<td><code>SUM</code></td>
+</tr>
+<tr>
+<td><code>AVG(amount)</code></td>
+<td>average</td>
+<td><code>AVERAGE</code></td>
+</tr>
+<tr>
+<td><code>MIN(amount)</code> / <code>MAX(amount)</code></td>
+<td>smallest / biggest</td>
+<td><code>MIN</code> / <code>MAX</code></td>
+</tr>
+<tr>
+<td><code>ROUND(x)</code> / <code>ROUND(x, 1)</code></td>
+<td>round</td>
+<td><code>ROUND</code></td>
+</tr>
+<tr>
+<td><code>... AS total</code></td>
+<td>name the answer column</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><pre><code class="language-sql">SELECT member_no, COUNT(*) AS payments, SUM(amount) AS total
+FROM contributions
+GROUP BY member_no              -- one basket per member
+HAVING SUM(amount) &gt;= 1000      -- keep only big baskets
+ORDER BY total DESC;
+</code></pre>
+<ul>
+<li><strong>WHERE</strong> chooses rows <strong>before</strong> grouping.</li>
+<li><strong>HAVING</strong> chooses groups <strong>after</strong> adding up.</li>
+<li>Month from a date: <code>substr(paid_on, 1, 7)</code> → <code>&#39;2026-03&#39;</code></li>
+</ul>
+<p><strong>Dividing (see Basic Maths)</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>SQLite</th>
+<th>Answer</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>7 / 2</code></td>
+<td><code>3</code></td>
+<td>whole ÷ whole = whole number (the .5 is thrown away)</td>
+</tr>
+<tr>
+<td><code>7 / 2.0</code> or <code>7 * 1.0 / 2</code></td>
+<td><code>3.5</code></td>
+<td>one number has a point, so decimals are kept</td>
+</tr>
+<tr>
+<td><code>7 % 2</code></td>
+<td><code>1</code></td>
+<td><code>%</code> = the remainder (modulo)</td>
+</tr>
+<tr>
+<td><code>7 / 0</code></td>
+<td>NULL (empty)</td>
+<td>you cannot divide by 0. No error in SQLite!</td>
+</tr>
+<tr>
+<td><code>AVG(amount)</code></td>
+<td>a decimal</td>
+<td>AVG always keeps decimals</td>
+</tr>
+</tbody></table>
+</div><p>Spreadsheet: <code>=7/0</code> shows <code>#DIV/0!</code>. PostgreSQL: <code>7 / 0</code> stops with the error <code>division by zero</code>.</p>
+<hr>
+<h2 id="6-linking-tables-join">6. Linking tables (JOIN)</h2>
+<p>One member → many payments (<strong>one-to-many</strong>).</p>
+<pre><code class="language-sql">CREATE TABLE contributions (
+  contribution_id INTEGER PRIMARY KEY,
+  member_no TEXT NOT NULL REFERENCES members(member_no),
+  paid_on   TEXT,
+  amount    INTEGER CHECK (amount &gt; 0),
+  method    TEXT CHECK (method IN (&#39;cash&#39;, &#39;mobile money&#39;))
+);
+</code></pre>
+<p><strong>JOIN</strong> = follow the string from the payment to the member:</p>
+<pre><code class="language-sql">SELECT m.full_name, c.paid_on, c.amount
+FROM contributions AS c
+JOIN members AS m ON c.member_no = m.member_no;
+</code></pre>
+<p><strong>LEFT JOIN</strong> = every member, even with no payments:</p>
+<pre><code class="language-sql">SELECT m.full_name, IFNULL(SUM(c.amount), 0) AS total
+FROM members AS m
+LEFT JOIN contributions AS c ON c.member_no = m.member_no
+GROUP BY m.member_no;
+</code></pre>
+<p><strong>Good design (normalisation): &quot;one fact, one place&quot;</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Rule</th>
+<th>Example of what to fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1NF</strong></td>
+<td>One value in each cell. No repeating columns.</td>
+<td><code>crop1, crop2, crop3</code> → a <code>member_crops</code> table, one row per crop</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>Every column depends on the <strong>whole</strong> key.</td>
+<td><code>member_crops</code> (key <code>member_no</code> + <code>crop_id</code>) must not hold the member&#39;s name</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>Nothing but the key.</td>
+<td><code>district</code> follows from <code>village</code> → put it in a <code>villages</code> table</td>
+</tr>
+</tbody></table>
+</div><p>Say it: <strong>&quot;The key, the whole key, and nothing but the key.&quot;</strong></p>
+<hr>
+<h2 id="7-rules-constraints-the-careful-clerk">7. Rules (constraints): the careful clerk</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Stops</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>PRIMARY KEY</code></td>
+<td>two rows with the same key</td>
+</tr>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>an empty value</td>
+</tr>
+<tr>
+<td><code>UNIQUE</code></td>
+<td>the same value twice</td>
+</tr>
+<tr>
+<td><code>CHECK (amount &gt; 0)</code></td>
+<td>values that break the condition</td>
+</tr>
+<tr>
+<td><code>REFERENCES members(member_no)</code></td>
+<td>a link to a member who does not exist</td>
+</tr>
+<tr>
+<td><code>DEFAULT 1</code></td>
+<td>(fills in 1 if nothing is given)</td>
+</tr>
+</tbody></table>
+</div><p>Errors look like: <code>CHECK constraint failed: amount &gt; 0</code>. Read them. They tell you <strong>which rule</strong> said no.</p>
+<p>Foreign keys work only when switched on: DB Browser does it for you. In Python write <code>con.execute(&quot;PRAGMA foreign_keys = ON&quot;)</code>.</p>
+<hr>
+<h2 id="8-changing-and-deleting-3-habits">8. Changing and deleting: 3 habits</h2>
+<ol>
+<li><strong>Backup first.</strong> Close DB Browser, copy <code>coop.db</code> → <code>coop-backup-2026-12-22.db</code>.</li>
+<li><strong>SELECT first</strong> with the same WHERE. Are these the right rows?</li>
+<li><strong>Then change</strong>, and check &quot;1 row affected&quot;.</li>
+</ol>
+<pre><code class="language-sql">SELECT * FROM members WHERE member_no = &#39;M003&#39;;
+UPDATE members SET phone = &#39;0700000199&#39; WHERE member_no = &#39;M003&#39;;
+</code></pre>
+<pre><code class="language-sql">SELECT * FROM contributions WHERE contribution_id = 15;
+DELETE FROM contributions WHERE contribution_id = 15;
+</code></pre>
+<p><strong>No WHERE = EVERY ROW.</strong>
+Not saved yet? → <strong>Revert Changes</strong>. Already saved? → copy the backup back.</p>
+<hr>
+<h2 id="9-sqlite-and-postgresql">9. SQLite and PostgreSQL</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>SQLite</th>
+<th>PostgreSQL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lives in</td>
+<td>one file</td>
+<td>a server, many users at once</td>
+</tr>
+<tr>
+<td>Open with</td>
+<td>DB Browser, Python <code>sqlite3</code></td>
+<td>pgAdmin, <code>psql</code></td>
+</tr>
+<tr>
+<td>Date</td>
+<td><code>TEXT &#39;YYYY-MM-DD&#39;</code></td>
+<td><code>DATE</code></td>
+</tr>
+<tr>
+<td>Yes/No</td>
+<td><code>INTEGER</code> 0/1</td>
+<td><code>BOOLEAN</code> true/false</td>
+</tr>
+<tr>
+<td>Money with cents</td>
+<td>INTEGER cents</td>
+<td><code>NUMERIC(10,2)</code></td>
+</tr>
+<tr>
+<td>Automatic number</td>
+<td><code>INTEGER PRIMARY KEY</code></td>
+<td><code>GENERATED ALWAYS AS IDENTITY</code></td>
+</tr>
+<tr>
+<td><code>LIKE</code></td>
+<td>ignores capitals</td>
+<td>checks capitals</td>
+</tr>
+<tr>
+<td><code>ILIKE</code></td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>7 / 2</code>, <code>7 % 2</code></td>
+<td>3, 1</td>
+<td>3, 1</td>
+</tr>
+<tr>
+<td><code>7 / 0</code></td>
+<td>NULL, no error</td>
+<td>error: division by zero</td>
+</tr>
+</tbody></table>
+</div><p><strong>Photos and files</strong> do not go inside the database. They go in a <strong>storage bucket</strong> (the store room). The database keeps the <strong>key</strong> (the label number), e.g. <code>farmers/M004/2026-12-22-maize.jpg</code>.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

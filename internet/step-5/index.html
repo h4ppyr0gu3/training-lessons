@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS: the phonebook · How the Internet Works</title>
+<meta name="description" content="Step 5 of How the Internet Works. What really happens when a phone goes online.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../internet/">How the Internet Works</a></nav><h1>DNS: the phonebook</h1><p class="where">Step 5 of 8</p><ol class="squares"><li><a href="../../internet/step-1/" data-step="7.1" aria-label="Step 1: What is a network?" title="What is a network?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-2/" data-step="7.2" aria-label="Step 2: Addresses" title="Addresses"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-3/" data-step="7.3" aria-label="Step 3: Packets and routers" title="Packets and routers"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-4/" data-step="7.4" aria-label="Step 4: Switches and network shapes" title="Switches and network shapes"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-5/" data-step="7.5" aria-current="page" aria-label="Step 5: DNS: the phonebook" title="DNS: the phonebook"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-6/" data-step="7.6" aria-label="Step 6: Clients, servers and ports" title="Clients, servers and ports"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-7/" data-step="7.7" aria-label="Step 7: Speed and data" title="Speed and data"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../internet/step-8/" data-step="7.8" aria-label="Step 8: Wi-Fi, mobile data and safety" title="Wi-Fi, mobile data and safety"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/7-05.jpg" width="1280" height="720" src="../../v/7-05-dns-the-phonebook.mp4" aria-label="DNS: the phonebook"></video>
+<figcaption><strong>DNS: the phonebook</strong><span>2:19 · <a href="../../v/7-05-dns-the-phonebook.mp4" download>Download, 2.7 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ul>
+<li>Explain <strong>DNS</strong> as the phonebook of the internet: it turns a <strong>name</strong> (like <code>wikipedia.org</code>) into an <strong>IP address</strong>. (IN5)</li>
+<li>Explain why we use names (easy to remember) and why computers need numbers (to send packets). (IN5)</li>
+<li>Use <code>nslookup</code> to find the IP address of a name, and explain each line of its answer. (IN5)</li>
+<li>Explain that answers are remembered for a while (<strong>cache</strong>), like remembering a number you called yesterday.</li>
+<li>Say what happens when DNS fails: &quot;the internet is broken&quot; even though the roads are fine. (IN5)</li>
+</ul>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on activity, part 1: Role-play: Ask the DNS (17 min)</h3><ol>
+<li><p>One learner is the <strong>DNS server</strong>, sitting with the phonebook sheet:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>IP address</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tumaini-coop.example</code></td>
+<td><code>203.0.113.5</code></td>
+</tr>
+<tr>
+<td><code>market-prices.example</code></td>
+<td><code>203.0.113.9</code></td>
+</tr>
+<tr>
+<td><code>school.example</code></td>
+<td><code>198.51.100.20</code></td>
+</tr>
+<tr>
+<td><code>bank.example</code></td>
+<td><code>198.51.100.7</code></td>
+</tr>
+<tr>
+<td><code>weather.example</code></td>
+<td><code>192.0.2.33</code></td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody></table>
+</div></li>
+<li><p>Three or four learners are <strong>servers</strong>. Each holds a sign with an IP address and a message, e.g. <code>203.0.113.5: &quot;Welcome to Tumaini Co-op! Maize today: see price list.&quot;</code></p>
+</li>
+<li><p>One learner is the <strong>phone (browser)</strong>. The trainer says: &quot;Open <code>tumaini-coop.example</code>.&quot;</p>
+</li>
+<li><p>The phone walks to the DNS server: &quot;What is the address of <code>tumaini-coop.example</code>?&quot; DNS looks it up: &quot;<code>203.0.113.5</code>.&quot;</p>
+</li>
+<li><p>The phone writes an envelope <code>TO: 203.0.113.5  FROM: 192.168.1.10  PIECE 1 of 1: &quot;Send me your home page&quot;</code>, gives it to a router (or walks there), the server reads it and sends back its message.</p>
+</li>
+<li><p>Second time, same name: the phone says &quot;I remember! <code>203.0.113.5</code>&quot; and goes straight there. &quot;That memory is called the <strong>cache</strong>: it saves time.&quot;</p>
+</li>
+<li><p>Now ask for a name <strong>not</strong> in the book: <code>mangos-are-free.example</code>. The DNS server says: &quot;No such name.&quot; The phone can&#39;t go anywhere. &quot;That&#39;s the error you see in a browser: <em>Server not found</em> or <em>This site can&#39;t be reached</em>.&quot;</p>
+</li>
+<li><p>Finally, the DNS learner &quot;falls asleep&quot; (puts head down). The phone asks for any name: no answer. &quot;The roads are fine, the servers are fine, but nobody can find anything. People say &#39;the internet is down&#39;. Often it is just DNS.&quot;</p>
+</li>
+</ol>
+<h3>Hands-on activity, part 2: <code>nslookup</code> (25 min)</h3><p><code>nslookup</code> works the same way on Windows, Linux and Mac.</p>
+<p>Roles: Driver, Navigator, Checker. Swap after each name.</p>
+<p><strong>Step 1: look up a name</strong></p>
+<pre><code>nslookup wikipedia.org
+</code></pre>
+<p>Example answer on Windows (your numbers will be different):</p>
+<pre><code>Server:  router.home
+Address:  192.168.1.1
+
+Non-authoritative answer:
+Name:    wikipedia.org
+Addresses:  2a02:ec80:600:ed1a::1
+          185.15.58.224
+</code></pre>
+<p>(The first line may say <code>Server:  UnKnown</code>. That only means the router has no name. It&#39;s fine.)
+Read it together:</p>
+<ul>
+<li><strong>Server / Address</strong> at the top: <em>who we asked</em>. Often our own router (it passes the question on to the ISP).</li>
+<li><strong>Name / Address(es)</strong> at the bottom: <em>the answer</em>. The IPv4 one has dots; the IPv6 one has colons.</li>
+<li><em>Non-authoritative answer</em> means &quot;I got this from someone else&#39;s book, not from the owner&#39;s book.&quot; That is normal.</li>
+</ul>
+<p>On Linux the layout is a little different:</p>
+<pre><code>Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+Non-authoritative answer:
+Name:	wikipedia.org
+Address: 185.15.58.224
+Name:	wikipedia.org
+Address: 2a02:ec80:600:ed1a::1
+</code></pre>
+<p>(<code>127.0.0.53</code> is a small helper on the laptop itself that asks the real DNS server for you. Yes, that&#39;s &quot;this computer&quot; again, from session 2. <code>#53</code> means &quot;door 53&quot;, the DNS door; you&#39;ll meet doors, called ports, in session 6. Linux gives the name twice: once for the IPv4 answer, once for the IPv6 answer.)</p>
+<p><strong>Explain each line</strong> (Checker points, the group says it aloud):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Server:</code></td>
+<td>The name of the phonebook we asked (often our router, or the laptop&#39;s helper)</td>
+</tr>
+<tr>
+<td><code>Address:</code> (top)</td>
+<td>The phonebook&#39;s own address</td>
+</tr>
+<tr>
+<td><code>Non-authoritative answer:</code></td>
+<td>&quot;I got this from someone else&#39;s book, not the owner&#39;s book.&quot; Normal</td>
+</tr>
+<tr>
+<td><code>Name:</code></td>
+<td>The name we asked about</td>
+</tr>
+<tr>
+<td><code>Address:</code> / <code>Addresses:</code> (bottom)</td>
+<td><strong>The answer</strong>: the number for that name. Dots = IPv4, colons = IPv6</td>
+</tr>
+</tbody></table>
+</div><p><strong>Step 2: look up three more and fill in the table</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>IP address (IPv4)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>wikipedia.org</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>google.com</code></td>
+<td></td>
+</tr>
+<tr>
+<td>a website from your country (e.g. a news site or your mobile company)</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p><strong>Step 3: ask a different DNS server</strong></p>
+<pre><code>nslookup wikipedia.org 1.1.1.1
+</code></pre>
+<p>&quot;Now we asked Cloudflare&#39;s phonebook instead of our router.&quot; The top now shows <code>1.1.1.1</code>. The answer may be the same or a different address. Big websites have many servers in many places; DNS often gives you one near you.</p>
+<p><strong>Step 4: a name that doesn&#39;t exist</strong></p>
+<pre><code>nslookup this-name-does-not-exist-tumaini.org
+</code></pre>
+<p>Answer includes something like <code>*** router.home can&#39;t find this-name-does-not-exist-tumaini.org: Non-existent domain</code> (Windows) or <code>** server can&#39;t find this-name-does-not-exist-tumaini.org: NXDOMAIN</code> (Linux). &quot;The phonebook has no such entry.&quot;</p>
+<p><strong>Step 5: use the number directly</strong>
+<code>ping</code> the IPv4 address you found for <code>wikipedia.org</code>, then <code>ping wikipedia.org</code>. &quot;Look: ping also first asks DNS. The first line shows the number it got.&quot; (Windows: <code>Pinging wikipedia.org [185.15.58.224] with 32 bytes of data:</code>. Linux: <code>PING wikipedia.org (185.15.58.224) 56(84) bytes of data.</code>)</p>
+<h3>What if DNS breaks? (10 min, talk)</h3><blockquote>
+<p>&quot;Sometimes WhatsApp works but websites don&#39;t open, or one website opens and another doesn&#39;t. One possible reason: the DNS server is slow or broken. A computer person might change the DNS server in the settings to a public one like <code>1.1.1.1</code> or <code>8.8.8.8</code>. You don&#39;t need to do that today. Just remember: <strong>name → DNS → number → packets</strong>.&quot;</p>
+</blockquote>
+<p>Connect forward:</p>
+<blockquote>
+<p>&quot;In the Docker topic, you will see that Docker has its own small phonebook: the database container can be called just <code>db</code>, and the web app finds it by name. Same idea.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Warm-up:</strong></p>
+<blockquote>
+<p>&quot;When you want to call your cousin, do you type her number from memory? ... Most of us open <strong>Contacts</strong>, tap &#39;Cousin Wanjiru&#39;, and the phone dials <code>07xx xxx xxx</code> for us. We remember <strong>names</strong>; the phone needs the <strong>number</strong>.</p>
+<p>The internet is the same. You type <code>wikipedia.org</code>. But packets need an <strong>IP address</strong>, like the one we found in session 2. Who turns the name into the number? A special server called <strong>DNS</strong>, the <em>Domain Name System</em>. It is the <strong>phonebook of the internet</strong>.</p>
+<p>So before your phone opens any website, it first quietly asks the DNS server: &#39;What is the number for wikipedia.org?&#39; The DNS server answers with an IP address. Only then does your phone send packets to that address.&quot;</p>
+</blockquote>
+<p><strong>Where is the DNS server?</strong></p>
+<blockquote>
+<p>&quot;Your router or your ISP tells your phone which DNS server to ask, automatically, when you join the network. There are also well-known public ones, such as <code>8.8.8.8</code> (run by Google) and <code>1.1.1.1</code> (run by Cloudflare). They are like the main post office&#39;s directory desk.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does DNS do?</summary><div class="answer"><p>Turns a name like <code>wikipedia.org</code> into an IP address.</p>
+</div></details></li><li><details class="qa"><summary>Why don&#39;t we just type IP addresses?</summary><div class="answer"><p>Names are easier to remember. Also a website can move to new numbers and keep its name.</p>
+</div></details></li><li><details class="qa"><summary>What does your phone do first when you type a website name?</summary><div class="answer"><p>Asks the DNS server for the IP address.</p>
+</div></details></li><li><details class="qa"><summary>Which command finds the IP address of a name?</summary><div class="answer"><p><code>nslookup name</code>, e.g. <code>nslookup google.com</code>.</p>
+</div></details></li><li><details class="qa"><summary>In <code>nslookup</code> output, which part is the answer: the top or the bottom?</summary><div class="answer"><p>The bottom (Name / Address). The top is the server we asked.</p>
+</div></details></li><li><details class="qa"><summary>What does &quot;Non-authoritative answer&quot; mean? Is it a problem?</summary><div class="answer"><p>The answer came from another phonebook, not the owner&#39;s. Not a problem: it is normal.</p>
+</div></details></li><li><details class="qa"><summary>What is the DNS cache?</summary><div class="answer"><p>Remembered answers, so the phone doesn&#39;t have to ask again every time.</p>
+</div></details></li><li><details class="qa"><summary>The browser says &quot;server not found&quot; but WhatsApp works. What might be wrong?</summary><div class="answer"><p>DNS, or the name is spelled wrong.</p>
+</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Make a &quot;phonebook&quot; for 5 places in your village: name → a made-up address. Ask a family member to &quot;look up&quot; places using it.</li>
+<li>With internet: <code>nslookup</code> 3 websites you use. Do any have more than one address?</li>
+<li>Spell a website name wrong on purpose in your phone&#39;s browser. What message do you get? (It&#39;s the phonebook saying &quot;no such name&quot;.)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops; internet if possible (phone hotspot into the classroom router).</li>
+<li>Role-play cards part C: a &quot;DNS phonebook&quot; sheet with 8 names and addresses, and blank name cards.</li>
+<li>Envelopes from session 3.</li>
+<li>A real paper phonebook or a phone&#39;s Contacts app, to show.</li>
+<li>Optional: video 7.5 <em>DNS: the phonebook</em>.</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-8 min</td>
+<td>Warm-up: phone contacts (or play video 7.5)</td>
+</tr>
+<tr>
+<td>8-25 min</td>
+<td>Role-play: asking the DNS server</td>
+</tr>
+<tr>
+<td>25-50 min</td>
+<td>Hands-on: <code>nslookup</code></td>
+</tr>
+<tr>
+<td>50-60 min</td>
+<td>What if DNS breaks? Cache.</td>
+</tr>
+<tr>
+<td>60-75 min</td>
+<td>Check for understanding, homework</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback (no internet or no power)</h3><p><strong>No internet?</strong> <code>nslookup</code> will fail (&quot;timed out&quot; or &quot;no servers could be reached&quot;). Do the role-play twice, then give out printed <code>nslookup</code> answers from the cheat sheet and have learners circle &quot;who we asked&quot; and &quot;the answer&quot;.</p>
+<p><strong>No power?</strong> Do the role-play with three different &quot;phones&quot;. Then play &quot;phonebook race&quot;: the DNS learner holds the phonebook sheet; two learners race, one with the phonebook (ask DNS) and one who must remember the number by heart. The one with the phonebook wins after the third name: &quot;Names are for people, numbers are for computers, DNS joins them&quot;.</p>
+<h3>Trainer tips</h3><ul>
+<li>Use <code>.example</code> names and <code>203.0.113.x</code> / <code>198.51.100.x</code> / <code>192.0.2.x</code> addresses in role-play. They are reserved for examples and never belong to real sites.</li>
+<li>Some learners will think DNS &quot;stores the website&quot;. Correct gently: &quot;The phonebook doesn&#39;t hold your cousin. It only holds her number.&quot;</li>
+<li>Don&#39;t go into DNS record types (A, AAAA, MX). If asked about the IPv6 line: &quot;That&#39;s the newer kind of address, from session 2.&quot;</li>
+<li>Don&#39;t teach changing DNS settings on learners&#39; phones. Show it on the trainer device only if asked.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="7.5" href="../../internet/step-6/"><span>I can do this. Next: <b>Clients, servers and ports</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../internet/step-4/">Back to Switches and network shapes</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

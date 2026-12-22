@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" style="--topic:#0F6E8C;--soft:#D3EAF0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker Words and Pictures · Docker</title>
+<meta name="description" content="Docker Words and Pictures. A help page for Docker.">
+<meta name="theme-color" content="#0F6E8C">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../docker/">Docker</a></nav><h1>Docker Words and Pictures</h1></header><main id="main" class="lesson"><div class="prose sheet"><h2 id="1-the-problem-it-works-on-my-computer">1. The problem: &quot;It works on my computer&quot;</h2>
+<p>Amina&#39;s mandazi recipe works in her kitchen. In her cousin&#39;s kitchen it fails: different flour, different oil, different cooker.</p>
+<p>A program can work on one laptop and fail on another: a different Python, a missing package, a different version.</p>
+<p><strong>Docker&#39;s answer:</strong> pack the program <strong>with everything it needs</strong> into one box. The box runs the same everywhere.</p>
+<h2 id="2-the-shipping-container">2. The shipping container</h2>
+<pre><code>   Before containers:                 With containers:
+   sacks, barrels, bicycles,          the same steel box for everything
+   all different shapes
+                                       +--------+ +--------+ +--------+
+   [sack] (barrel) [crate] o-o         | maize  | | phones | | shoes  |
+   slow to load, things get lost       +--------+ +--------+ +--------+
+                                       any crane, any ship, any lorry
+</code></pre>
+<p>The ship does <strong>not care</strong> what is inside. Docker does not care if the box holds a website, a database or a storage server.</p>
+<h2 id="3-the-words">3. The words</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Simple meaning</th>
+<th>Like...</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Docker</strong></td>
+<td>The program that builds, carries and runs boxes</td>
+<td>The ship, lorry and port together</td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td>A sealed box design with everything inside, ready to copy. It does not run</td>
+<td>A recipe card plus packed ingredients</td>
+</tr>
+<tr>
+<td><strong>Container</strong></td>
+<td>A real box made from an image, <strong>running</strong></td>
+<td>The meal being cooked from the recipe</td>
+</tr>
+<tr>
+<td><strong>Registry</strong></td>
+<td>A store of images to download from</td>
+<td>A depot or market for container designs</td>
+</tr>
+<tr>
+<td><strong>Docker Hub</strong></td>
+<td>The biggest public registry</td>
+<td>The biggest depot</td>
+</tr>
+<tr>
+<td><strong>Pull</strong></td>
+<td>Download an image from a registry</td>
+<td>Collect a box design from the depot</td>
+</tr>
+<tr>
+<td><strong>Tag</strong></td>
+<td>The version name after the <code>:</code> (e.g. <code>nginx:alpine</code>)</td>
+<td>The size or type on a seed packet</td>
+</tr>
+<tr>
+<td><strong>Dockerfile</strong></td>
+<td>The written recipe to build an image</td>
+<td>A recipe written step by step</td>
+</tr>
+<tr>
+<td><strong>Layer</strong></td>
+<td>One step of the recipe, saved</td>
+<td>One egg tray in a stack</td>
+</tr>
+<tr>
+<td><strong>Port</strong> (<code>-p</code>)</td>
+<td>Connects a laptop door to a container door</td>
+<td>A counter at the compound gate, joined to a flat&#39;s door</td>
+</tr>
+<tr>
+<td><strong>Volume</strong> (<code>-v</code>)</td>
+<td>A store room outside the box; data survives when the box is removed</td>
+<td>A locked store room</td>
+</tr>
+<tr>
+<td><strong>Environment variable</strong> (<code>-e</code>)</td>
+<td>A setting given to a box when it starts</td>
+<td>A delivery note with the box</td>
+</tr>
+<tr>
+<td><strong>Compose</strong></td>
+<td>One plan to start many boxes together</td>
+<td>The plan for market day</td>
+</tr>
+<tr>
+<td><strong>Service</strong></td>
+<td>One box in the Compose plan (<code>web</code>, <code>db</code>, <code>storage</code>)</td>
+<td>One person with a job on market day</td>
+</tr>
+<tr>
+<td><strong><code>.env</code></strong></td>
+<td>A file with passwords and settings, kept private</td>
+<td>A sealed envelope that stays in the office</td>
+</tr>
+<tr>
+<td><strong>Daemon</strong></td>
+<td>The Docker worker that runs in the background</td>
+<td>The worker who does what you order</td>
+</tr>
+</tbody></table>
+</div><h2 id="4-image-vs-container">4. Image vs container</h2>
+<pre><code>        IMAGE (recipe)                    CONTAINERS (running boxes)
+   +---------------------+           +----------+  +----------+
+   |  nginx:alpine       |  -----&gt;   |  shop1   |  |  shop2   |
+   |  (on the shelf)     |  docker   | running  |  | running  |
+   +---------------------+   run     +----------+  +----------+
+
+   One image  -&gt;  many containers.
+   Remove a container  -&gt;  the image is still on the shelf.
+</code></pre>
+<h2 id="5-life-of-a-container">5. Life of a container</h2>
+<pre><code>   docker run        docker stop        docker rm
+  ------------&gt; RUNNING ------------&gt; STOPPED ------------&gt; REMOVED
+                   ^                     |
+                   +---- docker start ---+
+</code></pre>
+<h2 id="6-container-vs-virtual-machine">6. Container vs virtual machine</h2>
+<pre><code>   VIRTUAL MACHINES = whole houses          CONTAINERS = flats in one building
+   +------+  +------+  +------+             +----------------------------+
+   | roof |  | roof |  | roof |             |          one roof          |
+   | app  |  | app  |  | app  |             | +------+ +------+ +------+ |
+   | own  |  | own  |  | own  |             | | app  | | app  | | app  | |
+   |system|  |system|  |system|             | +------+ +------+ +------+ |
+   +------+  +------+  +------+             |  shared water, shared base |
+    heavy, slow to build                    +----------------------------+
+                                             light, quick to build
+</code></pre>
+<p>A container shares the computer&#39;s core (the &quot;foundation&quot;). A virtual machine brings its whole own system.</p>
+<h2 id="7-ports--p-808080">7. Ports: <code>-p 8080:80</code></h2>
+<pre><code>   VISITOR                LAPTOP (the compound)
+   (browser,        +--------------------------------------+
+    phone)          |  gate counter 8080                   |
+      |             |       |                              |
+      +--- 8080 ---&gt;|       +-------&gt; [ container ]        |
+                    |                 [ door 80 ]          |
+                    |                 [ nginx   ]          |
+                    +--------------------------------------+
+
+   -p 8080:80   =   laptop 8080  goes to  container 80
+                    LAPTOP FIRST, CONTAINER SECOND
+</code></pre>
+<p>Same laptop: <code>http://localhost:8080</code> · Phone on the same Wi-Fi: <code>http://192.168.x.x:8080</code></p>
+<h2 id="8-volumes--v-coopdatavarlibpostgresqldata">8. Volumes: <code>-v coopdata:/var/lib/postgresql/data</code></h2>
+<pre><code>   WITHOUT a volume                       WITH a volume
+   +-------------+                        +-------------+     +-----------+
+   |  container  |                        |  container  |----&gt;| coopdata  |
+   |  [orders]   |                        |             |     | [orders]  |
+   +-------------+                        +-------------+     +-----------+
+   remove it -&gt; orders GONE               remove it -&gt; store room stays
+                                          new container + same volume
+                                          -&gt; orders still there
+</code></pre>
+<h2 id="9-the-whole-co-op-system-compose">9. The whole co-op system (Compose)</h2>
+<pre><code>                          LAPTOP
+   phone / browser   +--------------------------------------------------+
+         |           |                                                  |
+         +-- 5000 --&gt;|  [ web ]  Flask app (topic 08)                   |
+                     |     |                                            |
+                     |     +-- &quot;db&quot; -------&gt; [ db ] PostgreSQL (04)     |
+                     |     |                    |  (dbdata volume)      |
+                     |     |                                            |
+                     |     +-- &quot;storage&quot; --&gt; [ storage ] RustFS (05)    |
+                     |                          |  (photodata volume)   |
+   console --- 9001 -|-------------------------&gt;+                       |
+                     +--------------------------------------------------+
+
+   Boxes find each other by NAME (db, storage): Docker&#39;s own phonebook (DNS).
+   Passwords come from the .env envelope.
+</code></pre>
+<h2 id="10-remember">10. Remember</h2>
+<ul>
+<li><strong>Image</strong> = recipe. <strong>Container</strong> = running box.</li>
+<li><strong><code>-p</code> laptop:container</strong>, laptop first.</li>
+<li><strong>Volume</strong> = store room. Data inside a box dies with the box.</li>
+<li><strong><code>-e</code></strong> = delivery note. Passwords go in <strong><code>.env</code></strong>, never in the image.</li>
+<li><strong><code>docker compose down</code></strong> keeps data. <strong><code>down -v</code></strong> deletes it.</li>
+<li>Use <strong>official</strong> images. Keep them <strong>small</strong>. Open only the <strong>doors</strong> you need.</li>
+</ul>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

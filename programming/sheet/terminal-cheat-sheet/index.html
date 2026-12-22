@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Cheat Sheet · Programming</title>
+<meta name="description" content="Terminal Cheat Sheet. A help page for Programming.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../programming/">Programming</a></nav><h1>Terminal Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this next to the computer.</p>
+<p><strong>The terminal = talking to the computer by typing commands.</strong>
+Like dialling a code on your phone instead of tapping an app.</p>
+<p>Type the command. Press <strong>Enter</strong>. Read the answer.</p>
+<hr>
+<h2 id="1-open-the-terminal">1. Open the terminal</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 10 / 11</td>
+<td>Press the <strong>Windows key</strong>, type <code>terminal</code>, press <strong>Enter</strong> (Windows Terminal, with PowerShell). Older Windows: type <code>powershell</code> instead</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td>Press <strong>Ctrl+Alt+T</strong></td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>Press <strong>Cmd+Space</strong>, type <code>terminal</code>, press <strong>Enter</strong></td>
+</tr>
+<tr>
+<td>From Thonny</td>
+<td><strong>Tools &gt; Open system shell...</strong> (use this if <code>python</code> is not found)</td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="2-the-prompt">2. The prompt</h2>
+<p>The prompt says: <strong>&quot;I am ready. I am in this folder.&quot;</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Prompt in your home folder</th>
+<th>Prompt inside <code>programs</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows (PowerShell)</td>
+<td><code>PS C:\Users\Amina&gt;</code></td>
+<td><code>PS C:\Users\Amina\programs&gt;</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>amina@laptop3:~$</code></td>
+<td><code>amina@laptop3:~/programs$</code></td>
+</tr>
+</tbody></table>
+</div><p><code>~</code> means your home folder. Your name is different.</p>
+<hr>
+<h2 id="3-commands">3. Commands</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does in plain words</th>
+<th>Windows (PowerShell)</th>
+<th>Linux/Mac</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where am I?</td>
+<td>Shows the folder you are in</td>
+<td><code>pwd</code></td>
+<td><code>pwd</code></td>
+<td><code>pwd</code> → <code>/home/amina</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td>Shows what is in this folder</td>
+<td><code>ls</code> or <code>dir</code></td>
+<td><code>ls</code></td>
+<td><code>ls</code> → <code>Documents  Pictures  programs</code></td>
+</tr>
+<tr>
+<td>Make a folder</td>
+<td>Makes a new, empty folder here</td>
+<td><code>mkdir programs</code></td>
+<td><code>mkdir programs</code></td>
+<td><code>mkdir eggs</code></td>
+</tr>
+<tr>
+<td>Go into a folder</td>
+<td>Walks into a folder</td>
+<td><code>cd programs</code></td>
+<td><code>cd programs</code></td>
+<td><code>cd programs</code> (look: the prompt changes)</td>
+</tr>
+<tr>
+<td>Go back up</td>
+<td>Walks out to the bigger folder</td>
+<td><code>cd ..</code></td>
+<td><code>cd ..</code></td>
+<td><code>cd ..</code> (a space before the two dots)</td>
+</tr>
+<tr>
+<td>Go home</td>
+<td>Goes straight to your home folder</td>
+<td><code>cd ~</code></td>
+<td><code>cd ~</code></td>
+<td><code>cd ~</code></td>
+</tr>
+<tr>
+<td>Check Python</td>
+<td>Shows the Python number, if Python is there</td>
+<td><code>python --version</code> or <code>py --version</code></td>
+<td><code>python3 --version</code></td>
+<td>→ <code>Python 3.12.3</code></td>
+</tr>
+<tr>
+<td>Run a program</td>
+<td>Starts a Python file in this folder</td>
+<td><code>python market.py</code> or <code>py market.py</code></td>
+<td><code>python3 market.py</code></td>
+<td><code>python market.py</code></td>
+</tr>
+<tr>
+<td>Stop a program</td>
+<td>Stops a running program</td>
+<td><strong>Ctrl+C</strong></td>
+<td><strong>Ctrl+C</strong></td>
+<td>Stops a program that never ends</td>
+</tr>
+<tr>
+<td>Last command</td>
+<td>Brings back the command you typed before</td>
+<td><strong>↑</strong></td>
+<td><strong>↑</strong></td>
+<td>↑ then Enter runs it again</td>
+</tr>
+<tr>
+<td>Finish a name</td>
+<td>Completes a file or folder name</td>
+<td><strong>Tab</strong></td>
+<td><strong>Tab</strong></td>
+<td><code>python mar</code> + Tab → <code>python market.py</code></td>
+</tr>
+<tr>
+<td>Clear the screen</td>
+<td>Cleans the screen (files are not changed)</td>
+<td><code>clear</code> or <code>cls</code></td>
+<td><code>clear</code></td>
+<td><code>cls</code></td>
+</tr>
+</tbody></table>
+</div><p><strong>Command Prompt</strong> (the old black <code>cmd</code> window): use <code>cd</code> alone to see where you are, <code>dir</code> to list, <code>cls</code> to clear. It does not know <code>pwd</code> or <code>ls</code>.</p>
+<hr>
+<h2 id="4-every-day-in-class">4. Every day in class</h2>
+<pre><code>cd programs
+python market.py
+</code></pre>
+<p>Linux: <code>python3 market.py</code>. If you see &quot;not found&quot;, look at section 6.</p>
+<hr>
+<h2 id="5-stay-safe">5. Stay safe</h2>
+<ul>
+<li><strong>Never paste a command from a stranger.</strong> &quot;Type this for free data&quot; is a trick, like a stranger telling you which code to dial.</li>
+<li><strong>Delete commands</strong> (<code>rm</code>, <code>del</code>) delete for ever. No Recycle Bin. <strong>We don&#39;t use these in class.</strong></li>
+<li>Not sure what a command does? Don&#39;t run it. Ask the trainer.</li>
+<li>Ctrl+C in the terminal means <strong>stop</strong>, not copy.</li>
+</ul>
+<hr>
+<h2 id="6-when-the-terminal-complains">6. When the terminal complains</h2>
+<p>Read the <strong>last line</strong> first.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>What it means</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>No such file or directory</code></td>
+<td>The file is not in this folder, or the name is spelt wrong</td>
+<td>Look at the prompt or type <code>pwd</code>. Then <code>cd programs</code>. Type <code>ls</code> to see the name. Use Tab</td>
+</tr>
+<tr>
+<td><code>command not found</code> / <code>is not recognized</code></td>
+<td>The computer does not know that command word</td>
+<td>Check the spelling: <code>python</code>, not <code>pyhton</code>. Linux: try <code>python3</code>. Windows: try <code>py</code></td>
+</tr>
+<tr>
+<td><code>Python was not found</code> (Windows)</td>
+<td>The terminal cannot find Python</td>
+<td>Use <code>py</code>, or open the terminal from Thonny: <strong>Tools &gt; Open system shell...</strong></td>
+</tr>
+<tr>
+<td><code>File exists</code> / <code>already exists</code></td>
+<td>The folder is already there</td>
+<td>Fine. Just <code>cd</code> into it</td>
+</tr>
+<tr>
+<td><code>ValueError: could not convert string to float: &#39;two&#39;</code></td>
+<td>Your program got a word where it wanted a number</td>
+<td>Run again and type a number, like <code>2</code></td>
+</tr>
+<tr>
+<td><code>KeyboardInterrupt</code></td>
+<td>You pressed Ctrl+C</td>
+<td>Not a mistake. The program stopped</td>
+</tr>
+<tr>
+<td><code>SyntaxError</code> after typing <code>python market.py</code></td>
+<td>You typed it in Thonny&#39;s Shell (<code>&gt;&gt;&gt;</code>), not in the terminal</td>
+<td>Type it in the terminal window</td>
+</tr>
+</tbody></table>
+</div><p><strong>Three questions when something goes wrong:</strong></p>
+<ol>
+<li>Is the spelling right?</li>
+<li>Am I in the right folder? (<code>pwd</code>)</li>
+<li>Is the file there? (<code>ls</code> or <code>dir</code>)</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

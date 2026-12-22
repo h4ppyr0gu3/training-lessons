@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a drone flies · Drones</title>
+<meta name="description" content="Step 3 of Drones. Fly safely, program a flight, and know the parts.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../drones/">Drones</a></nav><h1>How a drone flies</h1><p class="where">Step 3 of 9</p><ol class="squares"><li><a href="../../drones/step-1/" data-step="12.1" aria-label="Step 1: Safety and the law" title="Safety and the law"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-2/" data-step="12.2" aria-label="Step 2: Battery safety" title="Battery safety"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-3/" data-step="12.3" aria-current="page" aria-label="Step 3: How a drone flies" title="How a drone flies"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-4/" data-step="12.4" aria-label="Step 4: The controls" title="The controls"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-5/" data-step="12.5" aria-label="Step 5: First flights" title="First flights"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-6/" data-step="12.6" aria-label="Step 6: Program a flight" title="Program a flight"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-7/" data-step="12.7" aria-label="Step 7: Building a kit" title="Building a kit"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-8/" data-step="12.8" aria-label="Step 8: FPV and other drones" title="FPV and other drones"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-9/" data-step="12.9" aria-label="Step 9: Drones at work" title="Drones at work"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/12-03.jpg" width="1280" height="720" src="../../v/12-03-how-a-drone-flies.mp4" aria-label="How a drone flies"></video>
+<figcaption><strong>How a drone flies</strong><span>3:45 · <a href="../../v/12-03-how-a-drone-flies.mp4" download>Download, 6.3 MB</a></span></figcaption></figure>
+<figure class="video"><video controls playsinline preload="none" poster="../../v/12-06.jpg" width="1280" height="720" src="../../v/12-06-parts-of-a-drone.mp4" aria-label="Parts of a drone"></video>
+<figcaption><strong>Parts of a drone</strong><span>3:32 · <a href="../../v/12-06-parts-of-a-drone.mp4" download>Download, 5.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Name the main parts: frame, 4 motors, 4 propellers, battery, ESCs, flight controller, receiver, sensors. Say what happens when each one fails.</li>
+<li> Say that two propellers spin <strong>clockwise (CW)</strong> and two spin <strong>counter-clockwise (CCW)</strong>, and explain why with the word <strong>torque</strong>.</li>
+<li> Use the motor table to show how changing motor speeds makes the drone <strong>climb, descend, turn (yaw), go forward/back (pitch) and sideways (roll)</strong>.</li>
+<li> Describe the <strong>control loop</strong>: measure, compare, correct, repeat.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: Paper propeller (12 min, with the torque talk)</h3><ol>
+<li>Each pair cuts a square of paper (about a palm size).</li>
+<li>Cut from each corner towards the middle, stopping halfway.</li>
+<li>Fold every second point into the middle and push a pin through the middle into a straw or stick.</li>
+<li>Blow on it. Which way does it spin? Write CW or CCW on it.</li>
+<li>Make a second one folded the <strong>other way</strong>. It spins the other way.</li>
+<li>Hold both side by side and blow: they turn in opposite directions. &quot;This is why a drone needs two kinds of propeller.&quot;</li>
+<li>Look at the real drone&#39;s propellers: find the marks (often a letter, a colour or a ring) that tell CW from CCW.</li>
+</ol>
+<h3>Parts of a drone (show the real one, 12 min)</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+<th>What happens when it fails</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Frame</td>
+<td>Holds every part in its place</td>
+<td>A cracked arm bends and shakes. The sensors read badly. The arm can break in flight</td>
+</tr>
+<tr>
+<td>Motors (4)</td>
+<td>Spin the propellers</td>
+<td>One motor stops: that corner drops and the drone tumbles down</td>
+</tr>
+<tr>
+<td>Propellers (4)</td>
+<td>Push air down to make thrust</td>
+<td>A crack causes shaking and less thrust. A broken blade is like a stopped motor</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Gives power to everything</td>
+<td>Low voltage: less thrust, the drone sinks. Empty: it falls</td>
+</tr>
+<tr>
+<td>ESC (electronic speed controller)</td>
+<td>Takes battery power and drives one motor at the speed it is told</td>
+<td>Its motor stops, so the drone tumbles down</td>
+</tr>
+<tr>
+<td>Regulator</td>
+<td>Turns the battery voltage into a low, steady voltage (often 5 V) for the electronics</td>
+<td>The flight controller switches off, and the drone falls</td>
+</tr>
+<tr>
+<td>Flight controller</td>
+<td>The computer: reads the sensors and sets the motor speeds</td>
+<td>No corrections: the drone tips over and falls</td>
+</tr>
+<tr>
+<td>Receiver (or Wi-Fi)</td>
+<td>Receives the pilot&#39;s commands by radio</td>
+<td>The signal is lost. The drone follows its <strong>failsafe</strong> setting: for example land, or fly back with GPS</td>
+</tr>
+<tr>
+<td>IMU (gyroscope + accelerometer)</td>
+<td>Measures turning and tilt</td>
+<td>The flight controller corrects a tilt that is not there, and the drone flips</td>
+</tr>
+<tr>
+<td>Barometer</td>
+<td>Measures air pressure to estimate height</td>
+<td>The height is wrong or slowly changes</td>
+</tr>
+<tr>
+<td>GPS (larger drones)</td>
+<td>Finds the position</td>
+<td>The drone drifts with the wind, and automatic return does not work</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>Sends pictures</td>
+<td>No picture. You must still fly by looking at the drone itself</td>
+</tr>
+</tbody></table>
+</div><p>Draw two paths on the board:</p>
+<pre><code>POWER:   battery ──&gt; ESCs ──&gt; motors ──&gt; propellers
+         battery ──&gt; regulator (5 V) ──&gt; flight controller, receiver, sensors
+
+SIGNAL:  transmitter ~~radio~~&gt; receiver ──&gt; flight controller ──&gt; ESCs ──&gt; motors
+         IMU, barometer, GPS ──&gt; flight controller
+</code></pre>
+<p>Ask: &quot;The motors do not turn, but the lights are on. Which path do you check first?&quot; (The flight controller, receiver and lights have power, so the regulator path works. Check the signal path, then the ESCs.)</p>
+<p>(On a Tello, most of these are on one small board inside, and it has no GPS. On a kit drone in Session 7, we will see the parts one by one.)</p>
+<h3>Hands-on 2: Human quadcopter (20 min)</h3><ol>
+<li>Draw a big X on the floor. Mark the front with &quot;FRONT&quot;.</li>
+<li>Four learners stand at the four ends. Each holds a number sheet:<ul>
+<li><strong>Front-left</strong> and <strong>back-right</strong>: CW ↻</li>
+<li><strong>Front-right</strong> and <strong>back-left</strong>: CCW ↺</li>
+</ul>
+</li>
+<li>Each &quot;motor&quot; shows speed with their arms: <strong>arms down = slow</strong>, <strong>arms at shoulder = medium (hover)</strong>, <strong>arms up high = fast</strong>. Motors also turn one hand in a small circle in their direction.</li>
+<li>A fifth learner is the <strong>flight controller</strong>. The trainer or class gives commands; the flight controller tells each motor what to do. Then everyone checks with the motor table.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Correct motor action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Hover&quot;</td>
+<td>All four arms at shoulders</td>
+</tr>
+<tr>
+<td>&quot;Climb&quot;</td>
+<td>All four arms up</td>
+</tr>
+<tr>
+<td>&quot;Descend&quot;</td>
+<td>All four arms lower (not to the floor: that is a crash!)</td>
+</tr>
+<tr>
+<td>&quot;Forward&quot;</td>
+<td>Back two up, front two lower</td>
+</tr>
+<tr>
+<td>&quot;Backward&quot;</td>
+<td>Front two up, back two lower</td>
+</tr>
+<tr>
+<td>&quot;Move right&quot;</td>
+<td>Left two up, right two lower</td>
+</tr>
+<tr>
+<td>&quot;Move left&quot;</td>
+<td>Right two up, left two lower</td>
+</tr>
+<tr>
+<td>&quot;Turn left (yaw)&quot;</td>
+<td>The two CW motors up, the two CCW motors lower</td>
+</tr>
+<tr>
+<td>&quot;Turn right (yaw)&quot;</td>
+<td>The two CCW motors up, the two CW motors lower</td>
+</tr>
+</tbody></table>
+</div><ol start="5">
+<li>Swap roles until everyone has been a motor and the flight controller. (If the group is only four, the trainer is the flight controller first.)</li>
+<li>Bonus: &quot;One motor stops!&quot; (one learner sits). Ask: &quot;What happens?&quot; Answer: that corner has no thrust, so the drone tips and falls on that side. &quot;That&#39;s why we check motors and props before every flight.&quot;</li>
+</ol>
+<h3>Hands-on 3: The control loop in Python (11 min)</h3><blockquote>
+<p>&quot;How does a drone stay at one height in the wind? With a loop:</p>
+<ol>
+<li><strong>Measure</strong>: how high am I?</li>
+<li><strong>Compare</strong> with the target. The difference is called the <strong>error</strong>.</li>
+<li><strong>Correct</strong>: change the motor speeds.</li>
+<li>Repeat, hundreds of times a second.&quot;</li>
+</ol>
+</blockquote>
+<p>Learners type and run <code>hover.py</code>:</p>
+<pre><code class="language-python">target = 100
+height = 0
+
+for step in range(5):
+    error = target - height
+    height = height + 0.5 * error
+    print(step + 1, height)
+</code></pre>
+<p>Output:</p>
+<pre><code>1 50.0
+2 75.0
+3 87.5
+4 93.75
+5 96.875
+</code></pre>
+<blockquote>
+<p>&quot;Each step removes half of the error. First the error is 100, so we add 50. Next the error is 50, so we add 25. The corrections get smaller as we get close to the target. The number 0.5 is called the <strong>gain</strong>.&quot;</p>
+</blockquote>
+<p>Let them change one thing at a time:</p>
+<ul>
+<li><code>target = 60</code>: the first height is 30.0.</li>
+<li>Gain <code>1.5</code>: the heights are 150.0, 75.0, 112.5, 93.75, 103.125. The drone passes the target and comes back, again and again. A gain that is too high makes a real drone shake.</li>
+</ul>
+<p>This is a simple model. A real flight controller does not change the height directly. It changes the motor speeds, and it runs a loop like this for tilt and turning too.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (thrust and weight):</strong></p>
+<blockquote>
+<p>&quot;Four words today: <strong>thrust</strong>, <strong>weight</strong>, <strong>torque</strong>, <strong>control loop</strong>.
+A propeller pushes air down. The air pushes the propeller up. That upward push is <strong>thrust</strong>. <strong>Weight</strong> is the pull of the Earth on the drone.</p>
+<ul>
+<li>Thrust greater than weight: the drone starts to climb.</li>
+<li>Thrust less than weight: it starts to sink.</li>
+<li>Thrust equal to weight: it can <strong>hover</strong>, which means stay at one height.</li>
+</ul>
+<p>A Tello weighs about 80 grams. In a hover, each of its four motors must lift a quarter of that. How much?&quot; (80 ÷ 4 = <strong>20 grams</strong>.) &quot;A 1 kg drone?&quot; (1,000 ÷ 4 = <strong>250 grams</strong> each.)</p>
+</blockquote>
+<p>For learners who like physics: weight in newtons = mass in kg × 9.8, so a 1 kg drone needs 9.8 N of thrust to hover, 2.45 N from each motor.</p>
+<p><strong>Torque: why two spin each way:</strong></p>
+<blockquote>
+<p>&quot;A <strong>torque</strong> is a turning force. The motor turns the propeller clockwise. At the same time, the propeller pushes back on the motor, and turns the body counter-clockwise. This is called the <strong>torque reaction</strong>.
+If all four propellers turned clockwise, the body would spin the other way all the time. So <strong>two propellers spin clockwise and two spin counter-clockwise</strong>. The two torques are equal and opposite, so they cancel.
+The propellers on the same diagonal spin the same way. Each propeller is made for one direction. A CW propeller on a CCW motor pushes air <strong>up</strong>, and the drone flips on take-off.&quot;</p>
+</blockquote>
+<p><strong>How it moves (say slowly, use your flat hand as the drone):</strong></p>
+<blockquote>
+<p>&quot;The pilot does not set the motor speeds. The <strong>flight controller</strong> does. It is a small computer. It sets a new speed for each motor hundreds of times a second.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Front left (CW)</th>
+<th>Front right (CCW)</th>
+<th>Back left (CCW)</th>
+<th>Back right (CW)</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Climb</td>
+<td>faster</td>
+<td>faster</td>
+<td>faster</td>
+<td>faster</td>
+<td>throttle up</td>
+</tr>
+<tr>
+<td>Descend</td>
+<td>slower</td>
+<td>slower</td>
+<td>slower</td>
+<td>slower</td>
+<td>throttle down</td>
+</tr>
+<tr>
+<td>Forward</td>
+<td>slower</td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td><strong>faster</strong></td>
+<td>pitch</td>
+</tr>
+<tr>
+<td>Backward</td>
+<td><strong>faster</strong></td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td>slower</td>
+<td>pitch</td>
+</tr>
+<tr>
+<td>Right</td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td>roll</td>
+</tr>
+<tr>
+<td>Left</td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td>roll</td>
+</tr>
+<tr>
+<td>Turn left</td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td>yaw</td>
+</tr>
+<tr>
+<td>Turn right</td>
+<td>slower</td>
+<td><strong>faster</strong></td>
+<td><strong>faster</strong></td>
+<td>slower</td>
+<td>yaw</td>
+</tr>
+</tbody></table>
+</div><p>(This is a common layout. Some drones use the opposite directions, so check the drone&#39;s manual. The motor numbers also differ between flight controller programs.)</p>
+<blockquote>
+<p>&quot;Look for the pattern.</p>
+<ul>
+<li><strong>Pitch:</strong> the back pair lifts the back. The nose goes down. Now part of the thrust points forward, so the drone moves forward.</li>
+<li><strong>Roll:</strong> the same idea, left pair against right pair.</li>
+<li><strong>Yaw:</strong> the two CW motors speed up and the two CCW motors slow down. The torques no longer cancel. The body turns the other way: <strong>left</strong>. Total thrust stays the same, so the height stays the same.&quot;</li>
+</ul>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>A 600 g quadcopter hovers. How much does each motor lift?</summary><div class="answer">150 g (a quarter of the weight)</div></details></li><li><details class="qa"><summary>How many propellers spin clockwise on a quadcopter?</summary><div class="answer">Two (the other two spin counter-clockwise)</div></details></li><li><details class="qa"><summary>Why not all the same way?</summary><div class="answer">Torque reaction: the body would spin the opposite way. Two each way cancel out</div></details></li><li><details class="qa"><summary>To go forward, which motors speed up?</summary><div class="answer">The back two (the nose goes down)</div></details></li><li><details class="qa"><summary>What is yaw?</summary><div class="answer">Turning on the spot, left or right</div></details></li><li><details class="qa"><summary>What happens if you put a CW propeller on a CCW motor?</summary><div class="answer">It pushes air the wrong way; the drone will flip or not lift</div></details></li><li><details class="qa"><summary>Who decides the motor speeds?</summary><div class="answer">The flight controller, from the pilot&#39;s commands and the sensors</div></details></li><li><details class="qa"><summary>Name three parts, their jobs, and what happens when they fail. (DR7)</summary><div class="answer">Any three from the parts table</div></details></li><li><details class="qa"><summary>The CW pair spins faster. Which way does the drone turn?</summary><div class="answer">The other way: counter-clockwise (to the left), because the two torques no longer cancel out</div></details></li><li><details class="qa"><summary>What are the steps of the control loop?</summary><div class="answer">Measure, compare with the target, correct, repeat</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Teach the human quadcopter to four people. Can they &quot;fly forward&quot;?</li>
+<li>Change <code>hover.py</code> to start at <code>height = 40</code>. Work out the first three heights on paper, then run it. (Answer: 70.0, 85.0, 92.5.)</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>One drone (switched off, battery out) to look at</li>
+<li>Paper/card, scissors, pins, drinking straws or sticks (for paper propellers)</li>
+<li>Chalk or tape to draw a big X on the floor</li>
+<li>4 sheets with &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot; and arrows (CW ↻ / CCW ↺)</li>
+<li>One laptop with Python 3 per group (or one for the trainer), for the control loop</li>
+<li>Handout: <code>controls-and-safety-card.md</code> (Side B)</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>Thrust, weight and hover, with numbers</td>
+</tr>
+<tr>
+<td>10–22 min</td>
+<td><strong>Hands-on 1:</strong> Paper propeller, then torque</td>
+</tr>
+<tr>
+<td>22–34 min</td>
+<td>Parts, power path and signal path</td>
+</tr>
+<tr>
+<td>34–54 min</td>
+<td><strong>Hands-on 2:</strong> Human quadcopter</td>
+</tr>
+<tr>
+<td>54–65 min</td>
+<td><strong>Hands-on 3:</strong> The control loop in Python</td>
+</tr>
+<tr>
+<td>65–75 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>No drone to show? Draw one on the board with the parts labelled. No laptop? Do the control loop on paper: one learner keeps <code>target</code>, one works out <code>error</code>, one writes the new <code>height</code>.</p>
+<h3>Trainer tips</h3><ul>
+<li>The human quadcopter is noisy and fun. Keep it. Learners remember it much better than a diagram.</li>
+<li>Keep to the four words: thrust, weight, torque, control loop. Do not add more physics in this session.</li>
+<li>Always say the four control words together with a body action: <strong>throttle</strong> (up/down arms), <strong>yaw</strong> (turn head), <strong>pitch</strong> (nod forward), <strong>roll</strong> (lean sideways). This prepares Session 4.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="12.3" href="../../drones/step-4/"><span>I can do this. Next: <b>The controls</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../drones/step-2/">Back to Battery safety</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" style="--topic:#3F5BA9;--soft:#DFE5F5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check yourself · Programming</title>
+<meta name="description" content="Step 12 of Programming. Make a game, then the same calculator in blocks and in Python.">
+<meta name="theme-color" content="#3F5BA9">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../programming/">Programming</a></nav><h1>Check yourself</h1><p class="where">Step 12 of 12</p><ol class="squares"><li><a href="../../programming/step-1/" data-step="2.1" aria-label="Step 1: What is a program?" title="What is a program?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-2/" data-step="2.2" aria-label="Step 2: Steps in order" title="Steps in order"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-3/" data-step="2.3" aria-label="Step 3: Loops and decisions" title="Loops and decisions"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-4/" data-step="2.4" aria-label="Step 4: First steps in Scratch" title="First steps in Scratch"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-5/" data-step="2.5" aria-label="Step 5: Build a game and a calculator" title="Build a game and a calculator"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-6/" data-step="2.6" aria-label="Step 6: The terminal" title="The terminal"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-7/" data-step="2.7" aria-label="Step 7: First steps in Python" title="First steps in Python"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-8/" data-step="2.8" aria-label="Step 8: If, loops and lists" title="If, loops and lists"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-9/" data-step="2.9" aria-label="Step 9: Types and errors" title="Types and errors"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-10/" data-step="2.10" aria-label="Step 10: Your own projects" title="Your own projects"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-11/" data-step="2.11" aria-label="Step 11: Extra: micro:bit" title="Extra: micro:bit"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../programming/step-12/" data-step="2.12" aria-current="page" aria-label="Step 12: Check yourself" title="Check yourself"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+
+<div class="prose">
+
+<section><h2>Now you do it</h2><h3>Before you start (say this)</h3><blockquote>
+<p>&quot;This is not an exam on paper. You will show me you can make a program work. You may use the Python Cheat Sheet and the Common Errors and Fixes sheet. You may ask me to say the request again as many times as you like. Errors are normal. I want to see you read them and fix them.&quot;</p>
+</blockquote>
+<p>Learners who read slowly may work with a partner who types, but <strong>they</strong> must direct every line and explain it. Part 1 is done by each learner alone.</p>
+<h3>Part 1: The terminal, with no mouse (5-10 min)</h3><p>This is the no-mouse practical from <a href="../../programming/step-6/">session 6</a>. Take the mouse away (or turn off the touchpad), then say:</p>
+<blockquote>
+<p>&quot;Without the mouse: open the terminal. Make a folder with your name. Go into it and show me where you are. Come back out. Go into <code>programs</code> and run <code>check.py</code>.&quot;</p>
+</blockquote>
+<p><code>check.py</code> (already in <code>programs</code>):</p>
+<pre><code class="language-python">print(&quot;Well done! You ran a program from the terminal.&quot;)
+name = input(&quot;What is your name? &quot;)
+print(&quot;Congratulations,&quot;, name)
+</code></pre>
+<p>What a learner types (Linux shown; on Windows: Windows key, <code>terminal</code>, Enter; <code>dir</code> instead of <code>ls</code> is fine; <code>py</code> or <code>python3</code> instead of <code>python</code> where that laptop needs it):</p>
+<pre><code>mkdir amina
+cd amina
+pwd
+cd ..
+cd programs
+python check.py
+</code></pre>
+<p>The program shows:</p>
+<pre><code>Well done! You ran a program from the terminal.
+What is your name? Amina
+Congratulations, Amina
+</code></pre>
+<p>Tick PR11 when the terminal was opened with the keyboard, the folder was made and entered, <code>pwd</code> (or the prompt) shows it, and <code>check.py</code> ran. Typing mistakes are fine if the learner reads the terminal&#39;s message and fixes them. Tab and ↑ are good signs.</p>
+<h3>Part 2: Write a program from a spoken request (20-30 min)</h3><p><strong>Say the request slowly, twice. Do not write it on the board:</strong></p>
+<blockquote>
+<p>&quot;Write a program for a goat trader. Ask how many goats she sold. Then ask the price of each goat, one by one. At the end, print the total value of all the goats, and the average price of one goat.&quot;</p>
+</blockquote>
+<p>If a learner is stuck after 5 minutes, give one hint at a time:</p>
+<ol>
+<li>&quot;Ask, think, tell. What must the program ask first?&quot;</li>
+<li>&quot;You need a tin for the total that starts at 0.&quot;</li>
+<li>&quot;Repeat the price question once for each goat. Which loop?&quot;</li>
+<li>&quot;Average = total divided by the number of goats.&quot;</li>
+</ol>
+<p><strong>One good answer</strong> (other correct answers are fine):</p>
+<pre><code class="language-python">goats = int(input(&quot;How many goats? &quot;))
+total = 0
+for i in range(goats):
+    price = int(input(&quot;Price of goat &quot; + str(i + 1) + &quot;: &quot;))
+    total = total + price
+print(&quot;Total value:&quot;, total)
+if goats != 0:
+    print(&quot;Average price:&quot;, round(total / goats, 2))
+else:
+    print(&quot;No goats, so there is no average price.&quot;)
+</code></pre>
+<p>Save it as <code>goats.py</code> in <code>programs</code>. <strong>Run it from the terminal</strong> (<code>cd programs</code>, then <code>python goats.py</code>). Testing in Thonny first is fine, but the tick needs one run from the terminal.</p>
+<p><strong>Test it with the learner</strong> (example prices only):</p>
+<pre><code>How many goats? 3
+Price of goat 1: 5000
+Price of goat 2: 4500
+Price of goat 3: 6000
+Total value: 15500
+Average price: 5166.67
+</code></pre>
+<p>Check by hand together: 5000 + 4500 + 6000 = 15500; 15500 ÷ 3 = 5166.67 (rounded).</p>
+<p>Then ask: <strong>&quot;What if she sold 0 goats?&quot;</strong> Let the learner type <code>0</code>:</p>
+<pre><code>How many goats? 0
+Total value: 0
+No goats, so there is no average price.
+</code></pre>
+<p>If the learner&#39;s program has no zero check, it crashes with <code>ZeroDivisionError</code>. That is fine in Part 2: note whether they <strong>recognise</strong> it and can add the check. A learner who adds <code>if goats != 0:</code> (or <code>try</code> / <code>except</code>) without help gets the &quot;edge case&quot; tick.</p>
+<h3>Part 3: Fix three planted bugs (15-20 min)</h3><p>The learner opens <code>goats_buggy.py</code> from <code>programs</code> in Thonny. Say:</p>
+<blockquote>
+<p>&quot;Someone wrote this program for the same job. It has three bugs. Run it, read each error, fix it, and run again until it works for 3 goats <strong>and</strong> for 0 goats.&quot;</p>
+</blockquote>
+<pre><code class="language-python">goats = int(input(&quot;How many goats? &quot;))
+total = 0
+for i in range(goats):
+    price = input(&quot;Price of goat &quot; + str(i + 1) + &quot;: &quot;)
+    total = total + price
+print(&quot;Total value:&quot;, totl)
+print(&quot;Average price:&quot;, total / goats)
+</code></pre>
+<p>The three bugs (do not tell the learner):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Line</th>
+<th>Bug</th>
+<th>Error the learner sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>4</td>
+<td><code>input()</code> not converted, so <code>price</code> is a string</td>
+<td><code>TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;</code> (on line 5)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td><code>totl</code> misspelt</td>
+<td><code>NameError: name &#39;totl&#39; is not defined. Did you mean: &#39;total&#39;?</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>No check before dividing</td>
+<td><code>ZeroDivisionError: division by zero</code> (only when 0 goats)</td>
+</tr>
+</tbody></table>
+</div><p><strong>What the learner sees, step by step</strong> (Python 3.12; in Thonny and in the terminal the <code>File</code> line shows the full folder path, for example <code>/home/amina/programs/goats_buggy.py</code>):</p>
+<p>Run 1, with 3 goats. It stops at the first price:</p>
+<pre><code>How many goats? 3
+Price of goat 1: 5000
+Traceback (most recent call last):
+  File &quot;goats_buggy.py&quot;, line 5, in &lt;module&gt;
+    total = total + price
+            ~~~~~~^~~~~~~
+TypeError: unsupported operand type(s) for +: &#39;int&#39; and &#39;str&#39;
+</code></pre>
+<p>Fix: line 4 becomes <code>price = int(input(&quot;Price of goat &quot; + str(i + 1) + &quot;: &quot;))</code>.</p>
+<p>Run 2, with 3 goats:</p>
+<pre><code>How many goats? 3
+Price of goat 1: 5000
+Price of goat 2: 4500
+Price of goat 3: 6000
+Traceback (most recent call last):
+  File &quot;goats_buggy.py&quot;, line 6, in &lt;module&gt;
+    print(&quot;Total value:&quot;, totl)
+                          ^^^^
+NameError: name &#39;totl&#39; is not defined. Did you mean: &#39;total&#39;?
+</code></pre>
+<p>Fix: line 6 becomes <code>print(&quot;Total value:&quot;, total)</code>.</p>
+<p>Run 3, with 3 goats, now works:</p>
+<pre><code>How many goats? 3
+Price of goat 1: 5000
+Price of goat 2: 4500
+Price of goat 3: 6000
+Total value: 15500
+Average price: 5166.666666666667
+</code></pre>
+<p>Ask: &quot;Is it finished?&quot; A strong learner tests 0 goats without being told. Otherwise say: &quot;Try 0 goats.&quot;</p>
+<p>Run 4, with 0 goats:</p>
+<pre><code>How many goats? 0
+Total value: 0
+Traceback (most recent call last):
+  File &quot;goats_buggy.py&quot;, line 7, in &lt;module&gt;
+    print(&quot;Average price:&quot;, total / goats)
+                            ~~~~~~^~~~~~~
+ZeroDivisionError: division by zero
+</code></pre>
+<p>Fix: check before dividing (and round the money, a bonus):</p>
+<pre><code class="language-python">if goats != 0:
+    print(&quot;Average price:&quot;, round(total / goats, 2))
+else:
+    print(&quot;No goats, so there is no average price.&quot;)
+</code></pre>
+<p><strong>The fixed program</strong> is the same as the good answer in Part 2. It gives <code>Average price: 5166.67</code> for the 3 goats above, and <code>No goats, so there is no average price.</code> for 0 goats.</p>
+<h3>Checklist (tick per learner)</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Learner can...</th>
+<th>✓</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PR10</td>
+<td>(From session 5) Show Catch the Mangoes working, plus one change they made</td>
+<td></td>
+</tr>
+<tr>
+<td>PR11</td>
+<td>Part 1 with no mouse: open the terminal, <code>mkdir</code>, <code>cd</code>, <code>pwd</code>, <code>cd ..</code>, run <code>check.py</code>; and run <code>goats.py</code> from the terminal</td>
+<td></td>
+</tr>
+<tr>
+<td>PR3</td>
+<td>Write, save and run the program with <code>input</code> and <code>print</code></td>
+<td></td>
+</tr>
+<tr>
+<td>PR4</td>
+<td>Convert <code>input()</code> with <code>int()</code> and explain why (it is a string)</td>
+<td></td>
+</tr>
+<tr>
+<td>PR5</td>
+<td>Use <code>/</code> for the average (and <code>round()</code> for money)</td>
+<td></td>
+</tr>
+<tr>
+<td>PR6</td>
+<td>Fix the <code>TypeError</code>, the <code>NameError</code> and the <code>ZeroDivisionError</code></td>
+<td></td>
+</tr>
+<tr>
+<td>PR7</td>
+<td>Use a loop and a total tin correctly</td>
+<td></td>
+</tr>
+<tr>
+<td>PR8</td>
+<td>Point to the line number in each error before fixing it</td>
+<td></td>
+</tr>
+<tr>
+<td>PR9</td>
+<td>Make the program work alone for 3 goats <strong>and</strong> for 0 goats</td>
+<td></td>
+</tr>
+</tbody></table>
+</div><p><strong>Pass:</strong> Part 1 is done with no mouse, <strong>and</strong> the program from Part 2 runs correctly from the terminal for a normal number of goats, <strong>and</strong> all three bugs in Part 3 are fixed, with the learner saying in their own words what each error meant. Help with typing is allowed; help with <strong>thinking</strong> is noted on the checklist.</p>
+</section>
+
+
+
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Unplugged fallback</h3><p>If there is no power: for Part 1, do the &quot;folder walk&quot; from session 6: the learner calls out the commands (<code>mkdir</code>, <code>cd</code>, <code>pwd</code>, <code>cd ..</code>, <code>cd programs</code>, <code>python check.py</code>) while another learner acts as the prompt; tick the terminal part again on a laptop when the power is back. For Part 2, read the request and let the learner <strong>say</strong> or <strong>write</strong> the program on paper, then act as &quot;Python&quot; while you give the inputs. For Part 3, give the buggy program and the four error messages above on paper. The learner matches each error to its line and writes the fix.</p>
+<h3>Trainer tips</h3><ul>
+<li>Use the learners&#39; own animal or crop if they prefer (chickens and egg prices, bags of maize and bag prices). Keep the three bugs the same.</li>
+<li>Do not rush learners who read slowly. Reading the error <strong>aloud</strong> with them is allowed; finding the fix is their job.</li>
+<li>A learner who fails one part can try again next week with different numbers. The aim is that everyone gets there.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="2.12" href="../../spreadsheets/step-1/"><span>I can do this. Next: <b>Cells, rows and columns</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../programming/step-11/">Back to Extra: micro:bit</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

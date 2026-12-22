@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" style="--topic:#A63D57;--soft:#F6DCE2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustFS and rclone: Step by Step · Storage Buckets</title>
+<meta name="description" content="RustFS and rclone: Step by Step. A help page for Storage Buckets.">
+<meta name="theme-color" content="#A63D57">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../storage-buckets/">Storage Buckets</a></nav><h1>RustFS and rclone: Step by Step</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><em>Print in large font (at least 14 pt). Keep it next to the laptop.</em></p>
+<p><strong>RustFS</strong> = a free storage server (the store). <strong>rclone</strong> = a free program that carries files to and from the store (the truck). Both are in the <code>storage-kit</code> folder.</p>
+<blockquote>
+<p>Button names in the console can change with new versions. If you can&#39;t find a button, look for words like <strong>Bucket</strong>, <strong>Upload</strong>, <strong>Download</strong>, <strong>Generate URL</strong>, <strong>Versions</strong>. These steps were checked on RustFS <strong>1.1.0</strong>.</p>
+</blockquote>
+<p>See also: <a href="../../../storage-buckets/sheet/object-storage-words-and-key-naming/">Words and key names</a> · <a href="../../../storage-buckets/sheet/practice-with-answers/">Practice with answers</a></p>
+<hr>
+<h2 id="part-1-start-the-server-windows">Part 1. Start the server: Windows</h2>
+<ol>
+<li><strong>⊞ + E</strong> → <code>Documents</code> → <code>storage-kit</code>.</li>
+<li>Right-click <code>rustfs-windows-x86_64-v1.1.0.zip</code> → <strong>Extract All</strong> → <strong>Extract</strong>.</li>
+<li>In the new folder, click the <strong>address bar</strong>, type <code>powershell</code>, press <strong>Enter</strong>.</li>
+<li>Type each line, then <strong>Enter</strong>:</li>
+</ol>
+<pre><code class="language-powershell">mkdir C:\rustfs-data
+$env:RUSTFS_ACCESS_KEY = &quot;rustfsadmin&quot;
+$env:RUSTFS_SECRET_KEY = &quot;rustfsadmin&quot;
+$env:RUSTFS_ADDRESS = &quot;127.0.0.1:9000&quot;
+$env:RUSTFS_CONSOLE_ENABLE = &quot;true&quot;
+$env:RUSTFS_CONSOLE_ADDRESS = &quot;127.0.0.1:9001&quot;
+.\rustfs.exe C:\rustfs-data
+</code></pre>
+<ol start="5">
+<li>The window goes <strong>quiet</strong> (no new prompt). That means it is running. <strong>Leave this window open.</strong> Window open = store open.</li>
+</ol>
+<h2 id="part-2-start-the-server-linux">Part 2. Start the server: Linux</h2>
+<ol>
+<li>In <code>Documents/storage-kit</code>, right-click the <code>rustfs-linux-...zip</code> → <strong>Extract Here</strong>. A big file <code>rustfs</code> appears.</li>
+<li>Right-click in the folder → <strong>Open in Terminal</strong>.</li>
+</ol>
+<pre><code class="language-bash">chmod +x rustfs
+mkdir -p &quot;$HOME/rustfs-data&quot;
+export RUSTFS_ACCESS_KEY=rustfsadmin
+export RUSTFS_SECRET_KEY=rustfsadmin
+export RUSTFS_ADDRESS=127.0.0.1:9000
+export RUSTFS_CONSOLE_ENABLE=true
+export RUSTFS_CONSOLE_ADDRESS=127.0.0.1:9001
+./rustfs &quot;$HOME/rustfs-data&quot;
+</code></pre>
+<p>The terminal goes <strong>quiet</strong>. That means it is running. Leave it open.</p>
+<p><strong>Stop the server:</strong> click its window and press <strong>Ctrl + C</strong>. Your files stay on the disk.</p>
+<p><strong>Problems?</strong></p>
+<ul>
+<li>Run <code>./rustfs server --help</code> (Windows: <code>.\rustfs.exe server --help</code>) to see how your version wants the data folder.</li>
+<li>Start RustFS <strong>only once</strong>. Two copies at the same time make files seem to come and go.</li>
+</ul>
+<blockquote>
+<p>These keys (<code>rustfsadmin</code>) are <strong>for practice on one laptop only</strong>. A server that others can reach needs your own long keys.</p>
+</blockquote>
+<hr>
+<h2 id="part-3-the-console-for-people">Part 3. The console (for people)</h2>
+<ol>
+<li>Browser → address bar → <code>http://127.0.0.1:9001</code> → <strong>Enter</strong>. (It moves by itself to <code>.../rustfs/console/...</code>.)</li>
+<li><strong>Key Login</strong> · <strong>Account:</strong> <code>rustfsadmin</code> · <strong>Key:</strong> <code>rustfsadmin</code> → <strong>Login</strong>.</li>
+<li><strong>+ Create Bucket</strong> → name <code>coop-photos</code> → <strong>Create</strong>.</li>
+<li>Click <code>coop-photos</code> → <strong>Upload File/Folder</strong>.</li>
+<li><strong>Current Prefix:</strong> <code>farmers/M004/</code> (end with <code>/</code>) → <strong>Select File</strong> → choose the photo → <strong>Start Upload</strong>. Close the <strong>Task Management</strong> panel (<strong>×</strong>).</li>
+<li>Click <code>farmers/</code> → <code>M004/</code> → click the photo&#39;s name. <strong>Object Details</strong> shows its key (<strong>Object Name</strong>), size, type and date: the metadata.</li>
+<li><strong>Download:</strong> in <strong>Object Details</strong> → <strong>Download</strong>.</li>
+<li><strong>Delete:</strong> only test files! <strong>⋮</strong> at the end of the row → <strong>Delete</strong> → leave <strong>Delete All Versions</strong> unticked → <strong>Delete</strong>.</li>
+</ol>
+<hr>
+<h2 id="part-4-private-public-share-links-versions">Part 4. Private, public, share links, versions</h2>
+<p><strong>Private</strong> is the normal setting. Test it in an incognito window (<strong>Ctrl + Shift + N</strong>):
+<code>http://127.0.0.1:9000/coop-photos/farmers/M004/2026-12-22-maize.jpg</code> → <code>AccessDenied</code>. Good.</p>
+<p><strong>Share link (gate pass):</strong> click the file → <strong>Object Details</strong> → <strong>Temporary URL Expiration</strong>: <strong>0</strong> Days, <strong>1</strong> Hours, <strong>0</strong> Minutes → <strong>Generate URL</strong> → click the copy icon → paste it in the incognito window. It opens until it expires.</p>
+<p><strong>Public bucket</strong> (only for things everybody may see, like a price list):</p>
+<ol>
+<li>Create bucket <code>coop-notices</code> and upload the price list.</li>
+<li>Bucket <strong>Settings</strong> → <strong>Access &amp; Sharing</strong> → <strong>Access Policy</strong> shows <strong>Private</strong>.</li>
+<li>The trainer makes it public (with the console if it has a button, or with <code>bucket_access.py</code>, Session 4).</li>
+<li><code>http://127.0.0.1:9000/coop-notices/2026-12-price-list.jpg</code> opens with no login.</li>
+<li>The trainer sets it back to <strong>private</strong> when done.</li>
+</ol>
+<p><strong>Versioning:</strong> <strong>+ Create Bucket</strong> → switch <strong>Version</strong> on → <strong>Create</strong>. Upload a file again with the same key → click the file → <strong>Versions</strong> → <strong>Download</strong> the older one (or <strong>Restore</strong> it).</p>
+<hr>
+<h2 id="part-5-rclone-the-truck">Part 5. rclone (the truck)</h2>
+<p>Open PowerShell (or Terminal) in the rclone folder. Windows: type <code>.\rclone.exe</code>. Linux: <code>chmod +x rclone</code> once, then type <code>./rclone</code>. Below, just <code>rclone</code>.</p>
+<p><strong>Set up once</strong> (all one line):</p>
+<pre><code>rclone config create coop s3 provider=Other access_key_id=rustfsadmin secret_access_key=rustfsadmin endpoint=http://127.0.0.1:9000
+</code></pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See my buckets</td>
+<td><code>rclone lsd coop:</code></td>
+</tr>
+<tr>
+<td>Make a bucket</td>
+<td><code>rclone mkdir coop:coop-photos</code></td>
+</tr>
+<tr>
+<td>List all keys</td>
+<td><code>rclone lsf -R coop:coop-photos</code></td>
+</tr>
+<tr>
+<td>List one member&#39;s files</td>
+<td><code>rclone ls coop:coop-photos/farmers/M004</code></td>
+</tr>
+<tr>
+<td>Upload one file with an exact key</td>
+<td><code>rclone copyto maize.jpg coop:coop-photos/farmers/M004/2026-12-22-maize.jpg</code></td>
+</tr>
+<tr>
+<td>Upload a whole folder, never overwrite</td>
+<td><code>rclone copy harvest-M001 coop:coop-photos/farmers/M001 --immutable</code></td>
+</tr>
+<tr>
+<td>See first, do nothing</td>
+<td>add <code>--dry-run</code></td>
+</tr>
+<tr>
+<td>Download a prefix</td>
+<td><code>rclone copy coop:coop-photos/farmers/M004 downloads\M004</code></td>
+</tr>
+<tr>
+<td>Share link for 1 hour</td>
+<td><code>rclone link --expire 1h coop:coop-photos/farmers/M004/2026-12-22-maize.jpg</code></td>
+</tr>
+<tr>
+<td>Share link for 2 hours</td>
+<td><code>rclone link --expire 2h coop:coop-photos/&lt;key&gt;</code></td>
+</tr>
+<tr>
+<td>See old versions</td>
+<td><code>rclone ls coop:coop-photos-v --s3-versions</code></td>
+</tr>
+<tr>
+<td>Remove my settings (shared laptop)</td>
+<td><code>rclone config delete coop</code></td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>Laptop folders use <code>\</code> (Windows). Keys in the bucket always use <code>/</code>.</p>
+</blockquote>
+<hr>
+<h2 id="part-6-backups">Part 6. Backups</h2>
+<p><strong>Copy the bucket to a USB stick (E:):</strong></p>
+<pre><code>rclone copy coop:coop-photos E:\backup\coop-photos --progress
+</code></pre>
+<p><strong>Check the copy:</strong></p>
+<pre><code>rclone check coop:coop-photos E:\backup\coop-photos
+</code></pre>
+<p>→ <code>0 differences found</code> ✓</p>
+<p>⚠ <strong>Use <code>copy</code> for backups.</strong> <code>sync</code> can <strong>delete</strong> files in the backup.</p>
+<p><strong>3-2-1:</strong> <strong>3</strong> copies · <strong>2</strong> kinds of storage · <strong>1</strong> in another place.</p>
+<p><strong>My backup plan:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>What to back up</th>
+<th>Where</th>
+<th>How often</th>
+<th>Who checks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><hr>
+<h2 id="part-7-photo--key-in-the-register--photo-back">Part 7. Photo → key in the register → photo back</h2>
+<p><strong>A. By hand (everyone)</strong></p>
+<ol>
+<li>DB Browser → <code>coop.db</code> → <strong>Execute SQL</strong>: make the <code>photos</code> table (Session 6) → <strong>Write Changes</strong>.</li>
+<li>Check the member: <code>SELECT member_no, full_name FROM members WHERE member_no = &#39;M004&#39;;</code></li>
+<li>Write 3 keys on paper, e.g. <code>farmers/M004/2026-12-22-maize.jpg</code>.</li>
+<li>Upload the 3 photos in the console with <strong>Current Prefix</strong> <code>farmers/M004/</code>.</li>
+<li>Write 3 rows with <code>INSERT INTO photos (member_no, object_key, taken_on, crop, note) VALUES (...);</code> → <strong>Write Changes</strong>.</li>
+<li><strong>Pick a row:</strong> <code>SELECT object_key FROM photos WHERE photo_id = 2;</code> → find that exact key in the console → <strong>Download</strong> → open it.</li>
+</ol>
+<p><strong>B. Python (stronger learners)</strong></p>
+<ol>
+<li>Install boto3 from the USB folder:<ul>
+<li>Windows: <code>py -m pip install --no-index --find-links wheels boto3</code></li>
+<li>Linux: <code>python3 -m venv ~/coop-venv</code> then <code>~/coop-venv/bin/pip install --no-index --find-links wheels boto3</code></li>
+</ul>
+</li>
+<li>In DB Browser, add the <code>photos</code> table (Session 6), <strong>Write Changes</strong>, close the database.</li>
+<li>Run <code>py save_photo.py</code> (Linux: <code>~/coop-venv/bin/python save_photo.py</code>) → photo file, member number, crop, note.</li>
+<li>Check: the console shows the photo; DB Browser shows the new row with the same key.</li>
+<li>Run <code>py show_photos.py</code> (Linux: <code>~/coop-venv/bin/python show_photos.py</code>) → member number → open a link.</li>
+</ol>
+<p><strong>The 4 steps the program does:</strong></p>
+<ol>
+<li>Is the member in the register? 2. Make the key; is it free? 3. Upload. 4. Insert the row.</li>
+</ol>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

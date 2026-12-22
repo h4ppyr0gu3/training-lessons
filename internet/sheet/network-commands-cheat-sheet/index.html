@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" style="--topic:#2C6E9B;--soft:#D8E9F3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Commands Cheat Sheet · How the Internet Works</title>
+<meta name="description" content="Network Commands Cheat Sheet. A help page for How the Internet Works.">
+<meta name="theme-color" content="#2C6E9B">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../internet/">How the Internet Works</a></nav><h1>Network Commands Cheat Sheet</h1></header><main id="main" class="lesson"><div class="prose sheet"><p><strong>Open a terminal</strong> (the same one as in Programming): Windows: press the <strong>Windows key</strong>, type <code>terminal</code>, <strong>Enter</strong> (older Windows: <code>powershell</code>). Linux: <strong>Ctrl+Alt+T</strong>. Mac: <strong>Cmd+Space</strong>, type <code>terminal</code>, <strong>Enter</strong>. Every Windows command below also works in the old Command Prompt (<code>cmd</code>).</p>
+<p><strong>Stop a command that keeps running:</strong> <strong>Ctrl+C</strong>. <strong>Bring back the last command:</strong> <strong>↑</strong>.</p>
+<h2 id="1-the-commands">1. The commands</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>I want to...</th>
+<th>Windows</th>
+<th>Linux</th>
+<th>Mac</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>See my IP address</td>
+<td><code>ipconfig</code></td>
+<td><code>ip addr</code> (or <code>ip a</code>)</td>
+<td><code>ipconfig getifaddr en0</code></td>
+</tr>
+<tr>
+<td>See my router (gateway)</td>
+<td><code>ipconfig</code> → <em>Default Gateway</em></td>
+<td><code>ip route</code> → <code>default via ...</code></td>
+<td><code>netstat -rn</code> → <em>default</em></td>
+</tr>
+<tr>
+<td>Ask &quot;are you there?&quot;</td>
+<td><code>ping 192.168.1.1</code></td>
+<td><code>ping -c 4 192.168.1.1</code></td>
+<td><code>ping -c 4 192.168.1.1</code></td>
+</tr>
+<tr>
+<td>See the routers on the road</td>
+<td><code>tracert -d wikipedia.org</code></td>
+<td><code>traceroute wikipedia.org</code> or <code>tracepath wikipedia.org</code></td>
+<td><code>traceroute wikipedia.org</code></td>
+</tr>
+<tr>
+<td>Turn a name into an IP</td>
+<td><code>nslookup wikipedia.org</code></td>
+<td><code>nslookup wikipedia.org</code></td>
+<td><code>nslookup wikipedia.org</code></td>
+</tr>
+<tr>
+<td>Ask a different phonebook</td>
+<td><code>nslookup wikipedia.org 1.1.1.1</code></td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>See open doors (ports)</td>
+<td><code>netstat -an | findstr LISTENING</code></td>
+<td><code>ss -tln</code></td>
+<td><code>netstat -an | grep LISTEN</code></td>
+</tr>
+<tr>
+<td>Make this computer a small web server (port 8000)</td>
+<td><code>python -m http.server 8000</code> (or <code>py -m http.server 8000</code>)</td>
+<td><code>python3 -m http.server 8000</code></td>
+<td><code>python3 -m http.server 8000</code></td>
+</tr>
+</tbody></table>
+</div><p><code>-c 4</code> = send 4 pings and stop (Windows sends 4 by itself). <code>-d</code> = don&#39;t look up router names (faster).</p>
+<h2 id="2-reading-ipconfig-windows">2. Reading <code>ipconfig</code> (Windows)</h2>
+<pre><code>Wireless LAN adapter Wi-Fi:
+
+   IPv4 Address. . . . . . . . . . . : 192.168.1.23      &lt;-- MY ADDRESS
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 192.168.1.1       &lt;-- MY ROUTER
+</code></pre>
+<h2 id="3-reading-ip-addr-and-ip-route-linux">3. Reading <code>ip addr</code> and <code>ip route</code> (Linux)</h2>
+<pre><code>2: wlp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; ... state UP ...
+    inet 192.168.1.23/24 brd 192.168.1.255 scope global dynamic noprefixroute wlp2s0
+         ^^^^^^^^^^^^ MY ADDRESS (ignore /24)
+</code></pre>
+<p><code>lo</code> with <code>127.0.0.1</code> = this computer itself. Look for the card starting <code>wl</code> (Wi-Fi) or <code>en</code>/<code>eth</code> (cable).</p>
+<pre><code>default via 192.168.1.1 dev wlp2s0 proto dhcp src 192.168.1.23 metric 600
+            ^^^^^^^^^^^ MY ROUTER
+</code></pre>
+<h2 id="4-reading-ping-line-by-line">4. Reading <code>ping</code>, line by line</h2>
+<pre><code>Pinging 192.168.1.100 with 32 bytes of data:                &lt;-- I am shouting now
+Reply from 192.168.1.100: bytes=32 time=4ms TTL=64          &lt;-- they answered, in 4 ms
+...
+Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),        &lt;-- summary
+</code></pre>
+<pre><code>PING 192.168.1.100 (192.168.1.100) 56(84) bytes of data.    &lt;-- I am shouting now (Linux)
+64 bytes from 192.168.1.100: icmp_seq=1 ttl=64 time=3.81 ms  &lt;-- answer 1, in 3.81 ms
+...
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms   &lt;-- summary
+rtt min/avg/max/mdev = 2.950/3.487/4.120/0.492 ms           &lt;-- fastest / middle / slowest
+</code></pre>
+<ul>
+<li><code>time=</code> = how long the trip there and back took. <em>ms</em> = millisecond, 1/1000 of a second.</li>
+<li>Small time (1-10 ms) = near, same LAN. Bigger time = far away.</li>
+<li><code>TTL</code> / <code>ttl</code> = a counter inside the packet. Ignore it.</li>
+<li><code>Request timed out</code> / <code>100% packet loss</code>: the computer may be set not to answer ping, or it&#39;s off, or the address is wrong, or your Wi-Fi is off.</li>
+</ul>
+<h2 id="5-reading-tracert--traceroute">5. Reading <code>tracert</code> / <code>traceroute</code></h2>
+<p>Windows:</p>
+<pre><code>  1     2 ms     1 ms     2 ms  192.168.1.1      &lt;-- hop 1: my own router
+  2    25 ms    31 ms    22 ms  10.20.0.1        &lt;-- hop 2: the ISP
+  3     *        *        *     Request timed out.   &lt;-- a quiet router (still works)
+  4    40 ms    38 ms    41 ms  ...
+</code></pre>
+<p>Linux:</p>
+<pre><code> 1  _gateway (192.168.1.1)  5.818 ms  5.900 ms  6.003 ms     &lt;-- hop 1: my own router
+ 2  100.64.0.1 (100.64.0.1)  42.543 ms  42.764 ms  42.997 ms
+ 3  * * *                                                   &lt;-- a quiet router
+</code></pre>
+<p><strong>Each line = one router = one bus stage.</strong> The three times are three tries. On Linux, if the last lines are all <code>* * *</code>, press <strong>Ctrl+C</strong>.</p>
+<h2 id="6-reading-nslookup-line-by-line">6. Reading <code>nslookup</code>, line by line</h2>
+<p>Windows:</p>
+<pre><code>Server:  router.home            &lt;-- who I asked (may say UnKnown: fine)
+Address:  192.168.1.1           &lt;-- the phonebook&#39;s address
+
+Non-authoritative answer:       &lt;-- from a copy of the book: normal
+Name:    wikipedia.org          &lt;-- the name I asked about
+Addresses:  2a02:ec80:600:ed1a::1   &lt;-- THE ANSWER (IPv6, with colons)
+          185.15.58.224             &lt;-- THE ANSWER (IPv4, with dots)
+</code></pre>
+<p>Linux:</p>
+<pre><code>Server:		127.0.0.53          &lt;-- who I asked (a helper on this laptop)
+Address:	127.0.0.53#53       &lt;-- its address, door 53
+
+Non-authoritative answer:
+Name:	wikipedia.org
+Address: 185.15.58.224           &lt;-- THE ANSWER
+</code></pre>
+<p><code>Non-existent domain</code> (Windows) / <code>NXDOMAIN</code> (Linux) = no such name in the phonebook. Your numbers may be different: big websites have many servers.</p>
+<h2 id="7-small-web-server-steps">7. Small web server: steps</h2>
+<ol>
+<li>In the terminal: <code>mkdir share</code>, then <code>cd share</code>.</li>
+<li>Put only files you want to share in it, e.g. <code>prices.txt</code> saved from Thonny.</li>
+<li>Run <code>python -m http.server 8000</code> (Windows; or <code>py -m http.server 8000</code>) or <code>python3 -m http.server 8000</code> (Linux/Mac). You see <code>Serving HTTP on ... port 8000 ...</code>.</li>
+<li>Same laptop: open <code>http://localhost:8000</code>.</li>
+<li>Phone on the <strong>same Wi-Fi</strong>: open <code>http://&lt;laptop IP&gt;:8000</code>, e.g. <code>http://192.168.1.23:8000</code>.</li>
+<li>Each visit adds a line: who asked, what, and <code>200</code> (= OK).</li>
+<li>Finished? <strong>Ctrl+C</strong>. Never leave it running on public Wi-Fi.</li>
+</ol>
+<h2 id="8-doors-ports-to-know">8. Doors (ports) to know</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Door for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>80</td>
+<td>Web pages (HTTP)</td>
+</tr>
+<tr>
+<td>443</td>
+<td>Secure web pages (HTTPS, padlock)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>SSH: typing commands on a far-away computer</td>
+</tr>
+<tr>
+<td>53</td>
+<td>DNS, the phonebook</td>
+</tr>
+<tr>
+<td>5432</td>
+<td>PostgreSQL database</td>
+</tr>
+<tr>
+<td>9000</td>
+<td>RustFS storage bucket (S3 API, for programs)</td>
+</tr>
+<tr>
+<td>9001</td>
+<td>RustFS console (for people, in the browser)</td>
+</tr>
+</tbody></table>
+</div><h2 id="9-private-or-public-address">9. Private or public address?</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Starts with</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>192.168.</code></td>
+<td>Private (home, office, classroom)</td>
+</tr>
+<tr>
+<td><code>10.</code></td>
+<td>Private</td>
+</tr>
+<tr>
+<td><code>172.16.</code> to <code>172.31.</code></td>
+<td>Private</td>
+</tr>
+<tr>
+<td><code>127.</code></td>
+<td>This computer (localhost)</td>
+</tr>
+<tr>
+<td><code>169.254.</code></td>
+<td>No address from the router: check the Wi-Fi</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Usually public</td>
+</tr>
+</tbody></table>
+</div><h2 id="10-android-find-my-ip-address">10. Android: find my IP address</h2>
+<p><strong>Settings → Wi-Fi → tap your network (or ⚙) → IP address</strong> (maybe under <em>Advanced</em>).
+Or <strong>Settings → About phone → Status → IP address</strong>.
+Menus differ between phone brands. Search Settings for &quot;IP address&quot;.</p>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

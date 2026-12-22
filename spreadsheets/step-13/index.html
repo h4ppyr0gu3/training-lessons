@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en" style="--topic:#1B7F79;--soft:#D3EEEB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: the co-op ledger · Spreadsheets</title>
+<meta name="description" content="Step 13 of Spreadsheets. Let formulas do the work of the record book.">
+<meta name="theme-color" content="#1B7F79">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../spreadsheets/">Spreadsheets</a></nav><h1>Project: the co-op ledger</h1><p class="where">Step 13 of 13</p><ol class="squares"><li><a href="../../spreadsheets/step-1/" data-step="3.1" aria-label="Step 1: Cells, rows and columns" title="Cells, rows and columns"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-2/" data-step="3.2" aria-label="Step 2: Your first formulas" title="Your first formulas"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-3/" data-step="3.3" aria-label="Step 3: SUM, copying and $" title="SUM, copying and $"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-4/" data-step="3.4" aria-label="Step 4: Sort, filter and charts" title="Sort, filter and charts"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-5/" data-step="3.5" aria-label="Step 5: Sheet tabs and links" title="Sheet tabs and links"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-6/" data-step="3.6" aria-label="Step 6: IF, and error messages" title="IF, and error messages"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-7/" data-step="3.7" aria-label="Step 7: Totals with conditions" title="Totals with conditions"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-8/" data-step="3.8" aria-label="Step 8: Lookups" title="Lookups"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-9/" data-step="3.9" aria-label="Step 9: Cleaning messy text" title="Cleaning messy text"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-10/" data-step="3.10" aria-label="Step 10: Dates and money" title="Dates and money"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-11/" data-step="3.11" aria-label="Step 11: Live lists and pivot tables" title="Live lists and pivot tables"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-12/" data-step="3.12" aria-label="Step 12: Protecting the sheet" title="Protecting the sheet"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../spreadsheets/step-13/" data-step="3.13" aria-current="page" aria-label="Step 13: Project: the co-op ledger" title="Project: the co-op ledger"><span>13</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/3-15.jpg" width="1280" height="720" src="../../v/3-15-when-a-spreadsheet-isnt-enough.mp4" aria-label="When a spreadsheet isn't enough"></video>
+<figcaption><strong>When a spreadsheet isn't enough</strong><span>2:25 · <a href="../../v/3-15-when-a-spreadsheet-isnt-enough.mp4" download>Download, 3.3 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Organise the co-op ledger as a workbook with <strong>one table per tab</strong>: Contents, Members, Contributions, Sales, Prices, Loans, Dates, Report, with coloured tabs in a sensible order.</li>
+<li> Build a <strong>Contents</strong> tab that links to every other tab (Ctrl+K and <code>HYPERLINK()</code>), with live counts taken from the other tabs.</li>
+<li> Clean a month of messy sales: <code>PROPER(TRIM())</code> the names, find each member number with <code>INDEX</code>+<code>MATCH</code>, look up each price with <code>VLOOKUP</code>.</li>
+<li> Total contributions and sales money per member with <code>SUMIF</code>; flag late payments by date; colour them.</li>
+<li> Summarise sales by crop (and contributions by method) with a pivot table, and refresh it.</li>
+<li> Save the workbook as <code>.ods</code> and <code>.xlsx</code>, and save one tab as <strong>CSV</strong>; explain what a CSV keeps and loses; open a CSV safely so the <code>0</code>s stay.</li>
+<li> Explain four signs that the data has outgrown a spreadsheet, and that the next step is a database.</li>
+<li>Show that <strong>every answer updates</strong> when one number changes (the test in &quot;How we check&quot;).</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><p>Groups work through the checklist. The trainer walks around. Driver changes at each ⟳.</p>
+<h3 id="sitting-1">Sitting 1</h3>
+<p><strong>A. Tidy the tabs, copy in Prices, start Contents (15 min)</strong></p>
+<ol>
+<li>Open <code>coop-ledger.ods</code>. Check <strong>Members</strong> (A1:E9) and <strong>Contributions</strong> (A1:E16) are exactly as above. If not, type or copy them now.<ul>
+<li><strong>member_no</strong> and <strong>phone</strong> are <strong>Text</strong> (on the left of the cell; the phone keeps its <code>0</code>). Sessions 1 and 9.</li>
+<li>Dates are real dates shown as <strong>YYYY-MM-DD</strong>: select the date column → <strong>Format &gt; Cells... &gt; Numbers</strong> → Category <strong>Date</strong> → Format code <code>YYYY-MM-DD</code> → <strong>OK</strong>. (Excel: <strong>Format Cells &gt; Custom</strong> → <code>yyyy-mm-dd</code>. Sheets: <strong>Format &gt; Number &gt; Custom date and time</strong>.)</li>
+</ul>
+</li>
+<li><strong>Copy in Prices:</strong> open <code>market-sales.ods</code> too. Right-click its <strong>Prices</strong> tab → <strong>Move or Copy Sheet...</strong> → Action <strong>Copy</strong> → To document: <code>coop-ledger.ods</code> → Insert before: <strong>- move to end position -</strong> → <strong>OK</strong>. Close <code>market-sales.ods</code>. Check Maize is <strong>45</strong>.<ul>
+<li>If the Prices tab has a &quot;Back to Contents&quot; link in D1, it still works: the new file gets its own Contents tab in step 4.</li>
+</ul>
+</li>
+<li><strong>Loans and Dates</strong> are already in this file (Session 10). Check <strong>Dates!B1</strong> is <code>2026-12-22</code>, and the Loans Status column says M004 <strong>OK</strong>, M002 <strong>OK</strong>, M007 <strong>LATE</strong>.</li>
+<li><strong>Insert the Contents tab first:</strong> right-click <strong>Members</strong> → <strong>Insert Sheet...</strong> → <strong>Before current sheet</strong> → Name <code>Contents</code> → <strong>OK</strong>.</li>
+<li><strong>Put the tabs in order</strong> by dragging (or <strong>Move or Copy Sheet... &gt; Move</strong>): Contents, Members, Contributions, Prices, Loans, Dates. Drag <strong>Questions</strong> and <strong>Cleaning</strong> to the end.</li>
+<li><strong>Colour the tabs</strong> as in the table above (right-click → <strong>Tab Color...</strong>).</li>
+<li>Practise: <strong>Ctrl+Page Down</strong> from Contents to the last tab and <strong>Ctrl+Page Up</strong> back. Say each tab name aloud.</li>
+</ol>
+<p>⟳</p>
+<p><strong>B. The Sales tab (30 min)</strong></p>
+<ol>
+<li>Right-click <strong>Contributions</strong> → <strong>Insert Sheet...</strong> → <strong>After current sheet</strong> → Name <code>Sales</code> → <strong>OK</strong>. Colour it green.</li>
+<li>Type (or copy from the trainer USB) the messy Sales table in <strong>A1:E11</strong>. Type the dates as <code>2026-11-02</code>.</li>
+<li>Add six headings: <strong>F1</strong> <code>full_name</code>, <strong>G1</strong> <code>member_no</code>, <strong>H1</strong> <code>price</code>, <strong>I1</strong> <code>amount</code>, <strong>J1</strong> <code>pay_by</code>, <strong>K1</strong> <code>status</code>.</li>
+<li>Formulas in row 2 (one at a time, read each answer), then fill <strong>F2:K2</strong> down to row 11:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Formula</th>
+<th>Row 2 answer</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F2</td>
+<td><code>=PROPER(TRIM(B2))</code></td>
+<td>Amina Okello</td>
+<td>clean the name (Session 9)</td>
+</tr>
+<tr>
+<td>G2</td>
+<td><code>=INDEX(Members!$A$2:$A$9,MATCH(F2,Members!$B$2:$B$9,0))</code></td>
+<td>M001</td>
+<td>the number is <strong>left</strong> of the name, so INDEX + MATCH (Session 8)</td>
+</tr>
+<tr>
+<td>H2</td>
+<td><code>=VLOOKUP(C2,Prices!$A$2:$B$6,2,FALSE)</code></td>
+<td>45</td>
+<td>price from the Prices tab (Session 8)</td>
+</tr>
+<tr>
+<td>I2</td>
+<td><code>=D2*H2</code></td>
+<td>4500</td>
+<td>kg × price</td>
+</tr>
+<tr>
+<td>J2</td>
+<td><code>=A2+30</code></td>
+<td>2026-12-02</td>
+<td>30 days to pay (Session 10); format column J as date <code>YYYY-MM-DD</code></td>
+</tr>
+<tr>
+<td>K2</td>
+<td><code>=IF(E2=&quot;Yes&quot;,&quot;Paid&quot;,IF(J2&lt;Dates!$B$1,&quot;LATE&quot;,&quot;Owed&quot;))</code></td>
+<td>Paid</td>
+<td>late only if not paid <strong>and</strong> the pay-by date has passed</td>
+</tr>
+</tbody></table>
+</div><ol start="5">
+<li><strong>Check every group&#39;s results:</strong></li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>full_name</th>
+<th>member_no</th>
+<th>price</th>
+<th>amount</th>
+<th>pay_by</th>
+<th>status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>Amina Okello</td>
+<td>M001</td>
+<td>45</td>
+<td>4500</td>
+<td>2026-12-02</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>3</td>
+<td>John Banda</td>
+<td>M002</td>
+<td>130</td>
+<td>5200</td>
+<td>2026-12-05</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Grace Mwangi</td>
+<td>M003</td>
+<td>45</td>
+<td>3600</td>
+<td>2026-12-09</td>
+<td><strong>LATE</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Peter Phiri</td>
+<td>M004</td>
+<td>150</td>
+<td>4500</td>
+<td>2026-12-12</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Mary Achieng</td>
+<td>M005</td>
+<td>55</td>
+<td>3300</td>
+<td>2026-12-16</td>
+<td><strong>LATE</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>John Banda</td>
+<td>M002</td>
+<td>45</td>
+<td>2250</td>
+<td>2026-12-19</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Esther Njeri</td>
+<td>M007</td>
+<td>30</td>
+<td>3600</td>
+<td>2026-12-23</td>
+<td>Owed</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Joseph Tembo</td>
+<td>M006</td>
+<td>130</td>
+<td>3250</td>
+<td>2026-12-26</td>
+<td>Paid</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Amina Okello</td>
+<td>M001</td>
+<td>55</td>
+<td>2475</td>
+<td>2026-12-28</td>
+<td>Owed</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Samuel Mensah</td>
+<td>M008</td>
+<td>45</td>
+<td>3150</td>
+<td>2026-12-30</td>
+<td>Paid</td>
+</tr>
+</tbody></table>
+</div><p>   Total of the amount column: <strong>35825</strong>.
+6. Ask: &quot;Why is Esther <strong>Owed</strong> and not LATE?&quot; (Her buyer has until 23 December; &quot;today&quot; is 22 December.) &quot;And Grace?&quot; (Her pay-by date, 9 December, has passed and the buyer has not paid.)
+7. If G shows <code>#N/A</code>: the clean name does not match the Members list. Check the spelling in column B, and that column F uses <code>PROPER(TRIM(...))</code>.</p>
+<p>⟳</p>
+<p><strong>C. The Report tab (30 min)</strong></p>
+<ol>
+<li>Insert a tab <code>Report</code> after <strong>Dates</strong>. Colour it blue. Type:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>member_no</td>
+<td>Name</td>
+<td>Contributions</td>
+<td>Sales money</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M001</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>M008</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+</div><ul>
+<li><strong>B2:</strong> <code>=VLOOKUP(A2,Members!$A$2:$E$9,2,FALSE)</code></li>
+<li><strong>C2:</strong> <code>=SUMIF(Contributions!$B$2:$B$100,A2,Contributions!$D$2:$D$100)</code></li>
+<li><strong>D2:</strong> <code>=SUMIF(Sales!$G$2:$G$100,A2,Sales!$I$2:$I$100)</code></li>
+<li>Fill B2:D2 down to row 9.</li>
+</ul>
+<p>   <strong>Results per member:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>Name</th>
+<th>Contributions</th>
+<th>Sales money</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M001</td>
+<td>Amina Okello</td>
+<td>1500</td>
+<td>6975</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>John Banda</td>
+<td>1500</td>
+<td>7450</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>Grace Mwangi</td>
+<td>600</td>
+<td>3600</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>Peter Phiri</td>
+<td>1500</td>
+<td>4500</td>
+</tr>
+<tr>
+<td>M005</td>
+<td>Mary Achieng</td>
+<td>400</td>
+<td>3300</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>Joseph Tembo</td>
+<td>400</td>
+<td>3250</td>
+</tr>
+<tr>
+<td>M007</td>
+<td>Esther Njeri</td>
+<td>600</td>
+<td>3600</td>
+</tr>
+<tr>
+<td>M008</td>
+<td>Samuel Mensah</td>
+<td>0</td>
+<td>3150</td>
+</tr>
+</tbody></table>
+</div><p>   Contributions add up to <strong>6500</strong>; sales money adds up to <strong>35825</strong>. Both match the totals below.</p>
+<ol start="2">
+<li>From <strong>row 11</strong> down, add the meeting&#39;s answers (labels in column A, formulas in column C):</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Label (A)</th>
+<th>Formula (C)</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11</td>
+<td>Total of all contributions</td>
+<td><code>=SUM(Contributions!D2:D100)</code></td>
+<td>6500</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Cash total</td>
+<td><code>=SUMIF(Contributions!E2:E100,&quot;cash&quot;,Contributions!D2:D100)</code></td>
+<td>2800</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Mobile money total</td>
+<td><code>=SUMIF(Contributions!E2:E100,&quot;mobile money&quot;,Contributions!D2:D100)</code></td>
+<td>3700</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Number of mobile money payments</td>
+<td><code>=COUNTIF(Contributions!E2:E100,&quot;mobile money&quot;)</code></td>
+<td>7</td>
+</tr>
+<tr>
+<td>15</td>
+<td>January to June 2026</td>
+<td><code>=SUMIFS(Contributions!D2:D100,Contributions!C2:C100,&quot;&gt;=&quot;&amp;DATE(2026,1,1),Contributions!C2:C100,&quot;&lt;=&quot;&amp;DATE(2026,6,30))</code></td>
+<td>5500</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Members who paid nothing</td>
+<td><code>=COUNTIF(C2:C9,0)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Late loans</td>
+<td><code>=COUNTIF(Loans!K2:K4,&quot;LATE&quot;)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Sales money (November)</td>
+<td><code>=SUM(Sales!I2:I100)</code></td>
+<td>35825</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Maize sales money</td>
+<td><code>=SUMIF(Sales!C2:C100,&quot;Maize&quot;,Sales!I2:I100)</code></td>
+<td>13500</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Late sales (how many)</td>
+<td><code>=COUNTIF(Sales!K2:K100,&quot;LATE&quot;)</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Late sales money</td>
+<td><code>=SUMIF(Sales!K2:K100,&quot;LATE&quot;,Sales!I2:I100)</code></td>
+<td>6900</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Not yet paid by buyers (LATE + Owed)</td>
+<td><code>=SUMIF(Sales!E2:E100,&quot;No&quot;,Sales!I2:I100)</code></td>
+<td>12975</td>
+</tr>
+</tbody></table>
+</div><ol start="3">
+<li><strong>Ctrl+S.</strong></li>
+</ol>
+<h3 id="sitting-2">Sitting 2</h3>
+<p><strong>D. Validation, colours and the Contents links (15 min)</strong></p>
+<ol>
+<li><strong>Validation</strong> (Session 12):<ul>
+<li>Contributions, column <strong>E</strong> (method): drop-down <code>cash</code> / <code>mobile money</code>.</li>
+<li>Contributions, column <strong>D</strong> (amount): whole number greater than 0.</li>
+<li>Contributions, column <strong>B</strong> (member_no): Allow <strong>Cell range</strong>, Source <code>$Members.$A$2:$A$9</code>, so only existing members can be chosen.</li>
+<li>Sales, column <strong>C</strong> (crop): Allow <strong>Cell range</strong>, Source <code>$Prices.$A$2:$A$6</code>.</li>
+<li>Sales, column <strong>E</strong> (buyer_paid): drop-down <code>Yes</code> / <code>No</code>.</li>
+</ul>
+</li>
+<li><strong>Colours</strong> (Session 12): Report <strong>C2:C9</strong> yellow when equal to 0 (M008). Loans Status red when <code>&quot;LATE&quot;</code>. Sales <strong>K2:K11</strong> red when <code>&quot;LATE&quot;</code> (rows 4 and 6), and orange when <code>&quot;Owed&quot;</code>.</li>
+<li><strong>The Contents tab.</strong> Type:</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Tumaini Farmers Cooperative: ledger (bold)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tab</td>
+<td>What is on it</td>
+<td>How many</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Members</td>
+<td>The 8 members</td>
+<td><code>=COUNTA(Members!A2:A100)</code> → 8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Contributions</td>
+<td>Every payment in</td>
+<td><code>=COUNT(Contributions!D2:D100)</code> → 15</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sales</td>
+<td>November sales for members</td>
+<td><code>=COUNT(Sales!D2:D100)</code> → 10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Prices</td>
+<td>Price per kg</td>
+<td><code>=COUNTA(Prices!A2:A6)</code> → 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Loans</td>
+<td>Practice loans</td>
+<td><code>=COUNTIF(Loans!K2:K4,&quot;LATE&quot;)</code> late → 1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Dates</td>
+<td>The fixed &quot;today&quot;</td>
+<td><code>=Dates!B1</code> (format as date) → 2026-12-22</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Report</td>
+<td>Totals for the meeting</td>
+<td><code>=Report!C11</code> → 6500</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>Make <strong>A4</strong> a link with <strong>Ctrl+K</strong> → <strong>Document</strong> → <strong>Target in Document</strong> → <strong>Members</strong> → <strong>Apply</strong>, <strong>Close</strong> → Text <code>Members</code> → <strong>OK</strong>.</li>
+<li>Make <strong>A5:A10</strong> links with the formula, for example <strong>A5</strong> <code>=HYPERLINK(&quot;#Contributions.A1&quot;,&quot;Contributions&quot;)</code>, <strong>A6</strong> <code>=HYPERLINK(&quot;#Sales.A1&quot;,&quot;Sales&quot;)</code>, and so on.</li>
+<li>On <strong>Report</strong> and <strong>Sales</strong>, add a way back: Report <strong>F1</strong> and Sales <strong>M1</strong>: <code>=HYPERLINK(&quot;#Contents.A1&quot;,&quot;Back to Contents&quot;)</code>.</li>
+<li><strong>Do not add links to Members or Contributions.</strong> These two tabs become CSV files, and every filled cell would become part of the CSV.</li>
+<li>Optional: a web link (Ctrl+K → Internet) to your national co-operative authority&#39;s website. The trainer gives the address.</li>
+</ul>
+<ol start="4">
+<li>Test every link with <strong>Ctrl+click</strong>.</li>
+</ol>
+<p>⟳</p>
+<p><strong>E. Pivot tables (10 min)</strong></p>
+<ol>
+<li><strong>Pivot by crop:</strong> select <strong>Sales!A1:K11</strong> → <strong>Insert &gt; Pivot Table...</strong> → <strong>Current selection</strong> → Row Fields: <strong>crop</strong>; Data Fields: <strong>amount</strong> (Sum) → Destination <strong>New sheet</strong> → <strong>OK</strong>. Rename the new tab <code>PivotCrop</code>, colour it blue.</li>
+</ol>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>crop</th>
+<th>Sum - amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Beans</td>
+<td>8450</td>
+</tr>
+<tr>
+<td>Cassava</td>
+<td>3600</td>
+</tr>
+<tr>
+<td>Groundnuts</td>
+<td>4500</td>
+</tr>
+<tr>
+<td>Maize</td>
+<td>13500</td>
+</tr>
+<tr>
+<td>Tomatoes</td>
+<td>5775</td>
+</tr>
+<tr>
+<td><strong>Total Result</strong></td>
+<td><strong>35825</strong></td>
+</tr>
+</tbody></table>
+</div><ol start="2">
+<li><strong>Pivot by method:</strong> select <strong>Contributions!A1:E16</strong> → same steps, Row Fields <strong>method</strong>, Data Fields <strong>amount</strong> (Sum). Rename the tab <code>PivotMethod</code>. Result: cash <strong>2800</strong>, mobile money <strong>3700</strong>, total <strong>6500</strong>.</li>
+<li>Check: each pivot&#39;s total matches the Report (35825 and 6500). Add both pivot tabs to the Contents list.</li>
+</ol>
+<p>⟳</p>
+<p><strong>F. Save in three ways (15 min)</strong></p>
+<ol>
+<li><strong>Save</strong> (Ctrl+S) as <code>coop-ledger.ods</code> (LibreOffice&#39;s own format, keeps everything, all tabs and links).</li>
+<li><strong>File &gt; Save As...</strong> → File type: <strong>Excel 2007-365 (.xlsx)</strong> → name <code>coop-ledger.xlsx</code> → <strong>Save</strong> → <strong>Use Excel 2007-365!</strong> (Keep current format). Use this to share with someone who has Excel. Then close it and open <code>coop-ledger.ods</code> again.</li>
+<li><strong>Make clean copies for the database.</strong> The CSV must have <strong>only</strong> the five database columns, but our Members and Contributions tabs have extra columns (Months in co-op, Card label, Total paid; Name, Village). So:<ol>
+<li>Right-click <strong>Members</strong> → <strong>Move or Copy Sheet...</strong> → <strong>Copy</strong> → <strong>- move to end position -</strong> → New name <code>members_csv</code> → <strong>OK</strong>.</li>
+<li>On <code>members_csv</code>, select the column letters after <strong>E</strong> that have something in them (for example <strong>F:H</strong>) → right-click → <strong>Delete Columns</strong>. Only A-E stay: <code>member_no,full_name,village,phone,joined</code>.</li>
+<li>Do the same for <strong>Contributions</strong> → copy <code>contributions_csv</code> → keep only A-E: <code>contribution_id,member_no,paid_on,amount,method</code>.</li>
+<li>(Copying the tab keeps the text format of the phone numbers and the <code>YYYY-MM-DD</code> dates. Paste &quot;Values Only&quot; would turn dates into plain numbers.)</li>
+</ol>
+</li>
+<li><strong>Save <code>members_csv</code> as CSV:</strong><ol>
+<li>Click the <strong>members_csv</strong> tab (a CSV saves <strong>only the tab you are on</strong>).</li>
+<li><strong>File &gt; Save As...</strong> → File type: <strong>Text CSV (.csv)</strong> → name <code>members</code> → <strong>Save</strong>.</li>
+<li>Calc asks about the format → <strong>Use Text CSV Format!</strong> (Keep current format).</li>
+<li><strong>Export Text File</strong> window: Character set <strong>Unicode (UTF-8)</strong>, Field delimiter <code>,</code> (comma), String delimiter <code>&quot;</code>. Tick <strong>Save cell content as shown</strong> (so dates stay <code>2024-01-15</code>). → <strong>OK</strong>.</li>
+<li>Calc warns that only the active sheet was saved → <strong>OK</strong>. That is expected.</li>
+</ol>
+</li>
+<li>Close the window (it is now the CSV, not your workbook). Open <code>coop-ledger.ods</code> again, click <strong>contributions_csv</strong>, and save it the same way as <code>contributions</code>.</li>
+<li>Put both CSV files in <strong>Documents/coop</strong> (make the folder if needed; Computer Basics session 5). The database topic looks for them there.</li>
+<li>Very important: after saving as CSV, the open window <strong>is</strong> the CSV. Close it, and next time open <code>coop-ledger.ods</code>, not the CSV.</li>
+</ol>
+<p><strong>Excel:</strong> <strong>File &gt; Save As &gt; Browse</strong> → Save as type <strong>CSV UTF-8 (Comma delimited) (*.csv)</strong>. <strong>Google Sheets:</strong> <strong>File &gt; Download &gt; Comma-separated values (.csv)</strong> (downloads the current sheet only).</p>
+<p>⟳</p>
+<p><strong>G. Look inside the CSV, then open it safely (10 min)</strong></p>
+<ol>
+<li>In the file manager, right-click <code>members.csv</code> → <strong>Open With</strong> → <strong>Text Editor</strong> (Ubuntu) or <strong>Notepad</strong> (Windows). Do not double-click (that opens Calc).</li>
+<li>You should see exactly:</li>
+</ol>
+<pre><code>member_no,full_name,village,phone,joined
+M001,Amina Okello,Riverside,0700000101,2024-01-15
+M002,John Banda,Hillside,0700000102,2024-01-15
+M003,Grace Mwangi,Valley,0700000103,2024-02-03
+M004,Peter Phiri,Riverside,0700000104,2024-03-10
+M005,Mary Achieng,Hillside,0700000105,2024-03-10
+M006,Joseph Tembo,Valley,0700000106,2024-05-21
+M007,Esther Njeri,Riverside,0700000107,2024-06-02
+M008,Samuel Mensah,Hillside,0700000108,2024-08-19
+</code></pre>
+<ol start="3">
+<li>Check: the <code>0</code> at the start of each phone number is there; dates are <code>YYYY-MM-DD</code>; no empty columns at the end (<code>,,,</code>).</li>
+<li>Check <code>contributions.csv</code> the same way. First line: <code>contribution_id,member_no,paid_on,amount,method</code>. Last line: <code>15,M002,2026-09-14,500,cash</code>.</li>
+<li>Close the text editor <strong>without saving</strong>.</li>
+<li><strong>Open the CSV in Calc safely:</strong> <strong>File &gt; Open</strong> → <code>members.csv</code>. The <strong>Text Import</strong> window opens.<ul>
+<li>Character set: <strong>Unicode (UTF-8)</strong>. Separator: tick <strong>Comma</strong> only.</li>
+<li>In the preview at the bottom, click the column header <strong>member_no</strong>, then above choose Column type: <strong>Text</strong>. Do the same for <strong>phone</strong>.</li>
+<li><strong>OK</strong>. The phone numbers keep their <code>0</code>.</li>
+<li>Try again without setting <strong>phone</strong> to Text: the <code>0</code> disappears (<code>700000101</code>). This is the Session 1 lesson again.</li>
+</ul>
+</li>
+<li>Excel: use <strong>Data &gt; From Text/CSV</strong> and change the phone column type to <strong>Text</strong> before loading.</li>
+</ol>
+<p>⟳</p>
+<p><strong>H. Discussion: when a spreadsheet stops being enough (15 min)</strong></p>
+<p>Ask each question, let groups answer, then show the example.</p>
+<ol>
+<li><strong>&quot;Three treasurers, three copies.&quot;</strong><blockquote>
+<p>&quot;The chairperson has <code>coop-ledger.ods</code> on her laptop. The treasurer has a copy on a USB stick. The secretary has a copy on his phone. Each adds payments. At the meeting, the three totals are different. Which file is right?&quot;
+Nobody knows. A spreadsheet file is not made for <strong>many people writing at the same time</strong>. (Google Sheets helps a bit online, but there is still no strong rule on what each person types.)</p>
+</blockquote>
+</li>
+<li><strong>&quot;John, JOHN, john.&quot;</strong><blockquote>
+<p>&quot;Someone types a new member <code>JOHN BANDA</code> with member number M009. Now John Banda is in the list twice.&quot;
+The spreadsheet does not stop <strong>duplicates</strong>. A database can say &quot;member numbers must be UNIQUE&quot; and a phone number can only be used once.</p>
+</blockquote>
+</li>
+<li><strong>&quot;No rules.&quot;</strong><blockquote>
+<p>&quot;We made drop-downs. But in Session 12 we pasted <code>mahindi</code> over them. And an amount of <code>-500</code> or an empty member number can still get in.&quot;
+A database <strong>refuses</strong> bad data every time (<code>NOT NULL</code>, <code>CHECK</code>).</p>
+</blockquote>
+</li>
+<li><strong>&quot;No links.&quot;</strong><blockquote>
+<p>&quot;Delete Samuel Mensah&#39;s row from Members. His contributions still say M008, but now the name lookup shows <code>#N/A</code>. Delete Peter Phiri (M004): his 1500 of payments now belong to nobody.&quot;
+Try it on a <strong>copy</strong> of the file. In a database, the contributions table is <strong>linked</strong> to the members table, and the database can refuse to delete a member who has payments.</p>
+</blockquote>
+</li>
+<li><strong>&quot;Too big, too slow.&quot;</strong><blockquote>
+<p>&quot;Ten years of payments from hundreds of members, many sheets, many formulas. The file gets slow and hard to check.&quot;</p>
+</blockquote>
+</li>
+</ol>
+<p>Summary on the board:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem in a spreadsheet</th>
+<th>What a database gives</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Many copies, nobody knows which is right</td>
+<td>One shared copy that many people use</td>
+</tr>
+<tr>
+<td>Duplicates (John / JOHN / john)</td>
+<td><code>UNIQUE</code> keys like the member number</td>
+</tr>
+<tr>
+<td>Rules can be skipped</td>
+<td><code>NOT NULL</code>, <code>CHECK</code> rules that cannot be skipped</td>
+</tr>
+<tr>
+<td>No links between sheets</td>
+<td>Links between tables (member ↔ contributions)</td>
+</tr>
+<tr>
+<td>Slow when big</td>
+<td>Fast search, even with many rows</td>
+</tr>
+</tbody></table>
+</div><blockquote>
+<p>&quot;We still love spreadsheets: for quick sums, for one person, for reports and charts. But the <strong>register</strong> of a growing co-op belongs in a <strong>database</strong>. Your <code>members.csv</code> and <code>contributions.csv</code> are the bridge: next topic, we pour them into a database.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>The year-end meeting:</strong></p>
+<blockquote>
+<p>&quot;It is the co-op&#39;s annual meeting. The members want to know: How much did each person pay in? How much did the co-op sell for each person in November? Who paid nothing? Which buyers are late to pay? Which loans are late? Today your group is the treasurer. You will build the ledger that answers all of this, using everything we learned.&quot;</p>
+</blockquote>
+<p><strong>One table per tab, and a Contents page:</strong></p>
+<blockquote>
+<p>&quot;Our ledger now has many pages. A visitor must not get lost. So, like a good record book, it gets a <strong>contents page</strong> at the front, with a signpost to every page. And every page holds <strong>one table</strong>: members on Members, payments on Contributions, sales on Sales.&quot;</p>
+</blockquote>
+<p><strong>What CSV is:</strong></p>
+<blockquote>
+<p>&quot;CSV means <strong>Comma-Separated Values</strong>. It is the simplest table file in the world: plain text, one line per row, commas between the columns. Like copying the register into a plain exercise book: only the words and numbers, no colours, no formulas, no second page.&quot;</p>
+</blockquote>
+<blockquote>
+<p>&quot;Almost every program can read CSV: spreadsheets, databases, phone apps, Python. That is why we use it to <strong>move data</strong> from one program to another. Next topic, the database will read our CSV files.&quot;</p>
+</blockquote>
+<p><strong>When a spreadsheet stops being enough:</strong></p>
+<blockquote>
+<p>&quot;A spreadsheet is like one exercise book. It is great when one careful person keeps it. But what happens when the co-op grows?&quot;</p>
+</blockquote>
+<p>Then lead the discussion (part H below).</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><p>Short questions:</p>
+<ol class="questions"><li><details class="qa"><summary>&quot;What does CSV stand for?&quot;</summary><div class="answer">Comma-Separated Values.</div></details></li><li><details class="qa"><summary>&quot;What does a CSV file keep? What does it lose?&quot;</summary><div class="answer">Keeps the values (text and numbers) of one tab. Loses formulas, colours, rules, links and the other tabs.</div></details></li><li><details class="qa"><summary>&quot;How do you keep the 0 in phone numbers when opening a CSV in Calc?&quot;</summary><div class="answer">In the Text Import window, set the phone column type to Text.</div></details></li><li><details class="qa"><summary>&quot;Total paid in by M001? By M008?&quot;</summary><div class="answer">1500; 0.</div></details></li><li><details class="qa"><summary>&quot;Why does the ledger have a Contents tab?&quot;</summary><div class="answer">So anyone can find every table quickly: it lists the tabs and links to them.</div></details></li><li><details class="qa"><summary>&quot;Why is the clean name needed before MATCH finds the member number?&quot;</summary><div class="answer">Extra spaces make the name different from the Members list, so MATCH gives <code>#N/A</code>.</div></details></li><li><details class="qa"><summary>&quot;Give two signs that the co-op needs a database.&quot;</summary><div class="answer">Any two: many people/copies; duplicates; rules can be skipped; no links between tabs; too big/slow.</div></details></li></ol><p><strong>Practical assessment (each learner, on the group laptop, with the trainer watching; tick each on the tick sheet):</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Pass if</th>
+<th>Codes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>From Contents, <strong>Ctrl+click</strong> the Sales link; then go to Report with <strong>Ctrl+Page Down</strong> only.</td>
+<td>Gets there without the mouse on the tabs.</td>
+<td>SS17, SS18</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Trainer&#39;s test:</strong> the trainer changes the Maize price on <strong>Prices</strong> from 45 to <strong>50</strong>. Learner shows what changed.</td>
+<td>Sales I2 <strong>5000</strong>; Report D2 (Amina) <strong>7475</strong>; Report C19 (maize money) <strong>15000</strong>; C18 <strong>37325</strong>. After <strong>Refresh</strong>, PivotCrop Maize <strong>15000</strong>, total <strong>37325</strong>. Then the trainer puts 45 back.</td>
+<td>SS8, SS13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Add contribution 16: M008, 2026-12-22, 300, cash.</td>
+<td>Row added; date shows <code>2026-12-22</code>; method chosen from the drop-down.</td>
+<td>SS1, SS14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Look at the Report.</td>
+<td>M008 total now <strong>300</strong>, no longer yellow; C11 <strong>6800</strong>; C16 <strong>0</strong>.</td>
+<td>SS7, SS14</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Refresh the method pivot.</td>
+<td>cash <strong>3100</strong>, mobile money 3700, total <strong>6800</strong>.</td>
+<td>SS13</td>
+</tr>
+<tr>
+<td>6</td>
+<td>How much did Hillside members pay in? (Use the Report and the Members village column, or add a Village column with VLOOKUP column 3, then SUMIF.)</td>
+<td><strong>2200</strong> after task 3 (M002 1500 + M005 400 + M008 300).</td>
+<td>SS7, SS8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Which sales are late? Explain with the dates.</td>
+<td>Grace (pay by 2026-12-09) and Mary (2026-12-16): not paid, date passed. Esther and Amina are owed, not late yet.</td>
+<td>SS10, SS14</td>
+</tr>
+<tr>
+<td>8</td>
+<td>On Contents, add a formula that counts the late sales on the Sales tab.</td>
+<td><code>=COUNTIF(Sales!K2:K100,&quot;LATE&quot;)</code> → <strong>2</strong></td>
+<td>SS17</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Save <code>contributions_csv</code> as <code>contributions.csv</code> and open it in a text editor.</td>
+<td>17 lines (header + 16 rows), commas, dates <code>YYYY-MM-DD</code>.</td>
+<td>SS16</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Explain one reason to move the register to a database.</td>
+<td>Any correct reason from part H.</td>
+<td>SS16</td>
+</tr>
+</tbody></table>
+</div><p>Note for task 6: Hillside members are M002 (1500), M005 (400) and M008 (0 before task 3, 300 after). Before task 3 the answer is <strong>1900</strong>; after task 3 it is <strong>2200</strong>. (Riverside: M001 1500 + M004 1500 + M007 600 = <strong>3600</strong>. Valley: M003 600 + M006 400 = <strong>1000</strong>.) Check: 3600 + 2200 + 1000 = 6800.</p>
+<p>Note for task 9: the <code>contributions_csv</code> tab is a copy, so the new contribution 16 must also be added there (or make the copy again after task 3).</p>
+<p><strong>Important:</strong> for the database topic, the trainer keeps a clean copy of <code>members.csv</code> and <code>contributions.csv</code> with the original 8 members and 15 contributions (as listed above). Learners&#39; assessment rows (contribution 16) are fine in their own copy, but the database lessons expect the original 15. The Sales tab stays in the workbook; it is not exported.</p>
+</section>
+<section><h2>Practise at home</h2><ul>
+<li>Write down three things in your life that are &quot;one book, many writers&quot; (the church offering book, the water-point payment book, the school fees book). For each: what goes wrong when many people write in it?</li>
+<li>Open <code>contributions.csv</code> in a text editor and count the lines. Then in Calc, add up the amounts. Do you get 6500?</li>
+<li>Practice exercises handout, <strong>Set L</strong>.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops with LibreOffice Calc (or Excel / Google Sheets).</li>
+<li>Files from earlier sessions: <code>coop-ledger.ods</code> (Members, Contributions, Questions, Cleaning, Dates, Loans tabs) and <code>market-sales.ods</code> (Prices tab). The trainer has a complete copy on USB for groups who lost theirs, <strong>and</strong> a copy of the messy <strong>Sales</strong> tab below already typed (typing exact extra spaces is slow).</li>
+<li>A text editor on each laptop (<strong>Text Editor</strong> on Ubuntu, <strong>Notepad</strong> on Windows) to look inside a CSV.</li>
+<li>Handouts: all three. The tick sheet from the overview, one per learner.</li>
+<li><strong>Paper:</strong> the co-op register book (or a printed members page), 15 contribution slips, 10 sale slips for November with messy names, a carbon-copy receipt book if available, coloured sticky notes for tabs.</li>
+</ul>
+<p><strong>The data (must match exactly; the database topic imports these files):</strong></p>
+<p>Members:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>member_no</th>
+<th>full_name</th>
+<th>village</th>
+<th>phone</th>
+<th>joined</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M001</td>
+<td>Amina Okello</td>
+<td>Riverside</td>
+<td>0700000101</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>M002</td>
+<td>John Banda</td>
+<td>Hillside</td>
+<td>0700000102</td>
+<td>2024-01-15</td>
+</tr>
+<tr>
+<td>M003</td>
+<td>Grace Mwangi</td>
+<td>Valley</td>
+<td>0700000103</td>
+<td>2024-02-03</td>
+</tr>
+<tr>
+<td>M004</td>
+<td>Peter Phiri</td>
+<td>Riverside</td>
+<td>0700000104</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>M005</td>
+<td>Mary Achieng</td>
+<td>Hillside</td>
+<td>0700000105</td>
+<td>2024-03-10</td>
+</tr>
+<tr>
+<td>M006</td>
+<td>Joseph Tembo</td>
+<td>Valley</td>
+<td>0700000106</td>
+<td>2024-05-21</td>
+</tr>
+<tr>
+<td>M007</td>
+<td>Esther Njeri</td>
+<td>Riverside</td>
+<td>0700000107</td>
+<td>2024-06-02</td>
+</tr>
+<tr>
+<td>M008</td>
+<td>Samuel Mensah</td>
+<td>Hillside</td>
+<td>0700000108</td>
+<td>2024-08-19</td>
+</tr>
+</tbody></table>
+</div><p>Contributions:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>contribution_id</th>
+<th>member_no</th>
+<th>paid_on</th>
+<th>amount</th>
+<th>method</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>M001</td>
+<td>2026-01-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>2</td>
+<td>M002</td>
+<td>2026-01-12</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>3</td>
+<td>M003</td>
+<td>2026-01-15</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>4</td>
+<td>M004</td>
+<td>2026-02-05</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>5</td>
+<td>M001</td>
+<td>2026-02-10</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>6</td>
+<td>M005</td>
+<td>2026-02-20</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>7</td>
+<td>M002</td>
+<td>2026-03-08</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>8</td>
+<td>M006</td>
+<td>2026-03-15</td>
+<td>400</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>9</td>
+<td>M007</td>
+<td>2026-04-02</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>10</td>
+<td>M001</td>
+<td>2026-04-11</td>
+<td>500</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>11</td>
+<td>M003</td>
+<td>2026-05-06</td>
+<td>300</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>12</td>
+<td>M004</td>
+<td>2026-06-18</td>
+<td>1000</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>13</td>
+<td>M007</td>
+<td>2026-07-01</td>
+<td>300</td>
+<td>mobile money</td>
+</tr>
+<tr>
+<td>14</td>
+<td>M005</td>
+<td>2026-08-09</td>
+<td>200</td>
+<td>cash</td>
+</tr>
+<tr>
+<td>15</td>
+<td>M002</td>
+<td>2026-09-14</td>
+<td>500</td>
+<td>cash</td>
+</tr>
+</tbody></table>
+</div><p>Phone numbers are practice numbers, not real people.</p>
+<p><strong>Sales: crops the co-op sold for its members in November 2026</strong> (practice data; the buyer must pay within 30 days). The names are typed messily <strong>on purpose</strong>, as different clerks wrote them:</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>A sale_date</th>
+<th>B name_as_typed</th>
+<th>C crop</th>
+<th>D kg</th>
+<th>E buyer_paid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>2026-11-02</td>
+<td><code>  amina okello</code> (2 spaces before)</td>
+<td>Maize</td>
+<td>100</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2026-11-05</td>
+<td><code>JOHN BANDA</code></td>
+<td>Beans</td>
+<td>40</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2026-11-09</td>
+<td><code>grace mwangi </code> (1 space after)</td>
+<td>Maize</td>
+<td>80</td>
+<td>No</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2026-11-12</td>
+<td><code>Peter  Phiri</code> (2 spaces in the middle)</td>
+<td>Groundnuts</td>
+<td>30</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2026-11-16</td>
+<td><code>mary ACHIENG</code></td>
+<td>Tomatoes</td>
+<td>60</td>
+<td>No</td>
+</tr>
+<tr>
+<td>7</td>
+<td>2026-11-19</td>
+<td><code>john banda</code></td>
+<td>Maize</td>
+<td>50</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-11-23</td>
+<td><code>Esther Njeri</code></td>
+<td>Cassava</td>
+<td>120</td>
+<td>No</td>
+</tr>
+<tr>
+<td>9</td>
+<td>2026-11-26</td>
+<td><code> joseph tembo</code> (1 space before)</td>
+<td>Beans</td>
+<td>25</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>10</td>
+<td>2026-11-28</td>
+<td><code>AMINA OKELLO</code></td>
+<td>Tomatoes</td>
+<td>45</td>
+<td>No</td>
+</tr>
+<tr>
+<td>11</td>
+<td>2026-11-30</td>
+<td><code>samuel mensah</code></td>
+<td>Maize</td>
+<td>70</td>
+<td>Yes</td>
+</tr>
+</tbody></table>
+</div><p><strong>The finished tabs, left to right</strong> (colour suggestion in brackets):</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What is on it</th>
+<th>Made in</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Contents (yellow)</td>
+<td>Links to every tab, live counts</td>
+<td>today</td>
+</tr>
+<tr>
+<td>Members (green)</td>
+<td>8 members</td>
+<td>Session 7</td>
+</tr>
+<tr>
+<td>Contributions (green)</td>
+<td>15 payments</td>
+<td>Session 7</td>
+</tr>
+<tr>
+<td>Sales (green)</td>
+<td>10 November sales, cleaned and priced</td>
+<td>today</td>
+</tr>
+<tr>
+<td>Prices (orange)</td>
+<td>Price per kg for 5 crops</td>
+<td>Session 5 (copied in today)</td>
+</tr>
+<tr>
+<td>Loans (orange)</td>
+<td>3 practice loans</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td>Dates (orange)</td>
+<td>The fixed &quot;today&quot;: 2026-12-22</td>
+<td>Session 10</td>
+</tr>
+<tr>
+<td>Report (blue)</td>
+<td>Totals per member, answers for the meeting</td>
+<td>today</td>
+</tr>
+<tr>
+<td>PivotCrop, PivotMethod (blue)</td>
+<td>Pivot tables</td>
+<td>today</td>
+</tr>
+<tr>
+<td>Questions, Cleaning (grey)</td>
+<td>Old practice tabs; move them to the end or delete them</td>
+<td>Sessions 7 and 9</td>
+</tr>
+</tbody></table>
+</div><h3>Timed plan</h3><p><strong>Sitting 1: build the ledger</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-10 min</td>
+<td>The treasurer&#39;s year-end meeting. Groups open their files and check the data.</td>
+</tr>
+<tr>
+<td>10-25 min</td>
+<td>A: tidy the tabs; copy in Prices; start the Contents tab.</td>
+</tr>
+<tr>
+<td>25-55 min</td>
+<td>B: the Sales tab: clean names, member numbers, prices, amounts, late payments.</td>
+</tr>
+<tr>
+<td>55-85 min</td>
+<td>C: the Report tab: totals per member and the meeting&#39;s answers.</td>
+</tr>
+<tr>
+<td>85-90 min</td>
+<td>Save; quick check of the Report numbers.</td>
+</tr>
+</tbody></table>
+</div><p><strong>Sitting 2: protect, summarise, export, discuss, assess</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0-15 min</td>
+<td>D: validation and colours; finish the Contents links.</td>
+</tr>
+<tr>
+<td>15-25 min</td>
+<td>E: pivot by crop and by method.</td>
+</tr>
+<tr>
+<td>25-40 min</td>
+<td>F: save as .ods, .xlsx and CSV.</td>
+</tr>
+<tr>
+<td>40-50 min</td>
+<td>G: look inside the CSV; open it again safely.</td>
+</tr>
+<tr>
+<td>50-65 min</td>
+<td>H: discussion: when a spreadsheet stops being enough.</td>
+</tr>
+<tr>
+<td>65-90 min</td>
+<td>Assessment tasks, with the trainer&#39;s &quot;change one number&quot; test.</td>
+</tr>
+</tbody></table>
+</div><h3>Paper fallback</h3><ul>
+<li><strong>The tabbed ledger:</strong> groups make a paper ledger in an exercise book with sticky-note tabs: Contents, Members, Contributions, Sales, Prices, Report. The Contents page lists each tab with its page number.</li>
+<li><strong>Cleaning and pricing on paper:</strong> each group gets the 10 messy November sale slips. They rewrite each name cleanly (First Letter Big, no extra spaces), find the member number on the Members page, find the price on the Prices page, and write kg × price. Check the total: 35825.</li>
+<li><strong>Late or owed:</strong> with a calendar, add 30 days to each unpaid sale. Which pay-by dates are before 22 December? (Grace and Mary: LATE.)</li>
+<li><strong>Report on paper:</strong> one line per member, total paid in (sort the contribution slips into piles by member number, add each pile) and sales money. Check: M001 1500 ... M008 0, total 6500.</li>
+<li><strong>Pivot by crop on paper:</strong> sort the 10 sale slips into crop piles and add each pile: Beans 8450, Cassava 3600, Groundnuts 4500, Maize 13500, Tomatoes 5775.</li>
+<li><strong>CSV on paper:</strong> one learner reads the register page aloud; another writes it in an exercise book as plain lines with commas: <code>M001,Amina Okello,Riverside,0700000101,2024-01-15</code>. &quot;No lines, no colours, just commas. That is CSV.&quot;</li>
+<li><strong>Three copies game:</strong> three learners each get a copy of the Report page and each &quot;receives&quot; different new slips. Then compare: three different totals. Ask: &quot;Which is right?&quot;</li>
+<li><strong>Delete a member:</strong> tear Samuel&#39;s line out of a photocopied register (not the real one!). His slips are now &quot;orphans&quot;: whose are they?</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li><strong>Plan two sittings.</strong> Sitting 1 builds; sitting 2 protects, exports, discusses and assesses. Groups that finish sitting 1 early start the Contents links.</li>
+<li><strong>The messy Sales tab:</strong> typing exact extra spaces is slow. Give slow groups the trainer&#39;s ready tab on USB, and ask them to check the spaces with <code>=LEN(B2)</code> (row 2 gives 14: 12 letters and a space, plus 2 spaces in front).</li>
+<li><strong>Tab order matters for people, not for formulas.</strong> Formulas find a tab by its name, wherever it is. Renaming a tab updates the formulas; deleting it gives <code>#REF!</code>.</li>
+<li>CSV from Calc with <strong>Save cell content as shown</strong> keeps the date as you see it (<code>2024-01-15</code>). If dates were shown as <code>15/01/2024</code>, the CSV will have that, and the database lesson will have trouble. Format dates as YYYY-MM-DD <strong>before</strong> saving.</li>
+<li>If a CSV has <code>;</code> instead of <code>,</code> between values, the Field delimiter was set to <code>;</code> (common in some language settings). Save again with <code>,</code>.</li>
+<li>Excel&#39;s older &quot;CSV (Comma delimited)&quot; may not save special letters (like é) correctly. Choose <strong>CSV UTF-8</strong>.</li>
+<li>Learners often edit the CSV instead of the <code>.ods</code> after Save As. Repeat: &quot;The <code>.ods</code> is the master book. The CSV is a photocopy for sending.&quot;</li>
+<li><strong>Validity boxes in Calc</strong> may want Calc&#39;s own address style with a dot (<code>$Members.$A$2:$A$9</code>), even when formulas use <code>!</code>. If a box refuses what you typed, click the small button at the end of the box and select the range with the mouse.</li>
+<li><strong>Separators:</strong> some Calc language settings need <code>;</code> inside formulas: <code>=SUMIF(Contributions!E2:E100;&quot;cash&quot;;Contributions!D2:D100)</code>. See <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Separators</strong>. (This is different from the CSV field delimiter.)</li>
+<li>End by pointing to <code>04-databases</code>: &quot;Bring your <code>members.csv</code> and <code>contributions.csv</code>. We are moving the register into a database.&quot;</li>
+<li><strong>Other-tab addresses in Calc:</strong> this course writes them the Excel and Google Sheets way, <code>Prices!$A$2:$B$6</code>. LibreOffice Calc understands that only when <strong>Tools &gt; Options &gt; LibreOffice Calc &gt; Formula &gt; Formula syntax</strong> is set to <strong>Excel A1</strong> (done on every class laptop at setup, see the overview). With Calc&#39;s own setting (&quot;Calc A1&quot;) the same address is written <code>$Prices.$A$2:$B$6</code>, and typing <code>Prices!</code> gives <code>#NAME?</code>. Either way, the safest habit is to <strong>click</strong> the other tab while typing the formula and let Calc write the address.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="3.13" href="../../databases/step-1/"><span>I can do this. Next: <b>Why databases?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../spreadsheets/step-12/">Back to Protecting the sheet</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

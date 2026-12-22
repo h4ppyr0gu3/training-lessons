@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPV and other drones · Drones</title>
+<meta name="description" content="Step 8 of Drones. Fly safely, program a flight, and know the parts.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../drones/">Drones</a></nav><h1>FPV and other drones</h1><p class="where">Step 8 of 9</p><ol class="squares"><li><a href="../../drones/step-1/" data-step="12.1" aria-label="Step 1: Safety and the law" title="Safety and the law"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-2/" data-step="12.2" aria-label="Step 2: Battery safety" title="Battery safety"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-3/" data-step="12.3" aria-label="Step 3: How a drone flies" title="How a drone flies"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-4/" data-step="12.4" aria-label="Step 4: The controls" title="The controls"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-5/" data-step="12.5" aria-label="Step 5: First flights" title="First flights"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-6/" data-step="12.6" aria-label="Step 6: Program a flight" title="Program a flight"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-7/" data-step="12.7" aria-label="Step 7: Building a kit" title="Building a kit"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-8/" data-step="12.8" aria-current="page" aria-label="Step 8: FPV and other drones" title="FPV and other drones"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../drones/step-9/" data-step="12.9" aria-label="Step 9: Drones at work" title="Drones at work"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/12-10.jpg" width="1280" height="720" src="../../v/12-10-fpv-and-other-drones.mp4" aria-label="FPV and other drones"></video>
+<figcaption><strong>FPV and other drones</strong><span>4:07 · <a href="../../v/12-10-fpv-and-other-drones.mp4" download>Download, 5.9 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li> Name five kinds of drone, and give one strength and one limit of each.</li>
+<li> Choose a kind of drone for a job, and give the reason.</li>
+<li> Explain FPV, and draw its two separate links: video and control.</li>
+<li> Calculate how far a drone flies during the video delay.</li>
+<li> Say what a centred stick does in Angle mode and in Acro mode, and show it in a simulator.</li>
+<li> Say why an FPV pilot needs an observer, and what failsafe means.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Hands-on 1: The two links (15 min)</h3><blockquote>
+<p>&quot;<strong>FPV</strong> means <strong>first person view</strong>. The pilot flies by the drone&#39;s own live camera.&quot;</p>
+</blockquote>
+<p>Give each group ten cards: camera, video transmitter (VTX), antenna on the drone, antenna on the goggles, goggles · radio (the transmitter in your hands), antenna on the radio, receiver, flight controller, motors.</p>
+<ol>
+<li>Make <strong>two rows</strong> on the table, with arrows drawn on paper.</li>
+<li>Say which row carries the <strong>picture</strong>, and which carries the <strong>commands</strong>.</li>
+<li>The trainer removes one card. The group says what stops working, and what still works.</li>
+</ol>
+<p><strong>Answer:</strong></p>
+<pre><code>Video link:    camera → VTX → antenna  ))) radio )))  antenna → goggles or screen
+Control link:  radio → antenna  ))) radio )))  receiver → flight controller → motors
+</code></pre>
+<p>(The ESCs are between the flight controller and the motors: see the parts session.)</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Lost card</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VTX</td>
+<td>No picture. The pilot can still send commands, but cannot see where the drone goes. The observer still sees it</td>
+</tr>
+<tr>
+<td>Receiver</td>
+<td>The picture still arrives, but commands do not. The drone does its <strong>failsafe</strong> action</td>
+</tr>
+</tbody></table>
+</div><p><strong>Analog or digital video:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Quality</th>
+<th>When the signal is weak</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Analog</td>
+<td>Lower</td>
+<td>Fades to noise</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Digital</td>
+<td>Sharper</td>
+<td>Can break up or freeze</td>
+<td>Higher</td>
+</tr>
+</tbody></table>
+</div><h3>Hands-on 2: Simulator (25 min)</h3><p><strong>Roles:</strong> Pilot, Coach (reads the task), Timer, Log keeper. Change every 4 minutes. Use the practice log in the handout.</p>
+<ol>
+<li>Open fpv0. Choose <strong>ANGLE</strong> at the top.</li>
+<li><strong>Test the difference.</strong> In Angle mode, climb to a safe height. Push the right stick to the right for one second, then let go. What does the drone do? Then press <strong>ACRO</strong> and do the same. Write both results.</li>
+<li>Go back to Angle mode. Follow the practice plan, each step <strong>3 times without a crash</strong>: hover for 30 seconds, a square, a figure of eight, land on a mark.</li>
+<li>Ready early? Try nose-in: the drone faces you, so left and right look reversed.</li>
+</ol>
+<p>Most learners stay in Angle mode today. That is correct. Acro comes after nose-in.</p>
+<blockquote>
+<p>A crash in the simulator is data. Write down what happened, then press <strong>R</strong> and fly again.</p>
+</blockquote>
+<p><strong>If one group has a stronger PC (optional):</strong> show a waypoint mission in Mission Planner&#39;s simulator, with the steps in the handout.</p>
+<h3>Rules, observer and failsafe (10 min)</h3><blockquote>
+<p>&quot;Goggles hide the sky. The pilot cannot see another aircraft, a person or a wire at the side. So many authorities require an <strong>observer</strong> beside the pilot. The observer watches the drone directly, with their own eyes, not on a screen. The two can talk at all times.&quot;</p>
+</blockquote>
+<ul>
+<li>This is the rule of the UK Civil Aviation Authority. The European Union&#39;s open category has the same idea. <strong>Check your own authority.</strong></li>
+<li>FPV does <strong>not</strong> permit flying beyond visual line of sight.</li>
+<li>The pilot is still responsible for the flight.</li>
+<li>A video transmitter uses <strong>radio power</strong>. Some countries need a radio licence, or limit the power and the channels. Check with your own radio or communications authority.</li>
+<li>All the other rules stay the same: no airports, no crowds, no restricted sites, no filming people or homes without permission.</li>
+</ul>
+<p><strong>Failsafe:</strong></p>
+<blockquote>
+<p>&quot;<strong>Failsafe</strong> is what the drone does when the <strong>control link</strong> is lost. It depends on the settings. Many small FPV quads stop the motors and drop. Many camera drones return to the start by GPS. Read the manual, and test it <strong>with the propellers off</strong>.&quot;</p>
+</blockquote>
+<p><strong>Demonstration (trainer only, propellers off):</strong> arm the kit quad and give a little throttle. Switch off the radio. After a short delay the motors must stop, if failsafe is set to drop. If they do not stop, the drone must not fly. Disconnect the battery.</p>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (delay becomes distance):</strong></p>
+<blockquote>
+<p>&quot;You have timed code in milliseconds. Now a drone flies at <strong>20 metres per second</strong>. The pilot sees its video <strong>30 milliseconds</strong> late. How far does the drone fly in that time? Write your guess.&quot;</p>
+</blockquote>
+<p>Work it out together:</p>
+<blockquote>
+<p>&quot;Distance = speed × time. 30 ms = 0.03 s. 20 × 0.03 = <strong>0.6 m</strong>. The pilot sees where the drone <strong>was</strong>, not where it <strong>is</strong>. This delay is called <strong>latency</strong>.&quot;</p>
+</blockquote>
+<p>Learners can make a table in Python. Real output:</p>
+<pre><code class="language-python">speed = 20
+for ms in [10, 30, 50, 100]:
+    print(ms, &quot;ms:&quot;, round(speed * ms / 1000, 2), &quot;m&quot;)
+</code></pre>
+<pre><code>10 ms: 0.2 m
+30 ms: 0.6 m
+50 ms: 1.0 m
+100 ms: 2.0 m
+</code></pre>
+<p><strong>Five kinds of drone:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Good for</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Camera drone</strong> (GPS, self-levelling, holds its position)</td>
+<td>Steady photos and film, inspection, small maps</td>
+<td>Not made for racing or fast turns</td>
+</tr>
+<tr>
+<td><strong>FPV quad</strong></td>
+<td>Speed, quick turns, close and moving film</td>
+<td>Most cannot hold their position. The pilot corrects all the time. Short flights</td>
+</tr>
+<tr>
+<td><strong>Fixed wing</strong> (a small aeroplane)</td>
+<td>Long flights and large maps, because the wing makes the lift</td>
+<td>Cannot hover. Needs forward speed and space to land</td>
+</tr>
+<tr>
+<td><strong>VTOL</strong> (vertical take-off and landing)</td>
+<td>Takes off like a quad, cruises like a plane: large maps from a small space</td>
+<td>More complex, and costs more</td>
+</tr>
+<tr>
+<td><strong>Trainer drone</strong> (small, light, propeller guards)</td>
+<td>Learning and programming, indoors</td>
+<td>Not for wind. Simple camera, short flights</td>
+</tr>
+</tbody></table>
+</div><p><strong>Match the job (groups, 5 min).</strong> Read a job. Each group chooses a kind and gives <strong>one reason</strong>.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Good answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Learn to hover in a classroom</td>
+<td>Trainer drone: light, with guards</td>
+</tr>
+<tr>
+<td>Photograph a roof, holding still</td>
+<td>Camera drone: holds its position</td>
+</tr>
+<tr>
+<td>Map a very large area in one flight</td>
+<td>Fixed wing or VTOL: they fly for longer</td>
+</tr>
+<tr>
+<td>Map a large area, with no space to land a plane</td>
+<td>VTOL: it lands vertically</td>
+</tr>
+<tr>
+<td>Film a fast race from close behind</td>
+<td>FPV quad, with a trained pilot and permission</td>
+</tr>
+</tbody></table>
+</div><p><strong>Angle mode and Acro mode (the key idea):</strong></p>
+<blockquote>
+<p>&quot;Hold your hand flat. It is the drone. My other hand is the stick.
+In <strong>Angle mode</strong>, the stick sets a <strong>tilt angle</strong>. Stick to the right: the hand tilts. Stick to the centre: the hand goes <strong>level</strong>.
+In <strong>Acro mode</strong>, also called rate mode, the stick sets a <strong>rotation speed</strong>. Stick to the right: the hand keeps rotating. Stick to the centre: the rotation stops, but the hand <strong>keeps its tilt</strong>. To go level, push the stick the other way.&quot;</p>
+</blockquote>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Stick</th>
+<th>Angle mode</th>
+<th>Acro mode</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Held half right</td>
+<td>Tilts to a set angle and stays there</td>
+<td>Keeps rotating, slowly</td>
+</tr>
+<tr>
+<td>Held full right</td>
+<td>Tilts to the largest allowed angle</td>
+<td>Keeps rotating, fast</td>
+</tr>
+<tr>
+<td>Centred</td>
+<td>Goes level</td>
+<td>Keeps the tilt it has now</td>
+</tr>
+</tbody></table>
+</div><p>Everyone does it with the hand: &quot;Angle: stick right... centre!&quot; &quot;Acro: stick right... centre!&quot;</p>
+<p><strong>Sizes:</strong></p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th>Propeller</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Whoop</strong></td>
+<td>Tiny, with a duct (a ring) round each propeller</td>
+<td>Indoors</td>
+</tr>
+<tr>
+<td><strong>3-inch</strong></td>
+<td>3 in = 7.6 cm across</td>
+<td>Small outdoor drones</td>
+</tr>
+<tr>
+<td><strong>5-inch</strong></td>
+<td>5 in = 12.7 cm across</td>
+<td>Common for racing and freestyle. Fast, and can injure badly</td>
+</tr>
+</tbody></table>
+</div><p>The number is the <strong>propeller diameter</strong>. Whoops are often sold by the distance between motors, for example 65 mm or 75 mm.</p>
+<p>People use FPV for racing, for film, and to inspect roofs, bridges and tanks.</p>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What does FPV mean?</summary><div class="answer">First person view: the pilot flies by the drone&#39;s own live camera</div></details></li><li><details class="qa"><summary>Name the parts of the video link in order</summary><div class="answer">Camera, video transmitter (VTX), antenna, goggles or screen</div></details></li><li><details class="qa"><summary>The video stops. Has the control link failed too?</summary><div class="answer">Not always. They are separate links</div></details></li><li><details class="qa"><summary>A drone flies at 15 m/s. The delay is 40 ms. How far does it fly in that time?</summary><div class="answer">15 × 0.04 = 0.6 m</div></details></li><li><details class="qa"><summary>Acro mode: the drone is tilted right and you centre the stick. What happens?</summary><div class="answer">It keeps its tilt. In Angle mode it would go level</div></details></li><li><details class="qa"><summary>You must map a very large area in one flight. Which kind of drone?</summary><div class="answer">A fixed wing or a VTOL, because they fly for longer</div></details></li><li><details class="qa"><summary>Why does an FPV pilot need an observer?</summary><div class="answer">Goggles hide the sky. The observer watches the drone directly and warns the pilot</div></details></li><li><details class="qa"><summary>Does FPV let you fly out of sight?</summary><div class="answer">No</div></details></li><li><details class="qa"><summary>What is failsafe, and how do you test it?</summary><div class="answer">What the drone does when the control link is lost. Test it with the propellers off</div></details></li><li><details class="qa"><summary>You fly well in the simulator. May you fly outside now?</summary><div class="answer">Not because of that. Check the law, and fly with your trainer</div></details></li></ol><p><strong>Tick DR9</strong> when the learner explains FPV with the two links, chooses a drone for one job card with a good reason, and hovers for 30 seconds in Angle mode in the simulator (or shows the stick drill if no simulator runs).</p>
+</section>
+<section><h2>Practise at home</h2><ul>
+<li>15 minutes in the simulator, three times this week. Fill in the practice log.</li>
+<li>Find your own civil aviation authority&#39;s rule for FPV and observers. Write down the page and the date you read it.</li>
+<li>Find out who controls radio use in your country, and whether a video transmitter needs a licence.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li>Laptops or phones with <strong>fpv0</strong> opened and installed from the browser before class, so that it works offline. Second choice: Static Horizon (see the handout)</li>
+<li>USB controllers, or radios in joystick mode, if you have them</li>
+<li>A trainer drone and a kit quad to look at, <strong>batteries out, propellers off</strong></li>
+<li>Cards with the ten words of the two links (see Hands-on 1), one set per group</li>
+<li>A ruler, a calculator or Python, paper</li>
+<li>Handout: <code>simulators-to-try.md</code></li>
+</ul>
+<blockquote>
+<p><strong>Trainer safety box</strong></p>
+<ul>
+<li><strong>No FPV flight with a real drone in this session.</strong> Learners use the simulator only.</li>
+<li><strong>Propellers off</strong> for every drone on the table. Batteries out, in a LiPo bag.</li>
+<li><strong>Failsafe is a trainer demonstration only:</strong> propellers off, frame held down, everyone in safety glasses, hands and hair away from the motors. Skip it if you have not tested it yourself first.</li>
+<li>A 5-inch FPV quad is not a beginner&#39;s drone. It is fast and can injure badly.</li>
+<li>Do not switch on a video transmitter unless its power and channel are legal where you are. Never power it without its antenna: it can overheat and fail.</li>
+<li>The simulator can make some people feel sick or dizzy. They stop, look at something far away, and take the Coach role.</li>
+<li>Simulator skill is not permission to fly outside.</li>
+</ul>
+</blockquote>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–5 min</td>
+<td>Opening: how far in 30 milliseconds?</td>
+</tr>
+<tr>
+<td>5–20 min</td>
+<td>Five kinds of drone; match the job</td>
+</tr>
+<tr>
+<td>20–35 min</td>
+<td><strong>Hands-on 1:</strong> FPV and its two links</td>
+</tr>
+<tr>
+<td>35–45 min</td>
+<td>Angle mode and Acro mode; sizes</td>
+</tr>
+<tr>
+<td>45–70 min</td>
+<td><strong>Hands-on 2:</strong> Simulator (rotate pilots every 4 min)</td>
+</tr>
+<tr>
+<td>70–80 min</td>
+<td>Rules, observer and failsafe</td>
+</tr>
+<tr>
+<td>80–90 min</td>
+<td>Check for understanding; homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><ul>
+<li><strong>Hand drone in pairs:</strong> one learner moves a stick (a pen), the other moves a flat hand. The caller says &quot;Angle&quot; or &quot;Acro&quot;. Swap roles.</li>
+<li><strong>Observer practice:</strong> the pilot looks only through a cardboard tube at a paper drone. A second learner carries the paper drone slowly round the room. The observer stands beside the pilot and says what the pilot cannot see: &quot;Person on the left. Wall ahead. Stop.&quot;</li>
+<li><strong>Stick drill</strong> from the controls session.</li>
+<li>The two-links cards, the job table and the latency sum need no computer.</li>
+</ul>
+<h3>Trainer tips</h3><ul>
+<li>Do not let Acro take over the lesson. It is exciting, but beginners crash at once. Show the difference, then return to Angle.</li>
+<li>If keys feel hard, that is normal: a key is only on or off. Use the on-screen sticks on a phone, or a USB controller.</li>
+<li>Prices of FPV equipment change quickly. Teach what each part does, not which brand to buy.</li>
+<li>Keep to civil uses: racing, film, inspection, mapping and learning.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="12.8" href="../../drones/step-9/"><span>I can do this. Next: <b>Drones at work</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../drones/step-7/">Back to Building a kit</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>

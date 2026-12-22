@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" style="--topic:#1F6FB2;--soft:#D7E8F6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drones: Controls &amp; Safety Card · Drones</title>
+<meta name="description" content="Drones: Controls &amp; Safety Card. A help page for Drones.">
+<meta name="theme-color" content="#1F6FB2">
+<link rel="icon" href="../../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+</head>
+<body class="" data-up="../../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../../">All topics</a><a href="../../../drones/">Drones</a></nav><h1>Drones: Controls &amp; Safety Card</h1></header><main id="main" class="lesson"><div class="prose sheet"><p>Keep this card in your pocket. Read the safety side <strong>before every flight</strong>.</p>
+<h2 id="side-a-safety-and-the-law">Side A: Safety and the law</h2>
+<h3 id="the-8-safety-rules">The 8 safety rules</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>Know the law.</strong> Check your <strong>national civil aviation authority</strong> for registration, licence, height and place rules</td>
+<td>Rules are different in every country and they change. Many countries set a height limit near 120 m: <strong>check your own authority</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>No airports or airstrips</strong></td>
+<td>A drone can hit an aeroplane or helicopter</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>No restricted sites: prisons, military or government areas, power stations</strong> without written permission</td>
+<td>It is dangerous and often illegal</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>No flying over crowds</strong> (market, match, funeral, concert)</td>
+<td>A falling drone can hurt people</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Keep it in sight.</strong> See the drone with your own eyes, not only the screen</td>
+<td>You must judge distance and see other aircraft. This is called <strong>visual line of sight</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Respect privacy.</strong> Do not film people or homes without permission</td>
+<td>Pictures of people are personal data. Get consent first</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Ask the landowner</strong> before flying over their land</td>
+<td>They have the right to say no, and they know what is on the land</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Bad weather = no flight.</strong> Strong wind, rain, darkness</td>
+<td>Wind above the limit in the drone&#39;s manual pushes it away. Rain damages electronics</td>
+</tr>
+</tbody></table>
+</div><h3 id="the-3-calls">The 3 calls</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>&quot;Area clear!&quot;</strong></td>
+<td>Spotter: safe to take off</td>
+</tr>
+<tr>
+<td><strong>&quot;STOP!&quot;</strong></td>
+<td>Freeze: stop moving, hover</td>
+</tr>
+<tr>
+<td><strong>&quot;LAND!&quot;</strong></td>
+<td>Land now. Anyone can call it</td>
+</tr>
+</tbody></table>
+</div><h2 id="side-b-how-it-flies-and-the-controls">Side B: How it flies and the controls</h2>
+<h3 id="how-a-quadcopter-flies">How a quadcopter flies</h3>
+<ul>
+<li><strong>4 propellers</strong> push air <strong>down</strong>. The air pushes the drone <strong>up</strong>. This push is <strong>thrust</strong>.</li>
+<li>Thrust equal to weight = <strong>hover</strong>. Each motor lifts a quarter of the weight. (80 g drone: 20 g each.)</li>
+<li><strong>2 spin clockwise (CW ↻), 2 spin counter-clockwise (CCW ↺)</strong>. Diagonal pairs spin the same way. Each motor also turns the body the other way (<strong>torque</strong>). Two and two cancel, so the body does not spin.</li>
+<li>The <strong>flight controller</strong> is a small computer. It runs a <strong>control loop</strong> hundreds of times a second: <strong>measure → compare with the target → correct</strong>.</li>
+</ul>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>To...</th>
+<th>Name</th>
+<th>Front left (CW)</th>
+<th>Front right (CCW)</th>
+<th>Back left (CCW)</th>
+<th>Back right (CW)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Climb</td>
+<td>throttle</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Go down</td>
+<td>throttle</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+<td>−</td>
+</tr>
+<tr>
+<td>Go forward</td>
+<td>pitch</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Go back</td>
+<td>pitch</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+</tr>
+<tr>
+<td>Go right</td>
+<td>roll</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+</tr>
+<tr>
+<td>Go left</td>
+<td>roll</td>
+<td>−</td>
+<td>+</td>
+<td>−</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Turn left on the spot</td>
+<td>yaw</td>
+<td>+</td>
+<td>−</td>
+<td>−</td>
+<td>+</td>
+</tr>
+<tr>
+<td>Turn right on the spot</td>
+<td>yaw</td>
+<td>−</td>
+<td>+</td>
+<td>+</td>
+<td>−</td>
+</tr>
+</tbody></table>
+</div><p><strong>+</strong> faster, <strong>−</strong> slower. This is a common layout. Check your drone&#39;s manual.</p>
+<h3 id="two-paths-inside-the-drone">Two paths inside the drone</h3>
+<ul>
+<li><strong>Power:</strong> battery → ESCs → motors → propellers. Battery → regulator → flight controller, receiver, sensors.</li>
+<li><strong>Signal:</strong> transmitter → receiver → flight controller → ESCs → motors. Sensors → flight controller.</li>
+</ul>
+<h3 id="the-4-controls">The 4 controls</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+<th>Body action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Throttle</strong></td>
+<td>Up / down</td>
+<td>Arms up, arms down</td>
+</tr>
+<tr>
+<td><strong>Yaw</strong></td>
+<td>Turn on the spot left / right</td>
+<td>Turn your head</td>
+</tr>
+<tr>
+<td><strong>Pitch</strong></td>
+<td>Forward / back</td>
+<td>Nod forward / back</td>
+</tr>
+<tr>
+<td><strong>Roll</strong></td>
+<td>Slide left / right</td>
+<td>Lean sideways</td>
+</tr>
+</tbody></table>
+</div><p>The sticks set <strong>targets</strong> (how far to tilt, how fast to turn). The flight controller sets the motor speeds.</p>
+<ul>
+<li><strong>Self-levelling mode</strong> (our class): let go of the right stick and the drone goes level. It can still drift with the wind.</li>
+<li><strong>Rate (acro) mode:</strong> the drone does <strong>not</strong> level itself. Not for beginners.</li>
+</ul>
+<h3 id="mode-2-our-class">Mode 2 (our class)</h3>
+<pre><code>      LEFT STICK                 RIGHT STICK
+          ↑ up                     ↑ forward
+  turn ←  ●  → turn       slide ←  ●  → slide
+   left   ↓    right       left    ↓    right
+         down                     back
+
+  (throttle + yaw)            (pitch + roll)
+</code></pre>
+<p><strong>Mode 1:</strong> throttle and roll on the <strong>right</strong> stick; pitch and yaw on the <strong>left</strong>. Use the mode your transmitter or app is set to.</p>
+<blockquote>
+<p><strong>Drone facing you?</strong> The drone uses its own left and right. Its right is on <strong>your left</strong>. Push forward and it comes <strong>towards you</strong>. Beginners: keep the drone&#39;s <strong>back towards you</strong>.</p>
+</blockquote>
+<h3 id="take-off-and-landing">Take-off and landing</h3>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Take off</th>
+<th>Land</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Area clear, back to pilot</td>
+<td>Fly back over the landing spot</td>
+</tr>
+<tr>
+<td>Throttle up <strong>slowly</strong></td>
+<td>Hover low</td>
+</tr>
+<tr>
+<td>Stop at head height, hover</td>
+<td>Throttle down <strong>slowly</strong></td>
+</tr>
+<tr>
+<td>Check it is steady before moving</td>
+<td>Wait until propellers stop</td>
+</tr>
+</tbody></table>
+</div><p>Class rule: be on the ground by <strong>30 percent</strong> battery.</p>
+<blockquote>
+<p><strong>Small and slow.</strong> Move the stick a little, wait, look, then move again.</p>
+</blockquote>
+</div></main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../../app.js" defer></script>
+</body>
+</html>

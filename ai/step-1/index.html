@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" style="--topic:#6A4C93;--soft:#E7DEF2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is an algorithm? · AI and Algorithms</title>
+<meta name="description" content="Step 1 of AI and Algorithms. How machines learn from examples, and when not to trust them.">
+<meta name="theme-color" content="#6A4C93">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../ubuntu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body class="" data-up="../../">
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="top"><nav class="bar" aria-label="Course"><a href="../../">All topics</a><a href="../../ai/">AI and Algorithms</a></nav><h1>What is an algorithm?</h1><p class="where">Step 1 of 12</p><ol class="squares"><li><a href="../../ai/step-1/" data-step="10.1" aria-current="page" aria-label="Step 1: What is an algorithm?" title="What is an algorithm?"><span>1</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-2/" data-step="10.2" aria-label="Step 2: Rules or learning?" title="Rules or learning?"><span>2</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-3/" data-step="10.3" aria-label="Step 3: How a machine learns" title="How a machine learns"><span>3</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-4/" data-step="10.4" aria-label="Step 4: Predict from examples" title="Predict from examples"><span>4</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-5/" data-step="10.5" aria-label="Step 5: Train your first model" title="Train your first model"><span>5</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-6/" data-step="10.6" aria-label="Step 6: Leaf health project" title="Leaf health project"><span>6</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-7/" data-step="10.7" aria-label="Step 7: Good and bad examples" title="Good and bad examples"><span>7</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-8/" data-step="10.8" aria-label="Step 8: How chatbots write" title="How chatbots write"><span>8</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-9/" data-step="10.9" aria-label="Step 9: Asking good questions" title="Asking good questions"><span>9</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-10/" data-step="10.10" aria-label="Step 10: Limits and privacy" title="Limits and privacy"><span>10</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-11/" data-step="10.11" aria-label="Step 11: AI writes code; you check it" title="AI writes code; you check it"><span>11</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li><li><a href="../../ai/step-12/" data-step="10.12" aria-label="Step 12: AI in our world" title="AI in our world"><span>12</span><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a></li></ol></header>
+<main id="main" class="lesson">
+<section class="watch" aria-label="Videos"><figure class="video"><video controls playsinline preload="none" poster="../../v/10-01.jpg" width="1280" height="720" src="../../v/10-01-what-is-an-algorithm.mp4" aria-label="What is an algorithm?"></video>
+<figcaption><strong>What is an algorithm?</strong><span>2:35 · <a href="../../v/10-01-what-is-an-algorithm.mp4" download>Download, 2.7 MB</a></span></figcaption></figure></section>
+<div class="prose">
+<section><h2>After this step you can</h2><ol>
+<li>Say what an <strong>algorithm</strong> is: &quot;exact steps, written by people, to finish a job. Same start, same steps, same answer, every time.&quot;</li>
+<li>Give <strong>3 algorithms they have already written</strong> in this course: the robot game, the tea recipe, a spreadsheet formula, a Python program.</li>
+<li>Follow a <strong>sorting algorithm</strong> by hand (lightest sack first) and count its steps.</li>
+<li>Turn a spreadsheet formula into written steps, and find the bug in a wrong algorithm.</li>
+</ol>
+</section>
+<section><h2>Now you do it</h2><h3>Robot game replay (10 min)</h3><ol>
+<li>Draw a 3×3 grid. Robot at the bottom left, facing up. Goal (a jerrycan) at the top right.</li>
+<li>Lay out this program with the cards:<pre><code>FORWARD
+FORWARD
+TURN LEFT
+FORWARD
+FORWARD
+PICK UP
+</code></pre>
+</li>
+<li>A volunteer robot follows it exactly. CRASH: they walk off the grid.</li>
+<li>Ask: &quot;Who wrote this algorithm?&quot; (A person.) &quot;Who made the mistake?&quot; (The person, not the robot.) &quot;How do we fix it?&quot; (TURN LEFT becomes TURN RIGHT.)</li>
+</ol>
+<p>Say:</p>
+<blockquote>
+<p>&quot;The robot did not think. It followed the steps. If the steps are right, it is right every time. If the steps are wrong, it is wrong every time. A person wrote the rules. Remember this. Next session we meet computers that find their <strong>own</strong> rules.&quot;</p>
+</blockquote>
+<h3>Hands-on activity: sort the sacks (25 min)</h3><p><strong>Say:</strong></p>
+<blockquote>
+<p>&quot;Sorting is one of the most common jobs a computer does. Your phone sorts your contacts A to Z. A spreadsheet sorts prices from smallest to biggest. Today you will <strong>be</strong> the computer and follow a sorting algorithm.&quot;</p>
+</blockquote>
+<ol>
+<li>Each group lines up its 6 sacks in a mixed row: the <strong>old row</strong>. Leave space for a <strong>new row</strong>.</li>
+<li>Write this algorithm on the flip chart. Read it aloud twice:<pre><code>LIGHTEST FIRST
+1. Look at every sack in the old row.
+2. Find the lightest one.
+3. Move it to the end of the new row.
+4. If there are sacks left in the old row, go back to step 1.
+5. Stop. The new row is sorted.
+</code></pre>
+</li>
+<li>Roles: the <strong>Computer</strong> moves the sacks and only does what the steps say. The <strong>Reader</strong> reads each step. The <strong>Counter</strong> makes a mark each time the Computer <strong>compares</strong> two sacks (lifts two and asks &quot;Which is lighter?&quot;).</li>
+<li>Run the algorithm. When it stops, check: is the new row lightest to heaviest?</li>
+<li>Counter says the number of compares. (With 6 sacks it is about 15: 5 + 4 + 3 + 2 + 1. Groups may get a little more or less.)</li>
+<li>Ask: &quot;What if we had 60 sacks, not 6? Would it take 10 times longer, or more?&quot; (More. Each round you look at nearly all the sacks again. You will learn exactly how much more in Topic 11.)</li>
+</ol>
+<p><strong>Find the bug (5 min).</strong> Show this broken version:</p>
+<pre><code>1. Look at every sack in the old row.
+2. Find the lightest one.
+3. Move it to the end of the new row.
+4. Go back to step 1.
+</code></pre>
+<p>Ask: &quot;What goes wrong?&quot; (There is no stop. When the old row is empty, the Computer keeps looking forever.) This is the same as a <code>while</code> loop that never ends in Python.</p>
+<h3>A spreadsheet formula is an algorithm (15 min)</h3><p>Point to <code>=B2*3/100</code> on the flip chart. <strong>Say:</strong></p>
+<blockquote>
+<p>&quot;In Spreadsheets you wrote formulas like this one. It works out a 3% mobile money fee for the amount in cell B2. The spreadsheet follows it the same way, every time. Let us write it as steps a person could follow.&quot;</p>
+</blockquote>
+<p>Build together:</p>
+<pre><code>FEE ALGORITHM
+1. Read the amount from cell B2.
+2. Multiply it by 3.
+3. Divide by 100.
+4. Show the answer in this cell.
+</code></pre>
+<p>Then in Python, as they wrote it in Programming:</p>
+<pre><code class="language-python">amount = 1000
+fee = amount * 3 / 100
+print(fee)
+</code></pre>
+<pre><code>30.0
+</code></pre>
+<p>Groups now write the steps for one of these on paper strips (one step per strip), then swap with another group, who follows them exactly with real numbers:</p>
+<ul>
+<li>Share 50 bags of maize among 4 members: bags each, and bags left over. (Basic Maths: <code>50 // 4 = 12</code>, <code>50 % 4 = 2</code>.)</li>
+<li>Decide if a member paid late (paid date and due date).</li>
+<li>Find the total eggs for the week from 7 daily counts.</li>
+</ul>
+<p>Say:</p>
+<blockquote>
+<p>&quot;These are all algorithms. A person knew the rule and wrote it down exactly. <strong>When you know the rule, writing it down is the best way.</strong> It is cheap, it is exact, and anyone can check it.&quot;</p>
+</blockquote>
+</section>
+<details class="fold"><summary>Read the explanation in words</summary><div><p><strong>Opening (say):</strong></p>
+<blockquote>
+<p>&quot;This topic is called <strong>AI and Algorithms</strong>. Many people think AI is magic. It is not. To understand AI, we start with something you already know very well: the <strong>algorithm</strong>.
+An algorithm is <strong>exact steps, written by people, to finish a job</strong>. A recipe is an algorithm. The robot game was an algorithm. The steps to send mobile money are an algorithm.
+Good news: <strong>you have written algorithms already.</strong> Many of them.&quot;</p>
+</blockquote>
+<p>Point to the wall, or hold up each one:</p>
+<blockquote>
+<p>&quot;Here are the robot cards from Programming. An algorithm. Here is the tea recipe. An algorithm. In Spreadsheets you wrote formulas for totals, fees and percentages. A formula like <code>=B2*3/100</code>, a 3% fee, is an algorithm too, written in a short way. In Python you wrote the goat calculator: ask, think, tell. An algorithm the computer can follow.&quot;</p>
+</blockquote>
+<p>Write on the flip chart and leave it there for the whole topic:</p>
+<blockquote>
+<p><strong>Algorithm = exact steps, written by people. Same start → same steps → same answer, every time.</strong></p>
+</blockquote>
+<p><strong>Three things that make a good algorithm (say):</strong></p>
+<blockquote>
+<p>&quot;One: every step is <strong>exact</strong>. &#39;Add some sugar&#39; is not exact. &#39;Add 2 spoons&#39; is.
+Two: the steps are in the <strong>right order</strong>.
+Three: it <strong>stops</strong>. It does not go round forever.
+If one of these is missing, the algorithm has a <strong>bug</strong>.&quot;</p>
+</blockquote>
+</div></details>
+<section><h2>Check yourself</h2><p>Say your answer out loud. Then open the question to see if you were right.</p><ol class="questions"><li><details class="qa"><summary>What is an algorithm, in one sentence?</summary><div class="answer">Exact steps, written by people, to finish a job</div></details></li><li><details class="qa"><summary>Name 3 algorithms you have already written in this course.</summary><div class="answer">Any three: robot game cards, tea recipe, a spreadsheet formula like <code>=B2*3/100</code>, the goat calculator or another Python program, Catch the Mangoes in Scratch</div></details></li><li><details class="qa"><summary>&quot;Add some water.&quot; What is wrong with this step?</summary><div class="answer">It is not exact. Say how much</div></details></li><li><details class="qa"><summary>The robot crashed. Whose mistake was it?</summary><div class="answer">The person who wrote the steps. The robot only follows them</div></details></li><li><details class="qa"><summary>The sorting steps had no &quot;stop&quot;. What happens?</summary><div class="answer">The computer keeps going forever (like a <code>while</code> loop that never ends)</div></details></li><li><details class="qa"><summary>If you give an algorithm the same start twice, what happens?</summary><div class="answer">The same steps and the same answer, every time</div></details></li></ol></section>
+<section><h2>Practise at home</h2><ul>
+<li>Write the algorithm for <strong>one job at the market or on the farm</strong> (at least 6 steps), with exact amounts and a clear stop. Ask a family member to follow it exactly.</li>
+<li>Find one algorithm <strong>around you</strong> that a machine follows: a mobile money menu, a solar charge controller, a till at the shop, a spreadsheet at the co-op. Say what the steps might be.</li>
+</ul>
+</section>
+<details class="fold"><summary>For trainers: plan, materials, teaching without power</summary><div><h3>Materials</h3><ul>
+<li><strong>Robot game cards</strong> from Programming session 1 (FORWARD, TURN LEFT, TURN RIGHT, PICK UP), and a 3×3 grid drawn on the floor or on paper.</li>
+<li>The <strong>tea algorithm</strong> from Programming session 2, if it is still on the wall. If not, write it again on the flip chart.</li>
+<li><strong>6 &quot;sacks&quot; per group</strong> with different weights: small bags of soil or sand, bottles with different amounts of water, or paper cards with a weight written on them (<code>12 kg</code>, <code>7 kg</code>, <code>20 kg</code>, <code>3 kg</code>, <code>15 kg</code>, <code>9 kg</code>).</li>
+<li>A <strong>spreadsheet formula</strong> written on the flip chart (from Topic 3): <code>=B2*3/100</code> (the 3% fee).</li>
+<li>Paper strips and pencils.</li>
+<li>Handout: <code>how-ai-works-fundamentals.md</code> (section 1 today).</li>
+</ul>
+<h3>Timed plan</h3><div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–10 min</td>
+<td>&quot;You have written algorithms already&quot;: gallery of old work</td>
+</tr>
+<tr>
+<td>10–20 min</td>
+<td>Robot game replay: the algorithm and its bug</td>
+</tr>
+<tr>
+<td>20–45 min</td>
+<td><strong>Hands-on:</strong> sort the sacks with an algorithm; count the steps</td>
+</tr>
+<tr>
+<td>45–60 min</td>
+<td>A spreadsheet formula is an algorithm; write the fee steps</td>
+</tr>
+<tr>
+<td>60–70 min</td>
+<td>Check for understanding</td>
+</tr>
+<tr>
+<td>70–75 min</td>
+<td>Homework</td>
+</tr>
+</tbody></table>
+</div><h3>Unplugged fallback</h3><p>This whole session is unplugged. No sacks? Use paper cards with weights, stones of different sizes, or learners standing in a line by height (with their permission). No grid space? Draw the robot grid on paper and use a bottle top as the robot.</p>
+<h3>Trainer tips</h3><ul>
+<li>Keep saying &quot;<strong>you have written algorithms already</strong>&quot;. Learners who struggled with Python need to feel this topic builds on what they did, not on something new and scary.</li>
+<li>Do not say &quot;AI&quot; much today. Today is only about rules written by people. The contrast with learning comes next session.</li>
+<li>If learners have not done Topic 3 Spreadsheets yet, skip the formula and use the Python fee example only.</li>
+<li>The sort is slow on purpose. Do not show a faster sorting method today; Topic 11 (Speed and Big O) does that.</li>
+<li>Keep the flip chart sentence on the wall. You will put &quot;Many examples → find the pattern → guess&quot; next to it in session 2.</li>
+</ul>
+</div></details>
+</div>
+<nav class="onward" aria-label="Next step">
+<a class="go" data-finish="10.1" href="../../ai/step-2/"><span>I can do this. Next: <b>Rules or learning?</b></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="back" href="../../docker/step-8/">Back to Good habits</a>
+</nav>
+</main>
+<footer class="foot"><p>Free to use. Your ticks are saved on this device only.</p><p><a href="../../">All topics</a> <a href="https://github.com/h4ppyr0gu3/training-lessons">Files on GitHub</a></p></footer>
+<script src="../../app.js" defer></script>
+</body>
+</html>
