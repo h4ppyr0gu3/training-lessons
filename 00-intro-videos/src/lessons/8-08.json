@@ -1,0 +1,95 @@
+{
+  "id": "8.8",
+  "topic": 8,
+  "title": "Putting it online",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏪",
+      "picture": {"visual": "8-08/PlotAndSign"},
+      "lines": ["To open a shop:", "a plot", "and a name."],
+      "takeaway": "A website needs the same two things.",
+      "narration": "To open a shop in town, you need two things. A plot where the shop stands, and a name on the signboard so people can find it. A website needs the same two things."
+    },
+    {
+      "kind": "show",
+      "heading": "Test: your laptop as a server",
+      "visual": "8-08/LaptopTest",
+      "beats": [
+        {"text": "Server = waits at a door", "narration": "First, a test. A server is just a program that waits at a door and hands out files."},
+        {"text": "python -m http.server 8000", "narration": "In the farm site folder, type {python -m http.server 8000|python, space, minus M, space, H T T P dot server, space, eight thousand}."},
+        {"text": "localhost = this computer", "narration": "Open {localhost:8000|localhost, port eight thousand}. Localhost means this same computer."},
+        {"text": "http://192.168.1.23:8000", "narration": "A phone on the same Wi-Fi can open it too, with the laptop's {IP|I P} address and the door number. The phone and the laptop both show the page. Stop the server with {Ctrl+C|control C} when you finish: a running server is an open door."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Hosting is the plot",
+      "visual": "8-08/HostingPlot",
+      "beats": [
+        {"text": "Hosting = always-on computer", "narration": "But a laptop sleeps and moves. A real site lives on hosting: a computer that is always on and always connected, answering visitors day and night. That is the plot."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The domain is the name",
+      "visual": "8-08/DomainName",
+      "beats": [
+        {"text": "Rented, year by year", "narration": "The name is a domain, like {tumainicoop.example|tumaini coop dot example}. You rent it, usually one year at a time, from a company called a registrar. Then D N S points the name to your hosting. Prices change, so always check on the company's own website, and check the price for the second year too."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Which hosting do you need?",
+      "visual": "8-08/TwoPlots",
+      "beats": [
+        {"text": "Static or dynamic?", "narration": "A static site is just files, so it is cheap to host, and some services, like GitHub Pages, host it for free. Read their rules. A dynamic site needs hosting that runs code and keeps a database."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The padlock",
+      "visual": "8-08/PadlockName",
+      "beats": [
+        {"text": "Sealed, not honest", "narration": "A real site should use H T T P S. The padlock means the letters are sealed on the way. It does not mean the shop is honest. Still check the name in the address bar."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Which is the domain?\nWhich is the hosting?",
+      "picture": {"visual": "8-08/SignOrPlot"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Which one is the signboard name, and which one is the plot? Point to each picture and say domain or hosting. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Check: domain or hosting?",
+      "visual": "8-08/SignPlotAnswer",
+      "beats": [
+        {"text": "Name · Plot", "narration": "The signboard is the domain: the name. The plot is the hosting: the computer that is always on."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How much is a domain?",
+      "picture": {"visual": "8-08/QuizPrice"},
+      "options": ["Guess", "Check the company's site today, and the renewal"],
+      "correct": 1,
+      "why": "Prices change. Year one is often cheaper than year two.",
+      "narration": "Quick question. How do you find out how much a domain costs? A: guess. B: check the company's own website today, including the renewal price. Five seconds.",
+      "reveal": "B is right. Prices change, and the first year is often cheaper. Check today, and check year two."
+    },
+    {
+      "kind": "recap",
+      "points": ["Hosting = the plot", "Domain = the name you rent", "Use HTTPS 🔒 · check prices yourself"],
+      "narration": "Remember. Hosting is the plot. The domain is the name you rent. Use H T T P S, and check prices yourself."
+    },
+    {
+      "kind": "next", "end": true,
+      "title": "Next topic: Docker",
+      "narration": "That is the end of the websites videos. Next topic: Docker, where we pack the whole co-op system into containers."
+    }
+  ]
+}

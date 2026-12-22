@@ -1,0 +1,80 @@
+{
+  "id": "6.5",
+  "topic": 6,
+  "title": "Records app",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🥫",
+      "picture": {"visual": "6-05/WaterInk"},
+      "lines": [],
+      "takeaway": "Water on your hand, or ink in a box?",
+      "narration": "Write {Goat 12|Goat twelve} on your hand with water. Wait. It dries. Gone. Now write it on paper and put it in a box with a lid. Tomorrow it is still there. Today our app learns to keep things in the box."
+    },
+    {
+      "kind": "show",
+      "heading": "The herd book",
+      "visual": "6-05/BuildHerd",
+      "beats": [
+        {"text": "Spinner · TextBox · ADD · ListView", "narration": "Here is the herd book. A Spinner for the animal, boxes for tag and age, a big green ADD button, and a {ListView|List View}."},
+        {"text": "A variable = a labelled tin", "narration": "In Blocks, we make a variable called animals, starting as an empty list. A variable is a labelled tin. Inside are all the lines of the herd book."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Add a line",
+      "visual": "6-05/AddLine",
+      "beats": [
+        {"text": "add items to list", "narration": "When ADD is pressed: if the tag is empty, show a message. If not, join animal, tag and age into one line, and add it to the list."},
+        {"text": "Restart… gone!", "narration": "Add three animals. Restart the app. Gone! The list was only in memory, like water on your hand."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Keep it with TinyDB",
+      "visual": "6-05/SaveLoad",
+      "beats": [
+        {"text": "StoreValue · tag \"animals\"", "narration": "So we add {TinyDB|Tiny D B}, from Storage. D B means database. Every time the list changes, call {StoreValue|Store Value}, with the tag {\"animals\"|animals}. The tag is the label on the box."},
+        {"text": "Screen1.Initialize → GetValue", "narration": "When the app opens, {GetValue|Get Value} takes the list out of the box. Restart now. The animals come back. Written in ink."},
+        {"text": "\"animals\" ≠ \"Animals\"", "narration": "Careful. {Small a, \"animals\", and big A, \"Animals\",|Small a animals and big A Animals} are two different boxes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where does the data live?",
+      "visual": "6-05/WhereLives",
+      "beats": [
+        {"text": "Phone · Database · Bucket", "narration": "{TinyDB|Tiny D B} is a notebook in your pocket. Only this phone can read it. For the whole co-op, many phones share one database, like the register book. And a goat's photo goes in a storage bucket. The database keeps its key."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Add 3 animals. Restart. Still there?",
+      "picture": {"visual": "6-05/TryThree"},
+      "hint": "Connect → Reset Connection, then connect again",
+      "seconds": 10,
+      "narration": "Pause the video. Add three animals to your app. Then restart it: Connect, Reset Connection, and connect again. Are your three animals still there? Press play when you have checked."
+    },
+    {
+      "kind": "quiz",
+      "question": "Farmer A and farmer B each have the app. Can A see B's goats?",
+      "options": ["Yes, always", "No. TinyDB stays on one phone", "Only on Sundays"],
+      "correct": 1,
+      "why": "To share records, the app would need a shared database.",
+      "narration": "Two farmers each have the herd book app on their own phone. Can farmer A see farmer B's goats? A. Yes, always. B. No, {TinyDB|Tiny D B} stays on one phone. C. Only on Sundays.",
+      "reveal": "The answer is B. To share records, the app would need a shared database."
+    },
+    {
+      "kind": "recap",
+      "points": ["Memory forgets", "StoreValue saves, GetValue loads", "TinyDB = one phone only"],
+      "narration": "Remember. Memory forgets when the app closes. {StoreValue|Store Value} saves, {GetValue|Get Value} loads when the app opens. And {TinyDB|Tiny D B} lives on one phone only."
+    },
+    {
+      "kind": "next",
+      "title": "Test and share",
+      "narration": "Next video: we test the app and put it on other phones."
+    }
+  ]
+}

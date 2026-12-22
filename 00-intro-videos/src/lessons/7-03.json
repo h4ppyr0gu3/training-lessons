@@ -1,0 +1,72 @@
+{
+  "id": "7.3",
+  "topic": 7,
+  "title": "Packets",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🛏️",
+      "picture": {"visual": "7-03/BedHook"},
+      "lines": [],
+      "takeaway": "Take it apart. Send it in pieces.",
+      "narration": "You must send a whole bed from town to your village. But the matatus only take small things on the roof. What do you do? You take the bed apart, and send it in pieces."
+    },
+    {
+      "kind": "show",
+      "heading": "Cut it into pieces",
+      "visual": "7-03/TearLetter",
+      "beats": [
+        {"text": "Packets = small pieces", "narration": "The internet does the same with every message, photo and video. It cuts them into small pieces called packets."},
+        {"text": "TO · FROM · PIECE 3 of 8", "narration": "Each packet carries three things. The address it goes to. The address it comes from. And its number, like piece three of eight, so the pieces can be put back in order."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The pieces travel",
+      "visual": "7-03/Journey",
+      "beats": [
+        {"text": "Different roads", "narration": "The pieces don't all take the same road. Some go one way, some go another. Some arrive early, some late."},
+        {"text": "Put back in order", "narration": "At the end, the receiver lays the pieces out by number. One, two, three, all the way to eight. The message is whole again."},
+        {"text": "Lost piece? Ask again", "narration": "What if a piece is lost on the road? The receiver sees: I have one to five, seven and eight. Piece six is missing! It asks for piece six again. Only that piece is sent again, not the whole message."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why cut it up?",
+      "visual": "7-03/ShareRoad",
+      "beats": [
+        {"text": "Small pieces share the roads", "narration": "Why cut it up? Small pieces share the roads better. They can take different roads. And if one is lost, only that one is sent again."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Tear a letter. Can a friend rebuild it?",
+      "picture": {"visual": "7-03/TryTear"},
+      "hint": "Then hide one piece. Do they notice?",
+      "seconds": 10,
+      "narration": "Pause the video. Write a short message on paper. Tear it into numbered pieces. Mix them up and give them to a friend. Can they rebuild it? Now hide one piece. Do they notice? Press play when you're done."
+    },
+    {
+      "kind": "quiz",
+      "question": "Packets arrive 1, 3, 2, 5, 4. What happens?",
+      "picture": {"visual": "7-03/QuizOrder"},
+      "options": ["Start again", "Put them in order"],
+      "correct": 1,
+      "why": "The numbers show the right order.",
+      "narration": "Packets arrive as one, three, two, five, four. What does the receiver do? Start again, or put them in order?",
+      "reveal": "It puts them in order, using the numbers. Nothing needs to start again."
+    },
+    {
+      "kind": "recap",
+      "points": ["Messages travel in small pieces: packets", "Each has TO, FROM and a number", "Rebuilt in order. Lost piece? Ask again"],
+      "narration": "Messages travel as small packets. Each has a to address, a from address and a number. The receiver puts them back in order, and asks again for any lost piece."
+    },
+    {
+      "kind": "next",
+      "title": "Routers",
+      "narration": "Next video: who carries the packets? Routers."
+    }
+  ]
+}

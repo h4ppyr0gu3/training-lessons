@@ -1,0 +1,97 @@
+{
+  "id": "10.9",
+  "topic": 10,
+  "title": "AI writes code; you check it",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🔍",
+      "picture": {"visual": "10-09/FastHelper"},
+      "lines": ["Code in seconds.", "Looks right.", "Is it right?"],
+      "takeaway": "You are the checker.",
+      "narration": "A chatbot can write code in seconds. It usually looks right. But it writes code the same way it writes words: likely pieces, not checked. So you are the checker."
+    },
+    {
+      "kind": "show",
+      "heading": "Ask, then read",
+      "visual": "10-09/AskAndRead",
+      "beats": [
+        {"text": "Share bags among members", "narration": "We ask: write a short Python function for a farmers' co-op. It shares bags of maize equally among the members, and says how many each gets and how many are left."},
+        {"text": "Read before you run", "narration": "Read before you run. The function is a recipe called {share_harvest|share harvest}. It needs bags and members. Each is bags divided into whole groups by members. Left is the remainder. Then it hands back both."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Write what you expect",
+      "visual": "10-09/PaperTests",
+      "beats": [
+        {"text": "50 bags, 4 members", "narration": "Before running, write what you expect. Fifty bags, four members: twelve each, two left. Twelve times four plus two is fifty. Good."},
+        {"text": "Edges: 0 · empty · minus", "narration": "Normal tests check a good day. Edge tests check the strange days. Zero. Empty. Minus. Bugs hide at the edges."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Run the tests",
+      "visual": "10-09/RunTests",
+      "beats": [
+        {"text": "3 tests pass ✓", "narration": "Run it. Fifty and four gives twelve and two. Right. Ten and five gives two and zero. Right. Zero bags gives zero and zero. Right."},
+        {"text": "A quiet bug ✗", "narration": "Fifty bags and minus four members gives minus thirteen and minus two. Nobody can get minus thirteen bags. It did not crash, so nobody notices. A quiet bug."},
+        {"text": "A crash: line 4", "narration": "Fifty bags and zero members. It crashes. Read the last line first: {ZeroDivisionError|zero division error}. Then find the line: line four, {each = bags // members|each equals bags divided by members}. You cannot share among nobody."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fix it, then test it all",
+      "visual": "10-09/FixAndRetest",
+      "beats": [
+        {"text": "Check before you divide", "narration": "Fix it. Check before you divide. If members is zero or less, say: nobody to share with, all bags stay in the store. Also check that bags are not less than zero."},
+        {"text": "All tests again ✓", "narration": "Now run all the tests again, not only the broken one. A fix can break something that worked. Normal tests still pass. The edges give a message, not a crash."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One rule above all",
+      "visual": "10-09/SafetyRule",
+      "beats": [
+        {"narration": "And one rule above all. Never run code you do not understand. If it deletes, sends, downloads, or asks for a password, PIN or code, stop."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "What is 3% of 1000?\nWhat does this code give?",
+      "picture": {"visual": "10-09/FeeCode"},
+      "seconds": 10,
+      "narration": "Pause the video. A chatbot wrote this for a three percent fee: {amount * 0.3|amount times zero point three}. Work out by hand what the fee on one thousand should be. Then work out what this code gives. Are they the same?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 30, not 300",
+      "visual": "10-09/FeeAnswer",
+      "beats": [
+        {"text": "3% = 0.03", "narration": "The fee code gives three hundred, not thirty. It runs without a crash. Only your expected answer shows it is wrong. Three percent is {0.03|zero point zero three}, not {0.3|zero point three}."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why write the expected answer BEFORE running?",
+      "options": ["To see wrong answers that don't crash", "Because Python needs it", "To make the code faster"],
+      "correct": 0,
+      "why": "Wrong code can run without a crash.",
+      "narration": "Why do we write the expected answer before running the test? A: so we can see a wrong answer even when nothing crashes. B: because Python needs it. C: to make the code faster.",
+      "reveal": "A. Wrong code can run without a crash. Only your expected answer shows it is wrong."
+    },
+    {
+      "kind": "recap",
+      "points": ["Read it. Trace it by hand.", "Test normal, zero, empty, minus", "Fix it, then test all again"],
+      "narration": "Read it. Trace it by hand. Test with normal cases and edges: zero, empty, minus. Fix it, then test everything again."
+    },
+    {
+      "kind": "next",
+      "end": true,
+      "title": "Next topic: Speed and Big O",
+      "narration": "That is the end of AI and Algorithms. Next topic: making code fast."
+    }
+  ]
+}

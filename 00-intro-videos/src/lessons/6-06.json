@@ -1,0 +1,87 @@
+{
+  "id": "6.6",
+  "topic": 6,
+  "title": "Test and share",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚰",
+      "picture": {"visual": "6-06/Borehole"},
+      "lines": [],
+      "takeaway": "Test before the village drinks.",
+      "narration": "When a new borehole is drilled, does the village drink straight away? No. First they test it. Is the water clean? Does the pump work? Apps are the same. We test first, then we share."
+    },
+    {
+      "kind": "show",
+      "heading": "Hunt the bugs",
+      "visual": "6-06/BugHunt",
+      "beats": [
+        {"text": "Bug = a mistake in an app", "narration": "A mistake in an app is a bug. Try to break your app. Press ADD with empty boxes. Restart, and check your records are still there."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Practice, then real",
+      "visual": "6-06/PracticeHarvest",
+      "beats": [
+        {"text": "Companion = practice · APK = real", "narration": "The Companion is the practice field: the app runs only while the laptop is connected. The A P K is the harvest: the app packed in one file, like maize in a sack."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make the APK",
+      "visual": "6-06/MakeApk",
+      "beats": [
+        {"text": "AppName · Icon · VersionCode 1", "narration": "Open Project Properties. Name the app, Herd Book. Choose a square icon. {VersionCode 1, VersionName 1.0.|Version Code one, Version Name one point zero.} Next time, a bigger number."},
+        {"text": "Build → Android App (.apk)", "narration": "Click Build, then {Android App (.apk).|Android App, dot a p k.} Not the App Bundle; that is for the Play Store."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Put it on the phone",
+      "visual": "6-06/OntoPhone",
+      "beats": [
+        {"text": "Scan the QR code, or download", "narration": "Scan the QR code with the phone, and the A P K downloads. Or download it, and copy it to the phone with a {USB|U S B} cable."},
+        {"text": "Allow → Install → OFF again", "narration": "The phone warns about unknown apps. For your own app, tap Settings, allow this source, and tap Install. Afterwards, turn that switch off again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Share it, keep the recipe",
+      "visual": "6-06/ShareKeep",
+      "beats": [
+        {"text": "No internet needed", "narration": "To share it, use a {USB|U S B} cable, Bluetooth, Quick Share, or a {USB|U S B} stick. No internet needed."},
+        {"text": ".aia = recipe · .apk = food", "narration": "Always keep the {.aia|dot a i a}. It is the recipe; you can change it. The A P K is the cooked food; it cannot become the recipe again."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Install your APK. Open it from its icon.",
+      "picture": {"visual": "6-06/TryIcon"},
+      "hint": "It starts empty: it has its own TinyDB. Add one record.",
+      "seconds": 10,
+      "narration": "Pause the video. Build your A P K and install it on a phone. Open the app from its own icon. Remember: it starts empty, because it has its own {TinyDB|Tiny D B}. Add one record. Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "A stranger sends \"FreeAirtime.apk\". You…",
+      "options": ["Install it quickly", "Do not install it. Delete it", "Send it to friends"],
+      "correct": 1,
+      "why": "Files from strangers can steal your money and messages.",
+      "narration": "A stranger sends you a file called {FreeAirtime.apk|Free Airtime dot a p k}. What do you do? A. Install it quickly. B. Do not install it, and delete it. C. Send it to your friends.",
+      "reveal": "The answer is B. Only install A P K files from people you know and trust. Files from strangers can steal your money and messages."
+    },
+    {
+      "kind": "recap",
+      "points": ["Test first", "Build the APK, share it", "Keep the .aia"],
+      "narration": "Remember. Test first and fix the bugs. Build the A P K and share it safely. Keep the {.aia|dot a i a} recipe."
+    },
+    {
+      "kind": "next",
+      "title": "Apps for everyone",
+      "narration": "Next video: making apps that everyone can use, even people who read little."
+    }
+  ]
+}

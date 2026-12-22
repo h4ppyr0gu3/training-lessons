@@ -1,0 +1,87 @@
+{
+  "id": "8.5",
+  "topic": 8,
+  "title": "JavaScript: the electricity",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "💡",
+      "picture": {"visual": "8-05/SwitchBulb"},
+      "lines": ["Press the switch", "The wire carries it", "The bulb lights"],
+      "takeaway": "JavaScript: the electricity of a page.",
+      "narration": "You press a switch and the bulb lights. Nothing happens until someone presses. Then the wire carries the message. JavaScript is the electricity of a web page."
+    },
+    {
+      "kind": "show",
+      "heading": "The price calculator",
+      "visual": "8-05/Calculator",
+      "beats": [
+        {"text": "Product · kg · Calculate", "narration": "Here is the co-op's price calculator. Choose a product. Type how many kilos. Press calculate. Let's see what happens inside."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Find it, then wait for the click",
+      "visual": "8-05/FindAndListen",
+      "beats": [
+        {"text": "id = house number", "narration": "To change something, JavaScript must find it first. We give it an id, a unique name, like a house number. In JavaScript, {getElementById(\"answer\")|get element by id, answer,} means: find the thing called answer. The two names must match exactly."},
+        {"text": "addEventListener(\"click\", …)", "narration": "{addEventListener(\"click\", …)|Add event listener, click,} means: wait. When this button is clicked, do these steps. Like telling the shop boy: when a customer rings the bell, bring the price list."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Read, multiply, show",
+      "visual": "8-05/ReadMultiplyShow",
+      "beats": [
+        {"text": "price × kg = total", "narration": "Now the steps. Read the price of the product: beans, one hundred and twenty. Read the kilos: three. {Number( )|Number} turns the typed text into a number, like float in Python. Multiply: one hundred and twenty times three is three hundred and sixty. Show it: Total, three hundred and sixty. These are example prices only."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where it goes, where it runs",
+      "visual": "8-05/WhereItRuns",
+      "beats": [
+        {"text": "script: before </body>", "narration": "The {<script>|script} line goes at the bottom of the page, so the walls are built before the electrician comes."},
+        {"text": "Runs in the browser", "narration": "This calculator runs in the browser, on the visitor's own phone or laptop. The server does not do the sum."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Maize 50 × 10 kg = ?",
+      "picture": {"visual": "8-05/MaizeTen"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Maize is fifty per kilo in our example. What does the calculator show for ten kilos? Work it out, then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: maize, 10 kg",
+      "visual": "8-05/MaizeTen",
+      "props": {"answer": true},
+      "beats": [
+        {"text": "50 × 10 = 500", "narration": "Press calculate. Fifty times ten is five hundred. The page shows: Total, five hundred."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "The button does nothing. Look where first?",
+      "picture": {"visual": "8-05/DeadButton"},
+      "options": ["F12 → Console", "A new laptop"],
+      "correct": 0,
+      "why": "The Console shows the red error and the line number.",
+      "narration": "Quick question. You press calculate and nothing happens. Where do you look first? A: the Console, after pressing {F12|F twelve}. B: buy a new laptop. Five seconds.",
+      "reveal": "A is right. The Console shows the red error and the line number. Most often, an id is spelled differently in the two files."
+    },
+    {
+      "kind": "recap",
+      "points": ["🔔 Wait for the click", "🏠 Find things by their id", "🔢 Number( ) before sums"],
+      "narration": "Remember. JavaScript waits for the click. It finds things by their id. Use {Number( )|Number} before you do sums."
+    },
+    {
+      "kind": "next",
+      "title": "🔍 Look inside any page",
+      "narration": "Next video: how to look inside any page, with the developer tools."
+    }
+  ]
+}

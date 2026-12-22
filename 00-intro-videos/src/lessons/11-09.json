@@ -1,0 +1,129 @@
+{
+  "id": "11.9",
+  "topic": 11,
+  "title": "Database indexes",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📕",
+      "picture": {
+        "visual": "11-09/FarmBookHook"
+      },
+      "lines": [
+        "A farming book, 400 pages.",
+        "Where is “maize stalk borer”?"
+      ],
+      "takeaway": "Read from page 1? Or turn to the back?",
+      "narration": "You have a farming book with four hundred pages. You need the page about maize stalk borer. Do you read from page one? Or do you turn to the back?"
+    },
+    {
+      "kind": "show",
+      "heading": "Two ways to find one page",
+      "visual": "11-09/BookIndex",
+      "beats": [
+        {
+          "text": "Scan: read every page",
+          "narration": "Way one. Start at page one and read every page until you find it. Up to four hundred pages. That is a scan. {O(n).|Big O of n.}"
+        },
+        {
+          "text": "Search: index → page 212",
+          "narration": "Way two. Turn to the index at the back. It is sorted from A to Z, so you find maize stalk borer in a few looks, like binary search. It says page {212.|two hundred and twelve.} Jump straight there."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The same idea in a database",
+      "visual": "11-09/IndexStrip",
+      "beats": [
+        {
+          "text": "CREATE INDEX",
+          "narration": "A database index is exactly this. An extra, sorted list of one column, pointing to each row. We make it with {CREATE INDEX.|create index.} After that, the database uses it by itself. We don't change our question at all."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Ask the database how",
+      "visual": "11-09/PlanWindow",
+      "beats": [
+        {
+          "text": "SCAN → SEARCH … USING INDEX",
+          "narration": "{EXPLAIN QUERY PLAN|Explain query plan} asks the database: how would you answer this? Before the index it says {SCAN contributions:|scan contributions:} read every row. After the index it says {SEARCH contributions USING INDEX.|search contributions using index.} Jump straight there."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "How much faster?",
+      "visual": "11-09/IndexTimes",
+      "beats": [
+        {
+          "text": "100 totals: 2.41 s → 0.0025 s",
+          "narration": "We asked for one hundred member totals from half a million payments. On our test laptop, before the index: about two and a half seconds. After: about two and a half thousandths of a second. Hundreds of times faster, and the same answers."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The price of an index",
+      "visual": "11-09/IndexPrice",
+      "beats": [
+        {
+          "text": "Index = extra pages",
+          "narration": "The index is extra pages at the back of the book. Our database file grew by about seven and a half megabytes. And every new row must update the index too. So we index the columns we search by often, like member number. Not every column."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Index on member_no. Does it\nhelp WHERE amount = 500?",
+      "hint": "Does a topic index help you find every page with a picture?",
+      "seconds": 10,
+      "narration": "Pause the video. We made an index on member number. Now we ask: how many payments were exactly five hundred? Will the index help? Think about the book: does a topic index help you find every page with a picture?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: no, it does not help",
+      "visual": "11-09/WrongColumn",
+      "beats": [
+        {
+          "text": "Still SCAN contributions",
+          "narration": "No. The plan still says {SCAN contributions.|scan contributions.} The index is on member number, not on amount. So the database must read every row."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "After CREATE INDEX, did we change our SELECT?",
+      "picture": {
+        "visual": "11-09/QuizPlan"
+      },
+      "options": [
+        "Added its name",
+        "No change",
+        "Wrote SEARCH"
+      ],
+      "correct": 1,
+      "why": "The question stays the same. Only the plan changes: SCAN → SEARCH.",
+      "narration": "After {CREATE INDEX,|create index,} did we change our {SELECT|select} question so it uses the index? A: yes, we added the index name. B: no, the database chooses to use it by itself. C: yes, we wrote {SEARCH|search} instead of {SELECT.|select.}",
+      "reveal": "B. The query text stays exactly the same. Only the plan changes, from scan to search."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Index = the book's index",
+        "SCAN → SEARCH",
+        "Index columns you search often"
+      ],
+      "narration": "An index is like the index of a book. {EXPLAIN QUERY PLAN|Explain query plan} shows scan before and search after. Index the columns you search by often."
+    },
+    {
+      "kind": "next",
+      "title": "The exponential trap",
+      "narration": "Next video: the exponential trap."
+    }
+  ]
+}

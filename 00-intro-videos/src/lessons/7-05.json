@@ -1,0 +1,73 @@
+{
+  "id": "7.5",
+  "topic": 7,
+  "title": "DNS: the phonebook",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📇",
+      "picture": {"visual": "7-05/ContactsCall"},
+      "lines": ["You tap her name.", "The phone dials the number."],
+      "takeaway": "You remember names. The phone needs numbers.",
+      "narration": "To call your cousin, you open Contacts and tap her name. The phone dials the number. We remember names. The phone needs the number."
+    },
+    {
+      "kind": "show",
+      "heading": "The internet's phonebook",
+      "visual": "7-05/DnsFlow",
+      "beats": [
+        {"text": "Name → DNS → number", "narration": "The internet is the same. You type a name, like {tumaini-coop.example|tumaini dash co-op dot example}. Packets need an {IP|I P} address. D N S, the domain name system, turns the name into the number. It's the phonebook of the internet."},
+        {"text": "1. Ask  2. Number  3. Connect", "narration": "First your phone asks D N S for the number. D N S answers: {203.0.113.5|two oh three, dot, zero, dot, one one three, dot, five}. Then the phone sends packets there, and the page opens."},
+        {"text": "Cache = remembered answers", "narration": "The second time, the phone remembers the number and goes straight there. That memory is called the cache."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Ask the phonebook yourself",
+      "visual": "7-05/Nslookup",
+      "beats": [
+        {"text": "nslookup wikipedia.org", "narration": "Ask the phonebook yourself. In the terminal, type {nslookup|N S lookup}, space, wikipedia dot org."},
+        {"text": "Top: who · Bottom: answer", "narration": "The top, server and address, is who we asked. The bottom, name and address, is the answer. Dots mean {IPv4|I P V four}. Colons mean {IPv6|I P V six}. Non-authoritative answer is normal."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "When there is no answer",
+      "visual": "7-05/NoAnswer",
+      "beats": [
+        {"text": "No name in the book? No page.", "narration": "No such name? You see non-existent domain, or in the browser, server not found."},
+        {"text": "DNS stops → nothing opens", "narration": "And if D N S stops answering, nothing opens, even though the roads are fine."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Look up a name:\nnslookup wikipedia.org",
+      "picture": {"visual": "7-05/TryLookup"},
+      "hint": "No internet? Use the example on your cheat sheet.",
+      "seconds": 10,
+      "narration": "Pause the video. Type {nslookup|N S lookup}, space, wikipedia dot org. Point to who you asked, and to the answer. Write down the number with dots. No internet? Use the example on your cheat sheet."
+    },
+    {
+      "kind": "quiz",
+      "question": "What does DNS do?",
+      "picture": {"visual": "7-05/QuizBook"},
+      "options": ["Stores the website", "Turns a name into a number"],
+      "correct": 1,
+      "why": "The phonebook only holds her number, not your cousin.",
+      "narration": "What does D N S do? Does it store the website, or turn a name into a number?",
+      "reveal": "It turns a name into a number. The phonebook doesn't hold your cousin. It only holds her number."
+    },
+    {
+      "kind": "recap",
+      "points": ["DNS = the phonebook of the internet", "Name → number → packets", "Ask it yourself: nslookup"],
+      "narration": "D N S is the phonebook of the internet. Name, then number, then packets. Use {nslookup|N S lookup} to ask it yourself."
+    },
+    {
+      "kind": "next",
+      "title": "Ports: one building, many doors",
+      "narration": "Next video: one building, many doors. Ports."
+    }
+  ]
+}

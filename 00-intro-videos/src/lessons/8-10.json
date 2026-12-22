@@ -1,0 +1,102 @@
+{
+  "id": "8.10",
+  "topic": 8,
+  "title": "Hover, focus, active, disabled",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚪",
+      "picture": {"visual": "8-10/ShopDoor"},
+      "lines": ["A plate says: push", "A handle says: pull", "A sign says: closed", "The bell goes down"],
+      "takeaway": "The door talks to you.",
+      "narration": "Before you touch the shop door, it already talks to you. A plate says push. A handle says pull. A sign says closed. The bell goes down under your finger. A good web page talks to you in the same way."
+    },
+    {
+      "kind": "show",
+      "heading": "One button, many states",
+      "visual": "8-10/StateRow",
+      "beats": [
+        {"text": "States", "narration": "A button, a link or a box changes when something happens to it. Each change is called a state. Here is our Calculate button in its states, side by side."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Hover and active",
+      "visual": "8-10/HoverActive",
+      "beats": [
+        {"text": ":hover = the mouse rests on it", "narration": "Hover: the mouse rests on it, without pressing. Like a hand above the mangoes before choosing. Our button goes darker green. In C S S: {button:hover|button colon hover}."},
+        {"text": ":active = being pressed", "narration": "Active: it is being pressed right now. Our button goes even darker and moves down two dots, like the bell. It says: I felt that. {button:active|Button colon active}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Focus",
+      "visual": "8-10/FocusRing",
+      "beats": [
+        {"text": ":focus-visible = ready for the keyboard", "narration": "Focus: it is selected for the keyboard. Press tab, and a thick blue ring jumps from link to link, box to box. In a text box you also see the caret, the blinking line. The ring is a torch for people who use the keyboard. {:focus-visible|Colon focus visible} shows the ring when it is needed."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Visited and checked",
+      "visual": "8-10/VisitedChecked",
+      "beats": [
+        {"text": ":visited · :checked", "narration": "Visited: a link you already opened turns purple, like ticking a name on a list. Checked: a tick box that is ticked. Ours turns its words green: deliver to my village, plus one hundred. Beans, three kilos, with delivery: four hundred and sixty."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Disabled",
+      "visual": "8-10/DisabledButton",
+      "beats": [
+        {"text": ":disabled = not now", "narration": "Disabled: grey, it cannot be used now. The cursor shows a circle with a line across: not allowed. Tab skips it. Always say why, like coming soon. And put this rule last, so a grey button never turns green under the mouse."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Never switch off the torch",
+      "visual": "8-10/KeepTheRing",
+      "beats": [
+        {"text": "outline: none ✗", "narration": "Some designers hide the ring because they think it is ugly. Now press tab. Where are you? Nobody knows. Keep the focus ring. Change its colour if you like, but never take it away."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Mouse away. Use only the keyboard.",
+      "picture": {"visual": "8-10/KeyRow"},
+      "hint": "Reach the calculator, tick delivery, press Calculate.",
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Put the mouse away. Use only the keyboard. Tab to go forward, shift tab to go back, enter or space to press, space to tick. Reach the calculator, tick delivery and press calculate. Can you always see where you are?"
+    },
+    {
+      "kind": "quiz",
+      "question": "The mouse is resting, not pressing. Which state?",
+      "picture": {"visual": "8-10/QuizButtons"},
+      "options": ["Hover", "Active", "Disabled"],
+      "correct": 0,
+      "why": "Hover means the mouse is resting on it.",
+      "narration": "Quick question. The mouse is resting on a button, not pressing. Which state is it? A: hover. B: active. C: disabled. Five seconds.",
+      "reveal": "A is right. Hover means resting on it. Active means being pressed. Disabled means it cannot be used."
+    },
+    {
+      "kind": "show",
+      "heading": "Remember the six states",
+      "visual": "8-10/SixStates",
+      "beats": [
+        {"text": "Every control shows its state", "narration": "Remember. Every control shows its state: hover, focus, active, visited, disabled, checked."}
+      ]
+    },
+    {
+      "kind": "recap",
+      "points": ["🖱️ Test with the mouse", "⌨️ Test with the keyboard", "🔦 Keep the focus ring"],
+      "narration": "Test with the mouse and with the keyboard. Keep the focus ring."
+    },
+    {
+      "kind": "next",
+      "title": "Why the cursor changes",
+      "narration": "Next video: why the cursor changes shape, and the promise each shape makes."
+    }
+  ]
+}

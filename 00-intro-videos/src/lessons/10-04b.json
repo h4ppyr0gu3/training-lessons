@@ -1,0 +1,120 @@
+{
+  "id": "10.4b",
+  "topic": 10,
+  "title": "Predict from examples",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌽",
+      "picture": {"visual": "10-04b/FieldHook"},
+      "lines": ["Rain, fertiliser, seed.", "An old farmer can guess.", "She remembers many seasons."],
+      "takeaway": "How big will this harvest be?",
+      "narration": "How big will this harvest be? An old farmer can guess from the rain, the fertiliser and the seed, because she remembers many past seasons. A computer can learn the same way."
+    },
+    {
+      "kind": "show",
+      "heading": "The table of past seasons",
+      "visual": "10-04b/PastSeasons",
+      "beats": [
+        {"text": "One row = one season", "narration": "Here is one farmer's record, one row per season. Season one: twenty-two rain days, one bag of fertiliser, ten kilos of seed. Harvest: one thousand one hundred kilos. These are example numbers."},
+        {"text": "w, x, y → z", "narration": "The first three columns are things we know before the harvest. We call them inputs, or features: w, x and y. The last column is what we want to know: the answer, z."},
+        {"text": "Testing rows: hidden", "narration": "We hide two more seasons in an envelope. These are testing rows. The computer never learns from them. Later we check it on them, so it can never mark its own homework."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Train on rows with a known z",
+      "visual": "10-04b/FourDials",
+      "beats": [
+        {"text": "Guess · Measure · Turn · Repeat", "narration": "Now the training loop from the bean game, with four dials: rain, fertiliser, seed, and a starting number. Guess every row. Measure how wrong. Turn all four dials a little. Repeat, many thousands of times."},
+        {"text": "The learned dials", "narration": "The dials settle. Each extra rain day adds about forty-five kilos. Each bag of fertiliser, about two hundred and twenty-seven. Each kilo of seed, about seventy-eight. The computer found these numbers in the rows."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Test it on the hidden rows",
+      "visual": "10-04b/OpenEnvelope",
+      "beats": [
+        {"text": "Predicted or real?", "narration": "Open the envelope. Season nine: it predicts two thousand six hundred and forty-nine. The real harvest was two thousand seven hundred. Close, not perfect."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "New w, x, y in. Predicted z out.",
+      "visual": "10-04b/PredictNew",
+      "beats": [
+        {"text": "New row: z = ?", "narration": "Now a new season. Thirty-two rain days, three bags, fifteen kilos of seed."},
+        {"text": "z = about 2337 kg", "narration": "Each input goes through its dial, and the model adds up the kilos. The model predicts about two thousand three hundred and thirty-seven kilos."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The same thing in Calc",
+      "visual": "10-04b/TrendCell",
+      "beats": [
+        {"text": "TREND = predict", "narration": "In LibreOffice Calc, the function {TREND|trend} does this in one cell."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The same table sells adverts",
+      "visual": "10-04b/AdvertTable",
+      "beats": [
+        {"text": "Inputs: you. Answer: a click?", "narration": "Free apps like Facebook use the same idea. The inputs are you: your age, the pages you like, your minutes online, the adverts you clicked before. The answer: will this person click the advert?"}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Who pays for a free app?",
+      "visual": "10-04b/WhoPays",
+      "beats": [
+        {"text": "New person: will they click?", "narration": "The app shows the advert to the people most likely to click, and the advertiser pays for each click or view."},
+        {"text": "Good for us · Cost to us", "narration": "Small sellers can reach buyers cheaply. But you pay with your attention and your data. If the app is free, your attention is what is being sold."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your clicks are training rows",
+      "visual": "10-04b/ClicksTeach",
+      "beats": [
+        {"text": "Like · Click · Share", "narration": "Every like, click and share becomes a new training row about you. Think before you click."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Loan app: what inputs?\nWhat answer does it predict?",
+      "picture": {"visual": "10-04b/BlankTable"},
+      "seconds": 10,
+      "narration": "Pause the video. A mobile money loan app decides who gets a loan. What could its inputs be? What answer does it predict?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the loan app",
+      "visual": "10-04b/LoanAnswer",
+      "beats": [
+        {"text": "Will this person repay?", "narration": "The loan app? Inputs like top-ups and past loans repaid. The answer: will this person repay?"}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why hide the testing rows?",
+      "options": ["Faster training", "To check it on rows it never saw", "Those rows are wrong"],
+      "correct": 1,
+      "why": "Checked on rows it learned from, it would mark its own homework.",
+      "narration": "Why do we hide some rows from the model while it learns? A: to make training faster. B: to check it on rows it has never seen. C: because those rows are wrong.",
+      "reveal": "B. Checked on rows it learned from, it would mark its own homework."
+    },
+    {
+      "kind": "recap",
+      "points": ["Inputs w, x, y → answer z", "Learn from rows with answers", "Test on hidden rows", "Free app: your attention is sold"],
+      "narration": "Inputs w, x and y lead to an answer z. Learn from rows with answers, and test on hidden rows. Free apps use the same idea to sell your attention."
+    },
+    {
+      "kind": "next",
+      "title": "Teachable Machine",
+      "narration": "Next video: train your own model, in Teachable Machine."
+    }
+  ]
+}

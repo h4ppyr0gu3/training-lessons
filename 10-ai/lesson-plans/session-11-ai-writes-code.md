@@ -123,7 +123,7 @@ Traceback (most recent call last):
           ^^^^^^^^^^^^^^^^^^^^
   File "harvest.py", line 4, in share_harvest
     each = bags // members
-           ~~~~~^^~~~~~~~
+           ~~~~~^^~~~~~~~~
 ZeroDivisionError: integer division or modulo by zero
 ```
 

@@ -1,0 +1,88 @@
+{
+  "id": "10.4",
+  "topic": 10,
+  "title": "How a machine learns",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🫘",
+      "picture": {"visual": "10-04/BeanStall"},
+      "lines": ["She sells beans.", "Nobody tells her the price.", "She has a book of sales."],
+      "takeaway": "Can she find the price from the book alone?",
+      "narration": "A young woman starts selling beans. Nobody tells her the price per kilo. But she has a book of what buyers paid. Can she find the price from the book alone?"
+    },
+    {
+      "kind": "show",
+      "heading": "Find the price from the book",
+      "visual": "10-04/DialTraining",
+      "beats": [
+        {"text": "The examples", "narration": "The book says: one kilo, fifty-two. Two kilos, ninety-eight. Three kilos, one hundred and fifty-one. Four kilos, one hundred and ninety-nine. Five kilos, two hundred and fifty. These are example numbers."},
+        {"text": "Dial = weight", "narration": "Her guess is one number: the price per kilo. Think of it as a dial, like the volume knob on a radio. Computer people call a dial a weight."},
+        {"text": "Guess · Measure how wrong", "narration": "First guess: ten per kilo. Then four kilos would be forty. But the book says one hundred and ninety-nine. Far too low. The red gaps show how wrong the line is."},
+        {"text": "Too low → turn up", "narration": "Too low, so turn the dial up. Far off, so a bigger turn. Close, so a small turn. Thirty. Forty-five. Fifty. Each round, the line gets steeper and the red gaps get smaller."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The training loop",
+      "visual": "10-04/LoopCircle",
+      "beats": [
+        {"text": "Training = a loop", "narration": "That is training. Guess. Measure how wrong. Turn the dial a little. Repeat. Again and again, until the guesses are good."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why only a little?",
+      "visual": "10-04/SmallTurns",
+      "beats": [
+        {"text": "Small turns", "narration": "Why only a little? If you turn too far, you jump past the right answer, then past it again the other way. The misses get bigger, not smaller. Small turns, many times."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Guess something new",
+      "visual": "10-04/BuyerAsks",
+      "beats": [
+        {"text": "6 kg → about 300", "narration": "Now she knows: about fifty per kilo. A buyer asks for six kilos. That was never in the book. Six times fifty is about three hundred. She learned from examples, and now she can guess something new."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "From one dial to billions",
+      "visual": "10-04/ManyDials",
+      "beats": [
+        {"text": "The same loop", "narration": "Our game had one dial. A model that looks at leaves has thousands. A chatbot has billions. Nobody turns them by hand. The computer turns them all, with this same loop."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Dial = 30. Guess for 2 kg = ?",
+      "picture": {"visual": "10-04/TryDial"},
+      "hint": "Too high or too low? Which way do you turn?",
+      "seconds": 10,
+      "narration": "Pause the video. The dial is at thirty. What is the guess for two kilos? The book says ninety-eight. Is the guess too high or too low? Which way do you turn the dial?"
+    },
+    {
+      "kind": "quiz",
+      "question": "Your guess is far too HIGH. What do you do?",
+      "picture": {"visual": "10-04/QuizHigh"},
+      "options": ["Turn it up", "Turn it down", "Stop"],
+      "correct": 1,
+      "why": "Too high means turn down. Far off means a bigger turn.",
+      "narration": "Your guess is far too high. What do you do? A: turn the dial up. B: turn the dial down. C: stop, it is good enough.",
+      "reveal": "B. Too high means turn down. And because it is far off, turn it a bit more. Answer to the try it: thirty times two is sixty. Too low, so turn up."
+    },
+    {
+      "kind": "recap",
+      "points": ["Guess", "Measure how wrong", "Turn the dials a little", "Repeat"],
+      "narration": "Training is a loop. Guess. Measure how wrong. Turn the dials a little. Repeat."
+    },
+    {
+      "kind": "next",
+      "title": "Predict from examples",
+      "narration": "Next video: how a computer predicts from a table of examples."
+    }
+  ]
+}

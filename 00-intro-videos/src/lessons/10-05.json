@@ -1,0 +1,88 @@
+{
+  "id": "10.5",
+  "topic": 10,
+  "title": "Good examples, bad examples",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐄",
+      "picture": {"visual": "10-05/HerderCows"},
+      "lines": ["Dry season: thin, dusty.", "Rains: fat, shiny.", "He only knew thin cows."],
+      "takeaway": "“These are not my cows!”",
+      "narration": "A young herder only ever saw his cows in the dry season, thin and dusty. When the rains came, they looked fat and shiny. He said: these are not my cows!"
+    },
+    {
+      "kind": "show",
+      "heading": "A leaf model, trained in the sun",
+      "visual": "10-05/SunOnly",
+      "beats": [
+        {"text": "Trained on: ☀️ only", "narration": "We train a leaf model with photos taken only in bright sunshine, on white paper."},
+        {"text": "Sun tests: 4 of 4", "narration": "We test it with more sunny photos. It gets them all right. It looks perfect."},
+        {"text": "New places: 1 of 4", "narration": "Now we test at dusk, in shade, in a hand, on soil. It fails. A healthy leaf in shade? It says sick. It never saw a leaf in shade, so dark looks strange to it."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why did it fail?",
+      "visual": "10-05/BiasFunnel",
+      "beats": [
+        {"text": "One-sided lesson = bias", "narration": "The model only knows the world we showed it. One-sided examples teach a one-sided lesson. This is called bias. Rubbish in, rubbish out."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The fix: more, and different",
+      "visual": "10-05/MixedBaskets",
+      "beats": [
+        {"text": "Add different photos", "narration": "The fix: more examples, and different ones. Add photos in shade, in the evening, in a hand, on soil, young leaves and old leaves."},
+        {"text": "Both baskets, same size", "narration": "Add them to both baskets, keep the baskets about the same size, and check no photo is in the wrong basket. Then train again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Same tests again",
+      "visual": "10-05/BeforeAfter",
+      "beats": [
+        {"text": "1 of 4 → 3 of 4", "narration": "Same tests again. Now it gets three out of four right. Better, not perfect. When we use it in a new place, we test again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "With people, bias can be unfair",
+      "visual": "10-05/LoanBias",
+      "beats": [
+        {"text": "Who was in the examples?", "narration": "With people, bias can be unfair. A loan app that learned only from men in town may refuse a woman farmer who always pays."},
+        {"text": "Ask 3 questions", "narration": "So ask: who made it, what examples, and was someone like me in them?"}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Plan 4 kinds of photos\nyour model is missing.",
+      "picture": {"visual": "10-05/EmptyFrames"},
+      "hint": "It only has: morning, on the ground.",
+      "seconds": 10,
+      "narration": "Pause the video. Your leaf model only has photos from the morning, on the ground. Name four new kinds of photos you would add to make it work everywhere."
+    },
+    {
+      "kind": "quiz",
+      "question": "Works in sun, fails in shade. Best fix?",
+      "options": ["Add shade photos to both classes, train again", "Only test in the sun", "Trust it: 99%"],
+      "correct": 0,
+      "why": "It never saw shade. More varied examples teach it.",
+      "narration": "The model works in sun but fails in shade. What is the best fix? A: add shade photos to both classes and train again. B: test it only in the sun. C: trust it, it said ninety-nine percent.",
+      "reveal": "A. It failed because it never saw shade. More varied examples teach it. Ninety-nine percent sure is not the same as right."
+    },
+    {
+      "kind": "recap",
+      "points": ["Good examples: many, different", "Correct, and fair", "One-sided examples → one-sided model", "Better data, then test again"],
+      "narration": "Good examples are many, different, correct and fair. One-sided examples give a one-sided model. Fix it with better data, then test again."
+    },
+    {
+      "kind": "next",
+      "title": "How a chatbot writes",
+      "narration": "Next video: how a chatbot writes, one word at a time."
+    }
+  ]
+}

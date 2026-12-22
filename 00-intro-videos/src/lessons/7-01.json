@@ -1,0 +1,98 @@
+{
+  "id": "7.1",
+  "topic": 7,
+  "title": "What is a network?",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📣",
+      "picture": {"visual": "7-01/NewsHook"},
+      "lines": [],
+      "takeaway": "People + roads = a network",
+      "narration": "The chairman wants to tell everybody about a meeting. He tells the market. The matatu driver tells the next village. Someone sends a WhatsApp. People and roads together make a network."
+    },
+    {
+      "kind": "show",
+      "heading": "Connected, so they can share",
+      "visual": "7-01/HomeNetwork",
+      "beats": [
+        {"text": "Network = connected", "narration": "A network is things connected so that messages can move between them. Computers or phones connected so they can share messages, files or a printer make a computer network."},
+        {"text": "LAN = one place", "narration": "Think of one homestead: a few houses sharing one courtyard. A LAN, a local area network, is the same. A few computers in one place, joined through one box called a Wi-Fi router. The router is the courtyard."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Now zoom out",
+      "visual": "7-01/ZoomOut",
+      "beats": [
+        {"text": "A network of networks", "narration": "Now zoom out. Homesteads join villages, villages join towns, towns join cities and other countries. The internet is a network of networks. Nobody owns all of it. It works because everyone agrees on the same rules."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where does a message go?",
+      "visual": "7-01/PacketTrip",
+      "props": {
+        "nodes": [
+          {"id": "ph", "kind": "phone", "x": 200, "y": 290, "s": 1.5, "label": "phone"},
+          {"id": "ro", "kind": "router", "x": 800, "y": 130, "s": 1.3, "label": "Wi-Fi router", "at": 0.36},
+          {"id": "ma", "kind": "mast", "x": 800, "y": 440, "s": 1.05, "label": "mobile mast", "at": 0.48},
+          {"id": "isp", "kind": "isp", "x": 1440, "y": 270, "s": 1.5, "label": "", "at": 0.66}
+        ],
+        "links": [
+          {"a": "ph", "b": "ro", "air": true, "at": 0.37},
+          {"a": "ph", "b": "ma", "air": true, "at": 0.49},
+          {"a": "ro", "b": "isp", "at": 0.67},
+          {"a": "ma", "b": "isp", "at": 0.67}
+        ],
+        "trips": [
+          {"from": 0.38, "to": 0.48, "path": ["ph", "ro"], "say": "by radio"},
+          {"from": 0.5, "to": 0.61, "path": ["ph", "ma"], "say": "by radio"},
+          {"from": 0.7, "to": 0.86, "path": ["ro", "isp"]},
+          {"from": 0.74, "to": 0.92, "path": ["ma", "isp"]}
+        ]
+      },
+      "beats": [
+        {"text": "Phone → router or mast → ISP", "narration": "Where does your WhatsApp message go? First, by radio, to a Wi-Fi router or the mobile mast on the hill. Then to your {ISP|I S P}, the company you buy bundles or Wi-Fi from."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Under the road, under the sea",
+      "visual": "7-01/FibreRoad",
+      "beats": [
+        {"text": "Cables → data centre", "narration": "Then through fibre cables under the roads: glass as thin as a hair, carrying light. Between continents, through undersea cables. It arrives at a data centre, a building full of computers called servers."},
+        {"text": "Mostly cables, not sky", "narration": "So the internet is mostly cables. Only the first step, phone to mast or router, goes through the air."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw the chain. Circle the LAN.",
+      "picture": {"visual": "7-01/TryChain"},
+      "seconds": 10,
+      "narration": "Pause the video. On paper, draw the chain from your phone to WhatsApp's computers. Use these words: phone, mast or router, {ISP|I S P}, cable, data centre. Then circle the LAN. Press play when you're done."
+    },
+    {
+      "kind": "quiz",
+      "question": "You, your brother and sister share Wi-Fi at home. What is it?",
+      "picture": {"visual": "7-01/QuizLan"},
+      "options": ["A LAN", "The internet"],
+      "correct": 0,
+      "why": "One place, joined by one router.",
+      "narration": "You, your brother and your sister share the Wi-Fi at home. Is that a LAN, or the internet?",
+      "reveal": "It's a LAN. It is one place, joined by one router. The internet is many networks joined together."
+    },
+    {
+      "kind": "recap",
+      "points": ["Network = connected, to share", "LAN = one place", "Internet = a network of networks"],
+      "narration": "A network is things connected so they can share. A LAN is one place. The internet is a network of networks, mostly joined by cables."
+    },
+    {
+      "kind": "next",
+      "title": "Addresses",
+      "narration": "Next video: how does a message know where to go? Addresses."
+    }
+  ]
+}

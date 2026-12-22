@@ -1,0 +1,88 @@
+{
+  "id": "6.7",
+  "topic": 6,
+  "title": "Apps for everyone",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍅",
+      "picture": {"visual": "6-07/Market"},
+      "lines": [],
+      "takeaway": "The market has no small print.",
+      "narration": "At the market, how do you find the meat stall, even without reading the sign? You see the meat. You hear the seller. You know the red bucket is for tomatoes. Good apps work like the market."
+    },
+    {
+      "kind": "show",
+      "heading": "Can everyone use it?",
+      "visual": "6-07/Before",
+      "beats": [
+        {"text": "Before", "narration": "Here is our app before. Small English words. Small buttons. Can a grandmother with weak eyes use it? Not easily."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Easy to see, easy to press",
+      "visual": "6-07/PicsAndButtons",
+      "beats": [
+        {"text": "1. Pictures, not only words", "narration": "Rule one. Pictures, not only words. Draw a simple icon, photograph it, upload it, and set it as the button's Image."},
+        {"text": "2. Big buttons", "narration": "Rule two. Big buttons. Fill parent wide, {80 pixels|eighty pixels} high, {font size 24|font size twenty-four}. At the bottom, where the thumb reaches."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Colour and sound",
+      "visual": "6-07/ColourTalk",
+      "beats": [
+        {"text": "3. Colour + picture", "narration": "Rule three. Colour helps, but never alone. Some people cannot tell red from green. Save is green with a tick. Delete is red with a cross."},
+        {"text": "4. The app talks", "narration": "Rule four. The app talks. Use {TextToSpeech|Text to Speech}. After saving, the phone says: Saved."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Our own words",
+      "visual": "6-07/OurLanguage",
+      "beats": [
+        {"text": "5. Our language, few words", "narration": "Rule five. Our language, few words. If the phone's voice speaks it badly, record your own voice and play it with a Sound component."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Better for everyone",
+      "visual": "6-07/AfterTest",
+      "beats": [
+        {"text": "After", "narration": "Here is the app after. Faster for everyone, not only for people who read little."},
+        {"text": "Don't help. Don't point. Watch.", "narration": "Now give the phone to a real user, a farmer or a water committee member. Say only: please add one goat. Do not help. Do not point. Watch where they stop. Then fix one thing."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make one change. Test it with someone.",
+      "picture": {"visual": "6-07/TryRules"},
+      "hint": "Someone who did not build the app. Just watch.",
+      "seconds": 10,
+      "narration": "Pause the video. Choose one rule. Change your app: a picture, a bigger button, a spoken message, or your own language. Then give the phone to someone who did not build it, and watch. Press play when you are done."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why not use colour alone?",
+      "options": ["Colour is too expensive", "Some people can't tell colours apart", "Phones have no colour"],
+      "correct": 1,
+      "why": "A tick ✓ or a cross ✗ makes the meaning clear for everyone.",
+      "narration": "Why should we never use colour alone? A. Colour is too expensive. B. Some people cannot tell colours apart. C. Phones have no colour.",
+      "reveal": "The answer is B. Some people cannot tell red from green. A tick or a cross makes the meaning clear for everyone."
+    },
+    {
+      "kind": "recap",
+      "points": ["Pictures + big buttons", "The app talks, in our language", "Test with a real user"],
+      "narration": "Remember. Pictures and big buttons. An app that talks, in our language. And always test with a real user."
+    },
+    {
+      "kind": "next",
+      "title": "Next topic: How the Internet Works",
+      "end": true,
+      "narration": "Well done. You are app makers now. Next topic: how the internet works."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "11.4",
+  "topic": 11,
+  "title": "Loops inside loops",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌽",
+      "picture": {
+        "visual": "11-04/TwoLists",
+        "props": {
+          "cues": [
+            [
+              0.1768,
+              0.3063,
+              0.4126
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "Who grows maize",
+        "AND keeps goats?"
+      ],
+      "takeaway": "Find out the simple way, and count the work",
+      "narration": "The co-op has a list of maize growers and a list of goat keepers. Who is on both lists? Let us find out the simple way, and count the work."
+    },
+    {
+      "kind": "show",
+      "heading": "Everyone against everyone",
+      "visual": "11-04/NestedLoopGrid",
+      "beats": [
+        {
+          "text": "6 × 6 = 36 checks",
+          "narration": "Take the first maize grower. Check her against every goat keeper. Then the second maize grower, against every goat keeper again. Each check fills one box. Six by six. Thirty six boxes."
+        },
+        {
+          "text": "12 × 12 = 144 (×4)",
+          "narration": "Now both lists double to twelve. The grid is twelve by twelve. One hundred and forty four boxes. The lists doubled, but the grid is four times bigger."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1657,
+            0.3661,
+            0.645,
+            0.8651
+          ],
+          [
+            0.0952,
+            0.2282,
+            0.4204,
+            0.6323,
+            0.8244
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "In code",
+      "visual": "11-04/CodeGrid",
+      "beats": [
+        {
+          "text": "A loop inside a loop",
+          "narration": "In code, it looks like this. For each maize grower, for each goat keeper, check if they are the same. A loop inside a loop over the lists. That is {O(n²).|big O of n squared.}"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2039,
+            0.323,
+            0.4378,
+            0.601,
+            0.8393
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Real times",
+      "visual": "11-04/Timings",
+      "beats": [
+        {
+          "text": "2,000 → 4,000: 0.07 s → 0.26 s",
+          "narration": "Here are the real times on our test laptop. Two thousand members on each list: about seven hundredths of a second. Four thousand: about twenty six hundredths. The data doubled. The time went up nearly four times."
+        },
+        {
+          "text": "Same answer: 405 found",
+          "narration": "The fast set version finds the same four hundred and five members, and it only doubles. We learn how in a later video. First: correct. Then: fast."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1124,
+            0.206,
+            0.5087,
+            0.714,
+            0.8113
+          ],
+          [
+            0.0185,
+            0.1499,
+            0.3836,
+            0.705,
+            0.8462
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Two lists of 8.\nHow many checks?",
+      "picture": {
+        "visual": "11-04/EmptyGrid"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Two lists with eight names each. You check every name on the first list against every name on the second. How many checks?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: two lists of 8",
+      "visual": "11-04/FillGrid",
+      "beats": [
+        {
+          "text": "8 × 8 = 64",
+          "narration": "Eight rows of eight boxes. Eight times eight is sixty four checks."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0432,
+            0.6339
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "What is the Big O?",
+      "picture": {
+        "visual": "11-04/QuizGrid",
+        "props": {
+          "cues": [
+            [
+              0.0222,
+              0.1247,
+              0.74
+            ]
+          ]
+        }
+      },
+      "options": [
+        "O(n)",
+        "O(n²)",
+        "O(1)"
+      ],
+      "correct": 1,
+      "why": "A loop inside a loop over the same list fills an n × n grid.",
+      "narration": "{“for a in members:”,|For a in members,} and inside it, {“for b in members:”.|for b in members.} What is the {Big O?|big O?} A: {O(n).|big O of n.} B: {O(n²).|big O of n squared.} C: {O(1).|big O of one.}",
+      "reveal": "B. A loop inside a loop over the same list fills an n by n grid."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Loop in a loop = a grid",
+        "Double n → ×4",
+        "Correct first, then fast"
+      ],
+      "narration": "A loop inside a loop fills a grid. Double the data, four times the work. And always check the fast way gives the same answer."
+    },
+    {
+      "kind": "next",
+      "title": "Hidden loops",
+      "narration": "Next video: hidden loops. Some loops you cannot see."
+    }
+  ]
+}

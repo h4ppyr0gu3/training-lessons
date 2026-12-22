@@ -668,7 +668,7 @@ Record with OBS on the real site (Teachable Machine 2.4, checked December 2026).
 
 **Beat 3: build it**
 - **ON-SCREEN TEXT:** "I am a small farmer… · yellow edges, brown spots, 3 reasons? · like for a 12-year-old · 5 short sentences"
-- **NARRATION:** "Who I am: I am a small farmer and I do not know science words. What I need: my tomato leaves have yellow edges and brown spots. What are three possible reasons? How simple: explain like for a twelve-year-old. How long: five short sentences or less."
+- **NARRATION:** "Who I am: I am a small farmer and I do not know science words. What I need: my tomato leaves have yellow edges and brown spots. What are three possible reasons? How simple: explain it as if I am twelve. How long: five short sentences or less."
 - **VISUAL:** each part fills its box, then the four boxes slide together into one message in `MockChat`.
 
 **Beat 4: a better answer**

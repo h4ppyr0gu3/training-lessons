@@ -129,7 +129,7 @@ AFTER the index
 4. Read it together:
    - `SCAN contributions`: read every one of the 500,000 rows, for **every** question. Like reading the book from page 1, 100 times.
    - `SEARCH ... USING INDEX`: jump straight to that member's rows.
-   - About **800 times faster** on our test laptop, and the query text did not change.
+   - **Hundreds of times faster** on our test laptop, and the query text did not change.
 5. ⟳ Ask: "What did the index cost?" On our test laptop the database file grew from about 19 MB to about 26.6 MB: the index is about 7.5 MB of 'extra pages'.
 
 ## Hands-on activity B: see it in DB Browser (20 min)

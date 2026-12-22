@@ -1,0 +1,126 @@
+{
+  "id": "10.6",
+  "topic": 10,
+  "title": "Teachable Machine",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍅",
+      "picture": {"visual": "10-06/TomatoHook"},
+      "lines": ["Ripe or green?", "You can tell.", "You learned by looking."],
+      "takeaway": "Teach a computer. No coding.",
+      "narration": "Today you teach a computer to tell ripe tomatoes from green ones. No coding. Just examples."
+    },
+    {
+      "kind": "show",
+      "heading": "1. Open it",
+      "visual": "10-06/OpenSite",
+      "beats": [
+        {"text": "Image Project → Standard", "narration": "Open the browser and go to {teachablemachine.withgoogle.com|teachable machine dot with google dot com}. Click Get Started. Choose Image Project, then Standard image model."},
+        {"text": "Open it before class", "narration": "Open it before class, while the internet works. After that, training happens on the laptop."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "2. The screen has three parts",
+      "visual": "10-06/ThreeParts",
+      "beats": [
+        {"text": "Baskets · Teacher · Exam", "narration": "The screen has three parts. On the left, the classes. These are your baskets. In the middle, Training. That is the teacher. On the right, Preview. That is the exam."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "3. Name the classes",
+      "visual": "10-06/NameClasses",
+      "beats": [
+        {"text": "Ripe · Not ripe", "narration": "Click the pencil next to {Class 1|Class one}. Type: Ripe. Click the pencil next to {Class 2|Class two}. Type: Not ripe."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "4. Add photos",
+      "visual": "10-06/AddWebcam",
+      "beats": [
+        {"text": "Webcam → Hold to Record", "narration": "Under Ripe, click Webcam. If the browser asks to use the camera, click Allow. Hold a ripe tomato in front of the camera. Press and hold Hold to Record, and turn the tomato slowly. Let go. Many photos already. Use three different tomatoes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "No webcam? Upload",
+      "visual": "10-06/AddUpload",
+      "beats": [
+        {"text": "Choose images from your files", "narration": "No webcam? Click Upload, then Choose images from your files. Open your folder and press {Ctrl + A|control A} to pick all the photos. Keep the fruit in the middle of the picture, because the photos are cut to a square."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "5. Same number in each class",
+      "visual": "10-06/EqualCounts",
+      "beats": [
+        {"text": "Ripe ≈ Not ripe", "narration": "Do the same for Not ripe, with green tomatoes. Try to have about the same number of photos in each class."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "6. Train",
+      "visual": "10-06/TrainModel",
+      "beats": [
+        {"text": "Don't close the tab", "narration": "Click Train Model. Wait, and do not close the tab. Inside, it plays the dial game: guess, measure how wrong, turn many dials a little, again and again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "7. Test with NEW tomatoes",
+      "visual": "10-06/TestNew",
+      "beats": [
+        {"text": "Read the bars", "narration": "Preview starts by itself. Hold up a tomato you did not use for training. Read the bars. Ripe, ninety-seven percent. Write down the guess, and whether it was right. To test a photo, change Webcam to File."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "8. Try to trick it",
+      "visual": "10-06/TrickIt",
+      "beats": [
+        {"text": "Very sure, but wrong", "narration": "Now try to trick it. Show a red cup. It may say ripe. It learned red means ripe, not tomato."},
+        {"text": "Third class: Nothing", "narration": "Show empty paper. It still picks one, because it only knows two baskets. Add a third class called Nothing, and train again."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "9. Save your work",
+      "visual": "10-06/SaveProject",
+      "beats": [
+        {"text": "☰ → Download project as file", "narration": "To keep your work, open the menu at the top left and choose Download project as file. Next time, choose Open project from file. No account needed."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Train 2 classes, 50 photos each.\nTest on 4 new things.",
+      "picture": {"visual": "10-06/ScoreTry"},
+      "hint": "Count how many are right.",
+      "seconds": 10,
+      "narration": "Pause the video. With your group, make two classes. Add about fifty photos to each. Train. Then test on four things you did not use: a new ripe one, a new green one, a half-ripe one, and empty paper. Count how many are right."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why test with tomatoes you did NOT train with?",
+      "options": ["Faster training", "To see if it works on new things", "The webcam needs it"],
+      "correct": 1,
+      "why": "An exam needs new questions. It memorised the old photos.",
+      "narration": "Why do we test with tomatoes we did not use for training? A: to make training faster. B: to see if it works on things it has never seen. C: because the webcam needs it.",
+      "reveal": "B. It is like an exam with new questions. Old photos only show what it already memorised."
+    },
+    {
+      "kind": "recap",
+      "points": ["Make 2 classes", "Add many, different photos", "Train Model", "Test on NEW things. Count ✓ and ✗"],
+      "narration": "Make two classes. Add many, different photos. Train. Then test on new things, and count right and wrong."
+    },
+    {
+      "kind": "next",
+      "title": "Good examples, bad examples",
+      "narration": "Next video: why the examples matter so much."
+    }
+  ]
+}

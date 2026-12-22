@@ -1,0 +1,70 @@
+{
+  "id": "6.1",
+  "topic": 6,
+  "title": "What is an app?",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📓",
+      "picture": {"visual": "6-01/NotebookHook"},
+      "lines": [],
+      "takeaway": "An app is a notebook that can think.",
+      "narration": "Here is a farmer's notebook. Monday, twelve goats. Tuesday, sold two. How many are left? The notebook cannot tell you. You must count. Now look at the phone. It can count for you. An app is a notebook that can think."
+    },
+    {
+      "kind": "show",
+      "heading": "You already use apps",
+      "visual": "6-01/HomeScreen",
+      "beats": [
+        {"narration": "You already use apps every day. Mobile money. The calculator. The torch. The camera. WhatsApp. Each one is a small program on your phone. We call each one an app."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Most apps do three things",
+      "visual": "6-01/InThinkOut",
+      "beats": [
+        {"text": "IN → THINK → OUT", "narration": "Most apps do three things. Something goes in. The app thinks. Something comes out. In mobile money, you type the number and the amount. That goes in. The app checks: is there enough money? That is the thinking. Then it shows: Sent. That comes out."},
+        {"text": "5 + 3 → 8", "narration": "The calculator is the same. Five plus three goes in. The app adds. Eight comes out."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every app has three things",
+      "visual": "6-01/PartsOfApp",
+      "beats": [
+        {"text": "1. Screens", "narration": "Every app has three things. First, screens. A screen is what you see, like a page of the notebook."},
+        {"text": "2. Buttons", "narration": "Second, buttons. A button is where you press to make something happen. Send. Call. Save."},
+        {"text": "3. Data it remembers", "narration": "Third, data it remembers. Close the contacts app and open it again. The names are still there. The app remembers. A screen in front. Data saved behind it."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Open 3 apps.\nSay what each one is for.",
+      "picture": {"visual": "6-01/TryApps"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Open three apps on your phone. For each one, say out loud: what goes in, what comes out, and what does it remember? Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "What three things does every app have?",
+      "options": ["Screens, buttons, data it remembers", "A battery, a SIM card, a charger", "Only pictures"],
+      "correct": 0,
+      "why": "The battery and SIM belong to the phone, not to the app.",
+      "narration": "Quick question. What three things does every app have? A. Screens, buttons, and data it remembers. B. A battery, a {SIM|sim} card, and a charger. C. Only pictures.",
+      "reveal": "The answer is A. Screens to see, buttons to press, and data it keeps for you. The battery and {SIM|sim} belong to the phone, not to the app."
+    },
+    {
+      "kind": "recap",
+      "points": ["An app = a notebook that thinks", "In → think → out", "Screens, buttons, data"],
+      "narration": "Remember. An app is a notebook that can think. Something goes in, it thinks, something comes out. And every app has screens, buttons, and data it remembers."
+    },
+    {
+      "kind": "next",
+      "title": "Draw it first",
+      "narration": "Next video: before we build an app, we draw it on paper."
+    }
+  ]
+}

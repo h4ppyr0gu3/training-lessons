@@ -644,7 +644,7 @@ Note for the editor: session 6 asks trainers **not** to show the fixed 50,000-re
 
 **Beat 5: the time**
 - **ON-SCREEN TEXT:** 100 totals: 2.41 s → 0.0025 s
-- **NARRATION:** We asked for one hundred member totals from half a million payments. On our test laptop, before the index: about two and a half seconds. After: about two and a half thousandths of a second. About eight hundred times faster, and the same answers.
+- **NARRATION:** We asked for one hundred member totals from half a million payments. On our test laptop, before the index: about two and a half seconds. After: about two and a half thousandths of a second. Hundreds of times faster, and the same answers.
 - **VISUAL:** `TerminalDemo` running `python index_demo.py` with the session 7 output; the two times highlight.
 
 **Beat 6: the price**

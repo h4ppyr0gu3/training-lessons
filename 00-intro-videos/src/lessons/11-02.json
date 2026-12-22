@@ -1,0 +1,332 @@
+{
+  "id": "11.2",
+  "topic": 11,
+  "title": "Counting steps",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🫘",
+      "picture": {
+        "visual": "11-02/ClerkBeans",
+        "props": {
+          "cues": [
+            [
+              0.2429,
+              0.58
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "One slip",
+        "One bean in the cup",
+        "At the end, count"
+      ],
+      "takeaway": "One bean = one step",
+      "narration": "At the co-op desk, every time the clerk looks at one slip, she drops one bean in a cup. At the end, we count the beans. The beans are the cost of the job."
+    },
+    {
+      "kind": "show",
+      "heading": "What is a step?",
+      "visual": "11-02/WhatIsStep",
+      "beats": [
+        {
+          "text": "Step = one small piece of work",
+          "narration": "A step is one small piece of work. Look at one slip. Compare two numbers. Add one number. We count steps, not seconds, because steps are the same on every laptop."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2117,
+            0.3304,
+            0.4623,
+            0.6601,
+            0.77
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "One loop",
+      "visual": "11-02/CodeStepper",
+      "props": {
+        "code": [
+          "def total_sacks(sacks):",
+          "    steps = 0",
+          "    total = 0",
+          "    for s in sacks:          # look at every sack once",
+          "        total = total + s",
+          "        steps = steps + 1",
+          "    return steps"
+        ],
+        "names": [
+          "s",
+          ""
+        ],
+        "runs": [
+          {
+            "n": 10,
+            "lines": [
+              4,
+              5,
+              6
+            ],
+            "count": 6,
+            "from": 0,
+            "to": 1
+          },
+          {
+            "n": 20,
+            "lines": [
+              4,
+              5,
+              6
+            ],
+            "count": 6,
+            "grow": 0,
+            "from": 1,
+            "to": 2,
+            "runner": "n",
+            "extraAt": 3
+          }
+        ],
+        "cues": [
+          [
+            0.325,
+            0.9492
+          ],
+          [
+            0.0275,
+            0.2538,
+            0.6147,
+            0.7554
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "10 sacks → 10 steps",
+          "narration": "Here is a loop that adds up the sacks. It looks at every sack once. Ten sacks, ten steps. Watch the counter."
+        },
+        {
+          "text": "20 sacks → 20 steps",
+          "narration": "Double the sacks to twenty. Twenty steps. Double the data, double the work. This is our walking runner, n."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A loop inside a loop",
+      "visual": "11-02/CodeStepper",
+      "props": {
+        "code": [
+          "def compare_every_pair(sacks):",
+          "    steps = 0",
+          "    for a in sacks:          # every sack...",
+          "        for b in sacks:      # ...against every sack",
+          "            steps = steps + 1",
+          "    return steps"
+        ],
+        "names": [
+          "a",
+          "b"
+        ],
+        "runs": [
+          {
+            "n": 10,
+            "m": 10,
+            "outer": 3,
+            "inner": 4,
+            "count": 5,
+            "from": 0,
+            "to": 1,
+            "slow": 0.45
+          },
+          {
+            "n": 20,
+            "m": 20,
+            "outer": 3,
+            "inner": 4,
+            "count": 5,
+            "grow": 0,
+            "from": 1,
+            "to": 2,
+            "slow": 0.1,
+            "runner": "n2",
+            "badge": "×4",
+            "extraAt": 3
+          }
+        ],
+        "cues": [
+          [
+            0.1868,
+            0.8319
+          ],
+          [
+            0.0186,
+            0.0644,
+            0.2682,
+            0.5302
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "10 × 10 = 100",
+          "narration": "Now a loop inside a loop. For every sack, we look at every sack again. Ten sacks: for each one, ten looks. Ten times ten. One hundred steps."
+        },
+        {
+          "text": "20 × 20 = 400 (×4)",
+          "narration": "Double the sacks to twenty. Twenty times twenty is four hundred. The data doubled, but the work grew four times. Two times two is four. This is our running runner, {n²|n squared}."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Take the top sack",
+      "visual": "11-02/TopSack",
+      "props": {
+        "piles": [
+          10,
+          20,
+          1000000
+        ],
+        "cues": [
+          [
+            0.1216,
+            0.4636,
+            0.5694
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Top sack: always 1 step",
+          "narration": "And taking the top sack? One step. Ten sacks or a million sacks, still one step."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The computer agrees",
+      "visual": "11-02/StepsTerminal",
+      "beats": [
+        {
+          "text": "python count_steps.py",
+          "narration": "Now we run {count_steps.py|count steps dot p y} in the terminal, like in Programming session six. {10:|Ten:} {1,|one,} {10,|ten,} {100.|one hundred.} {20:|Twenty:} {1,|one,} {20,|twenty,} {400.|four hundred.} {40:|Forty:} {1,|one,} {40,|forty,} {1600.|one thousand six hundred.} The same as our beans."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0486,
+            0.3474,
+            0.3766,
+            0.4059,
+            0.5163,
+            0.5455,
+            0.5845,
+            0.6949,
+            0.7242,
+            0.7599
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "5 items, a loop inside a loop.\nHow many steps?",
+      "picture": {
+        "visual": "11-02/FiveBeans"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Here is a loop inside a loop over five items. How many steps? Use beans, or your fingers."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 5 items",
+      "visual": "11-02/CodeStepper",
+      "props": {
+        "code": [
+          "for x in items:",
+          "    for y in items:",
+          "        steps = steps + 1"
+        ],
+        "title": "Python",
+        "size": 48,
+        "names": [
+          "x",
+          "y"
+        ],
+        "runs": [
+          {
+            "n": 5,
+            "m": 5,
+            "outer": 1,
+            "inner": 2,
+            "count": 3,
+            "from": 0,
+            "to": 1,
+            "slow": 0.35,
+            "item": "bean"
+          }
+        ],
+        "cues": [
+          [
+            0.3052,
+            0.9294
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "5 × 5 = 25",
+          "narration": "For each of the five items, five looks. Five times five. Twenty five steps."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "How many steps for 40 records?",
+      "picture": {
+        "visual": "11-02/StepsPattern",
+        "props": {
+          "cues": [
+            [
+              0.0474,
+              0.1297,
+              0.6638
+            ]
+          ]
+        }
+      },
+      "options": [
+        "800",
+        "1,600",
+        "400"
+      ],
+      "correct": 1,
+      "why": "×4 each time the data doubles: 400 × 4 = 1,600. That is n².",
+      "narration": "A method takes one hundred steps for ten records, and four hundred steps for twenty. How many for forty? A: eight hundred. B: one thousand six hundred. C: four hundred.",
+      "reveal": "B. It grows four times each time the data doubles. Four hundred times four is one thousand six hundred. That is {n²|n squared}."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Count steps, not seconds",
+        "One loop: ×2",
+        "Loop in a loop: ×4"
+      ],
+      "narration": "Count steps, not seconds. One loop: double the data, double the steps. A loop inside a loop: double the data, four times the steps."
+    },
+    {
+      "kind": "next",
+      "title": "Big O in plain words",
+      "narration": "Next video: Big O in plain words."
+    }
+  ]
+}

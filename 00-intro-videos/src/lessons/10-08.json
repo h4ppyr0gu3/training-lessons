@@ -1,0 +1,86 @@
+{
+  "id": "10.8",
+  "topic": 10,
+  "title": "Asking a chatbot well",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🍅",
+      "picture": {"visual": "10-08/OfficerHook"},
+      "lines": ["You say only: “Tomato?”", "She cannot help you.", "A chatbot is the same."],
+      "takeaway": "Clear question → useful answer",
+      "narration": "You meet the extension officer and say only: tomato? She cannot help you. A chatbot is the same. A clear question gets a useful answer."
+    },
+    {
+      "kind": "show",
+      "heading": "One word in, too much out",
+      "visual": "10-08/VagueChat",
+      "beats": [
+        {"text": "“tomato”", "narration": "Here someone types just one word: tomato. The answer is long and general. History, recipes, how to grow it. Not about their problem."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A good question has 4 parts",
+      "visual": "10-08/BuildQuestion",
+      "beats": [
+        {"text": "4 parts", "narration": "A good question has four parts. Who I am. What I need. How simple. How long."},
+        {"text": "Fill each part", "narration": "Who I am: I am a small farmer and I do not know science words. What I need: my tomato leaves have yellow edges and brown spots. What are three possible reasons? How simple: explain it as if I am {12|twelve}. How long: five short sentences or less."},
+        {"text": "Same chatbot, better answer", "narration": "Same chatbot. Better question. The answer is short, simple and about your leaves."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Still check it",
+      "visual": "10-08/OfficerCheck",
+      "beats": [
+        {"text": "Check with the officer", "narration": "Would you buy a chemical just because the chatbot said so? No. Take these ideas to the extension officer or agro-dealer, and follow the label."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Ask again to improve it",
+      "visual": "10-08/AskAgain",
+      "beats": [
+        {"text": "It is a conversation", "narration": "A chatbot is a conversation. Ask again. Make it shorter. Make it friendlier. Use simpler words. Translate it into your language. Each time the answer improves."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "It drafts. You check.",
+      "visual": "10-08/DraftNotice",
+      "beats": [
+        {"text": "Names, dates, times, numbers", "narration": "It can draft a notice for the co-op. But you check the names, dates, times and numbers. You are responsible for what you send."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Make “fertiliser” a good question",
+      "picture": {"visual": "10-08/FourBlanks"},
+      "seconds": 10,
+      "narration": "Pause the video. Someone typed only one word: fertiliser. Rewrite it with the four parts. Who are you? What do you need? How simple? How long?"
+    },
+    {
+      "kind": "quiz",
+      "question": "Which part is missing?",
+      "picture": {"visual": "10-08/MissingPart"},
+      "options": ["Who I am", "How long", "What I need"],
+      "correct": 1,
+      "why": "It says who and what, but not how long.",
+      "narration": "Which part is missing from this question? I am a small maize farmer. When is the best time to add fertiliser? A: who I am. B: how long. C: what I need.",
+      "reveal": "B. It says who and what, but not how long the answer should be. Add: explain simply in four sentences."
+    },
+    {
+      "kind": "recap",
+      "points": ["Who · What · How simple · How long", "Ask again to improve it", "Check before you use it"],
+      "narration": "Ask with four parts: who, what, how simple, how long. Ask again to improve it. And check before you use it."
+    },
+    {
+      "kind": "next",
+      "title": "Staying safe with AI",
+      "narration": "Next video: staying safe with AI."
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "10.7",
+  "topic": 10,
+  "title": "How a chatbot writes",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📱",
+      "picture": {"visual": "10-07/PhoneWrites"},
+      "lines": ["Type one word.", "Tap the next word.", "Again. Again."],
+      "takeaway": "Your phone can write.",
+      "narration": "Type one word on your phone. It suggests the next word. Tap it. Again. Again. Your phone is writing. A chatbot works the same way, but much bigger."
+    },
+    {
+      "kind": "show",
+      "heading": "What word comes next?",
+      "visual": "10-07/NextWord",
+      "beats": [
+        {"text": "The words so far", "narration": "A chatbot reads the words so far. The maize is. Then it asks: what word usually comes next?"},
+        {"text": "A chance for every word", "narration": "It gives every word a chance. Ready, forty-one percent. Dry, twenty-two. Green, fifteen. Tall, twelve. Expensive, ten. These are example numbers."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Pick one",
+      "visual": "10-07/PickSlip",
+      "beats": [
+        {"text": "Pick → ready", "narration": "It picks one. Ready has the most chance, but it is not always picked. It is like pulling a paper from a cup where ready has more papers."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Add it, and start again",
+      "visual": "10-07/AddRepeat",
+      "beats": [
+        {"text": "Chances → pick → add → repeat", "narration": "It adds the word. The maize is ready. Then it starts again. What comes after ready? For, to, now. Pick. Add. Repeat. One piece at a time, very fast, until the answer is finished."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Really: pieces of words",
+      "visual": "10-07/WordPieces",
+      "beats": [
+        {"text": "unripe = un + ripe", "narration": "To be exact, it uses pieces of words. Unripe may be two pieces: un, and ripe. For us, next word is close enough."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Where do the chances come from?",
+      "visual": "10-07/TextTraining",
+      "beats": [
+        {"text": "Training, again", "narration": "Where do the chances come from? Training. It read a huge amount of text. It guessed the next word, checked the real one, and turned its billions of dials a little. The same loop as the bean price game."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sure, but wrong",
+      "visual": "10-07/SureWrong",
+      "beats": [
+        {"text": "It picks a common word", "narration": "Now ask it: our co-op meeting is on? Saturday is common, so it may say Saturday. Our meeting is really on Thursday."},
+        {"text": "Likely, not checked", "narration": "It never saw our notice board. It picked a likely word, not a checked fact. And it sounds just as sure."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "AI pictures can be wrong too",
+      "visual": "10-07/PictureAI",
+      "beats": [
+        {"text": "Hands · writing · shadows", "narration": "AI that makes pictures also learned from huge numbers of examples. It often gets hands, writing and shadows wrong."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type “I”. Tap the middle word\n10 times. Do not send it.",
+      "picture": {"visual": "10-07/TapMiddle"},
+      "hint": "Does it sound real? Is it true?",
+      "seconds": 10,
+      "narration": "Pause the video. On your phone, type the word I. Tap the middle suggestion ten times. Do not send it. Read your sentence. Does it sound real? Is it true?"
+    },
+    {
+      "kind": "quiz",
+      "question": "Why can a chatbot be sure but wrong?",
+      "options": ["Likely words, not checked facts", "It wants to trick you", "Slow internet"],
+      "correct": 0,
+      "why": "A wrong sentence sounds as smooth as a right one.",
+      "narration": "Why can a chatbot sound sure but still be wrong? A: it picks likely words, not checked facts. B: it wants to trick you. C: the internet was slow.",
+      "reveal": "A. It does not lie and it does not check. It picks words that usually come next, so a wrong sentence sounds as smooth as a right one."
+    },
+    {
+      "kind": "recap",
+      "points": ["Chances → pick → add → repeat", "Likely words, not checked facts", "AI guesses. You check."],
+      "narration": "A chatbot writes one piece at a time from chances. It picks likely words, not checked facts. AI guesses. You check."
+    },
+    {
+      "kind": "next",
+      "title": "Asking a chatbot well",
+      "narration": "Next video: how to ask a chatbot a good question."
+    }
+  ]
+}

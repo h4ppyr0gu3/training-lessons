@@ -100,8 +100,8 @@ Make a game, then the same calculator in blocks and in Python.
 | 1 | 2.1 What is a program? *(coming soon)* | [What is a program?](02-programming/lesson-plans/session-01-robot-game.md) |
 | 2 | 2.2 Steps in order *(coming soon)* | [Steps in order](02-programming/lesson-plans/session-02-algorithms-recipes.md) |
 | 3 | 2.3 Loops *(coming soon)*<br>2.4 Decisions *(coming soon)* | [Loops and decisions](02-programming/lesson-plans/session-03-loops-and-decisions-unplugged.md) |
-| 4 | 2.5 Scratch tour *(coming soon)* | [First steps in Scratch](02-programming/lesson-plans/session-04-scratch-first-steps.md) |
-| 5 | 2.6 Build: Catch the Mangoes *(coming soon)*<br>2.7 Build: market calculator in Scratch *(coming soon)* | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
+| 4 | ▶ [2.5 Scratch tour](02-programming/videos/2-05-scratch-tour.mp4) (2:17) | [First steps in Scratch](02-programming/lesson-plans/session-04-scratch-first-steps.md) |
+| 5 | ▶ [2.6 Build: Catch the Mangoes](02-programming/videos/2-06-build-catch-the-mangoes.mp4) (2:32)<br>2.7 Build: market calculator in Scratch *(coming soon)* | [Build a game and a calculator](02-programming/lesson-plans/session-05-scratch-project.md) |
 | 6 | ▶ [2.8 Meet the terminal](02-programming/videos/2-08-meet-the-terminal.mp4) (2:54) | [The terminal](02-programming/lesson-plans/session-06-the-terminal.md) |
 | 7 | ▶ [2.9 Same program, two ways](02-programming/videos/2-09-same-program-two-ways.mp4) (2:23)<br>▶ [2.10 Variables and types](02-programming/videos/2-10-variables-and-types.mp4) (2:38)<br>▶ [2.11 Text vs numbers in code](02-programming/videos/2-11-text-vs-numbers-in-code.mp4) (2:29) | [First steps in Python](02-programming/lesson-plans/session-07-python-first-steps.md) |
 | 8 | ▶ [2.12 Common errors and how to fix them](02-programming/videos/2-12-common-errors-and-how-to-fix-them.mp4) (2:38)<br>▶ [2.13 Python: if, loops, lists](02-programming/videos/2-13-python-if-loops-lists.mp4) (2:38) | [If, loops and lists](02-programming/lesson-plans/session-08-python-decisions-loops-lists.md) |

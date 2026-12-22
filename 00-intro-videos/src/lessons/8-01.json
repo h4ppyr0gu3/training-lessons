@@ -1,0 +1,73 @@
+{
+  "id": "8.1",
+  "topic": 8,
+  "title": "From address to page",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌐",
+      "picture": {"visual": "8-01/MagicPage"},
+      "lines": ["Type an address.", "Press Enter.", "A page appears."],
+      "takeaway": "Not magic. Five steps.",
+      "narration": "You type a web address, press Enter, and a page appears. It feels like magic. It is not magic. It is five small steps, and you already know most of them from the market."
+    },
+    {
+      "kind": "show",
+      "heading": "What is a web page?",
+      "visual": "8-01/PageIsFiles",
+      "beats": [
+        {"text": "A page = files", "narration": "First, a web page is not a {TV|T V} channel. It is a set of files, like papers in an envelope. One file has the words. One has the colours. Some are pictures. A server keeps the files. Your browser asks for them and puts them together."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The five steps",
+      "visual": "8-01/FiveSteps",
+      "beats": [
+        {"text": "1 · DNS: name → number", "narration": "Step one: D N S. You want the Tumaini co-op, but you only know its name. The browser asks D N S, the phonebook: what is the number for co-op dot example?"},
+        {"text": "1 · DNS: name → number", "narration": "D N S answers with the {IP|I P} address: {203.0.113.10|two oh three, dot nought, dot one one three, dot ten}."},
+        {"text": "2 · Connect: door 443", "narration": "Step two: connect. The browser goes to that address, to door {443|four four three} for H T T P S, or door {80|eighty} for plain H T T P. Remember, ports are the doors of a building."},
+        {"text": "3 · Request: GET /prices", "narration": "Step three: the request. At the counter, the browser says: {GET /prices|get, slash prices}. GET means please give me."},
+        {"text": "4 · Response: 200 OK", "narration": "Step four: the response. The server hands back the file with a number. {200|Two hundred} means OK, here it is. {404|Four oh four} means not found. {500|Five hundred} means a problem in the back office."},
+        {"text": "5 · Draw", "narration": "Step five: draw. The browser reads the file and draws the page. The file says, I also need the colours and the picture. So the browser asks again for each one, and the page fills in."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Say the 5 steps out loud, in order.",
+      "hint": "Use your own language. Count on your fingers.",
+      "picture": {"visual": "8-01/CountHand"},
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Say the five steps out loud, in order, in your own language. Use your fingers to count. Then press play and check."
+    },
+    {
+      "kind": "show",
+      "heading": "Check: five fingers",
+      "visual": "8-01/HandAnswer",
+      "beats": [
+        {"text": "5 steps", "narration": "D N S. Connect. Request. Response. Draw."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "What does DNS do?",
+      "options": ["🖌️ Draws the page", "📞 Name → IP address", "🖼️ Stores the pictures"],
+      "correct": 1,
+      "why": "DNS is the phonebook: it turns a name into a number.",
+      "narration": "Quick question. What does D N S do? A: it draws the page. B: it turns a name into an {IP|I P} address. C: it stores the pictures. Five seconds.",
+      "reveal": "B is right. D N S is the phonebook. It turns a name into a number, so the browser knows where to go."
+    },
+    {
+      "kind": "recap",
+      "points": ["A page = files", "DNS → Connect → Request → Response → Draw", "200 = OK"],
+      "narration": "Remember. A page is files. Five steps: D N S, connect, request, response, draw. {200|Two hundred} means OK."
+    },
+    {
+      "kind": "next",
+      "title": "Reading a URL",
+      "narration": "Next video: reading a web address, part by part."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "8.4",
+  "topic": 8,
+  "title": "CSS: the paint",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🎨",
+      "picture": {"visual": "8-04/TwoHouses"},
+      "lines": ["Two houses", "Same walls", "New paint"],
+      "takeaway": "The paint of a web page is CSS.",
+      "narration": "Two houses in the village are built exactly the same. One is painted green with a yellow door. The other is plain grey. Same walls, different paint. On the web, the paint is called C S S."
+    },
+    {
+      "kind": "show",
+      "heading": "The paint has its own file",
+      "visual": "8-04/OwnFile",
+      "beats": [
+        {"text": "style.css + <link>", "narration": "We keep the paint in its own file, style dot css, like paint tins in the store, not mixed with the bricks. One line in the head of the page links it. Then one paint file can decorate every page of the site."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every rule: who, what, how",
+      "visual": "8-04/WhoWhatHow",
+      "beats": [
+        {"text": "h2 { color: green; }", "narration": "Every rule says three things. Who to paint: {h2|H two}, all the section headings. What to change: color. How: green. The curly brackets hold the instructions like a basket. Each instruction ends with a semicolon, like a full stop. And C S S spells color the American way, without a U."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Paint the whole house",
+      "visual": "8-04/PaintHouse",
+      "beats": [
+        {"text": "header · main · footer", "narration": "Now the whole house. The header gets a dark green background and white letters. The main part stays in the middle of wide screens. The table gets lines and a yellow top row. The footer is dark grey. Watch the page change, one rule at a time."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Space, and name tags",
+      "visual": "8-04/SpaceAndClass",
+      "beats": [
+        {"text": "padding: in · margin: out", "narration": "Two words to know. Padding is space inside the box, between the wall and the furniture. Margin is space outside the box, between this house and the next."},
+        {"text": ".note { … }", "narration": "To paint only one paragraph, give it a name tag: {class=\"note\"|class equals note}. In C S S, a class starts with a dot. Like painting only the doors with a red ribbon."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Make it fit a phone",
+      "visual": "8-04/FitPhone",
+      "beats": [
+        {"text": "3 fixes for phones", "narration": "Most people will open your page on a phone. Three things help. The viewport line tells the phone: use your real width. {max-width: 100%|Max width one hundred percent} stops pictures from being wider than the screen. And a box around the table lets it slide sideways on its own."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find who, what and how.",
+      "picture": {"visual": "8-04/FooterRule"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Look at this rule: footer, curly bracket, {background-color|background color}, dark grey. Say which part is who, which is what, and which is how. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: who, what, how",
+      "visual": "8-04/FooterRule",
+      "props": {"answer": true},
+      "beats": [
+        {"text": "Who · What · How", "narration": "Who: the footer. What: the background color. How: dark grey."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "This rule does nothing. What is wrong?",
+      "picture": {"visual": "8-04/ColourBug"},
+      "options": ["h1 cannot be red", "It must be color"],
+      "correct": 1,
+      "why": "CSS only knows color, without a u.",
+      "narration": "Quick question. This rule does nothing. What is wrong? A: {h1|H one} cannot be red. B: C S S spells it color, without a U. Five seconds.",
+      "reveal": "B is right. C S S only knows color, without a U. And add a semicolon after red, as a good habit."
+    },
+    {
+      "kind": "recap",
+      "points": ["🎨 CSS is the paint", "who { what: how; }", "📱 Check it at phone size"],
+      "narration": "Remember. C S S is the paint. Every rule says who, what and how. And check your page at phone size."
+    },
+    {
+      "kind": "next",
+      "title": "💡 JavaScript: the electricity",
+      "narration": "Next video: we bring in the electricity, with JavaScript."
+    }
+  ]
+}

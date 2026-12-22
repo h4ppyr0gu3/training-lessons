@@ -1,0 +1,91 @@
+{
+  "id": "10.2",
+  "topic": 10,
+  "title": "Rules vs learning",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "👵🏾",
+      "picture": {"visual": "10-02/FarmersHook"},
+      "lines": ["Two farmers.", "Two ways to know", "when to plant."],
+      "takeaway": "Both are often right. How?",
+      "narration": "Two farmers both want to know when to plant. One has a written rule. The other has never read a rule. Both are often right. How?"
+    },
+    {
+      "kind": "show",
+      "heading": "Two ways to know",
+      "visual": "10-02/TwoFarmers",
+      "beats": [
+        {"text": "Plant when 3 days of rain", "narration": "The first farmer has a rule from the extension officer. Plant when there have been three days of good rain. Anybody can follow it. It is exact. It is an algorithm."},
+        {"text": "20 seasons", "narration": "The second farmer is the oldest in the village. She watches the clouds, the wind and the ants. Nobody gave her a rule. She watched twenty seasons, and her head found the pattern by itself."},
+        {"text": "Algorithm or model", "narration": "The first farmer has an algorithm. A person wrote the rules. The second farmer has a model. The rules were found from many examples. Computers can do both. A computer that learns from examples is what we call AI."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "When is each best?",
+      "visual": "10-02/CompareTable",
+      "beats": [
+        {"text": "Rule", "narration": "A rule is exact, cheap, and anyone can check it."},
+        {"text": "Model", "narration": "But some jobs have no simple rule. Is this leaf sick? Spots, colours and shapes change too much. For jobs like that, we learn from many examples. The model guesses, and it can be wrong."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The golden question",
+      "visual": "10-02/GoldenRule",
+      "beats": [
+        {"text": "Ask this first", "narration": "So always ask first: do we already know the rule? If you know the rule, write the rule. Learn from examples only when the rule is too hard to write down."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sort three jobs",
+      "visual": "10-02/SortJobs",
+      "beats": [
+        {"text": "3% fee → RULE", "narration": "A three percent fee? Write the rule: amount times three, divided by one hundred."},
+        {"text": "Sick leaf photo → LEARN", "narration": "A sick leaf in a photo? Learn from examples."},
+        {"text": "Next word → LEARN", "narration": "Guessing the next word when you type? Learn from examples. Your phone learned it from millions of messages."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Rule or learn? Say why.",
+      "picture": {"visual": "10-02/TryJobs"},
+      "hint": "Share 50 bags equally · Understand a voice note",
+      "seconds": 10,
+      "narration": "Pause the video. Two jobs. Sharing fifty bags of maize equally among the members. And understanding what a farmer says in a voice note. Which one has a rule you can write? Which one must learn from examples? Say why."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: rule or learn?",
+      "visual": "10-02/TryAnswer",
+      "beats": [
+        {"text": "Share 50 bags → RULE", "narration": "Sharing bags: write the rule. Bags divided by members, and the remainder is left over."},
+        {"text": "Voice note → LEARN", "narration": "A voice note: learn from examples. Every voice and accent is different."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Deciding if a member paid late: which?",
+      "picture": {"visual": "10-02/PaidLate"},
+      "options": ["Write the rule", "Learn from examples"],
+      "correct": 0,
+      "why": "We know the rule exactly: paid date after due date.",
+      "narration": "Deciding if a member paid late. Is it A: write the rule, or B: learn from examples?",
+      "reveal": "A. If the paid date is after the due date, the member is late. We know the rule exactly, so we write it."
+    },
+    {
+      "kind": "recap",
+      "points": ["Algorithm: we write the rules", "Model: learns from examples", "Know the rule? Write it."],
+      "narration": "An algorithm: we write the rules. A model: it finds the rules from examples. If you know the rule, write the rule."
+    },
+    {
+      "kind": "next",
+      "title": "What is AI?",
+      "narration": "Next video: what is AI, and how does it guess?"
+    }
+  ]
+}

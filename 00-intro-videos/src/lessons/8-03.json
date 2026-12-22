@@ -1,0 +1,79 @@
+{
+  "id": "8.3",
+  "topic": 8,
+  "title": "HTML: the walls",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏠",
+      "picture": {"visual": "8-03/HouseLayers"},
+      "lines": ["Walls", "Paint", "Electricity"],
+      "takeaway": "Today: the walls. HTML.",
+      "narration": "When you build a house, first come the walls and rooms. Then the paint. Then the electricity. A web page is built the same way. Today: the walls. They are called H T M L."
+    },
+    {
+      "kind": "show",
+      "heading": "Tags are like doors",
+      "visual": "8-03/TagsAndSkeleton",
+      "beats": [
+        {"text": "<h1> … </h1>", "narration": "In H T M L we label each part with a tag. A tag sits between a less-than and a greater-than sign. Most tags come in pairs, like a door in and a door out. The {<h1> tag|H one tag} opens a big heading. {</h1>|Close H one}, with a slash, closes it."},
+        {"text": "head: office · body: shop", "narration": "Every page has the same skeleton. Doctype says: this is a modern web page. The {<head>|head} is the back office: things the visitor does not see, like the title on the tab. The {<body>|body} is the shop floor: everything the visitor sees."},
+        {"text": "<h2> section · <p> paragraph", "narration": "{<h2>|H two} is a smaller heading, for each section, like About us. {<p>|P} is a paragraph. Use one {<h1>|H one} per page, like one headline in a newspaper."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Lists, pictures, links, tables",
+      "visual": "8-03/ListsAndTables",
+      "beats": [
+        {"text": "<ul> <li> · <img alt=\"…\">", "narration": "{<ul>|U L} is a list with dots, and each {<li>|L I} is one item: maize, beans, tomatoes, eggs. The {<img>|I M G} tag shows a picture. It has no closing tag. {src|S R C} says where the picture is. {alt|Alt} is a few words that say what it shows. A phone that reads the page aloud reads the alt words. And if the picture does not arrive, the words show instead."},
+        {"text": "<a href> · <table>", "narration": "The {<a>|A} tag makes a link. {href|H ref} is where it goes. A table is rows and cells, like a price board. {<tr>|T R} is a row. {<th>|T H} is a heading cell. {<td>|T D} is a normal cell. Maize, fifty. Beans, one hundred and twenty. These are example prices only."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Open it: no internet needed",
+      "visual": "8-03/OpenFile",
+      "beats": [
+        {"text": "file:/// = no internet", "narration": "Save the file as {index.html|index dot html}, and double-click it. The page opens, with no internet. The address starts with file, not {https|H T T P S}. The browser reads the file straight from your laptop. Save, switch, refresh: that is the rhythm."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Fix the bug. Which tag is missing?",
+      "picture": {"visual": "8-03/FixBug"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. This heading has no closing tag, so everything after it looks huge. Write the missing closing tag on paper or in your editor. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: close the door",
+      "visual": "8-03/FixBug",
+      "props": {"fix": true},
+      "beats": [
+        {"text": "</h1>", "narration": "The missing tag is {</h1>|close H one}. Now only the heading is big, and the paragraphs go back to normal."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why do we write alt text?",
+      "options": ["🔍 Bigger picture", "📱🔊 People who cannot see it still know what it shows"],
+      "correct": 1,
+      "why": "It is read aloud, and it shows when the picture does not load.",
+      "narration": "Quick question. Why do we write alt text on a picture? A: to make the picture bigger. B: so people who cannot see it still know what it shows. Five seconds.",
+      "reveal": "B is right. A screen reader reads the alt words aloud, and they show when the picture does not load on a slow network."
+    },
+    {
+      "kind": "recap",
+      "points": ["🚪 Tags open and close like doors", "📰 One <h1> per page", "🖼️ Alt text on every picture"],
+      "narration": "Remember. H T M L is the walls and rooms. Tags open and close like doors. One {<h1>|H one} per page, and alt text on every picture."
+    },
+    {
+      "kind": "next",
+      "title": "Links",
+      "narration": "Next video: links, the roads between pages."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "10.10",
+  "topic": 10,
+  "title": "Staying safe with AI",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🎤",
+      "picture": {"visual": "10-10/NephewHook"},
+      "lines": ["A voice note.", "A new number.", "“Send money now!”"],
+      "takeaway": "Sounds like your nephew. Is it?",
+      "narration": "A voice note from a new number. It sounds exactly like your nephew. He says: I am in trouble, send money now, do not tell Mum. What do you do?"
+    },
+    {
+      "kind": "show",
+      "heading": "First: check the answers",
+      "visual": "10-10/Ladder",
+      "beats": [
+        {"text": "More important? Check more", "narration": "First, answers. A chatbot can be sure and wrong. Names for your shop? Use them freely. Medicine, animal medicine, chemicals, money, loans or the law? Always check with an expert or an official source."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Second: keep private things private",
+      "visual": "10-10/Privacy",
+      "beats": [
+        {"text": "The notice board rule", "narration": "Second, privacy. What you type leaves your phone and goes to a company's computers. So ask: would I write this on the market notice board? If not, do not type it."},
+        {"text": "Safe or never?", "narration": "Never type passwords, PINs, the code from an SMS, ID numbers, bank details, other people's details, health details, or work secrets. Safe: general questions, ideas, translations, and a photo of a leaf with no people in it."},
+        {"text": "Use blanks: ______", "narration": "Need a letter? Ask for a template with blanks. Then fill in your own details on paper or on your own phone."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Third: fake voices and faces",
+      "visual": "10-10/Deepfake",
+      "beats": [
+        {"text": "Deepfake = an AI fake", "narration": "AI can make fake voices, photos and videos that look and sound real. A few seconds of a voice note can be enough. This is called a deepfake. It is like a mask of someone you trust."},
+        {"text": "🚩 Warning signs", "narration": "Watch for the warning signs. Hurry. Secret. Money, a PIN or a code. A new number. Too good to be true. In photos, look at hands, writing and shadows."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Use four steps",
+      "visual": "10-10/FourSteps",
+      "beats": [
+        {"text": "Stop · Check · Call · Code", "narration": "Then use four steps. Stop. Do not hurry. Check. Is something strange? Call back. Hang up and call the person on the number you already saved. Code word. Agree a secret family word. The real person knows it."},
+        {"text": "Honest people don't ask", "narration": "Remember: a bank, a mobile money company or a government office does not ask for your PIN or your SMS code. A real relative can wait two minutes while you call back."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Choose your family code word",
+      "picture": {"visual": "10-10/FamilyLock"},
+      "seconds": 10,
+      "narration": "Pause the video. Think of a family code word, something a stranger could not guess. Do not write it where others can see it. Tell your family about it this week."
+    },
+    {
+      "kind": "quiz",
+      "question": "“The bank” calls and asks for the code from your SMS. What do you do?",
+      "options": ["Read the code", "Hang up, call the bank's official number", "Send a card photo"],
+      "correct": 1,
+      "why": "Banks do not ask for SMS codes.",
+      "narration": "A video call from the bank. The person asks you to read the code from your SMS. What do you do? A: read the code quickly. B: hang up and call the bank's official number. C: send a photo of your bank card instead.",
+      "reveal": "B. Banks do not ask for SMS codes. Hang up and call back on the official number you already know."
+    },
+    {
+      "kind": "recap",
+      "points": ["Check important answers", "Never type private things", "Stop · Check · Call back · Code word"],
+      "narration": "Check important answers with a person who knows. Never type private things. And for strange calls: stop, check, call back, code word."
+    },
+    {
+      "kind": "next",
+      "title": "AI writes code; you check it",
+      "narration": "Next video: a chatbot writes code, and you check it."
+    }
+  ]
+}

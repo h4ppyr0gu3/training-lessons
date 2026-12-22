@@ -1,0 +1,78 @@
+{
+  "id": "8.6",
+  "topic": 8,
+  "title": "Look inside any page",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📻",
+      "picture": {"visual": "8-06/RadioBack"},
+      "lines": ["The back of the radio", "Wires inside", "Pages have a back too"],
+      "takeaway": "Open it. Today: four wires.",
+      "narration": "Open the back of a radio and you see the wires. Every web page has a back too, and every browser lets you open it. You do not need to understand every wire. Today we look at four."
+    },
+    {
+      "kind": "show",
+      "heading": "1 · A page is text",
+      "visual": "8-06/PageSource",
+      "beats": [
+        {"text": "Ctrl+U = page source", "narration": "Press {Ctrl+U|control U}. A new tab shows plain text: words with tags. That is the H T M L the server sent. Your browser turned it into the page."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "2 · Inspect",
+      "visual": "8-06/Inspect",
+      "beats": [
+        {"text": "Right-click → Inspect (F12)", "narration": "Right-click on a heading and choose inspect, or press {F12|F twelve}. A panel opens. The heading's line is highlighted. Move the mouse over other lines, and the matching part of the page lights up."},
+        {"text": "Try it here. Save in the file.", "narration": "Double-click the words, type who we are, press Enter. The page changes. In styles, change the header colour to purple. It changes too. Now press {F5|F five}. Everything goes back. You only changed the copy in the browser. To keep a change, write it in your file and save."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "3 · The Console",
+      "visual": "8-06/ConsoleTab",
+      "beats": [
+        {"text": "Console = errors + messages", "narration": "The console tab shows messages and errors. Red means an error, with the file and line number. Here, line five did not find the button, because its id was spelled wrong. Fix the spelling, save, refresh, and the error is gone."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "4 · Phone size",
+      "visual": "8-06/PhoneView",
+      "beats": [
+        {"text": "Ctrl+Shift+M = phone view", "narration": "Press {Ctrl+Shift+M|control shift M}. The page shows at phone size. Check that the picture and table fit."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Inspect your own <h1>.",
+      "steps": ["Right-click the big heading → Inspect", "Double-click the words. Change them.", "Press F5. They come back."],
+      "picture": {"visual": "8-06/TryMenu"},
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Open your own page. Right-click your big heading and choose inspect. Find the {<h1>|H one} line. Change the words in the panel, then press {F5|F five} and watch them come back."
+    },
+    {
+      "kind": "quiz",
+      "question": "You changed a colour in F12. Is it saved?",
+      "picture": {"visual": "8-06/SavedOrNot"},
+      "options": ["Yes", "No, refresh and it is gone"],
+      "correct": 1,
+      "why": "F12 is for trying. Save the change in your file.",
+      "narration": "Quick question. You changed a colour in the developer tools. Is it saved in your file? A: yes. B: no, it goes when you refresh. Five seconds.",
+      "reveal": "B is right. The developer tools are for trying. Write the change in your file and save."
+    },
+    {
+      "kind": "recap",
+      "points": ["Ctrl+U: the source", "F12: the tools", "Console: the errors", "Try there. Save in your file."],
+      "narration": "Remember. {Ctrl+U|Control U} shows the source. {F12|F twelve} opens the tools. The console shows errors. Try changes there, then save them in your file."
+    },
+    {
+      "kind": "next",
+      "title": "Hover, focus, active, disabled",
+      "narration": "Next video: how buttons and links show you what is happening."
+    }
+  ]
+}

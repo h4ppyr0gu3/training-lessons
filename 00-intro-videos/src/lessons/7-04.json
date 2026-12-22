@@ -1,0 +1,72 @@
+{
+  "id": "7.4",
+  "topic": 7,
+  "title": "Routers",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚐",
+      "picture": {"visual": "7-04/StageHook"},
+      "lines": [],
+      "takeaway": "Stage by stage, the parcel arrives.",
+      "narration": "A stage worker doesn't know the whole map. He only knows: for Kijiji, put it on the matatu going north. Stage by stage, the parcel arrives."
+    },
+    {
+      "kind": "show",
+      "heading": "Routers pass it on",
+      "visual": "7-04/RouteMap",
+      "beats": [
+        {"text": "Router = stage worker", "narration": "On the internet, the stage workers are routers. Your Wi-Fi router is the first. Each router reads the to address and sends the packet one hop closer."},
+        {"text": "Hop by hop", "narration": "Hop to the mast. Hop to the {ISP|I S P}. Hop to the city. Hop to the data centre. No router knows the whole road, only the next stop."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Ping: is anybody there?",
+      "visual": "7-04/Ping",
+      "beats": [
+        {"text": "ping = \"Are you there?\"", "narration": "Ping is like shouting: are you there? On Windows, type ping and an address. On Linux, add {-c 4|dash C four}, so it sends four shouts and stops."},
+        {"text": "time=4ms", "narration": "Each reply means: they answered. {time=4ms|Time equals four M S} means the trip there and back took four milliseconds. A millisecond is one thousandth of a second. The summary says four sent, four received, none lost."},
+        {"text": "No answer? Not always broken", "narration": "{\"Request timed out\"|Request timed out} doesn't always mean the computer is off. Many are set not to answer ping. Or the address is wrong, or your Wi-Fi is off."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "See the stages",
+      "visual": "7-04/Trace",
+      "beats": [
+        {"text": "tracert · traceroute", "narration": "To see the stage workers, type {tracert|trace R T, T R A C E R T,} on Windows, or traceroute on Linux. Each line is one router. Line one is your own router. Three stars means a quiet router. The packet still went through."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Ping your router.",
+      "picture": {"visual": "7-04/TryPing"},
+      "hint": "Use the default gateway address you found last time.",
+      "seconds": 10,
+      "narration": "Pause the video. Open the terminal and ping your router. Use the default gateway address you found last time. Read the time in milliseconds. On Linux, remember {-c 4|dash C four}, or press {Ctrl + C|control C} to stop. Press play when you're done."
+    },
+    {
+      "kind": "quiz",
+      "question": "Two computers. Which is probably nearer?",
+      "picture": {"visual": "7-04/QuizNear"},
+      "options": ["time=180ms", "time=3ms"],
+      "correct": 1,
+      "why": "A shorter trip takes less time.",
+      "narration": "You ping two computers. One answers in one hundred and eighty milliseconds. One answers in three milliseconds. Which is probably nearer?",
+      "reveal": "The one with three milliseconds. A shorter trip takes less time."
+    },
+    {
+      "kind": "recap",
+      "points": ["Routers pass packets hop by hop", "ping = are you there?", "tracert, traceroute = see the stages"],
+      "narration": "Routers pass packets one hop at a time. Ping asks: are you there, and how long? {tracert|Trace R T} and traceroute show each router on the road."
+    },
+    {
+      "kind": "next",
+      "title": "DNS, the phonebook",
+      "narration": "Next video: how a name becomes a number. D N S, the phonebook."
+    }
+  ]
+}

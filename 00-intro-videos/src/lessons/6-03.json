@@ -1,0 +1,72 @@
+{
+  "id": "6.3",
+  "topic": 6,
+  "title": "App Inventor tour",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏪",
+      "picture": {"visual": "6-03/ShopHook"},
+      "lines": [],
+      "takeaway": "Shop front + shopkeeper",
+      "narration": "Think of a shop at the market. Customers see the shop front: the shelves, the sign, the counter. Behind it is the shopkeeper. She listens, counts the money and gives the change. App Inventor has both."
+    },
+    {
+      "kind": "show",
+      "heading": "Open App Inventor",
+      "visual": "6-03/OpenSite",
+      "beats": [
+        {"text": "ai2.appinventor.mit.edu", "narration": "Open Chrome. Type {ai2.appinventor.mit.edu|a i two dot app inventor dot m i t dot e d u}, and press Enter. Sign in with your group's Google account."},
+        {"text": "Projects → Start new project", "narration": "Click Projects, then Start new project. Name it Greeting, with no spaces. Click OK."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two sides: Designer and Blocks",
+      "visual": "6-03/TwoSides",
+      "beats": [
+        {"text": "Designer = shop front", "narration": "This is the Designer, the shop front: how the app looks. On the left, the Palette: the shelf of parts. In the middle, the Viewer: a picture of the phone. On the right, Components, your list of parts, and Properties, their settings."},
+        {"text": "Drag. Then rename.", "narration": "Drag a Button onto the phone. In Components, click Rename and give it a clear name: {ButtonHello|Button Hello}. If all your goats are called Goat, which one is sick?"},
+        {"text": "Blocks = shopkeeper", "narration": "Now click Blocks, at the top right. This is the shopkeeper: what the app does. Blocks snap together like Scratch. Click Designer to go back."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "See it on your phone",
+      "visual": "6-03/ConnectPhone",
+      "beats": [
+        {"text": "Connect → AI Companion", "narration": "To see your app on a phone, click Connect, then {AI Companion|A I Companion}. A {QR|Q R} code appears. On the phone, open the {AI2 Companion|A I two Companion} app and tap scan {QR|Q R} code, or type the six letters."},
+        {"text": "Same Wi-Fi!", "narration": "Phone and laptop must be on the same Wi-Fi. If it fails, click Reset Connection and try again."},
+        {"text": "Change it here → see it there", "narration": "Change a Label on the laptop. The phone changes too. That is live testing."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Your turn: a new project",
+      "steps": ["Start a new project", "Drag in one Button", "Rename it: ButtonHello", "Click Blocks, then back to Designer"],
+      "seconds": 10,
+      "narration": "Pause the video. Start a new project. Drag in one Button and rename it {ButtonHello|Button Hello}. Then switch to Blocks and back to Designer. Press play when you are done."
+    },
+    {
+      "kind": "quiz",
+      "question": "Where do you choose what the app DOES?",
+      "options": ["Designer", "Blocks", "Palette"],
+      "correct": 1,
+      "why": "Blocks = what it does. Designer = how it looks.",
+      "narration": "Where do you tell the app what to do when a button is pressed? A. The Designer. B. The Blocks. C. The Palette.",
+      "reveal": "The answer is B. Blocks is the shopkeeper: what the app does. The Designer, with its Palette, is the shop front: how it looks."
+    },
+    {
+      "kind": "recap",
+      "points": ["Designer = how it looks", "Blocks = what it does", "Companion + same Wi-Fi"],
+      "narration": "Remember. The Designer is how it looks. The Blocks are what it does. Connect the phone with the Companion, on the same Wi-Fi."
+    },
+    {
+      "kind": "next",
+      "title": "First app: say hello",
+      "narration": "Next video: we make the phone say hello."
+    }
+  ]
+}

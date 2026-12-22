@@ -1,0 +1,230 @@
+{
+  "id": "11.5",
+  "topic": 11,
+  "title": "Hidden loops",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📄",
+      "picture": {
+        "visual": "11-05/PileHook",
+        "props": {
+          "cues": [
+            [
+              0.3476,
+              0.729
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "A pile of 200 slips",
+        "Is this number in it?"
+      ],
+      "takeaway": "How will you find out?",
+      "narration": "Here is a pile of two hundred slips with phone numbers. Is {0712 345 678|zero seven one two, three four five, six seven eight} in the pile? How will you find out?"
+    },
+    {
+      "kind": "show",
+      "heading": "Is it in the pile?",
+      "visual": "11-05/SlipWalk",
+      "beats": [
+        {
+          "text": "Slip… by slip… by slip",
+          "narration": "You look at the first slip. Not it. The second. Not it. Slip after slip. That walk along the pile is a loop."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.096,
+            0.3333,
+            0.5481,
+            0.8363
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The loop you cannot see",
+      "visual": "11-05/HiddenLoop",
+      "beats": [
+        {
+          "text": "in on a list = a walk",
+          "narration": "In Python, {if phone in seen_phones|if phone in seen phones} looks like one small line. But when {seen_phones|seen phones} is a list, Python does exactly what you did. It walks the list, one by one. The loop is hidden inside the little word {“in”.|in.}"
+        },
+        {
+          "text": "Loop inside a loop = O(n²)",
+          "narration": "Now put that line inside a for loop over all the members. For every member, a walk along the whole list. A loop inside a loop. {O(n²).|Big O of n squared.} It just doesn't look like one."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0718,
+            0.4357,
+            0.5986,
+            0.7654
+          ],
+          [
+            0.0935,
+            0.2985,
+            0.5494,
+            0.6791,
+            0.8004
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "index is a walk too",
+      "visual": "11-05/IndexWalk",
+      "beats": [
+        {
+          "text": "crops.index(crop) = a walk",
+          "narration": "The same with index. {crops.index()|Crops dot index} tells you where a crop is in the list. To find it, Python walks the list."
+        },
+        {
+          "text": "1.437 s vs 0.0013 s",
+          "narration": "Inside a loop over twenty thousand sales, on our test laptop it took about one and a half seconds. With a dictionary, about one thousandth of a second. Same total."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.222,
+            0.6411
+          ],
+          [
+            0.1095,
+            0.3667,
+            0.5524,
+            0.8667
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The clerk and the records office",
+      "visual": "11-05/OfficeWalk",
+      "beats": [
+        {
+          "text": "1 query per member = N + 1 trips",
+          "narration": "One more hidden loop. The clerk needs the total paid by ten members. The records office is at the far end of the building. She walks there for member one, and back. Then for member two. Ten walks, plus one walk at the start to get the list. N plus one."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1053,
+            0.2719,
+            0.4593,
+            0.6229,
+            0.7121,
+            0.7568,
+            0.9144
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The database is the office",
+      "visual": "11-05/DbOffice",
+      "beats": [
+        {
+          "text": "50,000 members → 50,000 trips",
+          "narration": "A database is like that office. Every query is a walk. A query inside a loop over fifty thousand members is fifty thousand walks. If each walk over a network costs just two thousandths of a second, that is one hundred seconds of waiting."
+        },
+        {
+          "text": "GROUP BY = 1 trip",
+          "narration": "The good way: walk once and say, give me all the totals, please."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1557,
+            0.3599,
+            0.6921,
+            0.8339
+          ],
+          [
+            0.2263,
+            0.4646
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Find the hidden loop",
+      "picture": {
+        "visual": "11-05/FindLoop"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Here are three lines of code. Point at the hidden loop. {old_phones_list|Old phones list} is a list."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the hidden loop",
+      "visual": "11-05/FoundLoop",
+      "beats": [
+        {
+          "text": "in on a list = a walk",
+          "narration": "Here it is: the little word {“in”.|in.} For every new phone, Python walks the whole old list."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0328,
+            0.3983
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "Why is names.index(x) inside a loop slow?",
+      "picture": {
+        "visual": "11-05/QuizIndex",
+        "props": {
+          "cues": [
+            [
+              0.744
+            ]
+          ]
+        }
+      },
+      "options": [
+        "It walks the list: a hidden loop",
+        "It is one step",
+        "The names are too long"
+      ],
+      "correct": 0,
+      "why": "Python looks through the list until it finds x.",
+      "narration": "Why is {names.index(x)|names dot index of x} slow when it is inside a loop? A: index walks the list to find x, so there is a loop inside the loop. B: index is always one step. C: the names are too long.",
+      "reveal": "A. To say where x is, Python must look through the list until it finds it."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "in on a list is a walk",
+        ".index() is a walk",
+        "No queries inside loops"
+      ],
+      "narration": "{“in” on a list|In on a list} is a walk. Index is a walk. A query inside a loop is many walks to the database. Inside another loop, they make {O(n²).|big O of n squared.}"
+    },
+    {
+      "kind": "next",
+      "title": "Binary search",
+      "narration": "Next video: binary search, the halving game on a computer."
+    }
+  ]
+}

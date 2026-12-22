@@ -1,0 +1,224 @@
+{
+  "id": "11.7",
+  "topic": 11,
+  "title": "Sorting race",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚚",
+      "picture": {
+        "visual": "11-07/LorryHook",
+        "props": {
+          "cues": [
+            [
+              0.2776,
+              0.4837
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "The lorry is coming",
+        "Lightest sack first"
+      ],
+      "takeaway": "The simple way, or the clever way?",
+      "narration": "The lorry is coming. The sacks must go on in order of weight, lightest first. You could sort them the simple way, or the clever way. Let us race."
+    },
+    {
+      "kind": "show",
+      "heading": "Bubble sort",
+      "visual": "11-07/BubbleSort",
+      "beats": [
+        {
+          "text": "Compare neighbours. Bigger → right",
+          "narration": "Bubble sort. Start at the left. Compare two cards next to each other. If the left one is bigger, swap them. Move one place right and do it again, to the end. That is one pass."
+        },
+        {
+          "text": "After pass 1: 8 is in place",
+          "narration": "After one pass, the biggest card, eight, has bubbled up to the right end, like a bubble rising in water. Then we do another pass, and another, until a pass makes no swap."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2174,
+            0.4053,
+            0.6092,
+            0.8611
+          ],
+          [
+            0.1071,
+            0.5982,
+            0.8616
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Count the comparisons",
+      "visual": "11-07/CountCompare",
+      "beats": [
+        {
+          "text": "8 cards: 25 comparisons",
+          "narration": "We counted every comparison. Twenty five for these eight cards. Cards in reverse order are the worst: twenty eight. Sixteen cards in reverse: one hundred and twenty. Double the cards, about four times the work. {O(n²).|Big O of n squared.}"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.137,
+            0.2794,
+            0.4153,
+            0.4898,
+            0.5869,
+            0.7649,
+            0.8814
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The clever way",
+      "visual": "11-07/MergeSort",
+      "beats": [
+        {
+          "text": "Split…",
+          "narration": "The clever way: split the cards in half, again and again, until each card is alone."
+        },
+        {
+          "text": "…sort, merge",
+          "narration": "Then merge them back two queues at a time, always taking the smaller front card, like two queues at the borehole joining into one. Sixteen cards: four rounds of merging. {log₂ 16 is four,|Log two of sixteen is four,} from our growth table."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2059,
+            0.4579,
+            0.8489
+          ],
+          [
+            0.0325,
+            0.5529,
+            0.7421
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The race on the laptop",
+      "visual": "11-07/RaceBars",
+      "beats": [
+        {
+          "text": "8,000 sacks: 2 s vs 0.7 ms",
+          "narration": "Now the race on our test laptop. One thousand sacks: bubble sort, about three hundredths of a second. Eight thousand sacks: about two seconds. Python's {sorted(),|sorted,} eight thousand sacks: less than one millisecond. Nearly three thousand times faster. And the same answer."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.131,
+            0.3761,
+            0.5556,
+            0.7665,
+            0.8948
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Use the built-in",
+      "visual": "11-07/BuiltIn",
+      "beats": [
+        {
+          "text": "Use sorted()",
+          "narration": "People spent years making {sorted()|sorted} fast and correct. One short line, clear and fast. Bubble sort is fine for learning and for ten items. For real work, use the built-in."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1347,
+            0.4887,
+            0.762
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Bubble sort: do ONE pass",
+      "picture": {
+        "visual": "11-07/PriceRow"
+      },
+      "hint": "Write the row after the pass.",
+      "seconds": 10,
+      "narration": "Pause the video. Do one pass of bubble sort on these six prices: {50, 20, 40, 10, 60, 30.|fifty, twenty, forty, ten, sixty, thirty.} Write the row after the pass."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: one pass",
+      "visual": "11-07/OnePass",
+      "beats": [
+        {
+          "text": "5 comparisons",
+          "narration": "Compare, and swap if the left one is bigger. Five comparisons. The row is now {20, 40, 10, 50, 30, 60.|twenty, forty, ten, fifty, thirty, sixty.} Sixty, the biggest, is in place."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2675,
+            0.3362,
+            0.7528
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "Bubble sort: 2 s for 8,000 sacks. 16,000 sacks?",
+      "picture": {
+        "visual": "11-07/QuizBlocks",
+        "props": {
+          "cues": [
+            [
+              0.0531,
+              0.1845,
+              0.6282
+            ]
+          ]
+        }
+      },
+      "options": [
+        "4 seconds",
+        "8 seconds",
+        "2 seconds"
+      ],
+      "correct": 1,
+      "why": "n²: double the data, four times the time.",
+      "narration": "Bubble sort took two seconds for eight thousand sacks. About how long for sixteen thousand? A: four seconds. B: eight seconds. C: two seconds.",
+      "reveal": "B. Bubble sort is {n²:|n squared:} double the data, four times the time. Our test laptop took about seven and a half seconds."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Bubble sort: O(n²)",
+        "sorted(): O(n log n)",
+        "Use the built-in"
+      ],
+      "narration": "Bubble sort is {O(n²).|big O of n squared.} Python's {sorted()|sorted} is {O(n log n).|big O of n log n.} Use the built-in: it is fast, tested and clear."
+    },
+    {
+      "kind": "next",
+      "title": "Dictionaries and sets",
+      "narration": "Next video: dictionaries and sets, the one-look trick."
+    }
+  ]
+}

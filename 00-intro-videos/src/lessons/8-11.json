@@ -1,0 +1,95 @@
+{
+  "id": "8.11",
+  "topic": 8,
+  "title": "Why the cursor changes",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🤝🏾",
+      "picture": {"visual": "8-11/SackPromise"},
+      "lines": ["“Come back tomorrow.”", "Maize there? You trust him.", "Never there? You stop."],
+      "takeaway": "Every cursor is a promise too.",
+      "narration": "The shopkeeper says: come back tomorrow, the maize will be here. If it is there, you trust him. If it is never there, you stop believing him. The mouse cursor makes promises too."
+    },
+    {
+      "kind": "show",
+      "heading": "Each shape is a promise",
+      "visual": "8-11/ThreePromises",
+      "beats": [
+        {"text": "pointer = click me", "narration": "Move the mouse over a link or a button. The arrow becomes a hand. The hand promises: click here and something will happen. In C S S: {cursor: pointer|cursor colon pointer}."},
+        {"text": "text = type or select here", "narration": "Over the kilos box, the cursor becomes a tall thin line, the I-beam. It promises: you can type here. Over normal words it says: you can select these words. {cursor: text|Cursor colon text}."},
+        {"text": "not-allowed = this will not work", "narration": "Over the grey button, the cursor shows a circle with a line across. It says: this will not work now. {cursor: not-allowed|Cursor colon not allowed}. The promise is kept: a click does nothing."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Wait and grab",
+      "visual": "8-11/WaitGrab",
+      "beats": [
+        {"text": "wait = busy · grab = drag me", "narration": "A spinning circle says: I am busy, please wait. A real site shows it only while it is working, and takes it away when it finishes. An open hand says: hold and drag me, like a map you can move. Press, and the hand closes."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Who sets the cursor?",
+      "visual": "8-11/WhoSets",
+      "beats": [
+        {"text": "cursor: pointer;", "narration": "Who decides the shape? The browser gives some by itself, like the I-beam in a text box. The rest are set by the person who writes the C S S. In our page, we gave the drop-down list the hand, because it can be clicked."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A bad example",
+      "visual": "8-11/FakeHand",
+      "beats": [
+        {"text": "A hand that does nothing ✗", "narration": "Now a bad example. Someone puts {cursor: pointer|cursor pointer} on a plain sentence. The hand appears. You click. Nothing happens. You think the page is broken. That is a broken promise. Never fake the hand. Delete that rule."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "No mouse?",
+      "visual": "8-11/RingIsCursor",
+      "beats": [
+        {"text": "The ring is the cursor", "narration": "Some people use no mouse at all. For them, there is no cursor. The focus ring is their cursor. So keep it."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find 3 cursors on your own page.",
+      "picture": {"visual": "8-11/FindThree"},
+      "hint": "Say each promise out loud. Any hand that does nothing?",
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Open your own page. Move the mouse slowly over a link, the kilos box and the grey button. Say each cursor's promise out loud. Is there a hand anywhere that does nothing?"
+    },
+    {
+      "kind": "quiz",
+      "question": "A hand on a heading. A click does nothing. Good?",
+      "picture": {"visual": "8-11/HandOnHeading"},
+      "options": ["Yes, it looks nice", "No, it is a broken promise"],
+      "correct": 1,
+      "why": "The hand means: click me and something happens.",
+      "narration": "Quick question. A heading shows the hand cursor, but clicking it does nothing. Is that good? A: yes, it looks nice. B: no, the hand promises a click that does nothing. Five seconds.",
+      "reveal": "B is right. The hand means: click me and something happens. If nothing happens, people stop trusting the page."
+    },
+    {
+      "kind": "show",
+      "heading": "Remember the five promises",
+      "visual": "8-11/PromiseGrid",
+      "beats": [
+        {"text": "Every cursor is a promise", "narration": "Remember. Every cursor is a promise. Set it with cursor in C S S."}
+      ]
+    },
+    {
+      "kind": "recap",
+      "points": ["🤝🏾 Every cursor is a promise", "👆🏾 Never fake the hand", "🔦 Keep the focus ring"],
+      "narration": "Never fake the hand. And keep the focus ring for keyboard users."
+    },
+    {
+      "kind": "next",
+      "title": "Front end and back end",
+      "narration": "Next video: the front and the back of a website."
+    }
+  ]
+}

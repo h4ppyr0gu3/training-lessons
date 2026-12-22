@@ -1,0 +1,93 @@
+{
+  "id": "8.7",
+  "topic": 8,
+  "title": "Front end and back end",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📌",
+      "picture": {"visual": "8-07/BoardOrKeeper"},
+      "lines": ["Notice board:", "same paper for all.", "Shopkeeper:", "your own receipt."],
+      "takeaway": "Websites come in these two kinds.",
+      "narration": "At the village centre, the notice board shows the same paper to everyone. At the co-op shop, the shopkeeper writes your order in a book and gives you your own receipt. Websites come in these two kinds."
+    },
+    {
+      "kind": "show",
+      "heading": "Two kinds of website",
+      "visual": "8-07/StaticDynamic",
+      "beats": [
+        {"text": "Static = same for everyone", "narration": "A static site is the notice board. The server sends the same files to every visitor. Our farm page is static. Even the calculator is static, because it runs on the visitor's phone."},
+        {"text": "Dynamic = made fresh", "narration": "A dynamic site is the shopkeeper. The server makes a page for each visitor, and it can remember things. Bus booking, mobile money, a chat group: all dynamic."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Every shop has a front and a back",
+      "visual": "8-07/ShopFrontBack",
+      "beats": [
+        {"text": "Front end · Back end", "narration": "Every shop has a front and a back. The front end is what you see and touch: H T M L, C S S and JavaScript, in your browser. The back end is the back office. It has three parts. Server code, the shopkeeper. A database, the order book. And a storage bucket, the store room for photos."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "An order travels",
+      "visual": "8-07/OrderTravels",
+      "beats": [
+        {"text": "Form → server → row + photo", "narration": "Amina fills the order form: beans, five kilos, with a photo. The server code puts the photo in the bucket and writes a new row in the database, with the photo's name. Then it makes a thank-you page just for her."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Two ways to talk",
+      "visual": "8-07/PostcardEnvelope",
+      "beats": [
+        {"text": "GET · POST", "narration": "There are two ways to talk to the server. GET is a postcard: the details are written in the address, for everyone to see. Use it for reading pages. POST is a sealed envelope handed in at the counter. Use it for forms that save things. Reading, GET. Saving, POST."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The answer numbers",
+      "visual": "8-07/AnswerNumbers",
+      "beats": [
+        {"text": "200 · 404 · 500", "narration": "The server always answers with a number. {200|Two hundred}: OK. {404|Four oh four}: not found, the visitor asked for something that is not there. {500|Five hundred}: a problem in the back office, the server code broke."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Static or dynamic?",
+      "picture": {"visual": "8-07/SortCards"},
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Sort these: a co-op price page, a bus booking site, a recipe page, a mobile money statement. Static or dynamic? Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Check: static or dynamic?",
+      "visual": "8-07/SortAnswer",
+      "beats": [
+        {"text": "Same for all? Or just for you?", "narration": "The price page and the recipe page are static: the same for everyone. The bus booking site and the mobile money statement are dynamic: made for each person."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "An order with a photo: where does the photo go?",
+      "picture": {"visual": "8-07/QuizPhoto"},
+      "options": ["In the database row", "In the bucket; its name in the row"],
+      "correct": 1,
+      "why": "Files go in the bucket. The row keeps the name.",
+      "narration": "Quick question. A farmer sends an order with a photo. Where does the photo go? A: in the database row. B: in the storage bucket, with its name in the database row. Five seconds.",
+      "reveal": "B is right. Files go in the bucket, the store room. The database keeps the photo's name, so it can find it again."
+    },
+    {
+      "kind": "recap",
+      "points": ["Front end = in the browser", "Back end = code + database + bucket", "Reading → GET · Saving → POST"],
+      "narration": "Remember. The front end runs in the browser. The back end is server code, a database and a bucket. Reading uses GET, saving uses POST."
+    },
+    {
+      "kind": "next",
+      "title": "Putting it online",
+      "narration": "Next video: putting your site online, for everyone."
+    }
+  ]
+}

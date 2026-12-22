@@ -1,0 +1,73 @@
+{
+  "id": "6.4",
+  "topic": 6,
+  "title": "First app: say hello",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🐓",
+      "picture": {"visual": "6-04/WhenDo"},
+      "lines": [],
+      "takeaway": "WHEN something happens, DO something.",
+      "narration": "When the cock crows, the farmer wakes up. When the customer pays, the seller gives the goods. Every app works the same way. When something happens, do something."
+    },
+    {
+      "kind": "show",
+      "heading": "Build the screen",
+      "visual": "6-04/BuildScreen",
+      "beats": [
+        {"text": "Label · TextBox · Button · Label", "narration": "In the Designer, build the screen from our drawing. A Label: Welcome. A {TextBox|Text Box}: Type your name. A Button: Say hello. And an empty Label for the answer."},
+        {"text": "Give each part a clear name", "narration": "Rename them. {TextBoxName|Text Box Name}. {ButtonHello|Button Hello}. {LabelAnswer|Label Answer}."},
+        {"text": "Media → TextToSpeech", "narration": "From Media, drag in {TextToSpeech|Text to Speech}. It drops below the phone. It has no picture. It only speaks."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Snap the blocks together",
+      "visual": "6-04/SnapBlocks",
+      "beats": [
+        {"text": "when ButtonHello.Click", "narration": "Now click Blocks. Click {ButtonHello|Button Hello} and drag out the gold block: {when ButtonHello.Click do|when Button Hello dot Click, do}. This is our when."},
+        {"text": "join \"Hello, \" + the name", "narration": "Inside do, put the green block: {set LabelAnswer.Text to|set Label Answer dot Text to}. Plug in a pink join block. In the top of join, a text block that says {\"Hello, \" with a space at the end|Hello, comma, space}. In the bottom, {TextBoxName.Text|Text Box Name dot Text}, the name the person typed."},
+        {"text": "call TextToSpeech1.Speak", "narration": "Under it, the purple block: {call TextToSpeech1.Speak|call Text to Speech one dot Speak}. For the message, plug in {LabelAnswer.Text|Label Answer dot Text}. Now the phone says what the label shows."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Test it, then keep a copy",
+      "visual": "6-04/TestAndSave",
+      "beats": [
+        {"text": "Hello, Amina!", "narration": "Turn the volume up. Type a name: Amina. Press Say hello. The phone shows Hello, Amina, and says it out loud. Hello, Amina!"},
+        {"text": "Projects → Export (.aia)", "narration": "Last, keep a copy. {Projects → Export selected project (.aia) to my computer.|Projects, Export selected project, dot a i a, to my computer.} Copy it to a {USB|U S B} stick."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Greet in your own language",
+      "picture": {"visual": "6-04/TryGreeting"},
+      "hint": "Test it on the phone. Does it speak?",
+      "seconds": 10,
+      "narration": "Pause the video. Change the greeting to your own language. Click the text block and type your word for hello. Test it on the phone. Does it speak? Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why is TextToSpeech1 below the phone?",
+      "options": ["It is broken", "It has no picture. It only speaks", "It is hidden by mistake"],
+      "correct": 1,
+      "why": "It is non-visible. You hear it; you do not see it.",
+      "narration": "Why does {TextToSpeech1|Text to Speech one} appear below the phone, not on it? A. It is broken. B. It has no picture, it only speaks. C. It is hidden by mistake.",
+      "reveal": "The answer is B. It is a non-visible component. You hear it; you do not see it."
+    },
+    {
+      "kind": "recap",
+      "points": ["when … do …", "join \"Hello, \" + name", "TextToSpeech speaks"],
+      "narration": "Remember. Every app is when, do. Join puts Hello and the name together. {TextToSpeech|Text to Speech} makes the phone talk."
+    },
+    {
+      "kind": "next",
+      "title": "Records app",
+      "narration": "Next video: an app that remembers your animals."
+    }
+  ]
+}

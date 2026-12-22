@@ -1,0 +1,98 @@
+{
+  "id": "7.7",
+  "topic": 7,
+  "title": "Speed: bandwidth vs latency",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚚",
+      "picture": {"visual": "7-07/LorryOrBoda"},
+      "lines": ["Lorry: 1,000 bags, 3 hours", "Boda boda: 1 bag, 20 minutes"],
+      "takeaway": "Lorry or boda boda? Which is faster?",
+      "narration": "You must send a thousand bags of maize to town. A lorry carries them all, but takes three hours. A boda boda takes twenty minutes, but carries one bag. Which is faster?"
+    },
+    {
+      "kind": "show",
+      "heading": "Bandwidth",
+      "visual": "7-07/Bandwidth",
+      "beats": [
+        {"text": "Bandwidth = how much at once", "narration": "Bandwidth is how much can travel at once. The size of the lorry. The width of the road."},
+        {"text": "Wide bottle = more bandwidth", "narration": "Pour water from a wide bottle and a narrow bottle. The wide one empties faster. That's more bandwidth."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Latency",
+      "visual": "7-07/Latency",
+      "beats": [
+        {"text": "Latency = how long one trip takes", "narration": "Latency is how long one trip takes. How far, how many stops. You measured it with ping: the time number, in milliseconds."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Which one do you need?",
+      "visual": "7-07/WhichNeed",
+      "beats": [
+        {"text": "Download or video call?", "narration": "A big download needs bandwidth. A video call needs low latency: your voice must arrive now."},
+        {"text": "Satellite: a long trip", "narration": "Satellite internet can have high latency, even with lots of bandwidth."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Same page, different road",
+      "visual": "7-07/LoadingBars",
+      "beats": [
+        {"text": "Slow link = slow loading bar", "narration": "On a slow link, a web page loads like this. The pieces trickle in. On a fast link, it fills in a moment. Same page, different road."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Bits and bytes",
+      "visual": "7-07/BitsBytes",
+      "beats": [
+        {"text": "Speed: Mbps · bundles: MB", "narration": "Internet speed is written in bits: megabits per second. Small b. Bundles are sold in bytes: megabytes. Big B."},
+        {"text": "8 bits = 1 byte", "narration": "Eight bits make one byte. So a speed of eight megabits per second moves about one megabyte each second."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What eats your mobile data?",
+      "visual": "7-07/DataEaters",
+      "beats": [
+        {"text": "Video eats the most data", "narration": "What eats your mobile data? Video is the biggest eater: it's many photos every second, plus sound. Then video calls and app updates. Text messages are tiny."},
+        {"text": "Save your data", "narration": "Do updates on Wi-Fi you trust, and turn off video auto-download."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Check your data usage.",
+      "picture": {"visual": "7-07/DataUsage"},
+      "hint": "Are they video apps? Keep it private.",
+      "seconds": 10,
+      "narration": "Pause the video. On your phone, open Settings and search for data usage. Find the three apps that used the most mobile data this month. Are they video apps? Keep it private, you don't have to show anyone. Press play when you're done."
+    },
+    {
+      "kind": "quiz",
+      "question": "\"How much can travel at once\" is…",
+      "picture": {"visual": "7-07/QuizSpeed"},
+      "options": ["Bandwidth", "Latency"],
+      "correct": 0,
+      "why": "It is the size of the lorry. Latency is the time of one trip.",
+      "narration": "How much can travel at once. Is that bandwidth or latency?",
+      "reveal": "Bandwidth. The size of the lorry. Latency is how long one trip takes."
+    },
+    {
+      "kind": "recap",
+      "points": ["Bandwidth = how much at once", "Latency = how long one trip takes", "Video eats data: use trusted Wi-Fi"],
+      "narration": "Bandwidth is how much can travel at once. Latency is how long one trip takes. Video eats the most data, so save big downloads for trusted Wi-Fi."
+    },
+    {
+      "kind": "next",
+      "end": true,
+      "title": "Next topic: How Websites Work",
+      "narration": "Next topic: how websites work. You'll build the page that sits on the server."
+    }
+  ]
+}

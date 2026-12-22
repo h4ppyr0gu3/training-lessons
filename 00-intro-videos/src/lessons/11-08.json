@@ -1,0 +1,252 @@
+{
+  "id": "11.8",
+  "topic": 11,
+  "title": "Dictionaries and sets",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🗃️",
+      "picture": {
+        "visual": "11-08/PileOrBins",
+        "props": {
+          "cues": [
+            [
+              0.3922,
+              0.627
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "100 phone slips",
+        "in one big pile"
+      ],
+      "takeaway": "What if the store had labelled bins?",
+      "narration": "The co-op store has one hundred phone slips in one big pile. To find one slip, you walk the pile. But what if the store had labelled bins?"
+    },
+    {
+      "kind": "show",
+      "heading": "Ten labelled bins",
+      "visual": "11-08/HashBins",
+      "beats": [
+        {
+          "text": "Last digit → bin",
+          "narration": "Here is the rule. Put each slip in the bin that matches the last digit of its phone number. {0712 345 678|zero seven one two, three four five, six seven eight} ends in eight. Bin eight. Remember Basic Maths? The last digit is the remainder when you divide by ten."
+        },
+        {
+          "text": "Go straight to bin 8",
+          "narration": "Now, is this number here? Don't walk the pile. Work out the bin, go straight there, and look only inside. With enough bins, that is about one look, however many slips there are."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0968,
+            0.354,
+            0.543,
+            0.6174,
+            0.8312
+          ],
+          [
+            0.0531,
+            0.298,
+            0.3877,
+            0.4816,
+            0.755
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Python does this for us",
+      "visual": "11-08/SetAndDict",
+      "beats": [
+        {
+          "text": "set = bins of values",
+          "narration": "Python does this for us with a rule called a hash. A set is a store of bins holding values."
+        },
+        {
+          "text": "dict = label → value",
+          "narration": "A dictionary is a store of bins where each label has something attached, like maize with its price, four hundred and fifty. Looking in a set or a dictionary is about {O(1).|big O of one.}"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.5292,
+            0.852
+          ],
+          [
+            0.0182,
+            0.3733,
+            0.5162,
+            0.8344
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Careful with the brackets",
+      "visual": "11-08/Brackets",
+      "beats": [
+        {
+          "text": "set() is not {}",
+          "narration": "Careful. {set() with round brackets|Set with round brackets} makes an empty set. Two curly brackets make an empty dictionary. Easy to mix up. Write it on your cheat sheet."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1119,
+            0.3746,
+            0.6424
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "How much faster?",
+      "visual": "11-08/TimeitDemo",
+      "beats": [
+        {
+          "text": "100 looks: 161 ms vs 0.004 ms",
+          "narration": "On our test laptop, we looked for a missing number one hundred times. In a list of one hundred thousand phones: about one hundred and sixty milliseconds. In a set: four thousandths of a millisecond. Thousands of times faster."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1472,
+            0.3052,
+            0.6459,
+            0.8496
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "A hidden loop, fixed",
+      "visual": "11-08/LoopFixed",
+      "beats": [
+        {
+          "text": "in goats: a hidden loop",
+          "narration": "Remember the members on both the maize list and the goat list? The slow way had {“in” on a list,|in on a list,} a hidden loop."
+        },
+        {
+          "text": "in goats → in goat_set",
+          "narration": "The fix: make a set once, before the loop. Then each check is one look. Same four hundred and five members found, in four ten-thousandths of a second instead of about one seventh of a second."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.5342,
+            0.7794
+          ],
+          [
+            0.071,
+            0.2647,
+            0.4212,
+            0.6108,
+            0.7592
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The price",
+      "visual": "11-08/MemoryScale",
+      "beats": [
+        {
+          "text": "More memory, less time",
+          "narration": "The bins take space. On our test laptop, one hundred thousand phones took about {0.8 MB|zero point eight megabytes} as a list, and about {4.2 MB|four point two megabytes} as a set. We usually happily pay memory to save time. But it is a trade."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.3238,
+            0.4948,
+            0.6871,
+            0.8759
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Last digit rule.\nWhich bin for 0712 345 673?",
+      "picture": {
+        "visual": "11-08/BinTry"
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Using the last digit rule, which bin does {0712 345 673|zero seven one two, three four five, six seven three} go in?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: which bin?",
+      "visual": "11-08/BinAnswer",
+      "beats": [
+        {
+          "text": "Bin 3",
+          "narration": "The last digit is three. So it goes in bin three."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0531,
+            0.4797
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "quiz",
+      "question": "We add 5 twice. What is len(s)?",
+      "picture": {
+        "visual": "11-08/QuizSet",
+        "props": {
+          "cues": [
+            [
+              0.0436,
+              0.1358,
+              0.1757,
+              0.7192
+            ]
+          ]
+        }
+      },
+      "options": [
+        "2",
+        "1",
+        "0"
+      ],
+      "correct": 1,
+      "why": "A set keeps no repeats. Adding 5 again does nothing.",
+      "narration": "We make an empty set, s. We add five to it, twice. What is the length of s? A: two. B: one. C: zero.",
+      "reveal": "B. A set keeps no repeats. Adding five again does nothing."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Sets and dicts: about one look",
+        "Make the set once, before the loop",
+        "Memory for speed"
+      ],
+      "narration": "Sets and dictionaries find things in about one look. Make the set once, before the loop. We pay a little memory to save a lot of time."
+    },
+    {
+      "kind": "next",
+      "title": "Database indexes",
+      "narration": "Next video: database indexes."
+    }
+  ]
+}

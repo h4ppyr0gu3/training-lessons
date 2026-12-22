@@ -1,0 +1,97 @@
+{
+  "id": "10.3",
+  "topic": 10,
+  "title": "What is AI?",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🌧️",
+      "picture": {"visual": "10-03/RainHook"},
+      "lines": ["The old farmer", "looks at the sky.", "Often she is right."],
+      "takeaway": "A computer can learn in the same way.",
+      "narration": "The old farmer looks at the sky and says: rain tomorrow. Often she is right. A computer can learn in the same way."
+    },
+    {
+      "kind": "show",
+      "heading": "AI in one sentence",
+      "visual": "10-03/OneSentence",
+      "beats": [
+        {"text": "Examples → pattern → guess", "narration": "This is AI in one sentence. Many examples. Find the pattern. Guess about something new."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Examples go in",
+      "visual": "10-03/ModelFlow",
+      "props": {
+        "classes": [{"label": "Healthy", "item": "healthy"}, {"label": "Sick", "item": "sick"}],
+        "features": [{"icon": "colour", "label": "colour"}, {"icon": "spots", "label": "spots"}, {"icon": "hole", "label": "holes"}, {"icon": "shape", "label": "shape"}],
+        "steps": [
+          {"mode": "examples", "at": {"class": [0.27, 0.54], "data": 0.88}},
+          {"mode": "classes", "at": {"tag": 0.05, "class": [0.71, 0.86]}},
+          {"mode": "train", "at": {"go": 0.02, "feature": [0.57, 0.62, 0.67, 0.72], "model": 0.86}}
+        ]
+      },
+      "beats": [
+        {"text": "Data = examples", "narration": "We give the computer examples. A hundred photos of healthy leaves. A hundred photos of sick leaves. The examples are called data."},
+        {"text": "Class = a basket", "narration": "Each basket is called a class. Here we have two classes: Healthy and Sick."},
+        {"text": "Train = teach with examples", "narration": "Then the computer trains. It studies the examples and looks for what makes them different: colour, spots, holes, shapes. What it learned is called the model."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A guess comes out",
+      "visual": "10-03/ModelFlow",
+      "props": {
+        "classes": [{"label": "Healthy", "item": "healthy"}, {"label": "Sick", "item": "sick"}],
+        "features": [{"icon": "colour", "label": "colour"}, {"icon": "spots", "label": "spots"}, {"icon": "hole", "label": "holes"}, {"icon": "shape", "label": "shape"}],
+        "steps": [
+          {"mode": "guess", "item": "sick", "seed": 5, "pct": [8, 92], "at": {"in": 0.06, "out": 0.42, "note": 0.86}, "note": "Not a promise"},
+          {"mode": "guess", "item": "healthy", "shade": 1, "seed": 2, "newTag": "In dark shade", "pct": [12, 88], "truth": 0, "at": {"in": 0.01, "out": 0.32, "truth": 0.62, "note": 0.84}, "note": "AI guesses. You check."}
+        ]
+      },
+      "beats": [
+        {"text": "Sick 92%", "narration": "Now show it a new leaf it has never seen. It guesses: sick, ninety-two percent sure. That number is how sure it is. It is not a promise."},
+        {"text": "Sure is not the same as right", "narration": "A healthy leaf in dark shade might look sick to it. Like the farmer in a strange year, AI can be wrong. AI guesses. You check."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "AI you already use",
+      "visual": "10-03/PhoneApps",
+      "beats": [
+        {"text": "It guesses. It can be wrong.", "narration": "You already meet AI every day. Your phone keyboard guesses the next word. Your photo gallery groups faces and plants. Translation apps and photo search learned from many examples too. Each one guesses. Each one can be wrong."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Type “I am going to the”",
+      "picture": {"visual": "10-03/KeyboardTry"},
+      "hint": "Do not send it. Your words may be different.",
+      "seconds": 10,
+      "narration": "Pause the video. On your phone, open messages, but do not send. Type: I am going to the. Look at the words the phone suggests. It learned them from many messages. That is AI in your pocket."
+    },
+    {
+      "kind": "quiz",
+      "question": "In AI, what is the data?",
+      "picture": {"visual": "10-03/QuizFlow"},
+      "options": ["The guess", "The examples", "The basket"],
+      "correct": 1,
+      "why": "Data = the examples. The basket is a class.",
+      "narration": "In AI, what is the data? A: the guess it makes. B: the examples it learns from. C: the basket.",
+      "reveal": "B. Data means the examples. The basket is a class, and the guess is a prediction."
+    },
+    {
+      "kind": "recap",
+      "points": ["Examples → pattern → guess", "Data, class, train, model", "AI guesses. You check."],
+      "narration": "AI learns from many examples, then guesses. Remember data, class, train and model. AI guesses. You check."
+    },
+    {
+      "kind": "next",
+      "title": "How a machine learns",
+      "narration": "Next video: what happens inside, when a machine learns."
+    }
+  ]
+}

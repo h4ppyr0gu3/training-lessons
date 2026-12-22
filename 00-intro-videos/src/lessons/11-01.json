@@ -1,0 +1,224 @@
+{
+  "id": "11.1",
+  "topic": 11,
+  "title": "Why speed changes with size",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "📒",
+      "picture": {
+        "visual": "11-01/BookStack",
+        "props": {
+          "cues": [
+            [
+              0.5137,
+              0.7181
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "Last year: 40 members",
+        "Now: 50,000 members",
+        "Same Sunday"
+      ],
+      "takeaway": "Can she still read them all?",
+      "narration": "Last year our co-op had forty members. The treasurer read the whole book on a Sunday afternoon. Now the co-op has joined a union. Fifty thousand members. Can she still read them all on a Sunday?"
+    },
+    {
+      "kind": "show",
+      "heading": "One job, three ways",
+      "visual": "11-01/ThreeWays",
+      "beats": [
+        {
+          "text": "10 records: all instant",
+          "narration": "Here are three ways to do a job on ten records. Way one. Way two. Way three. All three finish at once. With small data, every method looks good."
+        },
+        {
+          "text": "1,000,000 records",
+          "narration": "Now give the same three ways one million records. Way one finishes. Way two finishes after a short wait. Way three is still running. And running. Same computer. Same data. Different method."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2851,
+            0.3691,
+            0.4532,
+            0.5466
+          ],
+          [
+            0.1216,
+            0.2311,
+            0.3297,
+            0.5451,
+            0.6327,
+            0.7131,
+            0.8007,
+            0.8737
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "Ask a better question",
+      "visual": "11-01/DoubleQuestion",
+      "beats": [
+        {
+          "text": "Data doubles → work?",
+          "narration": "So we don't ask, how many seconds? Seconds change from laptop to laptop. We ask: when the data doubles, what happens to the work? Does it stay the same? Does it double? Does it grow four times?"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1256,
+            0.192,
+            0.4427,
+            0.6677,
+            0.7857,
+            0.8779
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The growth race",
+      "visual": "11-01/GrowthCurves",
+      "props": {
+        "keys": [
+          "log",
+          "n",
+          "n2",
+          "exp"
+        ],
+        "labels": {
+          "log": "log n",
+          "n": "n",
+          "n2": "n²",
+          "exp": "2ⁿ"
+        },
+        "xMax": 10,
+        "yMax": 50,
+        "window": [
+          [
+            0.03,
+            0.3
+          ]
+        ],
+        "focus": [
+          [
+            "log",
+            "n",
+            "n2",
+            "exp"
+          ]
+        ],
+        "cues": [
+          [
+            0.2785,
+            0.443,
+            0.5822,
+            0.7404
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "🐢 log n · 🚶🏾 n · 🏃🏾 n² · 🚀 2ⁿ",
+          "narration": "You already know this from Basic Maths. Remember the growth race? The tortoise, {log n|log n}, hardly moves. Walking, n, goes steadily. Running, {n²|n squared}, speeds away. And the rocket, {2ⁿ|two to the power n}, shoots off the chart."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What it means in time",
+      "visual": "11-01/TwoClocks",
+      "beats": [
+        {
+          "text": "1 second vs 11½ days",
+          "narration": "Let us pretend the computer does one million steps every second. A walking method on a million records takes one second. A running method, {n²|n squared}, takes about eleven and a half days. That is why a program that was fine at the start can become painfully slow."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1167,
+            0.246,
+            0.3849,
+            0.4511,
+            0.6057
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The good news",
+      "visual": "11-01/BeforeAfter",
+      "beats": [
+        {
+          "text": "Better method → fast again",
+          "narration": "The good news: a better method fixes it. At the end of this topic, you will take a duplicate finder that needs thirty seconds on our test laptop, and make it finish in about one hundredth of a second."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.5453,
+            0.822
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Name 3 jobs:\nsame, double, much worse",
+      "picture": {
+        "visual": "11-01/ThreeJobs",
+        "props": {
+          "cues": [
+            [
+              0.188,
+              0.3139,
+              0.4586
+            ]
+          ]
+        }
+      },
+      "seconds": 10,
+      "narration": "Pause the video. Think of three jobs from your farm or market. One that takes the same time however big it is, like opening the gate. One that doubles when the size doubles, like milking each cow. And one that gets much worse, like introducing every wedding guest to every other guest."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why don't we measure cost only in seconds?",
+      "options": [
+        "Seconds are too short",
+        "Seconds change; the growth stays the same",
+        "Computers have no clocks"
+      ],
+      "correct": 1,
+      "why": "A fast and a slow laptop: different seconds, same growth shape.",
+      "narration": "Why don't we measure cost only in seconds? A: seconds are too short. B: seconds change from laptop to laptop, but how the work grows stays the same. C: computers have no clocks.",
+      "reveal": "B. A fast laptop and a slow laptop give different seconds, but the same growth shape."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Small data hides slow methods",
+        "Ask: data doubles → work?",
+        "It's the growth race"
+      ],
+      "narration": "Small data hides slow methods. Always ask: when the data doubles, what happens to the work? It is the growth race from Basic Maths."
+    },
+    {
+      "kind": "next",
+      "title": "Counting steps",
+      "narration": "Next video: counting steps."
+    }
+  ]
+}

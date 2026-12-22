@@ -1,0 +1,156 @@
+{
+  "id": "11.11",
+  "topic": 11,
+  "title": "Measure first",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚚",
+      "picture": {
+        "visual": "11-11/MechanicHook"
+      },
+      "lines": [
+        "A lorry is late to market.",
+        "Engine? Tyres? Road?"
+      ],
+      "takeaway": "Which part is slow? Don't guess. Check.",
+      "narration": "A lorry is late to market. Is it the engine, the tyres, or the road? A good mechanic does not guess. She checks. Programs are the same."
+    },
+    {
+      "kind": "show",
+      "heading": "Three rules, in this order",
+      "visual": "11-11/ThreeRules",
+      "beats": [
+        {
+          "text": "Correct → Clear → Fast",
+          "narration": "Three rules, in this order. Correct: a fast wrong answer is worthless. Clear: write it so another person can read it. Fast: only if it is too slow for the real job, and only the slow part."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Measure each part",
+      "visual": "11-11/MeasureParts",
+      "beats": [
+        {
+          "text": "python measure_parts.py",
+          "narration": "This report has four parts: read the file, tidy the names, count villages, find duplicates. We run it in the terminal. On our test laptop: reading, about nine hundredths of a second. Tidying, and counting, a few thousandths each. Finding duplicates: one point seven three seconds."
+        },
+        {
+          "text": "Fix only the slow part",
+          "narration": "Part four takes more time than all the others together, many times over. If we spent a day on part two, the report would be just as slow. Measure, then fix only the part you measured as slow."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Time it as the data grows",
+      "visual": "11-11/TimeRuns",
+      "beats": [
+        {
+          "text": "5,000 → 10,000 → 20,000",
+          "narration": "Now the slow duplicate finder. We start small, and press up arrow to run it again each time we change the size. Five thousand records: about seventeen hundredths of a second. Ten thousand: about eighty five hundredths. Twenty thousand: about three and a half seconds. Double the data, about four times the time."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Name the runner, then fix it",
+      "visual": "11-11/FixCode",
+      "beats": [
+        {
+          "text": "in on a list, in a loop → O(n²)",
+          "narration": "Four times when the data doubles. That is the running runner from the growth race, {n².|n squared.} Why? {“in”|In} on a list is a hidden walk, inside the {for|for} loop."
+        },
+        {
+          "text": "[] → set() · append → add",
+          "narration": "The fix is small. The list becomes a set. {append|Append} becomes {add.|add.} Now each check is one look."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Prove it",
+      "visual": "11-11/ProveIt",
+      "beats": [
+        {
+          "text": "400 = 400 ✓ · 30 s → 0.01 s",
+          "narration": "Is it still correct? Both versions find the same four hundred duplicates, with the same member numbers. On our test laptop the slow one took about thirty seconds for fifty thousand records. The set version: about one hundredth of a second. Double the records, double the time. That is walking, n."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fast enough is a real answer",
+      "visual": "11-11/FastEnough",
+      "beats": [
+        {
+          "text": "300 members? Leave it.",
+          "narration": "And fast enough is a real answer. With three hundred members, even the slow version takes less than a thousandth of a second. Don't touch it. Go and help a farmer instead."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "20,000 records took 3.55 s.\nPredict 50,000 records.",
+      "hint": "50,000 is 2.5 times more. It is n²: × 2.5 × 2.5",
+      "seconds": 10,
+      "narration": "Pause the video. The slow version took three point five five seconds for twenty thousand records. Fifty thousand is two and a half times more. It is n squared, so multiply by two and a half, times two and a half. Predict the time."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: about 22 seconds",
+      "visual": "11-11/PredictSquare",
+      "beats": [
+        {
+          "text": "3.55 × 6.25 ≈ 22 s",
+          "narration": "Two and a half times two and a half is six and a quarter. Three point five five times six and a quarter is about twenty two seconds. Our test laptop really took thirty point two seconds. Not exact, but the same mountain shape."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which part do you fix first?",
+      "picture": {
+        "visual": "11-11/QuizParts"
+      },
+      "options": [
+        "Part 4",
+        "Part 3",
+        "All four"
+      ],
+      "correct": 1,
+      "why": "Part 3 takes almost all the time. The others together: less than 1 second.",
+      "narration": "A program has four parts. They took zero point two seconds, zero point zero three seconds, forty eight point one seconds, and zero point four seconds. Which part do you fix first? A: part four, because writing files is slow. B: part three. C: all four at once.",
+      "reveal": "B. We measured: part three takes almost all the time. Making any other part instant would save less than one second."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Correct, clear, fast",
+        "Measure first",
+        "Prove it: same answer"
+      ],
+      "narration": "Correct, then clear, then fast. Measure first, and fix only the slow part. And prove the fast version gives the same answer."
+    },
+    {
+      "kind": "show",
+      "heading": "Now: your capstone!",
+      "visual": "11-11/FinishLine",
+      "beats": [
+        {
+          "text": "Measure · Fix · Prove",
+          "narration": "Now it is your turn. Take the slow duplicate finder, measure it, fix it, and prove it."
+        }
+      ]
+    },
+    {
+      "kind": "next",
+      "title": "You finished Speed and Big O!",
+      "end": true,
+      "narration": "Well done for finishing this topic."
+    }
+  ]
+}

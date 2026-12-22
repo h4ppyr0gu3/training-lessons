@@ -1,0 +1,79 @@
+{
+  "id": "6.2",
+  "topic": 6,
+  "title": "Draw it first",
+  "accent": "#C86B1A",
+  "soft": "#F8E3CC",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏠",
+      "picture": {"visual": "6-02/HousePlan"},
+      "lines": [],
+      "takeaway": "Plan first. Build second.",
+      "narration": "A builder does not start with bricks. First he draws the house. If the door is in the wrong place, he rubs it out. That is cheap. Breaking a wall is expensive. Apps are the same."
+    },
+    {
+      "kind": "show",
+      "heading": "Draw the app on paper",
+      "visual": "6-02/DrawGreeting",
+      "beats": [
+        {"text": "Paper prototype = first try", "narration": "We draw the app on paper first. We call it a paper prototype. Prototype means first try. Paper is cheap. A pencil can be rubbed out."},
+        {"text": "Label = words to read", "narration": "At the top, we draw words to read. Welcome! In App Inventor, this is called a Label."},
+        {"text": "TextBox = type in it", "narration": "Under it, a box to type in. Type your name. This is a {TextBox|Text Box}."},
+        {"text": "Button = press it", "narration": "Then something to press. Say hello. This is a Button. Make it big, as big as your thumb."},
+        {"text": "When I press… the app…", "narration": "Now draw an arrow. When I press Say hello, the phone says, Hello, Amina. Every button needs an arrow to what happens next."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "More parts for bigger apps",
+      "visual": "6-02/HerdSketch",
+      "beats": [
+        {"text": "Spinner · ListView · Notifier", "narration": "Bigger apps need more parts. A Spinner lets you choose: Goat, Cow, Sheep. A {ListView|List View} shows many lines. A Notifier is a pop-up, like Saved. On paper, use a sticky note."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Paper becomes a phone",
+      "visual": "6-02/PaperToPhone",
+      "beats": [
+        {"text": "Same parts on the computer", "narration": "Learn these names. Next time, you will find the same names on the computer, and your drawing becomes a real app."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Test it with a partner",
+      "visual": "6-02/PartnerTest",
+      "beats": [
+        {"text": "One person plays the phone", "narration": "Now test it. The user presses with a finger. One person is the phone. The phone does not talk. It only puts down the next screen. Watch where the user gets stuck, then change your drawing."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw the greeting app.\nDraw the arrow.",
+      "picture": {"visual": "6-02/TryGhost"},
+      "seconds": 10,
+      "narration": "Pause the video. Draw the greeting app on paper: a Label, a {TextBox|Text Box}, a big Button, and an empty Label for the answer. Draw the arrow: what happens when I press the button? Then press play."
+    },
+    {
+      "kind": "quiz",
+      "question": "Why draw on paper first?",
+      "options": ["It looks nicer", "It is cheap and quick to change", "The computer needs a drawing"],
+      "correct": 1,
+      "why": "We find mistakes on paper, when fixing them is cheap.",
+      "narration": "Why do we draw the app on paper first? A. It looks nicer. B. It is cheap and quick to change. C. The computer needs a drawing.",
+      "reveal": "The answer is B. We find mistakes on paper, before we build, when fixing them is cheap."
+    },
+    {
+      "kind": "recap",
+      "points": ["Draw it first", "Label, TextBox, Button", "Test with a partner, then change"],
+      "narration": "Remember. Draw your app first. Use the right names: Label, {TextBox|Text Box}, Button. Test it with a partner, then change one thing."
+    },
+    {
+      "kind": "next",
+      "title": "App Inventor tour",
+      "narration": "Next video: we open App Inventor and find these parts on the computer."
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "8.9",
+  "topic": 8,
+  "title": "Links",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "👉🏾",
+      "picture": {"visual": "8-09/RoadSign"},
+      "lines": ["“Go to Mama Joy's shop.”", "That is a link.", "Web pages have links too."],
+      "takeaway": "A link sends you somewhere.",
+      "narration": "At the bus stage, someone says: for maize, go to Mama Joy's shop. That is a link. It sends you to another place. On a web page, links can send you to another site, another page, further down the same page, or even to a phone call."
+    },
+    {
+      "kind": "show",
+      "heading": "The link tag",
+      "visual": "8-09/LinkTag",
+      "beats": [
+        {"text": "<a href=\"…\">words</a>", "narration": "A link is the {<a>|A} tag. {href|H ref} is where it goes. The words in between are what people click. Write clear words, like our prices. Never click here."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Another site, or your own page",
+      "visual": "8-09/TwoAddresses",
+      "beats": [
+        {"text": "Absolute: https://www.fao.org", "narration": "A link to another website has the full address, with {https://|H T T P S} and the domain. We call it absolute. Like giving the whole postal address: town, street, house."},
+        {"text": "Relative: eggs.html", "narration": "A link to your own page needs only the file name: {eggs.html|eggs dot H T M L}. It means: in the same folder as this page. We call it relative. Like saying: the house next door. Your site still works when you move the whole folder."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The same page",
+      "visual": "8-09/HashJump",
+      "beats": [
+        {"text": "href=\"#prices\" → id=\"prices\"", "narration": "A hash means: a place on this same page. First give the heading a name: {id=\"prices\"|id equals prices}. Then the link, {#prices|hash prices}, jumps straight there. On a long page on a small phone, that saves a lot of scrolling. {#top|Hash top} always goes back to the top."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Phone and email",
+      "visual": "8-09/TelMail",
+      "beats": [
+        {"text": "tel: · mailto:", "narration": "{tel:|Tel colon} opens the phone's dialler with the number ready. Write the country code and no spaces in the address part. {mailto:|Mail to colon} opens the email app with the address filled in. On a laptop, the phone link may do nothing. That is normal."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A new tab",
+      "visual": "8-09/NewTab",
+      "beats": [
+        {"text": "target=\"_blank\" rel=\"noopener\"", "narration": "{target=\"_blank\"|Target blank} opens the link in a new tab, so your page stays open behind it. Use it only for other sites, and say so in the words: opens in a new tab. Always add {rel=\"noopener\"|rel no opener}. It closes a back door, so the new site cannot change your page."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Add a jump link to “What we sell”.",
+      "steps": ["Give the heading an id", "Menu link: # and the same name", "Save, refresh, click it"],
+      "seconds": 10,
+      "narration": "Your turn. Pause the video. Add a link in your menu that jumps to What we sell. Remember: the heading needs an id, and the link needs a hash with the same name. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the jump link",
+      "visual": "8-09/JumpAnswer",
+      "beats": [
+        {"text": "#sell → id=\"sell\"", "narration": "Here is one answer. The heading gets a name: {id=\"sell\"|id equals sell}. The link goes to {#sell|hash sell}. The names match, so the jump works."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which link is relative?",
+      "options": ["https://www.fao.org", "eggs.html", "tel:+254700000000"],
+      "correct": 1,
+      "why": "No domain, so the browser looks in the same folder.",
+      "narration": "Quick question. Which link is relative? A: {https://www.fao.org|H T T P S, W W W dot F A O dot org}. B: {eggs.html|{eggs.html|eggs dot H T M L}}. C: {tel:+254700000000|tel colon, plus two five four, and so on}. Five seconds.",
+      "reveal": "B is right. {eggs.html|Eggs dot H T M L} has no domain, so the browser looks in the same folder. A is absolute, and C opens the dialler."
+    },
+    {
+      "kind": "recap",
+      "points": ["🌐 Other sites: absolute, https://…", "🏠 Your own pages: relative, eggs.html", "⬇️ Same page: #prices", "📞 Calls: tel: · ✉️ Email: mailto:", "🗂️ New tab? Add rel=\"noopener\""],
+      "narration": "Remember. Absolute for other sites. Relative for your own pages. Hash for the same page. Tel and mail to for calls and email. New tab? Add {rel=\"noopener\"|rel no opener}."
+    },
+    {
+      "kind": "next",
+      "title": "CSS: the paint",
+      "narration": "Next video: we paint the house, with C S S."
+    }
+  ]
+}

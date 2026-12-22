@@ -1,0 +1,140 @@
+{
+  "id": "11.10",
+  "topic": 11,
+  "title": "The exponential trap",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🚰",
+      "picture": {
+        "visual": "11-10/BoreholeHook"
+      },
+      "lines": [
+        "At the back of the queue.",
+        "You see only the next person."
+      ],
+      "takeaway": "How many people are in front of me?",
+      "narration": "You are at the back of the queue at the borehole. You can only see the person just in front. How can you find out how many people are ahead of you?"
+    },
+    {
+      "kind": "show",
+      "heading": "The queue game",
+      "visual": "11-10/QueueChain",
+      "beats": [
+        {
+          "text": "Ask the one in front, add one",
+          "narration": "You ask the person in front: how many are in front of you? She asks the next person. And so on. The person at the front sees nobody. She says zero. Then the answers come back: one, two, three, four."
+        },
+        {
+          "text": "Recursion + a stopping rule",
+          "narration": "Each person does the same small job. A function that calls itself with a smaller job is called recursion. The person at the front is the stopping rule. Without it, the asking never ends."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Fibonacci numbers",
+      "visual": "11-10/FibNumbers",
+      "beats": [
+        {
+          "text": "0 1 1 2 3 5 8 13…",
+          "narration": "Fibonacci numbers. Each number is the sum of the two before it. Zero, one, one, two, three, five, eight, thirteen. Here is a short way to write it: {fib(n)|fib of n} is {fib(n - 1)|fib of n minus one} plus {fib(n - 2).|fib of n minus two.}"
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The call tree",
+      "visual": "11-10/CallTree",
+      "beats": [
+        {
+          "text": "fib(5) = 15 calls",
+          "narration": "Let us see what it does for {fib(5).|fib of five.} {fib(5)|Fib of five} calls {fib(4)|fib of four} and {fib(3).|fib of three.} {fib(4)|Fib of four} calls {fib(3)|fib of three} and {fib(2).|fib of two.} And on and on. Fifteen calls. Look: {fib(3)|fib of three} is worked out twice. {fib(2),|Fib of two,} three times."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The tree explodes",
+      "visual": "11-10/TreeExplodes",
+      "beats": [
+        {
+          "text": "fib(30): 2,692,537 calls",
+          "narration": "Each step up almost doubles the tree. {fib(30)|Fib of thirty} makes more than two and a half million calls, to get one number. On our test laptop, about two tenths of a second. {fib(32):|Fib of thirty two:} seven million calls. This is the rocket from the growth race. About {O(2ⁿ).|big O of two to the n.}"
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Write the answer down",
+      "visual": "11-10/MemoNotebook",
+      "beats": [
+        {
+          "text": "Memo: write the answer down",
+          "narration": "The fix: write the answer down. The first time we work out {fib(3),|fib of three,} we write it in a notebook. Next time, we just read the notebook. This is called memoisation. In Python, one line does it: {@lru_cache,|at l r u cache,} above the function."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Now it is instant",
+      "visual": "11-10/InstantFib",
+      "beats": [
+        {
+          "text": "fib_memo(30): 0.022 ms",
+          "narration": "With the memo, {fib(30)|fib of thirty} takes about two hundredths of a millisecond. {fib(100)|Fib of one hundred} answers at once. And a plain loop works too, with no tree at all. For Fibonacci, the loop is the clearest."
+        }
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Draw the call tree for fib(4).\nCount the calls.",
+      "hint": "Each call is one box. Stop at fib(1) and fib(0).",
+      "seconds": 10,
+      "narration": "Pause the video. On paper, draw the call tree for {fib(4).|fib of four.} Each call is one box. How many boxes?"
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: the fib(4) tree",
+      "visual": "11-10/TreeFour",
+      "beats": [
+        {
+          "text": "fib(4) = 9 calls",
+          "narration": "{fib(4)|Fib of four} calls {fib(3)|fib of three} and {fib(2).|fib of two.} Keep going, down to {fib(1) and fib(0).|fib of one and fib of zero.} Nine boxes. Nine calls."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Why is this short Fibonacci so slow?",
+      "picture": {
+        "visual": "11-10/QuizTree"
+      },
+      "options": [
+        "Adding is slow",
+        "Repeated work",
+        "Python is slow"
+      ],
+      "correct": 1,
+      "why": "The tree repeats the same work, and almost doubles with each step up in n.",
+      "narration": "Why is the short Fibonacci function so slow? A: adding big numbers is slow. B: it works out the same small answers again and again. C: Python is slow at recursion.",
+      "reveal": "B. The call tree repeats the same work, and the tree almost doubles with each step up in n."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Recursion needs a stopping rule",
+        "Repeated work → exponential",
+        "Memo: write it down"
+      ],
+      "narration": "Recursion needs a stopping rule. Repeating the same work makes an exponential trap. Memoisation writes the answer down, so each one is worked out only once."
+    },
+    {
+      "kind": "next",
+      "title": "Measure first",
+      "narration": "Next video: measure first."
+    }
+  ]
+}

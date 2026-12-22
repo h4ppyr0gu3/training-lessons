@@ -1,0 +1,93 @@
+{
+  "id": "7.2",
+  "topic": 7,
+  "title": "Addresses",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✉️",
+      "picture": {"visual": "7-02/LetterHook"},
+      "lines": [],
+      "takeaway": "Computers and phones need addresses too.",
+      "narration": "If I post you a letter, what must I write on the envelope? Your address. Without it, the letter can't find you. Computers and phones need addresses too."
+    },
+    {
+      "kind": "show",
+      "heading": "Every device has an address",
+      "visual": "7-02/HouseNumbers",
+      "beats": [
+        {"text": "IP address", "narration": "Every computer and phone on a network has an address: an {IP|I P} address. Every message carries a to address and a from address, like an envelope."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "What it looks like",
+      "visual": "7-02/FourNumbers",
+      "beats": [
+        {"text": "Four numbers, 0 to 255", "narration": "It looks like this: {192.168.1.23|one nine two, dot, one six eight, dot, one, dot, two three}. Four numbers, each from zero to two hundred and fifty-five. It is not a price. You can't add two addresses. It's like a house number."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Who gives the address?",
+      "visual": "7-02/RouterLends",
+      "beats": [
+        {"text": "The router lends the numbers", "narration": "When you join Wi-Fi, the router lends you an address automatically, like a chief giving each family a plot number. Tomorrow it may be different. That's normal."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Find your address",
+      "visual": "7-02/FindAddress",
+      "beats": [
+        {"text": "ipconfig · ip addr", "narration": "Open the terminal. On Windows, type {ipconfig|I P config}. On Linux, type {ip addr|I P, space, A D D R}. Find your {IPv4|I P V four} address. The default gateway is your router's address."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Inside numbers, outside numbers",
+      "visual": "7-02/Schools",
+      "beats": [
+        {"text": "Private (home) vs public", "narration": "In a boarding school, pupils have bed numbers, like dorm three, bed twelve. Other schools use the same numbers. They are private, used only inside. For letters from outside, the school has one public {PO Box|P O Box}. Your router is the school clerk."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Is it private?",
+      "visual": "7-02/PrivatePublic",
+      "beats": [
+        {"text": "Look at how it starts", "narration": "Addresses starting with {192.168|one nine two, dot, one six eight}, or with {10|ten}, or {172.16 to 172.31|one seven two dot sixteen to thirty-one}, are private. Others are usually public."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find your address.",
+      "picture": {"visual": "7-02/TryFind"},
+      "hint": "Router's address on Linux: type  ip route",
+      "seconds": 10,
+      "narration": "Pause the video. Open the terminal. Type {ipconfig|I P config} on Windows, or {ip addr|I P space A D D R} on Linux. Write down your {IPv4|I P V four} address and your router's address. Is it private or public? Press play when you're done."
+    },
+    {
+      "kind": "quiz",
+      "question": "A laptop shows 192.168.0.14. Private or public?",
+      "picture": {"visual": "7-02/QuizBed"},
+      "options": ["Private", "Public"],
+      "correct": 0,
+      "why": "It starts with 192.168",
+      "narration": "A laptop shows {192.168.0.14|one nine two, dot, one six eight, dot, zero, dot, one four}. Private or public?",
+      "reveal": "Private. It starts with {192.168|one nine two, dot, one six eight}."
+    },
+    {
+      "kind": "recap",
+      "points": ["IP address = a device's address", "The router lends it", "192.168 at the start = private"],
+      "narration": "An {IP|I P} address is a device's address. The router lends it. Addresses starting {192.168|one nine two dot one six eight} are private."
+    },
+    {
+      "kind": "next",
+      "title": "Packets",
+      "narration": "Next video: how a big message travels. Packets."
+    }
+  ]
+}

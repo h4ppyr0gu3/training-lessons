@@ -1,0 +1,318 @@
+{
+  "id": "11.6",
+  "topic": 11,
+  "title": "Binary search",
+  "accent": "#9A3412",
+  "soft": "#F7DFD2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🤔",
+      "picture": {
+        "visual": "11-06/HalvingHook",
+        "props": {
+          "cues": [
+            [
+              0.5235,
+              0.8106
+            ]
+          ]
+        }
+      },
+      "lines": [
+        "Guess my number:",
+        "1 to 1,000",
+        "Always guess the middle"
+      ],
+      "takeaway": "10 guesses are always enough",
+      "narration": "Remember guess my number from Basic Maths? I think of a number from one to one thousand. You always guess the middle. Ten guesses are always enough."
+    },
+    {
+      "kind": "show",
+      "heading": "A mixed pile",
+      "visual": "11-06/MixedPile",
+      "beats": [
+        {
+          "text": "Mixed pile: look at every sack",
+          "narration": "Here are thirty one sacks in a mixed pile. Find sack forty six. There is no clever way. Look at sack after sack. If it is the last one, that is thirty one looks. This is linear search. {O(n).|Big O of n.}"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.204,
+            0.4325,
+            0.6828,
+            0.8968
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "A sorted line",
+      "visual": "11-06/HalvingSearch",
+      "props": {
+        "items": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          56,
+          58,
+          60,
+          62
+        ],
+        "target": 46,
+        "plan": [
+          [
+            [
+              "look",
+              1,
+              2
+            ],
+            [
+              "cut",
+              3
+            ]
+          ],
+          [
+            [
+              "look",
+              0
+            ],
+            [
+              "cut",
+              1
+            ],
+            [
+              "look",
+              2
+            ],
+            [
+              "cut",
+              3
+            ],
+            [
+              "look",
+              4
+            ],
+            [
+              "cut",
+              5
+            ],
+            [
+              "look",
+              6
+            ],
+            [
+              "cut",
+              7
+            ]
+          ]
+        ],
+        "sortAt": 0,
+        "cues": [
+          [
+            0.167,
+            0.3397,
+            0.5738,
+            0.8117
+          ],
+          [
+            0.1239,
+            0.2495,
+            0.3788,
+            0.4363,
+            0.526,
+            0.6015,
+            0.6912,
+            0.7631,
+            0.8205
+          ]
+        ]
+      },
+      "beats": [
+        {
+          "text": "Sorted line: look at the middle",
+          "narration": "Now the same sacks hang on a line, in order, smallest on the left. Look at the middle sack. It is thirty two. Forty six is bigger, so it must be on the right. Throw away the whole left half."
+        },
+        {
+          "text": "32 → 48 → 40 → 44 → 46 ✓",
+          "narration": "The middle of what is left is forty eight. Too big: throw away the right. Then forty. Too small. Then forty four. Too small. Then forty six. Found! Five looks for thirty one sacks."
+        }
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Why it is so fast",
+      "visual": "11-06/FewLooks",
+      "beats": [
+        {
+          "text": "1,000 → 10 · 1,000,000 → 20",
+          "narration": "Each look throws away half. One thousand sacks: ten looks. A million sacks: twenty looks. Double the sacks, just one more look. This is the tortoise from the growth race. {O(log n).|Big O of log n.}"
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.0539,
+            0.1558,
+            0.322,
+            0.4882,
+            0.6807,
+            0.8771
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "One rule",
+      "visual": "11-06/MustBeSorted",
+      "beats": [
+        {
+          "text": "The list must be SORTED",
+          "narration": "But there is one rule. The line must be sorted. In a mixed pile, the middle sack tells you nothing."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.2542,
+            0.4917,
+            0.6384
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "show",
+      "heading": "The race on the laptop",
+      "visual": "11-06/SearchTerminal",
+      "beats": [
+        {
+          "text": "1,000,000 steps vs 20 steps",
+          "narration": "On the laptop we race both searches on a million sorted sacks, looking for the last one. Linear search: one million steps, about sixty milliseconds on our test laptop. Binary search: twenty steps, about one hundredth of a millisecond. Same answer."
+        }
+      ],
+      "props": {
+        "cues": [
+          [
+            0.1363,
+            0.3365,
+            0.6416,
+            0.9086
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "try",
+      "task": "Guess my number: 1 to 100.\nHow many guesses are always enough?",
+      "picture": {
+        "visual": "11-06/GuessTry"
+      },
+      "hint": "Halve 100 until one is left, and count.",
+      "seconds": 10,
+      "narration": "Pause the video. Guess my number from one to one hundred. If you always guess the middle, how many guesses are always enough? Halve one hundred until one is left, and count."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: 1 to 100",
+      "visual": "0-09/HalvingCards",
+      "props": {
+        "seqs": [
+          [
+            100,
+            50,
+            25,
+            13,
+            7,
+            4,
+            2,
+            1
+          ]
+        ],
+        "window": [
+          [
+            0.0,
+            0.66
+          ]
+        ],
+        "counterStart": [
+          0
+        ]
+      },
+      "beats": [
+        {
+          "text": "7 guesses",
+          "narration": "Fifty, twenty five, thirteen, seven, four, two, one. Seven halvings. Seven guesses are always enough."
+        }
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Binary search for 42. Which numbers does it look at?",
+      "picture": {
+        "visual": "11-06/QuizSacks",
+        "props": {
+          "cues": [
+            [
+              0.7344,
+              0.7588,
+              0.8002,
+              0.8832
+            ]
+          ]
+        }
+      },
+      "options": [
+        "All, in order",
+        "21, then 42",
+        "57, then 42"
+      ],
+      "correct": 1,
+      "why": "Middle is 21. 42 is bigger → right half. Its middle is 42.",
+      "narration": "Binary search in the sorted list three, eight, fifteen, twenty one, thirty, forty two, fifty seven. We look for forty two. Which numbers does it look at? A: three, eight, fifteen, twenty one, thirty, forty two. B: twenty one, then forty two. C: fifty seven, then forty two.",
+      "reveal": "B. The middle is twenty one; forty two is bigger, so it looks in the right half, whose middle is forty two. Two looks."
+    },
+    {
+      "kind": "recap",
+      "points": [
+        "Look at the middle, throw away half",
+        "1,000,000 → about 20 looks",
+        "Only on a sorted list"
+      ],
+      "narration": "Look at the middle and throw away half. A million items take about twenty looks. And it only works on a sorted list."
+    },
+    {
+      "kind": "next",
+      "title": "The sorting race",
+      "narration": "Next video: the sorting race."
+    }
+  ]
+}

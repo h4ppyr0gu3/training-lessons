@@ -1,0 +1,80 @@
+{
+  "id": "7.6",
+  "topic": 7,
+  "title": "Ports",
+  "accent": "#2C6E9B",
+  "soft": "#D8E9F3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "🏢",
+      "picture": {"visual": "7-06/DistrictOffice"},
+      "lines": ["One building, one address", "Many numbered doors"],
+      "takeaway": "You need the building and the door.",
+      "narration": "The district office is one building with one address. Inside are many numbered doors: births, land, permits. You need the building and the door."
+    },
+    {
+      "kind": "show",
+      "heading": "Who asks? Who answers?",
+      "visual": "7-06/ClientServer",
+      "beats": [
+        {"text": "Client asks · Server answers", "narration": "The client asks, like your phone's browser. The server answers. A server is just a computer running a program that waits for questions. Even a small laptop."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "One computer, many doors",
+      "visual": "7-06/DoorBuilding",
+      "beats": [
+        {"text": "IP = building · port = door", "narration": "One computer can run many servers. The {IP|I P} address finds the building. The port finds the door. We write them with a colon: building, colon, door."},
+        {"text": "80 web · 443 secure web", "narration": "Some doors everyone knows. {80|Eighty}: web pages. {443|Four four three}: secure web, with the padlock. The browser uses these by itself."},
+        {"text": "22 · 5432 · 9000", "narration": "{22|Twenty-two}: S S H, typing commands on a far computer. {5432|Five four three two}: the PostgreSQL database. {9000|Nine thousand}: the RustFS storage bucket, the {S3|S three} door for programs. People use its console at {9001|nine thousand and one}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Your laptop can be a server",
+      "visual": "7-06/LaptopServer",
+      "beats": [
+        {"text": "python -m http.server 8000", "narration": "Your laptop can be a server. In a folder with only files to share, type {python -m http.server 8000|python, dash M, H T T P dot server, eight thousand}. On Linux, type {python3|python three}."},
+        {"text": "Phone asks · laptop answers", "narration": "A phone on the same Wi-Fi opens {http://|H T T P, colon, slash slash}, the laptop's address, colon, {8000|eight thousand}. The terminal shows who asked, and {200|two hundred}, meaning OK."},
+        {"text": "Ctrl + C closes the door", "narration": "Press {Ctrl+C|control C} to close the door."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Match each door to its job.",
+      "picture": {"visual": "7-06/TryMatch"},
+      "seconds": 10,
+      "narration": "Pause the video. Match each door to its job. {80|Eighty}. {443|Four four three}. {22|Twenty-two}. {5432|Five four three two}. {9000|Nine thousand}. Web, secure web, S S H, database, storage bucket. Press play to check."
+    },
+    {
+      "kind": "show",
+      "heading": "Answer: which door?",
+      "visual": "7-06/MatchAnswer",
+      "beats": [
+        {"text": "5 doors, 5 jobs", "narration": "{80|Eighty}: web. {443|Four four three}: secure web. {22|Twenty-two}: S S H. {5432|Five four three two}: database. {9000|Nine thousand}: storage bucket."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "In 192.168.1.100:5432, what is 5432?",
+      "picture": {"visual": "7-06/QuizDoor"},
+      "options": ["The building", "The door"],
+      "correct": 1,
+      "why": "The building is the address before the colon.",
+      "narration": "In {192.168.1.100:5432|one nine two, dot, one six eight, dot, one, dot, one hundred, colon, five four three two}, what is {5432|five four three two}?",
+      "reveal": "The door, the port. The building is the address before the colon."
+    },
+    {
+      "kind": "recap",
+      "points": ["Client asks · server answers", "IP address = building, port = door", "Close the doors you're not using"],
+      "narration": "The client asks, the server answers. The {IP|I P} address is the building, the port is the door. Close the doors you're not using."
+    },
+    {
+      "kind": "next",
+      "title": "Speed: why is it slow?",
+      "narration": "Next video: why is it slow? Bandwidth and latency."
+    }
+  ]
+}

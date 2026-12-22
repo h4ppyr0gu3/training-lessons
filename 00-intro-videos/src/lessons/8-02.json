@@ -1,0 +1,72 @@
+{
+  "id": "8.2",
+  "topic": 8,
+  "title": "Reading a URL",
+  "accent": "#7A3E9D",
+  "soft": "#EBDDF3",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✉️",
+      "picture": {"visual": "8-02/LetterAddress"},
+      "lines": ["Town, street,", "house, name.", "Each part has a job."],
+      "takeaway": "A web address has parts too.",
+      "narration": "A letter needs a full address: the town, the street, the house, and the name of the person. A web address is the same. It has parts, and each part has a job."
+    },
+    {
+      "kind": "show",
+      "heading": "The parts of a web address",
+      "visual": "8-02/UrlParts",
+      "beats": [
+        {"text": "URL = web address", "narration": "Here is a web address. People call it a U R L. It looks long, but we can split it into four parts."},
+        {"text": "https:// = how · padlock", "narration": "The first part, H T T P S, says how to talk. The S means secure: the envelope is sealed, so nobody on the way can read it. You see a padlock in the address bar."},
+        {"text": "The name (domain)", "narration": "Next is the name of the shop: {shop.example.com|shop dot example dot com}. This is the domain. D N S turns it into an {IP|I P} address."},
+        {"text": "Where inside (path)", "narration": "Then the path: {/maize/prices|slash maize slash prices}. It says which shelf, which paper inside the shop. Just a slash on its own means the front page."},
+        {"text": "Extra questions (query)", "narration": "Last, the query. It starts with a question mark: {size=10kg|size equals ten kay gee}. These are extra questions, like saying: the ten kilo bag, please. More questions are joined with the {& sign|and sign}."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "An address with a number",
+      "visual": "8-02/NumberAddress",
+      "beats": [
+        {"text": "IP address and port", "narration": "Sometimes you see a number instead of a name, and a colon with a door number. This one has no name, so no D N S is needed. Port {8000|eight thousand} is the door. You will use addresses like this soon."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Find the domain, the path and the query.",
+      "picture": {"visual": "8-02/TryAddress"},
+      "seconds": 12,
+      "narration": "Your turn. Pause the video. Look at this address: {https://market.example/vegetables/tomatoes?day=tuesday|H T T P S, market dot example, slash vegetables slash tomatoes, question mark, day equals tuesday}. Point to the domain, the path and the query. Then press play."
+    },
+    {
+      "kind": "show",
+      "heading": "Check: the three parts",
+      "visual": "8-02/MarketAnswer",
+      "beats": [
+        {"text": "Domain · path · query", "narration": "The domain is market dot example. The path is {/vegetables/tomatoes|slash vegetables slash tomatoes}. The query is {day=tuesday|day equals tuesday}."}
+      ]
+    },
+    {
+      "kind": "quiz",
+      "question": "Which part is the path?",
+      "picture": {"visual": "8-02/QuizAddress"},
+      "options": ["farm.example", "/eggs", "colour=brown"],
+      "correct": 1,
+      "why": "/eggs says where inside the site.",
+      "narration": "Quick question. In {farm.example/eggs?colour=brown|farm dot example, slash eggs, question mark, colour equals brown}: what is the path? A: farm dot example. B: {/eggs|slash eggs}. C: {colour=brown|colour equals brown}. Five seconds.",
+      "reveal": "B is right. {/eggs|Slash eggs} is the path: where inside the site. {farm.example|Farm dot example} is the name, and {colour=brown|colour equals brown} is the query."
+    },
+    {
+      "kind": "recap",
+      "points": ["https:// = how to talk · 🔒", "Domain = the name · Path = where inside", "? starts the query: extra questions"],
+      "narration": "Remember. H T T P S is how to talk; look for the padlock. The domain is the name. The path is where inside. The query starts with a question mark."
+    },
+    {
+      "kind": "next",
+      "title": "HTML, the walls",
+      "narration": "Next video: we start building our own page, with H T M L."
+    }
+  ]
+}

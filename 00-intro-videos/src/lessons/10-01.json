@@ -1,0 +1,95 @@
+{
+  "id": "10.1",
+  "topic": 10,
+  "title": "What is an algorithm?",
+  "accent": "#6A4C93",
+  "soft": "#E7DEF2",
+  "scenes": [
+    {
+      "kind": "hook",
+      "emoji": "✍🏾",
+      "picture": {"visual": "10-01/RecipeHook"},
+      "lines": ["You have written", "algorithms already.", "Many of them."],
+      "takeaway": "Now you will learn the word.",
+      "narration": "You have already written algorithms. Many of them. You may not know the word yet. By the end of this video, you will."
+    },
+    {
+      "kind": "show",
+      "heading": "Algorithm",
+      "visual": "10-01/AlgorithmIs",
+      "beats": [
+        {"text": "Exact steps, by people", "narration": "An algorithm is exact steps, written by people, to finish a job. Same start, same steps, same answer. Every time."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The tea recipe",
+      "visual": "10-01/TeaSteps",
+      "beats": [
+        {"text": "Tea recipe", "narration": "Remember the tea recipe from Programming? Take a cup. Add one tea bag. Pour hot water. That is an algorithm."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "The robot game",
+      "visual": "10-01/RobotAgain",
+      "beats": [
+        {"text": "6 cards = an algorithm", "narration": "The robot game was an algorithm too. Forward, forward, turn right, forward, forward, pick up."},
+        {"text": "One wrong step", "narration": "The robot did not think. It followed the steps. If the steps are wrong, it is wrong every time."},
+        {"text": "Who made the mistake?", "narration": "The mistake belongs to the person who wrote the steps."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A formula",
+      "visual": "10-01/FeeFormula",
+      "beats": [
+        {"text": "=B2*3/100 → 30", "narration": "In Spreadsheets you wrote formulas. This one works out a three percent fee. Read the amount in {B2|B two}. Multiply by three. Divide by one hundred. One thousand gives a fee of thirty. That is an algorithm, written in a short way."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "Sorting sacks (kg)",
+      "visual": "10-01/SackSort",
+      "beats": [
+        {"text": "Lightest first", "narration": "Sorting is an algorithm too. Look at every sack. Find the lightest. Move it to the new row."},
+        {"text": "Again, until none are left", "narration": "If sacks are left, do it again. Then stop. With six sacks, that is about fifteen compares."}
+      ]
+    },
+    {
+      "kind": "show",
+      "heading": "A good algorithm",
+      "visual": "10-01/ThreeRules",
+      "beats": [
+        {"text": "Exact · In order · Stops", "narration": "A good algorithm has three things. Every step is exact. Two spoons, not some sugar. The steps are in the right order. And it stops. If one is missing, the algorithm has a bug."}
+      ]
+    },
+    {
+      "kind": "try",
+      "task": "Write 5 exact steps for one farm job",
+      "picture": {"visual": "10-01/FiveSteps"},
+      "hint": "Use real amounts. Make sure it stops.",
+      "seconds": 10,
+      "narration": "Pause the video. Choose one job on your farm or at the market. Write five exact steps for it, with real amounts. Make sure it stops. Then ask someone to follow your steps exactly."
+    },
+    {
+      "kind": "quiz",
+      "question": "Which step is NOT exact?",
+      "options": ["Add 2 spoons of sugar", "Add some water", "Pour 1 cup of milk"],
+      "correct": 1,
+      "why": "“Some” does not say how much.",
+      "narration": "Which step is not exact? A: add two spoons of sugar. B: add some water. C: pour one cup of milk.",
+      "reveal": "B. 'Some' does not say how much. A person, or a computer, cannot follow it exactly."
+    },
+    {
+      "kind": "recap",
+      "points": ["Exact steps, by people", "Same start → same answer", "You wrote many already"],
+      "narration": "An algorithm is exact steps, written by people. Same start, same steps, same answer. And you have written many already."
+    },
+    {
+      "kind": "next",
+      "title": "Rules vs learning",
+      "narration": "Next video: rules, or learning from examples?"
+    }
+  ]
+}
