@@ -126,7 +126,7 @@ Let formulas do the work of the record book.
 | 2 | ▶ [3.3 Your first formula](03-spreadsheets/videos/3-03-your-first-formula.mp4) (2:15) | [Your first formulas](03-spreadsheets/lesson-plans/session-02-first-formulas-and-formatting.md) |
 | 3 | ▶ [3.4 SUM and friends](03-spreadsheets/videos/3-04-sum-and-friends.mp4) (2:08)<br>▶ [3.5 Copying formulas and $](03-spreadsheets/videos/3-05-copying-formulas-and.mp4) (2:19) | [SUM, copying and $](03-spreadsheets/lesson-plans/session-03-functions-fill-handle-references.md) |
 | 4 | — | [Sort, filter and charts](03-spreadsheets/lesson-plans/session-04-sort-filter-freeze-charts.md) |
-| 5 | 3.16 Sheet tabs *(coming soon)*<br>3.17 Links in a workbook *(coming soon)* | [Sheet tabs and links](03-spreadsheets/lesson-plans/session-05-sheet-tabs-and-links.md) |
+| 5 | ▶ [3.16 Sheet tabs](03-spreadsheets/videos/3-16-sheet-tabs.mp4) (2:56)<br>▶ [3.17 Links in a workbook](03-spreadsheets/videos/3-17-links-in-a-workbook.mp4) (2:13) | [Sheet tabs and links](03-spreadsheets/lesson-plans/session-05-sheet-tabs-and-links.md) |
 | 6 | ▶ [3.6 Making decisions with IF](03-spreadsheets/videos/3-06-making-decisions-with-if.mp4) (2:22)<br>▶ [3.14 When formulas break](03-spreadsheets/videos/3-14-when-formulas-break.mp4) (2:14) | [IF, and error messages](03-spreadsheets/lesson-plans/session-06-logic-if-and-errors.md) |
 | 7 | ▶ [3.7 Totals with conditions](03-spreadsheets/videos/3-07-totals-with-conditions.mp4) (2:32) | [Totals with conditions](03-spreadsheets/lesson-plans/session-07-conditional-totals.md) |
 | 8 | ▶ [3.8 Lookups](03-spreadsheets/videos/3-08-lookups.mp4) (2:33) | [Lookups](03-spreadsheets/lesson-plans/session-08-lookups.md) |
@@ -134,7 +134,7 @@ Let formulas do the work of the record book.
 | 10 | ▶ [3.10 Dates and money](03-spreadsheets/videos/3-10-dates-and-money.mp4) (2:16) | [Dates and money](03-spreadsheets/lesson-plans/session-10-dates-and-money.md) |
 | 11 | ▶ [3.11 Live lists: UNIQUE, SORT, FILTER](03-spreadsheets/videos/3-11-live-lists-unique-sort-filter.mp4) (2:15)<br>▶ [3.12 Pivot tables](03-spreadsheets/videos/3-12-pivot-tables.mp4) (2:11) | [Live lists and pivot tables](03-spreadsheets/lesson-plans/session-11-dynamic-arrays-and-pivot-tables.md) |
 | 12 | ▶ [3.13 Protecting the sheet](03-spreadsheets/videos/3-13-protecting-the-sheet.mp4) (2:16) | [Protecting the sheet](03-spreadsheets/lesson-plans/session-12-validation-and-conditional-formatting.md) |
-| 13 | 3.15 When a spreadsheet isn't enough *(coming soon)* | [Project: the co-op ledger](03-spreadsheets/lesson-plans/session-13-capstone-coop-ledger-and-csv.md) |
+| 13 | ▶ [3.15 When a spreadsheet isn't enough](03-spreadsheets/videos/3-15-when-a-spreadsheet-isnt-enough.mp4) (2:25) | [Project: the co-op ledger](03-spreadsheets/lesson-plans/session-13-capstone-coop-ledger-and-csv.md) |
 
 **Keep beside you:** [Spreadsheet basics step by step](03-spreadsheets/handouts/spreadsheet-basics-step-by-step.md) · [Formula cheat sheet](03-spreadsheets/handouts/formula-cheat-sheet.md) · [Practice exercises with answers](03-spreadsheets/handouts/practice-exercises-with-answers.md)
 
@@ -148,13 +148,13 @@ Keep records that many people can use, with no repeats and no mess.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 4.1 Why databases? *(coming soon)* | [Why databases?](04-databases/lesson-plans/session-01-why-databases.md) |
-| 2 | 4.2 Tables, rows and columns *(coming soon)* | [Tables and keys](04-databases/lesson-plans/session-02-tables-keys-and-types.md) |
-| 3 | 4.4 Asking questions with SELECT *(coming soon)*<br>4.5 Finding text: =, LIKE, ILIKE *(coming soon)* | [Asking questions](04-databases/lesson-plans/session-03-asking-questions-select.md) |
-| 4 | 4.6 Counting and totals *(coming soon)* | [Counting and totals](04-databases/lesson-plans/session-04-counting-and-totals.md) |
+| 1 | ▶ [4.1 Why databases?](04-databases/videos/4-01-why-databases.mp4) (2:31) | [Why databases?](04-databases/lesson-plans/session-01-why-databases.md) |
+| 2 | ▶ [4.2 Tables, rows and columns](04-databases/videos/4-02-tables-rows-and-columns.mp4) (2:59) | [Tables and keys](04-databases/lesson-plans/session-02-tables-keys-and-types.md) |
+| 3 | ▶ [4.4 Asking questions with SELECT](04-databases/videos/4-04-asking-questions-with-select.mp4) (2:48)<br>▶ [4.5 Finding text: =, LIKE, ILIKE](04-databases/videos/4-05-finding-text-like-ilike.mp4) (2:55) | [Asking questions](04-databases/lesson-plans/session-03-asking-questions-select.md) |
+| 4 | ▶ [4.6 Counting and totals](04-databases/videos/4-06-counting-and-totals.mp4) (2:49) | [Counting and totals](04-databases/lesson-plans/session-04-counting-and-totals.md) |
 | 5 | 4.10 Why duplication hurts *(coming soon)*<br>4.11 Normalisation: one fact, one place *(coming soon)* | [One fact, one place](04-databases/lesson-plans/session-05-normalisation-one-fact-one-place.md) |
 | 6 | 4.12 The normal forms in plain words *(coming soon)* | [The normal forms](04-databases/lesson-plans/session-06-normalisation-2nf-3nf-and-build.md) |
-| 7 | 4.3 Keys and links *(coming soon)*<br>4.7 Joining tables *(coming soon)* | [Joining tables](04-databases/lesson-plans/session-07-links-between-tables-join.md) |
+| 7 | ▶ [4.3 Keys and links](04-databases/videos/4-03-keys-and-links.mp4) (2:26)<br>▶ [4.7 Joining tables](04-databases/videos/4-07-joining-tables.mp4) (2:43) | [Joining tables](04-databases/lesson-plans/session-07-links-between-tables-join.md) |
 | 8 | 4.8 Changing data safely *(coming soon)*<br>4.9 Rules that protect data *(coming soon)* | [Rules, changes and backups](04-databases/lesson-plans/session-08-rules-changes-and-backups.md) |
 | 9 | — | [From spreadsheet to database](04-databases/lesson-plans/session-09-import-csv-and-python.md) |
 | 10 | — | [PostgreSQL and project](04-databases/lesson-plans/session-10-postgresql-and-project.md) |
