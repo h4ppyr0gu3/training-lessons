@@ -755,7 +755,7 @@ Scripts for the Remotion lesson videos listed in [LEARNING-PLAN.md](../../LEARNI
 - **Beat 6**
   - **ON-SCREEN TEXT:** Paste goes around the rule ⚠
   - **NARRATION:** "A warning. If someone copies a word and pastes it, the rule is skipped. Spreadsheet rules are polite signs on the door. A database, next topic, checks every sack."
-  - **VISUAL:** A pasted `mahindi` slips past the guard; a sign on a door reads "Please".
+  - **VISUAL:** A pasted `mahindi` skips the rule; a sign on a door reads "Please".
 
 ### Scene 3 · Try it (20 s)
 - **ON-SCREEN TEXT:** ⏸ Paid: drop-down Yes / No

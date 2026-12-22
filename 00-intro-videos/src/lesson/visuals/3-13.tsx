@@ -995,8 +995,8 @@ const PasteAround: Visual = ({beat, beatFrame: f, beats}) => {
 				<div style={{position: 'absolute', left: 36, top: 290, fontSize: 32, fontWeight: 800, color: colors.muted}}>Crop, with a rule (B15)</div>
 				<div style={{position: 'absolute', left: 36, top: 340, width: 400, height: 84, border: '5px solid #1B7F79', background: fly > 0.95 ? '#FBE0DC' : 'white', boxSizing: 'border-box'}} />
 				<div style={{position: 'absolute', left: 436, top: 340, width: 56, height: 84, background: '#F0EEEC', border: '2px solid #8A8577', textAlign: 'center', lineHeight: '80px', fontSize: 30, boxSizing: 'border-box'}}>▼</div>
-				<div style={{position: 'absolute', left: 60, top: 180, fontSize: 84, transform: `rotate(${f > tPaste + 12 ? -8 : 0}deg)`}}>💂🏾</div>
-				<div style={{position: 'absolute', left: 170, top: 208, fontSize: 32, fontWeight: 800, color: colors.ink, opacity: 1 - appear(f, tPaste - 4)}}>guards typing only</div>
+				<div style={{position: 'absolute', left: 60, top: 180, fontSize: 84, transform: `rotate(${f > tPaste + 12 ? -8 : 0}deg)`}}>📋</div>
+				<div style={{position: 'absolute', left: 170, top: 208, fontSize: 32, fontWeight: 800, color: colors.ink, opacity: 1 - appear(f, tPaste - 4)}}>checks typing only</div>
 				{f > tPaste - 2 ? <div style={{position: 'absolute', left: wx - 24, top: wy - 26 + (fly >= 1 ? 6 : 0), fontSize: 46, fontWeight: 800, color: colors.bad, zIndex: 9}}>mahindi</div> : null}
 				<KeyCombo keys={['Ctrl', 'C']} f={f} at={tCopy} hold={Math.max(26, tPaste - tCopy - 16)} x={290} y={62} size={34} />
 				<KeyCombo keys={['Ctrl', 'V']} f={f} at={tPaste} hold={40} x={290} y={440} size={34} />
@@ -1018,7 +1018,7 @@ const PasteAround: Visual = ({beat, beatFrame: f, beats}) => {
 			</Panel>
 			{/* 3: the database */}
 			<Panel x={1155} y={10} w={545} h={610} o={0.16 + 0.84 * appear(f, tDb)} border={colors.good}>
-				<div style={{position: 'absolute', left: 0, right: 0, top: 24, textAlign: 'center', fontSize: 130, transform: `scale(${pop(f, fps, tDb)})`}}>🕵🏾</div>
+				<div style={{position: 'absolute', left: 0, right: 0, top: 24, textAlign: 'center', fontSize: 130, transform: `scale(${pop(f, fps, tDb)})`}}>🗄️</div>
 				{sacks.map((s, i) => {
 					const at = tDb + 10 + i * 14;
 					const chk = tCheck + 4 + i * 12;
