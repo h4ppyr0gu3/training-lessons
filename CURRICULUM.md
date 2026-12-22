@@ -101,4 +101,4 @@ A **farm co-operative's records** grow from topic to topic, so learners see how 
 
 Every topic has a short series of 2–4 minute videos that follow the same shape: hook, show, try it (pause), check (quiz), recap. They are made with Remotion in [`00-intro-videos/`](00-intro-videos/) and saved to each topic's `videos/` folder. The full list per topic, and how each video shows its idea, is in [LEARNING-PLAN.md](LEARNING-PLAN.md).
 
-**Status:** intro videos exist for topics 1, 2, 6, 10 and 12. The lesson video series are being built next.
+**Status:** there are 144 lesson videos, one series for each topic, 0 to 12. Watch them in order from the [README](README.md) or on the [course website](https://h4ppyr0gu3.github.io/training-lessons/). Trainers can use them in class or as revision.

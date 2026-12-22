@@ -215,7 +215,7 @@ What really happens when a phone goes online.
 | 1 | ▶ [7.1 What is a network?](07-internet/videos/7-01-what-is-a-network.mp4) (2:34) | [What is a network?](07-internet/lesson-plans/session-01-what-is-a-network.md) |
 | 2 | ▶ [7.2 Addresses](07-internet/videos/7-02-addresses.mp4) (2:37) | [Addresses](07-internet/lesson-plans/session-02-ip-addresses.md) |
 | 3 | ▶ [7.3 Packets](07-internet/videos/7-03-packets.mp4) (2:13)<br>▶ [7.4 Routers](07-internet/videos/7-04-routers.mp4) (2:28) | [Packets and routers](07-internet/lesson-plans/session-03-packets-and-routers.md) |
-| 4 | 7.8 Switches, routers and access points *(coming soon)*<br>7.9 Network topology *(coming soon)* | [Switches and network shapes](07-internet/lesson-plans/session-04-switches-and-topology.md) |
+| 4 | ▶ [7.8 Switches, routers and access points](07-internet/videos/7-08-switches-routers-and-access-points.mp4) (2:43)<br>▶ [7.9 Network topology](07-internet/videos/7-09-network-topology.mp4) (2:48) | [Switches and network shapes](07-internet/lesson-plans/session-04-switches-and-topology.md) |
 | 5 | ▶ [7.5 DNS: the phonebook](07-internet/videos/7-05-dns-the-phonebook.mp4) (2:19) | [DNS: the phonebook](07-internet/lesson-plans/session-05-dns-the-phonebook.md) |
 | 6 | ▶ [7.6 Ports](07-internet/videos/7-06-ports.mp4) (2:44) | [Clients, servers and ports](07-internet/lesson-plans/session-06-clients-servers-and-ports.md) |
 | 7 | ▶ [7.7 Speed: bandwidth vs latency](07-internet/videos/7-07-speed-bandwidth-vs-latency.mp4) (2:39) | [Speed and data](07-internet/lesson-plans/session-07-protocols-speed-and-data.md) |
@@ -260,8 +260,8 @@ Pack your whole system so it runs the same everywhere.
 | 3 | — | [Images and containers](09-docker/lesson-plans/session-03-images-and-containers.md) |
 | 4 | ▶ [9.4 Ports](09-docker/videos/9-04-ports.mp4) (2:47) | [Ports](09-docker/lesson-plans/session-04-ports-and-serving-your-website.md) |
 | 5 | ▶ [9.5 Volumes: keeping data](09-docker/videos/9-05-volumes-keeping-data.mp4) (3:07) | [Volumes: keeping data](09-docker/lesson-plans/session-05-volumes-and-environment-variables.md) |
-| 6 | 9.6 Your own image *(coming soon)* | [Your own image](09-docker/lesson-plans/session-06-writing-a-dockerfile.md) |
-| 7 | 9.7 Compose: the whole system *(coming soon)* | [Compose: the whole system](09-docker/lesson-plans/session-07-compose-the-whole-course.md) |
+| 6 | ▶ [9.6 Your own image](09-docker/videos/9-06-your-own-image.mp4) (3:31) | [Your own image](09-docker/lesson-plans/session-06-writing-a-dockerfile.md) |
+| 7 | ▶ [9.7 Compose: the whole system](09-docker/videos/9-07-compose-the-whole-system.mp4) (3:45) | [Compose: the whole system](09-docker/lesson-plans/session-07-compose-the-whole-course.md) |
 | 8 | — | [Good habits](09-docker/lesson-plans/session-08-good-habits-and-review.md) |
 
 **Keep beside you:** [Docker words and pictures](09-docker/handouts/docker-words-and-pictures.md) · [Docker cheat sheet](09-docker/handouts/docker-cheat-sheet.md) · [Compose project build card](09-docker/handouts/compose-project-build-card.md)
@@ -323,15 +323,15 @@ Fly safely, program a flight, and know the parts.
 
 | Step | Watch | Then practise |
 |---|---|---|
-| 1 | 12.1 Safety and the law *(coming soon)* | [Safety and the law](12-drones/lesson-plans/session-01-safety-and-the-law.md) |
-| 2 | 12.2 Battery safety *(coming soon)* | [Battery safety](12-drones/lesson-plans/session-02-lipo-battery-safety.md) |
-| 3 | 12.3 How a drone flies *(coming soon)*<br>12.6 Parts of a drone *(coming soon)* | [How a drone flies](12-drones/lesson-plans/session-03-how-a-quadcopter-flies.md) |
-| 4 | 12.4 The controls *(coming soon)*<br>12.11 Simulators to try *(coming soon)* | [The controls](12-drones/lesson-plans/session-04-controls-and-simulator.md) |
-| 5 | 12.5 Pre-flight checklist *(coming soon)* | [First flights](12-drones/lesson-plans/session-05-programming-tello-blocks.md) |
-| 6 | 12.8 Programming a drone *(coming soon)* | [Program a flight](12-drones/lesson-plans/session-06-programming-tello-python.md) |
-| 7 | 12.7 Building and setting up *(coming soon)* | [Building a kit](12-drones/lesson-plans/session-07-building-a-quad-kit.md) |
-| 8 | 12.10 FPV and other drones *(coming soon)* | [FPV and other drones](12-drones/lesson-plans/session-08-fpv-and-other-drones.md) |
-| 9 | 12.9 Drones at work *(coming soon)* | [Drones at work](12-drones/lesson-plans/session-09-uses-maintenance-logbook.md) |
+| 1 | ▶ [12.1 Safety and the law](12-drones/videos/12-01-safety-and-the-law.mp4) (3:50) | [Safety and the law](12-drones/lesson-plans/session-01-safety-and-the-law.md) |
+| 2 | ▶ [12.2 Battery safety](12-drones/videos/12-02-battery-safety.mp4) (3:43) | [Battery safety](12-drones/lesson-plans/session-02-lipo-battery-safety.md) |
+| 3 | ▶ [12.3 How a drone flies](12-drones/videos/12-03-how-a-drone-flies.mp4) (3:45)<br>▶ [12.6 Parts of a drone](12-drones/videos/12-06-parts-of-a-drone.mp4) (3:32) | [How a drone flies](12-drones/lesson-plans/session-03-how-a-quadcopter-flies.md) |
+| 4 | ▶ [12.4 The controls](12-drones/videos/12-04-the-controls.mp4) (3:08)<br>▶ [12.11 Simulators to try](12-drones/videos/12-11-simulators-to-try.mp4) (4:00) | [The controls](12-drones/lesson-plans/session-04-controls-and-simulator.md) |
+| 5 | ▶ [12.5 Pre-flight checklist](12-drones/videos/12-05-pre-flight-checklist.mp4) (3:46) | [First flights](12-drones/lesson-plans/session-05-programming-tello-blocks.md) |
+| 6 | ▶ [12.8 Programming a drone](12-drones/videos/12-08-programming-a-drone.mp4) (3:24) | [Program a flight](12-drones/lesson-plans/session-06-programming-tello-python.md) |
+| 7 | ▶ [12.7 Building and setting up](12-drones/videos/12-07-building-and-setting-up.mp4) (3:36) | [Building a kit](12-drones/lesson-plans/session-07-building-a-quad-kit.md) |
+| 8 | ▶ [12.10 FPV and other drones](12-drones/videos/12-10-fpv-and-other-drones.mp4) (4:07) | [FPV and other drones](12-drones/lesson-plans/session-08-fpv-and-other-drones.md) |
+| 9 | ▶ [12.9 Drones at work](12-drones/videos/12-09-drones-at-work.mp4) (3:43) | [Drones at work](12-drones/lesson-plans/session-09-uses-maintenance-logbook.md) |
 
 **Keep beside you:** [Controls and safety card](12-drones/handouts/controls-and-safety-card.md) · [Lipo battery safety](12-drones/handouts/lipo-battery-safety.md) · [Preflight checklist and logbook](12-drones/handouts/preflight-checklist-and-logbook.md) · [Simulators to try](12-drones/handouts/simulators-to-try.md)
 
